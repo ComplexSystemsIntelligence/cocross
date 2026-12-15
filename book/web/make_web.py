@@ -190,6 +190,7 @@ def wrap(title: str, body: str, left: str, right: str, extra_class: str = "", pa
 <meta property="og:url" content="{canonical}" />
 <meta property="og:image" content="{BASE}cover.png" />
 <meta property="og:description" content="{html.escape(DESCRIPTION)}" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 {head_extra}<link rel="icon" href="../_static/favicon.png" />
 <link rel="stylesheet" href="main_web.css" />
 <link rel="stylesheet" href="web.css" />

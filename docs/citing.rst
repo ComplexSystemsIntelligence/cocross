@@ -6,10 +6,10 @@ the publications of the methods you use. ``CITATION.cff`` in the repository
 holds the reference of the software in machine-readable form.
 
    J. Abonyi, *cocross: co-ordering many linked matrices by crossing minimisation*,
-   version 1.0, 2026, Zenodo, doi:10.5281/zenodo.XXXXXXXX.
+   version 1.0, 2026, Zenodo, `doi:10.5281/zenodo.25237856 <https://doi.org/10.5281/zenodo.25237856>`__.
 
-The concept DOI always resolves to the latest version; every release has its own
-DOI as well. The companion book:
+All versions together have the concept DOI `10.5281/zenodo.25237855 <https://doi.org/10.5281/zenodo.25237855>`__, which
+always resolves to the latest version; every release has its own DOI as well. The companion book:
 
    J. Abonyi, *Seeing Structure in Linked Tables: Co-Ordering Many Matrices by
    Crossing Minimisation*, University of Pannonia, 2026, CC BY 4.0,

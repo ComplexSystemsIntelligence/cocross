@@ -5,7 +5,7 @@
 [![tests](https://github.com/ComplexSystemsIntelligence/cocross/actions/workflows/ci.yml/badge.svg)](https://github.com/ComplexSystemsIntelligence/cocross/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-gallery%20%2B%20API-285780)](https://complexsystemsintelligence.github.io/cocross)
 [![book](https://img.shields.io/badge/book-PDF%20%C2%B7%20EPUB%20%C2%B7%20web-D55E00)](https://complexsystemsintelligence.github.io/cocross/book.html)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25237855.svg)](https://doi.org/10.5281/zenodo.25237855)
 [![PyPI](https://img.shields.io/pypi/v/cocross.svg)](https://pypi.org/project/cocross/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ComplexSystemsIntelligence/cocross/blob/main/LICENSE)
 
@@ -144,7 +144,7 @@ references.
 ## Citing
 
 J. Abonyi, *cocross: co-ordering many linked matrices by crossing minimisation*, 2026,
-[doi:10.5281/zenodo.XXXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXXX) (all versions; version 1.0: doi:10.5281/zenodo.XXXXXXXX).
+[doi:10.5281/zenodo.25237855](https://doi.org/10.5281/zenodo.25237855) (all versions; version 1.0: [doi:10.5281/zenodo.25237856](https://doi.org/10.5281/zenodo.25237856)).
 Please cite also the original publications of the methods you use; see `CITATION.cff` and the
 [citing page](https://complexsystemsintelligence.github.io/cocross/citing.html).
 

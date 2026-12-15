@@ -117,7 +117,7 @@ for name in [*MODULES, ""]:
     module_doc = (inspect.getdoc(module) or "").split("\n\n")[0].replace("\n", " ").strip()
     if name.startswith("("):
         name, module_doc = "utilities", "Helper exported at the top level of the package."
-    reference.append(rf"\section{{cocross.{name}}}\label{{ref:{name}}}")
+    reference.append(rf"\section{{cocross.{name}}}\label{{ref:mod:{name}}}")
     reference.append(_tex(module_doc))
     reference.append("")
     for key, obj in entries:

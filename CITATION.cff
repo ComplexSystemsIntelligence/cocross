@@ -4,12 +4,14 @@ message: "If you use this software, please cite it as below, together with the p
 type: software
 version: "1.0"
 date-released: "2026-12-15"
-# The Zenodo DOIs are filled in after the first release (concept DOI and version DOI).
-doi: 10.5281/zenodo.XXXXXXXX
+doi: 10.5281/zenodo.25237855
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.XXXXXXXX
+    value: 10.5281/zenodo.25237855
     description: "All versions (Zenodo concept DOI)"
+  - type: doi
+    value: 10.5281/zenodo.25237856
+    description: "Version 1.0 (Zenodo version DOI)"
   - type: url
     value: "https://complexsystemsintelligence.github.io/cocross"
     description: "Documentation and companion book"
