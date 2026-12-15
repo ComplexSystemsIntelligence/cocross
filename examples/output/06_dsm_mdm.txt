@@ -1,0 +1,31 @@
+modules along the order (4 = bus): 1111111111333333342242222322230000000000
+positions of the buses: [17, 20] of 0-39
+
+order    crossings  module contiguity
+planted      17971               1.00
+found        10809               0.50
+
+5 cells, adjusted Rand index with the modules 0.90
+  cell 0: modules 1111111111
+  cell 1: modules 3333333
+  cell 2: modules 422422223222
+  cell 3: modules 3
+  cell 4: modules 0000000000
+
+CoCross: schema chain, objective 1.3202, sweeps 5
+  qfd                          core          crossings        717.0  ratio 0.197
+  roof                         context       crossings        116.0  ratio 0.569
+  allocation                   core          crossings         18.0  ratio 0.293
+  realisation                  core          crossings          8.0  ratio 0.091
+  interfaces                   core          crossings        230.0  ratio 0.467
+  verification                 core          crossings          8.0  ratio 0.082
+
+set             subsystem contiguity
+requirement                     0.43
+characteristic                  0.60
+function                        0.43
+component                       0.33
+test                            0.43
+
+Excel round trip: 6 sheets, matrices identical in the found order: True
+GraphML written: True

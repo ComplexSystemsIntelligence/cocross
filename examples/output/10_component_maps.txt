@@ -1,0 +1,25 @@
+no goal : PP_OA | PP_industry | PP_collab | PP_int_collab | P | P_top10 | P_top1 | PP_top1 | PP_top10
+goal    : PP_OA | P_top10 | P_top1 | PP_top1 | PP_top10 | PP_int_collab | PP_collab | PP_industry | P
+mean discordance of neighbouring panels: 0.282 without, 0.331 with the goal
+
+SRD to the goal (0 = same ranking, 1 = reversed):
+  PP_OA          0.62
+  P_top10        0.53
+  P_top1         0.48
+  PP_top1        0.11
+  PP_top10       0.00
+  PP_int_collab  0.64
+  PP_collab      0.65
+  PP_industry    0.67
+  P              0.69
+
+row order        crossing ratio  SRD of the rows to the goal
+sorted by goal            0.856                         0.00
+crossing order            0.848                         0.38
+anchored                  0.847                         0.09
+
+cell  size          P    P_top10     P_top1   PP_top10    PP_top1  PP_collab  PP_int_co  PP_indust      PP_OA
+   0    14       0.44       0.58       0.62       0.89       0.88       0.48       0.44       0.41       0.59
+   1    18       0.60       0.63       0.64       0.62       0.61       0.53       0.59       0.57       0.42
+   2    12       0.36       0.36       0.34       0.39       0.39       0.52       0.57       0.60       0.57
+   3    16       0.58       0.43       0.38       0.14       0.16       0.51       0.43       0.45       0.49

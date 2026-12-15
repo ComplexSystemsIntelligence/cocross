@@ -1,0 +1,581 @@
+\chapter{Co-ordering many tables}\label{ch:coorder}
+
+\begin{roadmap}
+\Cref{ch:single} ordered one table at a time. This chapter orders many tables at once, so that every set gets one order and every table that contains the set shows its blocks in that order. You will trace the star algorithm of Pigler, Fogarassy-Vathy and Abonyi by hand on the machines, parts, operators and tools of the running example, see how its barycentre sweeps generalise to chains, trees, cycles, one-mode and parallel relations, choose starting points, restarts, local refinement and the multilevel scheme for large data, and read every attribute of a fitted \code{CoCross} model. The second half turns from plain co-ordering to targeted co-ordering, in which you decide which tables shape the orders and which only follow them, and to two newer algorithms that take the cells into account: the cell-preserving \code{cells.cohesive\_order}, which keeps the modules of a design structure matrix whole, and the min--max refinement, which removes the worst crossings of the most entangled element.
+\end{roadmap}
+
+A collection of linked tables is more than a pile of separate tables. In the star of the running example the machines are the rows of three tables at once: the parts they use, the operators who run them and the tools they need. Ordering each table alone with a method of \cref{ch:single} gives three orders of the machines, one per table, and the reader cannot compare the tables side by side, because the same machine sits in a different row of each. Co-ordering asks for one order of every set that makes all its tables readable together. It is a co-clustering of the whole collection by ordering: the blocks of every table appear along the shared orders, and the groups of one set are explained by the groups of all the sets linked to it.
+
+\section{The star algorithm by hand}\label{sec:coorder:star}
+
+The first algorithm for this task was written for a star: one central set, for instance machines, and several attribute sets linked only to the centre \cite{pigler:2016}. It generalised the barycentre heuristic of \cref{ch:crossings} from two layers to a centre with any number of attribute layers and was applied to production flow analysis, where machines, parts, products, resources and operator skills form exactly such a star. Its steps can be followed by hand on a star small enough to check every number.
+
+\subsection{A tiny star from the running example}\label{sec:coorder:tiny}
+
+The tiny star is the star of the machine shop introduced in \cref{sec:seeing:star}: the six machines and seven parts of the running example, four operators and five tools, joined by the tables uses, runs and needs (\cref{fig:coorder:tiny}). Operator O1 runs the three machines of the first group, O2 and O4 those of the second group, and O3 only machine M3; the machines of the first group need tools among T1 to T3, those of the second group T4 and T5, and the bridging machine M4 needs T4 as well. Drawn side by side in one band, with the machines as the common rows, the three tables of \cref{fig:seeing:starrecorded} show the shape of the problem at a glance: one order of the rows must serve three tables, while the columns of every table can be ordered freely.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[baseline=(c.center)]
+  \tikzset{every node/.append style={font=\scriptsize\sffamily}}
+  \node[setn, minimum width=12mm, font=\scriptsize\sffamily] (c) at (0,0) {machines\\[-2pt]6};
+  \node[setn, minimum width=12mm, font=\scriptsize\sffamily] (p) at (-0.95,1.45) {parts\\[-2pt]7};
+  \node[setn, minimum width=12mm, font=\scriptsize\sffamily] (o) at (0.95,1.45) {operators\\[-2pt]4};
+  \node[setn, minimum width=12mm, font=\scriptsize\sffamily] (t) at (0,-1.5) {tools\\[-2pt]5};
+  \draw[rel] (c) -- node[rellbl, left=1pt] {uses} (p);
+  \draw[rel] (c) -- node[rellbl, right=1pt] {runs} (o);
+  \draw[rel] (c) -- node[rellbl, right=1pt] {needs} (t);
+\end{tikzpicture}\hspace{3mm}%
+\raisebox{-0.5\height}{\cxtable{ch06_band_recorded}}
+\caption{The tiny star. Left: the schema graph, with the machines at the centre and the number of elements under every set name. Right: its three tables in the recorded order, drawn as one band whose rows are the machines; a filled square is a link, and the number under every table is its count of crossings.}\label{fig:coorder:tiny}
+\end{figure}
+
+In the recorded order the three tables have \cx{ch06_hand_rec_uses}, \cx{ch06_hand_rec_runs} and \cx{ch06_hand_rec_needs} crossings, \cx{ch06_hand_rec_total} in all, and none of them shows a block. The task is to find an order of the machines and an order of every attribute set so that the sum of the crossings of the three tables is small. The algorithm does this with nothing more than averages and sorting, and it works on the orders only: the tables themselves are never rearranged in memory, which is one reason why it scales to large data.
+
+\subsection{Positions as coordinates and one vote per table}\label{sec:coorder:centre}
+
+Every element gets a coordinate from its position, as in \cref{ch:crossings}: the element at the 0-based position $p$ of a set of $n$ elements has the scaled position $x = p/(n-1)$, so the first element sits at 0, the last at 1, and sets of different sizes share the same scale. The barycentre of a machine $i$ in one table $m$ is the average scaled position of its neighbours in that table,
+\begin{equation}
+  b_i^{m} = \frac{\sum_j w^{m}_{ij}\, x_j}{\sum_j w^{m}_{ij}} ,
+  \label{eq:coorder:table-bary}
+\end{equation}
+and the centre is updated by letting every table cast one vote: the new coordinate of machine $i$ is the mean of its barycentres in the tables in which it has links,
+\begin{equation}
+  b_i = \frac{1}{\lvert M_i\rvert} \sum_{m\in M_i} b_i^{m} ,
+  \label{eq:coorder:vote}
+\end{equation}
+where $M_i$ is the set of tables in which machine $i$ has at least one link. The machines are then sorted by $b_i$. Pigler and co-authors weighted the attribute tables so that attribute sets with different numbers of elements have the same influence on the centre, which with positions counted from 1 to $n$ amounts to dividing them by the size of the set \cite{pigler:2016}. Scaled positions serve the same purpose, and the mean in \eqref{eq:coorder:vote} gives every table the same weight; the two weightings agree for large sets but are not identical, because $p/n$ and the scaled position $(p-1)/(n-1)$ differ by an offset that depends on the size of the table, so on small tables they can order two elements differently.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{width=\linewidth}\cxtable{ch06_band_centre}\end{adjustbox}
+\caption{The first half of the first sweep: the centre update. The grey numbers above the columns are the scaled positions of the parts, operators and tools in the recorded order. On the right, every machine has its barycentre in each of the three tables, the mean of the three, and its new position (counted from 1) after sorting by the mean.}\label{fig:coorder:centre}
+\end{figure}
+
+\Cref{fig:coorder:centre} carries out this update for the recorded order. Machine M1 uses parts P1 and P6, at scaled positions 0 and .83, so its barycentre in the parts table is \cx{ch06_hand_b_m1_uses}. It is run by operators O2 and O4, at .33 and 1, which gives \cx{ch06_hand_b_m1_runs}, and it needs tools T4 and T5, at .75 and 1, which gives \cx{ch06_hand_b_m1_needs}. Its vote-weighted coordinate is the mean of the three, \cx{ch06_hand_b_m1}. Machine M6 has the smallest mean, \cx{ch06_hand_b_m6}, because its operator O1 and its tools T1 to T3 sit at the start of their sets, and it moves to the top. Sorting all six means gives the new order \cx{ch06_hand_centre_order}.
+
+The new order of the machines is a compromise between the three tables. The operators and the tools agree on it, and their tables fall from \cx{ch06_hand_rec_runs} to \cx{ch06_hand_c1_runs} and from \cx{ch06_hand_rec_needs} to \cx{ch06_hand_c1_needs} crossings. The parts table gets worse, from \cx{ch06_hand_rec_uses} to \cx{ch06_hand_c1_uses}, because its columns are still in the recorded order, which favours no order of the machines. The total nevertheless falls from \cx{ch06_hand_rec_total} to \cx{ch06_hand_c1_total}, and the parts table will recover as soon as its columns follow the machines.
+
+\subsection{The leaves follow the centre}\label{sec:coorder:leaves}
+
+The second half of the sweep updates every attribute set, or leaf of the star, from the new positions of the machines. An attribute is linked only to the centre, so its barycentre is \eqref{eq:coorder:table-bary} with the roles of rows and columns exchanged: the average scaled position of the machines that use the part, are run by the operator or need the tool. The three leaves do not influence each other, so they can be updated in any order, or in parallel.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{width=0.82\linewidth}\cxtable{ch06_band_leaves}\end{adjustbox}
+\caption{The second half of the first sweep: the leaf update. The machines (green labels) are in their new order, with their scaled positions on the left; the columns are still in the recorded order. The blue number under every column is its barycentre, the average position of its machines; sorting every attribute set by these numbers finishes the sweep.}\label{fig:coorder:leaves}
+\end{figure}
+
+In \cref{fig:coorder:leaves} the machines are in their new order at positions 0, .2, .4, .6, .8 and 1. Part P1 is used by M3 and M1, at .6 and .8, so its barycentre is \cx{ch06_hand_bp_p1}; part P6 is used by M3, M4, M1 and M5, also with barycentre \cx{ch06_hand_bp_p6}. Such ties are broken by the current position, so P1 stays before P6. The tools show a larger tie: T1, T2 and T3 are needed by machines at the top of the order and all three have the barycentre .2, so they keep their recorded order. Sorting every attribute set gives the parts in the order \cx{ch06_hand_order_parts}, the operators in the order \cx{ch06_hand_order_operators} and the tools in the order \cx{ch06_hand_order_tools}.
+
+\subsection{Sweeps until nothing moves}\label{sec:coorder:fixed}
+
+After the first sweep the three tables have \cx{ch06_hand_c2_uses}, \cx{ch06_hand_c2_runs} and \cx{ch06_hand_c2_needs} crossings, \cx{ch06_hand_c2_total} in all, against \cx{ch06_hand_rec_total} in the recorded order (\cref{tab:coorder:trace}). The second sweep computes new barycentres of the machines from the new orders of the leaves; M6 now has \cx{ch06_hand_b2_m6} and M5 \cx{ch06_hand_b2_m5}, the two ends of the order, and the sorting reproduces the order of the first sweep. The leaves then see the same machine positions as before and do not move either. The orders are a fixed point of the sweep, and the algorithm stops.
+
+\begin{table}[tbp]\centering
+\caption{Crossings of the three tables of the tiny star after every half-step of two sweeps of the star algorithm from the recorded order, and for the orders found by CoCross with its default settings.}\label{tab:coorder:trace}
+{\small\cxtable{ch06_hand_trace}}
+\end{table}
+
+\Cref{fig:coorder:sweeps} shows the band at the end of every half-step. The centre update (b) groups the machines, M6, M2 and M4 at the top and M3, M1 and M5 below, which is the planted grouping of the running example, and the operator and tool tables show their blocks at once. The parts table looks worse than before, because its columns have not moved yet. After the leaf update (c) every table shows two blocks along a staircase, the exceptional machine M4 sits at the border between the groups and the exceptional part P6 at the border of the parts. Panel (d) shows the orders that the package finds with its default settings: the same machine groups, the parts in a slightly different order and \cx{ch06_hand_cocross_total} crossings in all. The fixed point of the hand trace is a local optimum, and the difference to the package comes from the starting point and the restarts of \cref{sec:coorder:starts}, not from a different update rule.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch06_hand_sweeps}
+\caption{The three tables of the tiny star after every half-step of the star algorithm. (a) The recorded order; (b) after the centre update of the first sweep; (c) after the leaf update, which is already the fixed point; (d) the orders of CoCross with its default settings. The number under every table is its count of crossings.}\label{fig:coorder:sweeps}
+\end{figure}
+
+The same orders can be read as a drawing, the view of \cref{ch:crossings}. \Cref{fig:coorder:layers} places the machines in the middle layer, the parts on the left and the tools on the right, and marks every crossing with a dot; the operator table, the third leaf of the star, cannot be a neighbour of the machines in the same row of layers and is left out. In the recorded order the links between parts and machines and between machines and tools form a dense web with \cx{ch06_hand_rec_uses} and \cx{ch06_hand_rec_needs} crossings. In the co-ordered drawing two bundles of links separate cleanly, M2, M6 and M4 with the parts P4, P7, P2 and P5 and the tools T1 to T3, and M5, M1 and M3 with the other parts and tools, and the remaining \cx{ch06_hand_cocross_uses} and \cx{ch06_hand_cocross_needs} crossings sit inside the bundles and at the exceptional machine M4, whose links reach into both groups. The blocks of the tables and the bundles of the drawing are the same structure seen two ways.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.49\textwidth]{ch06_layers_recorded}\hfill\cxfig[0.49\textwidth]{ch06_layers_coordered}
+\caption{The parts, machines and tools of the tiny star as a layered drawing, with a dot on every crossing. Left: the recorded orders. Right: the orders found by CoCross, in which the links form two bundles, one for each group of machines.}\label{fig:coorder:layers}
+\end{figure}
+
+The whole algorithm fits in a few lines (\cref{alg:coorder:star}). Every iteration computes the barycentres of the centre from all attribute tables, sorts the centre, and then computes and sorts the barycentres of every attribute set. Computing all barycentres costs one pass over the links, and sorting costs $O(n\log n)$ for a set of $n$ elements, so an iteration costs $O(\lvert E\rvert + \sum_A n_A \log n_A)$ for a schema with $\lvert E\rvert$ links. Pigler and co-authors showed that this makes the algorithm log-linear in the size of the data, ran it on schemas with up to a million objects, and found that it usually converges in five to ten iterations \cite{pigler:2016}. On a classical machine--part benchmark of fourteen machines and twenty-four parts it reduced the crossings of the recorded table from 674 to 95, against 256 for a hybrid heuristic of the cell formation literature.
+
+\begin{algobox}{The star algorithm of Pigler, Fogarassy-Vathy and Abonyi}{coorder:star}
+\KwIn{central set $C$; attribute sets $A_1,\dots,A_k$ with tables $\mW_1,\dots,\mW_k$ ($C\times A_m$); start orders}
+\KwOut{an order of every set}
+\Repeat{no order changes, or the maximum number of iterations}{
+  $x \leftarrow$ scaled positions of the elements of every set\;
+  \ForEach{element $i$ of $C$}{
+    $b_i^{m} \leftarrow \sum_j w^{m}_{ij} x_j / \sum_j w^{m}_{ij}$ for every table $m$ in which $i$ has links\;
+    $b_i \leftarrow$ mean of the $b_i^{m}$\;
+  }
+  sort $C$ by $b$, ties by the current position; update the positions of $C$\;
+  \ForEach{attribute set $A_m$}{
+    $b_j \leftarrow \sum_i w^{m}_{ij} x_i / \sum_i w^{m}_{ij}$ for every element $j$ of $A_m$\;
+    sort $A_m$ by $b$, ties by the current position\;
+  }
+}
+\end{algobox}
+
+The same sweep is a few lines of code with the building blocks of \code{cocross.order}. The listing below starts from the recorded orders and runs two sweeps; \code{sweep\_schedule} returns the order in which the sets are visited and \code{barycenter\_update} sorts one set by the barycentres of its neighbours.
+
+\begin{lstlisting}[language=Python]
+import numpy as np
+import running_example as rx
+from cocross import order, metrics
+
+s = rx.star_schema()        # machines + parts, operators, tools
+o = {k: np.arange(st.n) for k, st in s.sets.items()}
+for sweep in (1, 2):
+    for name in order.sweep_schedule(s):
+        o[name] = order.barycenter_update(s, name, o)
+    cr = [metrics.relation_crossings(r, o) for r in s.relations]
+    print(sweep, [s.sets["machines"].labels[i]
+                  for i in o["machines"]], cr)
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+1 ['M6', 'M2', 'M4', 'M3', 'M1', 'M5'] [16.0, 3.0, 10.0]
+2 ['M6', 'M2', 'M4', 'M3', 'M1', 'M5'] [16.0, 3.0, 10.0]
+\end{lstlisting}
+
+The schedule of the star is \cx{ch06_hand_schedule}: the centre, every leaf, and back again. The second visit of a leaf changes nothing, because a leaf depends only on the centre, so the schedule does exactly what \cref{alg:coorder:star} does. The package also differs from the hand trace in one detail. Instead of a mean of per-table barycentres it pools all links of all tables into one weighted average, in which every table is first scaled so that it brings the same total mass of links (\cref{ch:weights} discusses this and the other relation weightings, including the $1/N$ rule of the 2016 paper). On the tiny star all three rules give the same machine order after the first centre update (\code{\cx{ch06_hand_rules_agree}}); on data with very different numbers of links per element they can differ.
+
+\subsection{The star algorithm on realistic data}\label{sec:coorder:realstar}
+
+A star of eighty objects with three attribute sets of forty, thirty and thirty elements, four planted blocks and twelve per cent noise has \cx{ch06_star_n_links} links and is too large to trace by hand, but it shows how the sweeps behave in practice (\cref{fig:coorder:starconv}, left). The vertical axis is the objective of the package, the sum of the crossing ratios of the three tables (\cref{ch:crossings}), which is about 1 per table for random orders and lower for better ones. From the shuffled order of the generator the 2016 rule starts at \cx{ch06_star_conv_rec_start} and settles at \cx{ch06_star_conv_rec_end} after \cx{ch06_star_conv_rec_sweeps} sweeps; random starts behave alike and end at different local optima, the grey curves. The joint spectral start of \cref{sec:coorder:starts} begins at \cx{ch06_star_conv_spec_start}, already better than where the other runs end, and the sweeps take it to \cx{ch06_star_conv_spec_end}. All of them end below the planted orders (\cx{ch06_star_planted}), because with this much noise the planted orders are not the orders with the fewest crossings.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch06_star_convergence}
+\caption{The star algorithm on a star of eighty objects and three attribute sets. Left: the objective after every sweep for the 2016 rule from the shuffled order, for one random start, for the spectral start of the package and for ten further random starts (thin grey); the random starts begin near 3, above the plotted range, and the dashed line is the objective of the planted orders. Right: the time of one sweep against the number of links, on stars of 250 to 4000 objects, with a line of slope one for comparison.}\label{fig:coorder:starconv}
+\end{figure}
+
+The right panel of \cref{fig:coorder:starconv} measures the cost of one sweep on stars of 250 to 4000 central objects with a constant number of links per element. On logarithmic axes the time per sweep follows a line of slope \cx{ch06_star_time_slope}, close to one: doubling the links doubles the time, as the 2016 analysis predicts, and a sweep over \cx{ch06_star_time_links_max} links takes \cx{ch06_star_time_max}\,s. The cost of a whole fit is this time multiplied by the number of sweeps and restarts, which is why the starting point and the stopping rule matter more for large data than the update itself.
+
+\section{From a star to any schema}\label{sec:coorder:general}
+
+The star algorithm has two ingredients that do not depend on the star: a barycentre that pools the pull of every table in which an element has links, and a schedule that says in which order the sets are updated. Replacing the fixed schedule ``centre, then leaves'' by one that follows the shape of the schema graph turns it into an algorithm for any collection of linked tables.
+
+Why the barycentre is the right update for every schema was shown in \cref{sec:crossings:energy}. The links of all relations act as springs with the energy \eqref{eq:crossings:energy}, and with every coordinate fixed except those of one set $A$ the energy is minimised by the pooled barycentre
+\begin{equation}
+  x_i^\star = \frac{\sum_m \lambda_m \sum_j w_{ij}\, x_j}{\sum_m \lambda_m \sum_j w_{ij}}
+  \label{eq:coorder:pooled}
+\end{equation}
+of every element $i$ of $A$ over all relations of its set, each weighted by $\lambda_m$ (\cref{prop:proofs:barymin}). A sweep over the sets is therefore block-coordinate descent on one energy, whatever the shape of the schema; a one-mode relation turns the update of its set into a Jacobi step, because the elements of the set pull on each other. What makes the algorithm an ordering method rather than a placement method is the rank step after every update: the minimisers are sorted and replaced by equally spaced scaled positions. The rank step keeps the elements from collapsing onto one point, the trivial minimum of the energy, but the energy of the sorted positions can go up after an update, so the package measures progress by the crossings and keeps the best orders seen; the history of a run need not be monotone.
+
+\begin{algobox}{Co-ordering by barycentre sweeps on any schema}{coorder:sweep}
+\KwIn{schema with sets and active relations; start orders $\pi$; damping $\delta$}
+\KwOut{the orders with the smallest objective $F$ (sum of crossing ratios)}
+$\pi^\star \leftarrow \pi$; $F^\star \leftarrow F(\pi)$\;
+\Repeat{$F$ has not improved for \texttt{patience} sweeps, or \texttt{max\_iter} sweeps}{
+  \ForEach{set $A$ in the sweep schedule}{
+    $x \leftarrow$ scaled positions of every element of every set\;
+    \ForEach{element $i$ of $A$}{
+      $b_i \leftarrow$ pooled barycentre \eqref{eq:coorder:pooled} \tcp*{mirrored $1-x_j$ for a negative link}
+      $b_i \leftarrow (1-\delta)\,b_i + \delta\,x_i$\;
+    }
+    $\pi_A \leftarrow$ sort $A$ by $b$, ties by the current position\;
+  }
+  \lIf{$F(\pi) < F^\star$}{$\pi^\star \leftarrow \pi$; $F^\star \leftarrow F(\pi)$}
+}
+\end{algobox}
+
+\Cref{alg:coorder:sweep} is what \code{CoCross(method="barycenter")} runs in every restart. Replacing the weighted mean by the weighted median gives \code{method="median"}, the rule of Eades and Wormald \cite{eades:1994} with weights, which is less sensitive to a few stray links. An element without active links keeps its place, negative links pull towards the mirrored position $1-x_j$ (\cref{ch:weights}), and soft anchors add a pull towards a target position (\cref{ch:context}). The building blocks are public: \code{order.set\_pull} returns the numerator and denominator of \eqref{eq:coorder:pooled} for one set, \code{order.barycenter\_update} and \code{order.median\_update} return the new order of one set, and \code{order.relation\_scale} the factor $\lambda_m$ by which a relation is balanced.
+
+\subsection{Sweep schedules}\label{sec:coorder:schedules}
+
+The schedule decides in which order the sets are visited within one sweep. The package starts at the most connected set, visits the others breadth first, so that every set is updated after a neighbour that has just moved, and then returns in the opposite direction, a forward and a backward pass as in the layered drawing framework of Sugiyama, Tagawa and Toda \cite{sugiyama:1981}. Sets with a fixed anchor are never updated, and sets reached only through supplementary relations are placed once after the sweeps.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{width=0.92\linewidth}\cxtable{ch06_schedules}\end{adjustbox}
+\caption{The sweep schedules of a star, a chain, a tree and a cycle. The vermilion numbers beside every set are the steps of one sweep at which the set is updated; a set visited twice carries two numbers. The sweep starts at the most connected set, spreads breadth first and comes back.}\label{fig:coorder:schedules}
+\end{figure}
+
+\Cref{fig:coorder:schedules} numbers the visits for the four basic shapes of \cref{ch:schemas}. The star is visited \cx{ch06_sched_star}, which is the 2016 algorithm with a redundant second visit of the leaves. The chain starts at an inner set, B, because B and C have two neighbours each and B comes first; the schedule \cx{ch06_sched_chain} spreads to both ends and comes back. The tree starts at X, its only set with three neighbours, and goes down to the leaves and up again in \cx{ch06_sched_tree_len} steps. In the cycle all sets have two neighbours, so the schedule starts at A and runs \cx{ch06_sched_cycle}; the last set of the forward pass, C, is the one opposite the start, and it is updated after both of its neighbours have moved. The schedule of a generated schema is one call:
+
+\begin{lstlisting}[language=Python]
+from cocross import order
+from cocross.datasets import make_chain, make_cycle
+
+chain, _ = make_chain((40, 50, 30, 40), random_state=1)
+cycle, _ = make_cycle((30, 40, 30, 40), twist=True,
+                      random_state=3)
+for s in (chain, cycle):
+    print(s.kind(), order.sweep_schedule(s))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+chain ['B', 'A', 'C', 'D', 'C', 'A', 'B']
+cycle ['A', 'B', 'D', 'C', 'D', 'B', 'A']
+\end{lstlisting}
+
+\subsection{Chains: the order travels along the chain}\label{sec:coorder:chain}
+
+In a chain every set is linked to at most two others, and information about the structure of one end reaches the other end only through the sets in between. \Cref{fig:coorder:chain} follows a chain of four sets, A--B--C--D, with four planted blocks and five per cent noise, from random orders through two sweeps. The horizontal axis lists the updates in the order of the schedule, the vertical axis shows the crossing ratio of every relation after the update. All three relations start near 1, the value of random orders. The first update moves B, which improves the two relations that contain B, A--B to \cx{ch06_chain_AB_step1} and B--C to \cx{ch06_chain_BC_step1}, while C--D stays at \cx{ch06_chain_CD_step1}, because neither C nor D has moved. C--D improves only when C and then D are updated, three steps later. Every relation improves exactly when one of its two sets moves, and after two sweeps the three ratios are close to each other, \cx{ch06_chain_AB_end}, \cx{ch06_chain_BC_end} and \cx{ch06_chain_CD_end}.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch06_chain_propagation}
+\caption{A chain of four sets co-ordered from random orders. Every point is the crossing ratio of one relation after the update of the set named on the horizontal axis; the dotted line separates the two sweeps. A relation improves only at the steps that move one of its two sets.}\label{fig:coorder:chain}
+\end{figure}
+
+Two consequences follow for long chains. The sweeps need about as many passes as the chain has links to carry the structure of one end to the other, and a start that already knows the global structure, such as the spectral start of \cref{sec:coorder:starts}, saves exactly these passes. The forward and backward passes matter too: a schedule that always ran from A to D would let D adapt to A, but never A to D.
+
+\subsection{Cycles and damping}\label{sec:coorder:cycles}
+
+A cycle adds a new difficulty. In a chain every set has a side that is not pulled back, but in a cycle every set is pulled by two neighbours that are themselves moving, and a change can travel around the cycle and come back to where it started. The difficulty is clearest when the relations of the cycle do not agree. \Cref{fig:coorder:twist} unrolls a cycle of four sets into a row of layers and repeats the first set at the right end. In a consistent cycle the blocks of A are linked to the same blocks of A after one round trip, and one order of every set removes all crossings between blocks. In a twisted cycle, which the generator \code{make\_cycle(twist=True)} plants, the last relation links the first block of D to the second block of A; the repeated A at the right end would need the reverse of the order at the left end, so some relation must carry the crossings, and the sweeps can push them around the cycle.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=0.5cm]
+  \foreach \panel/\xoff/\tw in {0/0/0, 1/6.4/1} {
+    \foreach \L [count=\k from 0] in {A,B,C,D,A} {
+      \node[layerlbl, font=\scriptsize\sffamily\bfseries] at (\xoff+\k*1.2, 4.2) {\L};
+      \foreach \y in {0,1} \node[rown, minimum size=3.6mm, fill=fcblue] (n\panel-\k-\y) at (\xoff+\k*1.2, 3.2-\y) {};
+      \foreach \y in {2,3} \node[rown, minimum size=3.6mm, fill=fcverm] (n\panel-\k-\y) at (\xoff+\k*1.2, 3.2-\y) {};
+    }
+    \foreach \k [evaluate=\k as \kk using int(\k+1)] in {0,1,2} {
+      \foreach \y in {0,1,2,3} \draw[lnk] (n\panel-\k-\y) -- (n\panel-\kk-\y);
+    }
+  }
+  \foreach \y in {0,1,2,3} \draw[lnk] (n0-3-\y) -- (n0-4-\y);
+  \draw[lnk] (n1-3-0) -- (n1-4-2); \draw[lnk] (n1-3-1) -- (n1-4-3);
+  \draw[lnk] (n1-3-2) -- (n1-4-0); \draw[lnk] (n1-3-3) -- (n1-4-1);
+  \node[xdot] at (6.4+3.6+0.6, 1.7) {};
+  \node[font=\footnotesize\sffamily] at (2.4,-1.5) {(a) consistent cycle};
+  \node[font=\footnotesize\sffamily] at (8.8,-1.5) {(b) twisted cycle};
+  \node[posl, font=\scriptsize\sffamily, text=fcgray] at (2.4,-2.3) {A at the right end = A at the left end};
+  \node[posl, font=\scriptsize\sffamily, text=fcgray] at (8.8,-2.3) {the blocks of A return swapped};
+\end{tikzpicture}
+\caption{A cycle of four sets unrolled into a row of layers, with the first set repeated at the right end; blue and vermilion mark the two planted blocks of every set. (a) In a consistent cycle the round trip brings every block back to itself. (b) In a twisted cycle the relation D--A links the first block of D to the second block of A, so no orders of the four sets avoid the crossings between the blocks; the dot marks where they appear in this drawing.}\label{fig:coorder:twist}
+\end{figure}
+
+Damping slows every update down by mixing the current position into the barycentre, $b_i \leftarrow (1-\delta)\,b_i + \delta\,x_i$, so that an element moves only part of the way towards its neighbours. \Cref{fig:coorder:damping} tests it on twisted cycles of four sets. The left panel follows one cycle from a random start for twenty-five sweeps. Without damping the orders keep changing for a long time, \cx{ch06_cyc_d0_moves} of the 25 sweeps change the objective, and the run reaches \cx{ch06_cyc_d0_best}; damping 0.3 settles sooner, with \cx{ch06_cyc_d3_moves} changes, at \cx{ch06_cyc_d3_best}; damping 0.6 settles soonest but far higher, at \cx{ch06_cyc_d6_best}, because every update moves too little to escape the start. The right panel repeats the experiment on \cx{ch06_cyc_seeds} twisted cycles: the mean best objective is \cx{ch06_cyc_seeds_d0_best} without damping, \cx{ch06_cyc_seeds_d3_best} with 0.3 and \cx{ch06_cyc_seeds_d6_best} with 0.6, and the number of runs whose orders were still changing in the last five sweeps is \cx{ch06_cyc_seeds_d0_moving}, \cx{ch06_cyc_seeds_d3_moving} and \cx{ch06_cyc_seeds_d6_moving}.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch06_cycle_damping}
+\caption{Damping on twisted cycles of four sets. Left: the objective after every sweep of one run from a random start, for three values of the damping. Right: the mean of the best objective over twenty twisted cycles; the fraction above every bar is the number of runs, out of twenty, whose orders were still changing in their last five sweeps.}\label{fig:coorder:damping}
+\end{figure}
+
+The measurements support a mild damping and warn against a strong one. A value of 0.3 costs nothing in quality and lets more runs settle, while 0.6 freezes the orders near their start. This is the reason for the default \code{damping="auto"}, which uses $\delta=0.3$ on cyclic and general schemas and no damping on stars, chains and trees, where a change cannot come back to its origin. Damping is no cure for a twisted cycle: the crossings it implies stay, and the restarts and the refinement of the next sections decide which relation carries them.
+
+\subsection{One-mode and parallel relations}\label{sec:coorder:onemode}
+
+A one-mode relation links a set to itself, as a design structure matrix links components to components or the co-appearances of Les Mis\'erables link characters to characters (\cref{ch:multipartite}). Its rows and columns are the same elements, so they share one order, and the table is drawn with the same order on both axes. In the barycentre \eqref{eq:coorder:pooled} the neighbours of an element are then elements of its own set, and the element is pulled towards the average position of the elements it is linked to, together with the pull of its two-mode relations (\cref{fig:coorder:onemode}). For a symmetric table the row and the column of an element carry the same links and pull alike; for an asymmetric one, such as a directed DSM, both directions pull.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=0.75cm]
+  \foreach \y/\l in {0/C1,1/C2,2/C3,3/C4,4/C5} \node[rown] (c\y) at (0,-\y) {\l};
+  \foreach \y/\l in {0/F1,1/F2,2/F3} \node[coln] (f\y) at (3,-\y*2) {\l};
+  \foreach \y/\p in {0/0,1/.25,2/.5,3/.75,4/1} \node[posl, font=\tiny\sffamily, left=2pt of c\y] {\p};
+  \foreach \y/\p in {0/0,1/.5,2/1} \node[posl, font=\tiny\sffamily, right=2pt of f\y] {\p};
+  \draw[lnk] (c2) -- (f0); \draw[lnk] (c2) -- (f1); \draw[lnk] (c0) -- (f0); \draw[lnk] (c4) -- (f2);
+  \draw[ctxlnk, draw=fcgreen!80!black, line width=0.9pt] (c2) to[bend right=55] (c4);
+  \draw[ctxlnk, draw=fcgreen!80!black, line width=0.9pt] (c2) to[bend right=55] (c3);
+  \draw[ctxlnk, draw=fcgreen!80!black, line width=0.9pt] (c0) to[bend right=55] (c1);
+  \node[layerlbl, font=\scriptsize\sffamily\bfseries] at (0,1) {components};
+  \node[layerlbl, font=\scriptsize\sffamily\bfseries] at (3,1) {functions};
+  \node[anchor=west, font=\scriptsize\sffamily, align=left] at (4.2,-1.6) {barycentre of C3:\\[1pt]
+     two-mode links to F1, F2: \enspace 0, .5\\
+     one-mode links to C4, C5: \enspace .75, 1\\[1pt]
+     $b = (0 + .5 + .75 + 1)/4 = .56$};
+\end{tikzpicture}
+\caption{The pull on an element of a set with a one-mode relation. Component C3 is linked to the functions F1 and F2 (two-mode links, blue) and to the components C4 and C5 (one-mode links, green arcs on the left of the layer); the grey numbers are scaled positions. Its barycentre averages the positions of all four neighbours, two of which are in its own set.}\label{fig:coorder:onemode}
+\end{figure}
+
+A one-mode relation alone is the classical problem of ordering a symmetric matrix, which \cref{ch:single} treated with seriation methods. Inside a schema it is just one more relation of its set: a DSM of components joined to a table of components and functions, as in the multiple-domain matrices of Lindemann, Maurer and Braun \cite{lindemann:2009}, is co-ordered by the same sweeps, and the component order serves the DSM and the component--function table at once. Its crossings are those of \cref{ch:crossings} for one-mode tables, in which every pair of links of one row and one column is checked, and its crossing ratio enters the objective like that of any other relation.
+
+Parallel relations are two or more tables between the same pair of sets, such as parts that a machine processes and parts that it can process after a set-up, or two survey waves between the same respondents and items. They need nothing new: every relation adds its own term to the numerator and denominator of \eqref{eq:coorder:pooled}, scaled by its own weight, so an element is pulled by the sum of the parallel tables. Giving the relations different weights, roles or couplings decides which of them dominates; \cref{ch:weights} discusses the weighting and \cref{sec:coorder:targeted} the roles.
+
+\section{Starting points and restarts}\label{sec:coorder:starts}
+
+Barycentre sweeps are a local method. Each update moves an element towards its current neighbours, so the sweeps find a fixed point near their start, and different starts lead to different fixed points, as the grey curves of \cref{fig:coorder:starconv} showed. The two remedies are a start that already sees the global structure and several runs from different starts, of which the best is kept.
+
+\subsection{Identity, random and spectral starts}\label{sec:coorder:spectral}
+
+Three starts are available through \code{CoCross(init=...)}: \code{"identity"} keeps the recorded orders, which is the right choice when they already mean something, for instance a time order or a previous result; \code{"random"} draws a random permutation of every set; and \code{"spectral"}, the default, computes a joint spectral start for the whole schema. The spectral start is the continuous relaxation of the energy \eqref{eq:crossings:energy}. All elements of all sets become the vertices of one graph whose edges are the links of every active relation, scaled by their relation weights; this is the structured block matrix of \cref{ch:multipartite}. The eigenvector of the second smallest eigenvalue of its normalised Laplacian, the Fiedler vector \cite{fiedler:1973}, minimises the energy under the constraints that the coordinates have a degree-weighted mean of zero and a degree-weighted variance of one, and sorting it set by set gives the start orders (\cref{alg:coorder:spectral}). A disconnected schema gets one Fiedler vector per connected component, and the components are laid side by side.
+
+\begin{algobox}{Joint spectral start for a schema}{coorder:spectral}
+\KwIn{schema; relation scales $\lambda_m$}
+\KwOut{a start order for every set}
+build the block adjacency matrix $\mA$ over all elements, with block $\lambda_m\lvert\mW_m\rvert$ for relation $m$ and its transpose\;
+$\mD \leftarrow$ diagonal matrix of the row sums of $\mA$\;
+\ForEach{connected component of $\mA$}{
+  $\mathbf{f} \leftarrow \mD^{-1/2}\,\mathbf{e}_2$, with $\mathbf{e}_2$ the eigenvector of the second largest eigenvalue of $\mD^{-1/2}\mA\mD^{-1/2}$\;
+}
+\ForEach{set $A$}{$\pi_A \leftarrow$ sort the elements of $A$ by $\mathbf{f}$ (components side by side)\;}
+\end{algobox}
+
+\Cref{fig:coorder:spectral} shows what the start achieves on the chain of \cref{fig:coorder:chain}. Every row of squares is one set in a start order, and every square is an element coloured by its planted block. In the random start the colours are mixed in every set and the objective is \cx{ch06_spec_rand_obj}, about one per relation. The spectral start sorts most of each set into runs of one colour, and the blocks appear in the same sequence in all four sets, because one eigenvector orders all of them together; the objective is \cx{ch06_spec_spec_obj} before a single sweep. The sweeps and restarts of the default fit take it to \cx{ch06_spec_final_obj}. The start is not perfect: elements with few links, and noisy links between blocks, leave colours out of place, which is exactly what the local sweeps then repair.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch06_spectral_start}
+\caption{Two start orders of a chain of four sets with four planted blocks. Every row is one set, every square one element in its start order, coloured by its planted block. Left: a random start. Right: the joint spectral start, which places most of every block together and in the same sequence in all sets.}\label{fig:coorder:spectral}
+\end{figure}
+
+\subsection{Restarts}\label{sec:coorder:restarts}
+
+Like the alternation for one table (\cref{sec:single:restarts}), \code{CoCross} restarts its sweeps and makes \code{n\_init} runs: the first starts from \code{init}, the following ones from random orders, and the run with the smallest objective is returned. \Cref{fig:coorder:multistart} shows on the noisy star of \cref{fig:coorder:starconv} what restarts buy. The left panel places the final objectives of \cx{ch06_ms_runs} runs from random starts: they spread from \cx{ch06_ms_min} to \cx{ch06_ms_max}, with a median of \cx{ch06_ms_median}, and only \cx{ch06_ms_share_below_spec} of them end below the single run from the spectral start (\cx{ch06_ms_spec}). The right panel resamples the forty runs to estimate the expected best of $k$ random starts: it needs about eight runs to come within a few thousandths of the spectral start (\cx{ch06_ms_best8} for $k=8$). The diamonds are complete fits with \code{n\_init}$=k$, the spectral start followed by $k-1$ random ones; on this star the extra runs do not improve the result (\cx{ch06_ms_cocross16} for 16 runs).
+
+\begin{figure}[tbp]\centering
+\cxfig{ch06_multistart}
+\caption{Restarts on a noisy star. Left: the final objective of forty runs from random starts (grey dots, vertical jitter only for visibility) and of one run from the spectral start (vertical line). Right: the expected best of $k$ random starts, the spectral start alone, and complete fits with $k$ runs whose first run starts from the spectral orders.}\label{fig:coorder:multistart}
+\end{figure}
+
+A practical rule follows. One spectral start is usually worth many random ones, and the restarts are insurance for data on which the spectral start is misled: schemas whose relations disagree, such as the twisted cycle, schemas with many isolated or weakly linked elements, and signed relations, for which the Laplacian of the absolute values ignores the sign. The default of eight runs costs eight times one fit, which is little for tables of a few thousand elements and can be lowered for large ones.
+
+\subsection{Atkins' seriation as a start}\label{sec:coorder:atkins}
+
+Atkins, Boman and Hendrickson proved that the Fiedler vector of a suitable similarity matrix orders a table with the consecutive ones property exactly, when its eigenvalue is simple \cite{atkins:1998}. The first edition of this book reported that the joint spectral start of the package recovered such tables less often than Atkins' method (47 against 60 of 68 instances). That finding does not hold for the current code. After a correction of how ties and disconnected tables are handled, both the joint start \code{order.spectral\_orders} and \code{seriate(method="spectral")}, which implements Atkins' method for one table (\cref{ch:single}), recover the consecutive ones order on all 68 noise-free instances of three generators, and as starts for barycentre sweeps on noisy tables the two differ by at most 0.003 in crossing ratio. \code{CoCross} therefore keeps the joint spectral start, which works on any schema, while \code{init="atkins"} is offered by \code{cocross.seriate} for experiments on a single table.
+
+Atkins' order can still be used as a start, because \code{init} accepts a dict of orders. The listing orders the machine--part table of the running example with \code{seriate(method="spectral")} and passes the row and column orders to \code{CoCross}. Atkins' order starts at a higher objective than the joint spectral start, \cx{ch06_atk_start} against \cx{ch06_atk_joint_start}, and one run of sweeps brings both to \cx{ch06_atk_cross} crossings, fewer than the \cx{ch06_atk_planted} of the planted order. For a schema with several relations the joint start is the natural one, since Atkins' method orders one table at a time.
+
+\begin{lstlisting}[language=Python]
+from cocross import CoCross, seriate
+import running_example as rx
+
+s = rx.schema(element_weights=False)      # machines -- parts
+at = seriate.seriate(s.relations[0].matrix.toarray(),
+                     method="spectral")   # Atkins et al.
+start = {"machines": at.row_order, "parts": at.col_order}
+for name, init in (("joint", "spectral"), ("Atkins", start)):
+    m = CoCross(init=init, n_init=1).fit(s)
+    print(f"{name:7s} start {m.history_[0]:.3f}"
+          f"  end {m.objective_:.3f}  {m.crossings_['uses']:.0f}")
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+joint   start 0.188  end 0.188  11
+Atkins  start 0.239  end 0.188  11
+\end{lstlisting}
+
+\section{Refinement and scale}\label{sec:coorder:refine}
+
+Sweeps move many elements at once and stop when no global move helps. Local search moves one element at a time and can still find improvements, and at the other end of the scale the multilevel scheme lets the sweeps start from a coarse global solution. Both are options of the estimator and functions of their own.
+
+\subsection{Local search after the sweeps}\label{sec:coorder:local}
+
+The two local searches of \cref{ch:single}, adjacent exchange and sifting \cite{matuszewski:1999}, work on one set with the orders of all other sets fixed. For a two-mode relation the change in crossings caused by moving an element is read from the crossing matrix of \cref{ch:crossings}, and for a set with several relations the crossing matrices of its relations are added with their weights, so that the search lowers the same objective as the sweeps. \code{refine.refine\_orders} applies the search to every free set of a schema in turn, \code{CoCross(refine="adjacent")} and \code{refine="sifting"} after the sweeps; the objective never increases. One-mode and signed relations do not have an exact pairwise cost, and for them the moves are evaluated directly within a budget. Sets with a soft anchor are left alone by default, because the crossing objective does not see the anchor and would move them away from their target.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch06_refine}
+\caption{Local refinement after the sweeps on a noisy star, a noisy chain and a twisted cycle. Left: the change of the objective relative to the sweeps alone. Right: the change of the largest per-element crossing count. The min--max refinement of \cref{sec:coorder:minmax} is applied after sifting.}\label{fig:coorder:refine}
+\end{figure}
+
+\Cref{fig:coorder:refine} and \cref{tab:coorder:refine} measure the gain on three generated schemas. Sifting lowers the objective by \cx{ch06_ref_star_sift_pct}\,\% on the star, \cx{ch06_ref_chain_sift_pct}\,\% on the chain and \cx{ch06_ref_cycle_sift_pct}\,\% on the twisted cycle, where the sweeps leave the most behind; adjacent exchange gets most of this gain. Both cost little next to the sweeps. The fourth bar is the min--max refinement of \cref{sec:coorder:minmax}, which pursues a different goal: it lowers the largest per-element crossing count, by \cx{ch06_ref_star_max_worst_pct}, \cx{ch06_ref_chain_max_worst_pct} and \cx{ch06_ref_cycle_max_worst_pct}\,\%, in exchange for a total that may rise by a few tenths of a per cent, and it is much slower.
+
+\begin{table}[tbp]\centering
+\caption{Objective (sum of crossing ratios; lower is better) of the sweeps alone and with each refinement, and the time in seconds of a complete fit with eight runs, on the three schemas of \cref{fig:coorder:refine}.}\label{tab:coorder:refine}
+{\small\setlength{\tabcolsep}{4.2pt}\cxtable{ch06_refine_table}}
+\end{table}
+
+\begin{apibox}{refine.refine\_orders(schema, orders, method="adjacent", normalized=True, max\_rounds=10, sets=None, include\_anchored=False, max\_size=3000, budget=20000, *, objective="sum", tolerance=0.02, groups=None)}
+Returns improved orders (a dict by set name) that never have a larger total objective than \code{orders} when \code{objective="sum"}. \code{method}: \code{"adjacent"} or \code{"sifting"}. \code{normalized}: refine the sum of crossing ratios (as \code{CoCross}) or the raw weighted crossings. \code{sets}: the sets to refine (default every free set); \code{include\_anchored}: also refine sets with a soft anchor. \code{max\_size}, \code{budget}: limits for the direct evaluation of one-mode and signed relations. \code{objective="max"}: the min--max refinement of \cref{sec:coorder:minmax}, which may raise the total by at most \code{tolerance} (relative). \code{groups}: a dict of group labels per set; every element stays inside the run of its group.
+\end{apibox}
+
+\subsection{Multilevel co-ordering}\label{sec:coorder:multilevel}
+
+The cost of a sweep is linear in the number of links (\cref{fig:coorder:starconv}), but a large set that starts far from a good order needs many sweeps, because each sweep moves elements only towards their current neighbours. The multilevel scheme, borrowed from graph partitioning, lets a small problem do the global work (\cref{fig:coorder:mlsketch}). Every large set is cut into runs of consecutive elements of its spectral order; the runs become the elements of a coarse schema whose tables are the sums of the fine tables over the runs; the coarse schema is co-ordered; the runs are expanded back in the coarse order, with the elements of every run in their fine order; and a few sweeps on the full schema polish the result (\cref{alg:coorder:multilevel}). \code{order.coarsen} and \code{order.expand\_orders} are the two halves, and \code{CoCross(multilevel=N)} runs the scheme for every set with more than $N$ elements (2000 with \code{multilevel=True}).
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{fe/.style={rown, minimum size=3.4mm, font=\tiny\sffamily\bfseries}, ce/.style={coln, minimum size=5mm, fill=fcbrand, font=\scriptsize\sffamily\bfseries}}
+  % fine order cut into runs
+  \foreach \k/\c in {0/fcblue,1/fcblue,2/fcblue,3/fcverm,4/fcverm,5/fcverm,6/fcgreen,7/fcgreen,8/fcgreen,9/fcorange,10/fcorange,11/fcorange}
+    \node[fe, fill=\c] at (0,-\k*0.38) {};
+  \foreach \k/\l in {0/g1,1/g2,2/g3,3/g4} \draw[fcgray, thick] (0.3,-\k*1.14+0.15) -- ++(0.1,0) -- ++(0,-0.94) -- ++(-0.1,0) node[midway, right=2pt, font=\tiny\sffamily, text=fcgray] {\l};
+  \node[font=\scriptsize\sffamily, align=center] at (0.2,-4.9) {(a) runs of the\\spectral order};
+  % coarse schema ordered
+  \foreach \k/\l in {0/g3,1/g1,2/g4,3/g2} \node[ce] at (3.0,-0.6-\k*0.8) {\l};
+  \node[font=\scriptsize\sffamily, align=center] at (3.0,-4.9) {(b) the coarse set\\co-ordered};
+  % expanded
+  \foreach \k/\c in {0/fcgreen,1/fcgreen,2/fcgreen,3/fcblue,4/fcblue,5/fcblue,6/fcorange,7/fcorange,8/fcorange,9/fcverm,10/fcverm,11/fcverm}
+    \node[fe, fill=\c] at (5.8,-\k*0.38) {};
+  \node[font=\scriptsize\sffamily, align=center] at (5.8,-4.9) {(c) expanded, then\\polished by sweeps};
+  \draw[arrow] (1.1,-2.1) -- (2.4,-2.1);
+  \draw[arrow] (3.6,-2.1) -- (5.2,-2.1);
+  \node[note, above] at (1.75,-2.1) {sum tables};
+  \node[note, above] at (4.4,-2.1) {expand runs};
+\end{tikzpicture}
+\caption{One multilevel step for a set of twelve elements. (a) The spectral order is cut into four runs of three; (b) the runs are the elements of a coarse set, whose tables are the sums of the fine tables over the runs, and the coarse schema is co-ordered; (c) the runs are expanded in the coarse order, every run keeping its fine order, and sweeps on the full schema polish the result.}\label{fig:coorder:mlsketch}
+\end{figure}
+
+\begin{algobox}{Multilevel co-ordering}{coorder:multilevel}
+\KwIn{schema; size limit $N$}
+\KwOut{orders of all sets}
+$\pi \leftarrow$ joint spectral start (\cref{alg:coorder:spectral})\;
+\ForEach{set $A$ with $\lvert A\rvert>N$}{cut $\pi_A$ into runs of $g = \lceil \lvert A\rvert/N\rceil$ consecutive elements; $\mathbf{G}_A \leftarrow$ run membership\;}
+coarse relations: $\mW^{c}_m \leftarrow \mathbf{G}_A\T \mW_m \mathbf{G}_B$ for every relation $m$ between $A$ and $B$\;
+co-order the coarse schema with \cref{alg:coorder:sweep}, starting from the run order\;
+expand: list the runs in their coarse order, the elements of a run in their fine order\;
+finish with \cref{alg:coorder:sweep} on the full schema\;
+\end{algobox}
+
+\Cref{fig:coorder:multilevel} compares three fits of a chain of three sets with many small blocks, one block per 25 elements, from 400 to 3200 elements per set (\cx{ch06_ml_links_max} links and \cx{ch06_ml_blocks_max} blocks per relation at the largest size). With a random start the sweeps settle at a mean crossing ratio of \cx{ch06_ml_random_obj_max} at the largest size; the spectral start reaches \cx{ch06_ml_spectral_obj_max}, and the multilevel scheme the same \cx{ch06_ml_multilevel_obj_max}, at about the same time. At these sizes the joint spectral start already does the global work that the coarse level is meant to do, so the multilevel scheme brings no gain; it is a safeguard for sets much larger than the default limit, for which the eigenvector of the whole schema is costly or poorly converged.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch06_multilevel}
+\caption{Fits of a chain of three sets with one planted block per 25 elements, from 400 to 3200 elements per set, with a random start, the joint spectral start and the multilevel scheme (coarse sets of at most 200 elements), one run each. Left: the mean crossing ratio of the three relations. Right: the time of the fit.}\label{fig:coorder:multilevel}
+\end{figure}
+
+\section{Reading the fitted model}\label{sec:coorder:reading}
+
+A fitted \code{CoCross} model is the result of the analysis, and its attributes answer the questions the reader asks about the orders. They follow the conventions of scikit-learn: names ending in an underscore exist only after \code{fit}. The apibox lists the parameters; the listing reads every attribute for the tiny star of \cref{sec:coorder:star}.
+
+\begin{apibox}{CoCross(method="barycenter", init="spectral", n\_init=8, max\_iter=30, patience=3, damping="auto", relation\_weighting="equal\_mass", objective="normalized", refine=None, multilevel=False, element\_weights=True, random\_state=None)}
+\code{method}: \code{"barycenter"} or \code{"median"}. \code{init}: \code{"spectral"}, \code{"random"}, \code{"identity"} or a dict of start orders by set name; runs after the first start at random. \code{n\_init}: number of runs, the best is kept. \code{max\_iter}, \code{patience}: sweeps per run, and sweeps without improvement after which a run stops. \code{damping}: weight of the current position, or \code{"auto"} (0.3 on cyclic and general schemas, 0 otherwise). \code{relation\_weighting}: \code{"equal\_mass"}, \code{"inverse\_size"} (the $1/N$ rule of the 2016 algorithm) or \code{"none"}. \code{objective}: sum of crossing ratios (\code{"normalized"}) or of weighted crossings (\code{"weighted"}), plus the cost of soft anchors. \code{refine}: \code{None}, \code{"adjacent"}, \code{"sifting"} or \code{"max"} (sifting, then the min--max refinement). \code{multilevel}: \code{True} or a size above which sets are coarsened. \code{element\_weights}: let the element weights of the sets shape the fit (\cref{ch:weights}). Fitted attributes: \code{orders\_}, \code{positions\_}, \code{crossings\_}, \code{crossing\_ratios\_}, \code{objective\_}, \code{history\_}, \code{n\_iter\_}, \code{schema\_}; methods \code{reordered(relation)}, \code{labels(set)}, \code{summary()}.
+\end{apibox}
+
+\begin{lstlisting}[language=Python]
+from cocross import CoCross
+import running_example as rx
+
+m = CoCross(random_state=0).fit(rx.star_schema())
+print(m.summary())
+print(m.labels("machines"), m.orders_["machines"])
+print(m.positions_["machines"])
+print(round(m.objective_, 4), m.n_iter_,
+      [round(h, 3) for h in m.history_])
+print(m.reordered("runs"))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white},basicstyle=\ttfamily\fontsize{7.2}{9.2}\selectfont]
+CoCross: schema star, objective 0.5921, sweeps 4
+  uses                         core          crossings         11.0  ratio 0.188
+  runs                         core          crossings          3.0  ratio 0.194
+  needs                        core          crossings          8.0  ratio 0.211
+['M2', 'M6', 'M4', 'M5', 'M1', 'M3'] [1 5 3 4 0 2]
+[4 0 5 2 3 1]
+0.5921 4 [0.609, 0.592, 0.592, 0.592, 0.592]
+[[1. 0. 0. 0.]
+ [1. 0. 0. 0.]
+ [1. 0. 0. 0.]
+ [0. 1. 1. 0.]
+ [0. 1. 1. 0.]
+ [0. 1. 1. 1.]]
+\end{lstlisting}
+
+The summary names the shape of the schema, the objective and the number of sweeps of the best run, and gives one line per relation with its role, its weighted crossings and its crossing ratio; ratios well below 1 mean that every table shows structure in the common orders, and a relation whose ratio stays near 1 does not share the structure of the others. \code{orders\_} lists the element indices of every set from first to last, \code{labels} the same as labels, and \code{positions\_} is the inverse permutation: machine M1 (index 0) is at position 4. \code{history\_} is the objective of the best run before the first sweep and after every sweep: here \cx{ch06_fit_hist_len} values, the spectral start at 0.609 and four sweeps, of which the first reached 0.592 and the next three found no improvement, so the run stopped after \code{patience}$=3$ sweeps. \code{reordered} returns a table in the found orders, ready for any plotting tool; the mosaic view of \cref{ch:views} draws all three tables in these orders, as in \cref{fig:seeing:starmosaic}.
+
+Three properties of the orders deserve a reminder before they are interpreted (\cref{ch:seeing}). Neighbours in an order are similar in the sense of the tables, the ends of an order are the extremes of its main gradient, and the direction of an order is arbitrary: reversing every order of a schema leaves every crossing unchanged. A machine order M2, M6, M4, M5, M1, M3 and its reverse are the same result, and a ranking needs an orientation, which \cref{ch:rankings} provides.
+
+\section{Targeted co-ordering}\label{sec:coorder:targeted}
+
+Plain co-ordering lets every table shape the orders equally. Often the analyst has a purpose that gives the tables different roles: a cell formation study is about machines and parts, and the operators should follow the machine groups, not change them; a ranking of suppliers should respect a known quality score. Targeted co-ordering expresses such purposes with four decisions, all of them properties of the schema, so that the same estimator serves every purpose. \Cref{fig:coorder:decisions} arranges the decisions as a flow for one table and one set at a time.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{q/.style={block, minimum width=27mm, font=\footnotesize}, o/.style={result, minimum width=24mm, font=\footnotesize}}
+  \node[q] (q1) at (0,0) {should this table\\shape the orders?};
+  \node[q] (q2) at (0,-1.6) {as strongly as\\the core tables?};
+  \node[o] (core) at (0,-3.2) {core\\coupling 1};
+  \node[o] (sup) at (3.25,0) {supplementary,\\placed afterwards};
+  \node[o] (ctx) at (3.25,-1.6) {context\\coupling $\kappa<1$};
+  \node[q] (q3) at (6.6,0) {is there a target\\order for a set?};
+  \node[q] (q4) at (6.6,-1.6) {must it be\\kept exactly?};
+  \node[o] (fix) at (6.6,-3.2) {fixed anchor};
+  \node[o, minimum width=20mm] (soft) at (9.55,-1.6) {soft anchor\\strength $\mu$};
+  \draw[arrow] (q1) -- node[note, right] {yes} (q2);
+  \draw[arrow] (q1) -- node[note, above] {no} (sup);
+  \draw[arrow] (q2) -- node[note, right] {yes} (core);
+  \draw[arrow] (q2) -- node[note, above] {no} (ctx);
+  \draw[arrow] (q3) -- node[note, right] {yes} (q4);
+  \draw[arrow] (q4) -- node[note, right] {yes} (fix);
+  \draw[arrow] (q4) -- node[note, above] {no} (soft);
+  \draw[fcgray!60, dashed] (4.85,0.6) -- (4.85,-3.8);
+\end{tikzpicture}
+\caption{The decisions of targeted co-ordering. Left: the role of a table, asked for every relation. Right: the anchor of a set, asked for every set with a known target order. The outcomes are properties of the schema that CoCross reads.}\label{fig:coorder:decisions}
+\end{figure}
+
+The decisions use the roles and anchors of \cref{sec:schemas:roles}, and what matters here is how \code{CoCross} treats them. A supplementary table has no pull: the sets it reaches only through supplementary tables are placed once after the sweeps, by the barycentres of the finished orders, so that the table shows how an additional relation fits the structure found by the others. A context table pulls with its coupling $\kappa<1$, so that it breaks ties and refines the order without overriding the core tables. A soft anchor adds a pull of strength $\mu$ towards the target to every barycentre of its set, and a fixed anchor keeps the target order exactly and removes the set from the schedule. In code these are \code{add\_relation(..., role="context", coupling=0.3)}, \code{role="supplementary"} and \code{schema.anchor(set, target=..., strength=..., fixed=...)}; \cref{ch:context} develops each of them as a case study.
+
+\Cref{fig:coorder:targeted} applies one decision at a time to the tiny star. With all tables core (a) the result is that of \cref{fig:seeing:starmosaic}, \cx{ch06_tg_core_total} crossings. Making the tool table a context table with coupling 0.3 (b) gives the machine order \cx{ch06_tg_context_machines}, the order of (a) reversed, and the same \cx{ch06_tg_context_total} crossings: since the direction of an order is arbitrary, the result is unchanged. The tools agree with the parts and the operators on this star, so lowering their pull changes nothing, and a context table matters only where it disagrees with the core. Making the operator table supplementary (c) lets machines, parts and tools alone decide; the operators are placed afterwards and their table has \cx{ch06_tg_supp_runs} crossings instead of \cx{ch06_tg_core_runs}, which measures how well the operator assignment fits a grouping it did not influence. Anchoring the machines softly to their capacities (d), largest first, puts M3, the machine with three shifts, at the top; the order becomes \cx{ch06_tg_anchor_machines} and the parts table pays with \cx{ch06_tg_anchor_uses} crossings instead of \cx{ch06_tg_core_uses}. The anchor buys an order that a planner can read from the most to the least loaded machine at the price of a few crossings, and the crossing counts show the price.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch06_targeted}
+\caption{The tiny star under four role settings: (a) all tables core; (b) the tool table as a context table with coupling 0.3; (c) the operator table supplementary, placed after the fit; (d) the machines softly anchored to their capacities, largest first. The number under every table is its count of crossings.}\label{fig:coorder:targeted}
+\end{figure}
+
+The decisions state the purpose of the analysis, and they should be written down with it rather than tuned until the picture pleases. A useful habit is to fit the plain model first, then the targeted one, and to report both crossing tables: the difference is the cost of the purpose, and a large cost means that the purpose and the data disagree, which is itself a finding.
+
+\section{Keeping modules whole}\label{sec:coorder:modules}
+
+Co-ordering reveals blocks by ordering, and the cells of \cref{ch:cells} cut the orders into groups afterwards. For many tables this two-step route works well, but for some it does not, and the last part of the chapter presents two newer algorithms that bring the cells into the ordering itself and use co-ordering for a targeted purpose: keeping modules whole and relieving the most entangled element.
+
+\subsection{Co-ordering as co-clustering}\label{sec:coorder:coclustering}
+
+Ordering several linked tables so that their blocks appear is a form of co-clustering of multi-relational data, a problem with a rich literature of its own. For star-structured data Gao and co-authors partitioned the central set and the attribute sets consistently by spectral methods \cite{gao:2005}, Ienco and co-authors gave a parameter-free co-clustering of star schemas \cite{ienco:2012}, and Sun and co-authors integrated clustering with ranking in heterogeneous information networks with a star schema \cite{sun:2009a, sun:2009b}. For general schemas Long and co-authors proposed spectral clustering of multi-type relational data \cite{long:2006}, Bekkerman, El-Yaniv and McCallum multi-way distributional clustering \cite{bekkerman:2005}, Banerjee, Basu and Merugu multi-way clustering on relation graphs \cite{banerjee:2007}, and the factorisation methods of Singh and Gordon \cite{singh:2008} and \v{Z}itnik and Zupan \cite{zitnik:2015} fuse many relations into shared latent factors.
+
+These methods return groups, usually with a fixed number of clusters per set. Co-ordering returns orders, from which groups of any number can be cut (\cref{ch:cells}), and it shows the evidence for the groups, the blocks, the exceptions and the bridges, in a picture the reader can check. The price is that the order optimises crossings, not the cells, and this is where the two goals can part.
+
+\subsection{Why crossing minimisation can break modules}\label{sec:coorder:breakup}
+
+A design structure matrix (DSM) records which components of a product or which tasks of a project interact \cite{steward:1981, eppinger:2012}. Engineers look for modules, groups of densely interacting components that can be designed together, and for buses, components such as a frame or a power supply that interact with almost all modules \cite{browning:2016}. \Cref{fig:coorder:breakup} shows a generated DSM of \cx{ch06_dsm_n} components in four modules with \cx{ch06_dsm_n_buses} buses, drawn with one order on both axes; the coloured strips mark the planted module of every component, grey for the buses. In the planted order (a) the modules are dense squares on the diagonal and the buses are the full rows and columns at the end. CoCross (b) finds an order with far fewer crossings, a crossing ratio of \cx{ch06_dsm_cocross_ratio} against \cx{ch06_dsm_planted_ratio} for the planted order, but the colour strips show that it interleaves modules: only \cx{ch06_dsm_cocross_contig} of the planted structure is contiguous, in the sense of \code{datasets.block\_contiguity}, the share of every module that forms one unbroken run, averaged over the modules.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch06_dsm_breakup}
+\caption{A design structure matrix of forty components in four planted modules with two buses (grey). The coloured strips on the left and on top mark the planted module of every component. (a) The planted order. (b) The order of CoCross, which has far fewer crossings but splits and interleaves the modules.}\label{fig:coorder:breakup}
+\end{figure}
+
+The breakup is not a failure of the search. In a one-mode table every link of a module crosses many links of the buses and of the noise, and placing a bus in the middle of a module, or pulling the edge of one module into its neighbour, saves crossings. Crossing minimisation answers the question `which order shows the fewest crossings?', and for a DSM with buses that order is not the one with whole modules. When the purpose is modules, the ordering must know about them.
+
+\subsection{Cell-preserving co-ordering}\label{sec:coorder:cohesive}
+
+\code{cells.cohesive\_order} gives up a few crossings for cells that are runs of the order. Starting from the orders of a fitted model, every round alternates three steps for every segmented set (\cref{fig:coorder:cohesive,alg:coorder:cohesive}). First, the current order is cut into cells by the exact dynamic programme of \cref{ch:cells}, applied jointly to all relations of the set, and single elements move to the cell where the cell objective gains most, so that an element the order left among the wrong neighbours joins its own module; with \code{n\_cells="auto"} cells are also merged and split while the objective improves, and elements densely linked to more than half of the cells are taken out as a bus cell of their own. Second, the cells are ordered as units by block-level barycentres, the average position of the neighbours of all members of a cell, followed by adjacent swaps of whole cells while the crossings fall. Third, the members of every cell are ordered inside it by local barycentres and by sifting restricted to the cell, using the \code{groups} option of \code{refine\_orders}. Sets that are not segmented follow by barycentre updates. Among the rounds whose crossing objective is at most a tolerance (5\,\% by default) above the start, the one with the best cell objective is returned.
+
+\begin{figure}[tbp]\centering
+\cxtable{ch06_cohesive_sketch}
+\caption{The three steps of one round of the cell-preserving co-ordering on a small one-mode table of four modules, a to d. 1: the order is cut into cells (frames), and b1 and d1, which the order left among the wrong neighbours, move to the cells of their modules; 2: the cells are reordered as units by block-level barycentres; 3: the members of every cell are reordered inside their cell, which brings the links a3--b1 and c2--d1 next to the diagonal. Every cell remains a run of the order throughout.}\label{fig:coorder:cohesive}
+\end{figure}
+
+\begin{algobox}{Cell-preserving co-ordering (one round)}{coorder:cohesive}
+\KwIn{orders of a fitted model; cell objective (modularity, efficacy or density); tolerance}
+\KwOut{orders in which every cell of every segmented set is a run, and the cells}
+\ForEach{segmented set $A$}{
+  cut $\pi_A$ into cells by exact dynamic programming over all relations of $A$\;
+  move single elements to the cell of largest gain; merge or split cells while the objective improves; take out bus elements\;
+  order the cells as units by block-level barycentres; swap adjacent cells while the crossings fall\;
+  order the members of every cell by local barycentres and by sifting restricted to the cell\;
+}
+update the sets that are not segmented by barycentre sweeps\;
+keep the round if its crossing objective is within the tolerance of the start and its cell objective is the best so far\;
+\end{algobox}
+
+The cell objective decides what a good cell is. Grouping efficacy, the share of links inside cells penalised by the voids \cite{kumar:1990}, rewards small dense cells; modularity, the excess of links inside cells over their expectation \cite{newman:2006, barber:2007}, rewards cells that are denser than chance. \Cref{fig:coorder:cohesive-res} applies both to the DSM of \cref{fig:coorder:breakup}, with the cells framed. With efficacy (a) the contiguity rises from \cx{ch06_dsm_cocross_contig} to \cx{ch06_coh_efficacy_contig}, and the result has \cx{ch06_coh_efficacy_cells} cells: efficacy cuts one module into two dense pieces. With modularity (b) every module is one run, contiguity \cx{ch06_coh_modularity_contig}, the result has \cx{ch06_coh_modularity_cells} cells, the four modules and the bus cell, and the two planted buses are found exactly (\code{\cx{ch06_coh_buses_exact}}). The crossing ratio hardly moves, \cx{ch06_coh_efficacy_ratio} and \cx{ch06_coh_modularity_ratio} against \cx{ch06_dsm_cocross_ratio} for CoCross, and each run takes a fraction of a second.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch06_cohesive}
+\caption{The design structure matrix of \cref{fig:coorder:breakup} after the cell-preserving co-ordering, with the cells framed in vermilion. (a) Grouping efficacy as the cell objective; (b) modularity, which keeps every planted module in one run and puts the two buses into a cell of their own.}\label{fig:coorder:cohesive-res}
+\end{figure}
+
+One DSM can be lucky, so \cref{tab:coorder:cohesive} repeats the comparison on ten generated DSMs, with two buses and without buses. With buses, CoCross keeps a mean of \cx{ch06_cs_b2_CoCross_contig} of the modules contiguous, efficacy \cx{ch06_cs_b2_efficacy_contig} and modularity \cx{ch06_cs_b2_modularity_contig}, and the worst case improves from \cx{ch06_cs_b2_CoCross_contig_min} to \cx{ch06_cs_b2_modularity_contig_min}; the crossing ratio stays within a few thousandths of CoCross. Without buses the crossing ratio of the cohesive orders is even lower than that of CoCross, \cx{ch06_cs_b0_modularity_ratio} against \cx{ch06_cs_b0_CoCross_ratio}, because sifting inside the cells removes crossings the sweeps left behind. Modularity kept or improved the contiguity on every DSM tried. Efficacy over-segments sparse modules: it scores small dense pieces higher than whole modules, so the shortfall is in the objective, not in the search, and modularity is the better choice for modules. The function accepts any fitted model, so the same steps keep the groups of a star or a chain whole; the worked example of \cref{sec:worked:ch06c} measures this.
+
+\begin{table}[tbp]\centering
+\caption{Mean crossing ratio and contiguity of the planted modules (mean and minimum over ten generated DSMs of forty components and four modules) for the planted order, CoCross and the cell-preserving co-ordering with two cell objectives.}\label{tab:coorder:cohesive}
+{\small\setlength{\tabcolsep}{5pt}\cxtable{ch06_cohesive_seeds}}
+\end{table}
+
+\begin{apibox}{cells.cohesive\_order(model, *, on=None, n\_cells=None, rounds=5, objective="modularity", buses=True, max\_cells=20, min\_size=1, relation\_weighting="equal\_mass", sweeps=5, tolerance=0.05, random\_state=None)}
+\code{model}: a fitted \code{CoCross} (its orders are the start) or a schema, which is fitted first. \code{on}: the sets to segment (default every set with an active relation). \code{n\_cells}: a number, \code{"auto"} or a dict by set; with a number cells are not merged. \code{objective}: \code{"modularity"} (the default, recommended for modules), \code{"efficacy"} or \code{"density"}. \code{buses}: take out bus elements. \code{tolerance}: largest relative increase of the crossing objective that a returned round may have (\code{None} for no limit). Returns a \code{CohesiveOrder} that behaves like a fitted model: \code{orders\_}, \code{positions\_}, \code{cells\_} (a \code{Cells} result per segmented set), \code{buses\_}, \code{history\_} (one row per round), \code{objective\_}, \code{score\_}, \code{crossings\_}, \code{crossing\_ratios\_}, \code{n\_iter\_}, \code{reordered()} and \code{labels()}.
+\end{apibox}
+
+\subsection{Min\textendash max refinement}\label{sec:coorder:minmax}
+
+The crossing objective is a sum, and a sum can hide a single element whose links cross almost everything. In a drawing that element is the knot the eye stops at, and in an application it may be the part that does not fit any cell or the criterion that conflicts with all others. The min--max refinement, \code{refine\_orders(objective="max")}, attacks the largest per-element crossing count instead of the total. It takes the element with the largest count, as given by \code{refine.element\_crossings}, tries its best slots, moves elements of its own set whose links cross its links to its other side, and sifts its neighbours in the linked sets. It accepts the move that gives the smallest largest count, then the fewest elements at that count, then the smallest total, as long as the total objective stays within \code{tolerance} (2\,\% by default) of the start. \code{CoCross(refine="max")} runs sifting and then this refinement.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch06_minmax}
+\caption{The min--max refinement on the noisy star. Left: the per-object crossing counts of the 25 most entangled objects after sifting and after the min--max refinement. Right: the largest per-element count in every set before and after.}\label{fig:coorder:minmax}
+\end{figure}
+
+\Cref{fig:coorder:minmax} applies it to the noisy star after sifting. The left panel sorts the objects by their crossing counts: the refinement lowers the two most entangled objects, so that the largest count falls from \cx{ch06_mm_worst_before} to \cx{ch06_mm_worst_after} (\cx{ch06_mm_worst_pct}\,\%), and leaves the rest of the profile almost unchanged. The right panel shows that the largest count of every set falls or stays. The total objective rises by \cx{ch06_mm_obj_pct}\,\%, from \cx{ch06_mm_obj_before} to \cx{ch06_mm_obj_after}, and the refinement took \cx{ch06_mm_time}\,s, far more than the fit. The gains are modest on random noise and larger where a few elements carry the structure: on three generated DSMs without buses, starting from the orders of \code{CoCross}, the largest count falls by \cx{ch06_mmdsm_s0_pct}, \cx{ch06_mmdsm_s1_pct} and \cx{ch06_mmdsm_s2_pct}\,\%, while the total rises by \cx{ch06_mmdsm_s0_obj_pct}, \cx{ch06_mmdsm_s1_obj_pct} and \cx{ch06_mmdsm_s2_obj_pct}\,\%. On a DSM with buses nothing changes, because a bus is linked to every module and its count cannot be lowered, which is the correct answer: the bus is entangled by nature, not by a bad order.
+
+\begin{hintbox}{Which settings when}
+\begin{itemize}
+\item Start with \code{CoCross()} and read the summary; ratios well below 1 for every relation mean the tables share their structure.
+\item If the restarts end at different objectives (look at \code{history\_} or fit with several seeds), add \code{refine="sifting"}; on cycles keep the automatic damping.
+\item Give tables a role before tuning anything else: core, context, supplementary, and anchors for known target orders.
+\item When the purpose is modules or groups rather than the fewest crossings, follow the fit with \code{cells.cohesive\_order(model, objective="modularity")}.
+\item When one element dominates the crossings, try \code{refine="max"} and compare the per-element counts.
+\end{itemize}
+\end{hintbox}
+
+\input{worked/ch06a}
+
+\input{worked/ch06b}
+
+\input{worked/ch06c}
+
+\begin{summarybox}{Co-ordering many tables}
+\begin{itemize}
+\item The star algorithm of Pigler, Fogarassy-Vathy and Abonyi orders a central set by the barycentres of all its attribute tables, one vote per table, and every attribute set by the centre; on the tiny star one sweep reaches a fixed point.
+\item The barycentre minimises a quadratic energy over one set, so a sweep is block-coordinate descent; a breadth-first schedule with a backward pass generalises the star to chains, trees and cycles, damping helps cycles settle, and one-mode and parallel relations simply add their pull.
+\item The joint spectral start sees the whole schema and is worth many random starts; restarts, adjacent exchange and sifting polish the result; the multilevel scheme coarsens very large sets.
+\item The fitted model reports orders, positions, crossings, ratios, objective and history; targeted co-ordering decides which tables are core, context or supplementary and which sets are anchored.
+\item Cell-preserving co-ordering keeps modules whole at almost no cost in crossings, best with modularity as the cell objective, and the min--max refinement relieves the most entangled element.
+\end{itemize}
+\end{summarybox}

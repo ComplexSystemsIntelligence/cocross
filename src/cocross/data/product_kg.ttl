@@ -1,0 +1,173 @@
+# A small synthetic product knowledge graph for cocross (all names are invented).
+#
+# A manufacturer makes four product families: bicycles, electric scooters,
+# kitchen appliances and garden tools.  Products are built from components,
+# components are made of materials and bought from suppliers, products comply
+# with standards and are sold in markets.  Most links stay inside a family;
+# a few cross it, always between neighbouring families of the chain
+# bicycles - scooters - garden tools - kitchen appliances (the e-cargo bike
+# uses the scooter hub motor and battery, the commuter scooter the bicycle
+# disc brake, the leaf blower the power cord of the kitchen appliances).
+# ex:substitutes links interchangeable components and is written in both
+# directions.  Numbers: ex:annualVolume is in units per year, ex:unitCost in
+# euros.
+
+@prefix ex:   <http://example.org/product#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# ---------------------------------------------------------------- products
+ex:CityBike a ex:Product ;
+    ex:annualVolume 12000 ;
+    ex:hasComponent ex:BikeFrame, ex:ChainSet, ex:DiscBrake, ex:ComfortSaddle ;
+    ex:compliesWith ex:CycleSafety ;
+    ex:soldIn ex:Netherlands, ex:Denmark .
+
+ex:TrekkingBike a ex:Product ;
+    ex:annualVolume 8500 ;
+    ex:hasComponent ex:BikeFrame, ex:SuspensionFork, ex:ChainSet, ex:DiscBrake ;
+    ex:compliesWith ex:CycleSafety ;
+    ex:soldIn ex:Netherlands .
+
+ex:FoldingBike a ex:Product ;
+    ex:annualVolume 6000 ;
+    ex:hasComponent ex:BikeFrame, ex:ChainSet, ex:DiscBrake, ex:SportSaddle ;
+    ex:compliesWith ex:CycleSafety ;
+    ex:soldIn ex:Netherlands .
+
+ex:CargoBike a ex:Product ;
+    ex:annualVolume 2500 ;
+    ex:hasComponent ex:BikeFrame, ex:ChainSet, ex:DiscBrake, ex:ComfortSaddle, ex:HubMotor, ex:BatteryPack ;
+    ex:compliesWith ex:CycleSafety, ex:BatteryTransport ;
+    ex:soldIn ex:Netherlands .
+
+ex:KickScooter a ex:Product ;
+    ex:annualVolume 15000 ;
+    ex:hasComponent ex:ScooterDeck, ex:FoldingStem, ex:HubMotor, ex:MotorController, ex:BatteryPack ;
+    ex:compliesWith ex:LightEVSafety, ex:BatteryTransport ;
+    ex:soldIn ex:France .
+
+ex:CommuterScooter a ex:Product ;
+    ex:annualVolume 9000 ;
+    ex:hasComponent ex:ScooterDeck, ex:FoldingStem, ex:HubMotor, ex:MotorController, ex:BatteryPack,
+        ex:DiscBrake ;
+    ex:compliesWith ex:LightEVSafety, ex:BatteryTransport ;
+    ex:soldIn ex:France, ex:Spain, ex:Netherlands .
+
+ex:SeatedScooter a ex:Product ;
+    ex:annualVolume 3000 ;
+    ex:hasComponent ex:ScooterDeck, ex:HubMotor, ex:MotorController, ex:BatteryPack, ex:ComfortSaddle ;
+    ex:compliesWith ex:LightEVSafety, ex:BatteryTransport ;
+    ex:soldIn ex:Spain .
+
+ex:Blender a ex:Product ;
+    ex:annualVolume 30000 ;
+    ex:hasComponent ex:MixingBlade, ex:GlassJug, ex:PowerCord ;
+    ex:compliesWith ex:HouseholdAppliance ;
+    ex:soldIn ex:UnitedKingdom .
+
+ex:Kettle a ex:Product ;
+    ex:annualVolume 45000 ;
+    ex:hasComponent ex:HeatingElement, ex:Thermostat, ex:SteelHousing, ex:PowerCord ;
+    ex:compliesWith ex:HouseholdAppliance ;
+    ex:soldIn ex:UnitedKingdom .
+
+ex:Toaster a ex:Product ;
+    ex:annualVolume 25000 ;
+    ex:hasComponent ex:HeatingElement, ex:SteelHousing, ex:PowerCord ;
+    ex:compliesWith ex:HouseholdAppliance ;
+    ex:soldIn ex:UnitedKingdom .
+
+ex:CoffeeMaker a ex:Product ;
+    ex:annualVolume 18000 ;
+    ex:hasComponent ex:HeatingElement, ex:GlassJug, ex:SteelHousing, ex:PowerCord ;
+    ex:compliesWith ex:HouseholdAppliance ;
+    ex:soldIn ex:UnitedKingdom, ex:Germany .
+
+ex:Lawnmower a ex:Product ;
+    ex:annualVolume 7000 ;
+    ex:hasComponent ex:CuttingBlade, ex:BrushlessMotor, ex:PolymerHousing, ex:BatteryPack ;
+    ex:compliesWith ex:GardenMachinery, ex:BatteryTransport ;
+    ex:soldIn ex:Germany .
+
+ex:HedgeTrimmer a ex:Product ;
+    ex:annualVolume 11000 ;
+    ex:hasComponent ex:CuttingBlade, ex:BrushlessMotor, ex:PolymerHousing, ex:BatteryPack ;
+    ex:compliesWith ex:GardenMachinery, ex:BatteryTransport ;
+    ex:soldIn ex:Germany .
+
+ex:LeafBlower a ex:Product ;
+    ex:annualVolume 9500 ;
+    ex:hasComponent ex:BrushlessMotor, ex:PolymerHousing, ex:PowerCord ;
+    ex:compliesWith ex:GardenMachinery ;
+    ex:soldIn ex:Germany, ex:UnitedKingdom .
+
+# -------------------------------------------------------------- components
+ex:BikeFrame a ex:Component ; ex:unitCost 85.00 ; ex:madeOf ex:Aluminium ; ex:suppliedBy ex:AlpineFrames .
+ex:SuspensionFork a ex:Component ; ex:unitCost 60.00 ; ex:madeOf ex:Steel ; ex:suppliedBy ex:AlpineFrames .
+ex:ChainSet a ex:Component ; ex:unitCost 25.00 ; ex:madeOf ex:Steel ; ex:suppliedBy ex:ChainWorks .
+ex:DiscBrake a ex:Component ; ex:unitCost 18.50 ; ex:madeOf ex:Steel ; ex:suppliedBy ex:ChainWorks .
+ex:ComfortSaddle a ex:Component ; ex:unitCost 12.00 ; ex:madeOf ex:Leather ; ex:suppliedBy ex:SaddleCo ;
+    ex:substitutes ex:SportSaddle .
+ex:SportSaddle a ex:Component ; ex:unitCost 15.00 ; ex:madeOf ex:Leather ; ex:suppliedBy ex:SaddleCo ;
+    ex:substitutes ex:ComfortSaddle .
+
+ex:HubMotor a ex:Component ; ex:unitCost 95.00 ; ex:madeOf ex:Copper ; ex:suppliedBy ex:VoltDrive ;
+    ex:substitutes ex:BrushlessMotor .
+ex:ScooterDeck a ex:Component ; ex:unitCost 22.00 ; ex:madeOf ex:Aluminium ; ex:suppliedBy ex:UrbanDeck .
+ex:FoldingStem a ex:Component ; ex:unitCost 16.00 ; ex:madeOf ex:Aluminium ; ex:suppliedBy ex:UrbanDeck .
+ex:MotorController a ex:Component ; ex:unitCost 30.00 ; ex:madeOf ex:Copper ; ex:suppliedBy ex:VoltDrive .
+ex:BatteryPack a ex:Component ; ex:unitCost 120.00 ; ex:madeOf ex:Lithium ;
+    ex:suppliedBy ex:CellPower, ex:VoltDrive ;
+    ex:substitutes ex:PowerCord .
+
+ex:HeatingElement a ex:Component ; ex:unitCost 6.50 ; ex:madeOf ex:StainlessSteel ; ex:suppliedBy ex:HeatTech .
+ex:Thermostat a ex:Component ; ex:unitCost 3.20 ; ex:madeOf ex:StainlessSteel ; ex:suppliedBy ex:HeatTech .
+ex:GlassJug a ex:Component ; ex:unitCost 7.80 ; ex:madeOf ex:Glass ; ex:suppliedBy ex:ClearGlass .
+ex:SteelHousing a ex:Component ; ex:unitCost 9.50 ; ex:madeOf ex:StainlessSteel ; ex:suppliedBy ex:SteelForm ;
+    ex:substitutes ex:PolymerHousing .
+ex:MixingBlade a ex:Component ; ex:unitCost 4.10 ; ex:madeOf ex:StainlessSteel ; ex:suppliedBy ex:SteelForm .
+
+ex:CuttingBlade a ex:Component ; ex:unitCost 5.60 ; ex:madeOf ex:StainlessSteel ; ex:suppliedBy ex:SteelForm .
+ex:BrushlessMotor a ex:Component ; ex:unitCost 38.00 ; ex:madeOf ex:Copper ;
+    ex:suppliedBy ex:VoltDrive ;
+    ex:substitutes ex:HubMotor .
+ex:PolymerHousing a ex:Component ; ex:unitCost 6.00 ; ex:madeOf ex:Polymer ; ex:suppliedBy ex:PolyMould ;
+    ex:substitutes ex:SteelHousing .
+ex:PowerCord a ex:Component ; ex:unitCost 2.40 ; ex:madeOf ex:Copper ; ex:suppliedBy ex:PolyMould ;
+    ex:substitutes ex:BatteryPack .
+
+# ------------------------------------------------ materials and suppliers
+ex:Aluminium a ex:Material .
+ex:Steel a ex:Material .
+ex:StainlessSteel a ex:Material .
+ex:Copper a ex:Material .
+ex:Polymer a ex:Material .
+ex:Glass a ex:Material .
+ex:Leather a ex:Material .
+ex:Lithium a ex:Material .
+
+ex:AlpineFrames a ex:Supplier .
+ex:ChainWorks a ex:Supplier .
+ex:SaddleCo a ex:Supplier .
+ex:UrbanDeck a ex:Supplier .
+ex:VoltDrive a ex:Supplier .
+ex:CellPower a ex:Supplier .
+ex:HeatTech a ex:Supplier .
+ex:ClearGlass a ex:Supplier .
+ex:SteelForm a ex:Supplier .
+ex:PolyMould a ex:Supplier .
+
+# ------------------------------------------------- standards and markets
+ex:CycleSafety rdf:type ex:Standard ; rdfs:label "Cycle safety" .
+ex:LightEVSafety rdf:type ex:Standard ; rdfs:label "Light electric vehicle safety" .
+ex:BatteryTransport rdf:type ex:Standard ; rdfs:label "Battery transport" .
+ex:HouseholdAppliance rdf:type ex:Standard ; rdfs:label "Household appliance safety" .
+ex:GardenMachinery rdf:type ex:Standard ; rdfs:label "Garden machinery safety" .
+
+ex:Netherlands rdf:type ex:Market .
+ex:Denmark rdf:type ex:Market .
+ex:France rdf:type ex:Market .
+ex:Spain rdf:type ex:Market .
+ex:UnitedKingdom rdf:type ex:Market ; rdfs:label "United Kingdom" .
+ex:Germany rdf:type ex:Market .

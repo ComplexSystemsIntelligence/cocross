@@ -1,0 +1,3175 @@
+{
+ "EntitySet": {
+  "module": "cocross.schema",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.schema.EntitySet.html",
+  "chapters": [
+   2
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "Relation": {
+  "module": "cocross.schema",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.schema.Relation.html",
+  "chapters": [
+   2,
+   4,
+   7,
+   12,
+   13,
+   15
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [
+   "ch04b_beyond",
+   "ch07a_relation_weights"
+  ],
+  "examples": [
+   "02_weighted_links"
+  ]
+ },
+ "Anchor": {
+  "module": "cocross.schema",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.schema.Anchor.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "Schema": {
+  "module": "cocross.schema",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.schema.Schema.html",
+  "chapters": [
+   1,
+   2,
+   3,
+   7,
+   8,
+   9,
+   10,
+   11,
+   13,
+   14
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [
+   "ch02b_long_tables",
+   "ch03a_structured_matrices",
+   "ch07a_relation_weights",
+   "ch08b_time",
+   "ch09a_metrics",
+   "ch10a_aggregation",
+   "ch13a_anomalies",
+   "ch14b_traceability"
+  ],
+  "examples": [
+   "02_weighted_links",
+   "03_signed_relations",
+   "04_context_and_anchors",
+   "05_cyclic_schema",
+   "11_anomalies"
+  ]
+ },
+ "CoCross": {
+  "module": "cocross.estimator",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.estimator.CoCross.html",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch01a_first_look",
+   "ch02a_knowledge_graph",
+   "ch02b_long_tables",
+   "ch03a_structured_matrices",
+   "ch04b_beyond",
+   "ch06a_star",
+   "ch06b_chain_cycle",
+   "ch06c_dsm_modules",
+   "ch07a_relation_weights",
+   "ch07b_signed_uncertain",
+   "ch08a_context_anchor",
+   "ch08b_time",
+   "ch09a_metrics",
+   "ch09b_capacity",
+   "ch10a_aggregation",
+   "ch10b_intervals_srd",
+   "ch11b_conflicts",
+   "ch12a_views",
+   "ch13a_anomalies",
+   "ch14a_tools",
+   "ch14b_traceability",
+   "ch14c_ranking",
+   "ch15a_benchmark"
+  ],
+  "examples": [
+   "01_quickstart",
+   "02_weighted_links",
+   "03_signed_relations",
+   "04_context_and_anchors",
+   "05_cyclic_schema",
+   "06_dsm_mdm",
+   "07_cells_and_capacity",
+   "08_ranking_and_consensus",
+   "09_mcdm_conflict_map",
+   "10_component_maps",
+   "11_anomalies"
+  ]
+ },
+ "relation_scale": {
+  "module": "cocross.order",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.order.relation_scale.html",
+  "chapters": [
+   6,
+   7
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch06a_star"
+  ],
+  "examples": []
+ },
+ "set_pull": {
+  "module": "cocross.order",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.order.set_pull.html",
+  "chapters": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [
+   "ch06a_star"
+  ],
+  "examples": []
+ },
+ "barycenter_update": {
+  "module": "cocross.order",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.order.barycenter_update.html",
+  "chapters": [
+   6
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch06a_star"
+  ],
+  "examples": []
+ },
+ "median_update": {
+  "module": "cocross.order",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.order.median_update.html",
+  "chapters": [
+   6
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch06a_star"
+  ],
+  "examples": []
+ },
+ "spectral_orders": {
+  "module": "cocross.order",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.order.spectral_orders.html",
+  "chapters": [
+   4,
+   6,
+   15
+  ],
+  "chapter": 15,
+  "appendix": null,
+  "worked": [
+   "ch06b_chain_cycle"
+  ],
+  "examples": []
+ },
+ "spectral_coordinates": {
+  "module": "cocross.order",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.order.spectral_coordinates.html",
+  "chapters": [
+   15
+  ],
+  "chapter": 15,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "random_orders": {
+  "module": "cocross.order",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.order.random_orders.html",
+  "chapters": [
+   4,
+   6
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04b_beyond",
+   "ch06b_chain_cycle"
+  ],
+  "examples": []
+ },
+ "sweep_schedule": {
+  "module": "cocross.order",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.order.sweep_schedule.html",
+  "chapters": [
+   6
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch06b_chain_cycle"
+  ],
+  "examples": []
+ },
+ "coarsen": {
+  "module": "cocross.order",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.order.coarsen.html",
+  "chapters": [
+   6
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch06b_chain_cycle"
+  ],
+  "examples": []
+ },
+ "expand_orders": {
+  "module": "cocross.order",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.order.expand_orders.html",
+  "chapters": [
+   6
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch06b_chain_cycle"
+  ],
+  "examples": []
+ },
+ "crossings": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.crossings.html",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch01a_first_look",
+   "ch02a_knowledge_graph",
+   "ch03a_structured_matrices",
+   "ch04a_counting",
+   "ch04b_beyond",
+   "ch05a_methods",
+   "ch05b_weighting",
+   "ch06a_star",
+   "ch06b_chain_cycle",
+   "ch06c_dsm_modules",
+   "ch08a_context_anchor",
+   "ch10a_aggregation",
+   "ch11b_conflicts",
+   "ch12a_views",
+   "ch13a_anomalies",
+   "ch14b_traceability",
+   "ch15a_benchmark"
+  ],
+  "examples": [
+   "01_quickstart",
+   "03_signed_relations",
+   "04_context_and_anchors",
+   "06_dsm_mdm",
+   "07_cells_and_capacity",
+   "08_ranking_and_consensus",
+   "09_mcdm_conflict_map",
+   "11_anomalies",
+   "12_temporal_orders"
+  ]
+ },
+ "crossings_bruteforce": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.crossings_bruteforce.html",
+  "chapters": [
+   4
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04a_counting"
+  ],
+  "examples": []
+ },
+ "weighted_inversions": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.weighted_inversions.html",
+  "chapters": [
+   4
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "expected_crossings": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.expected_crossings.html",
+  "chapters": [
+   1,
+   4,
+   5,
+   15
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch01a_first_look",
+   "ch04a_counting",
+   "ch04b_beyond",
+   "ch05a_methods"
+  ],
+  "examples": []
+ },
+ "crossing_ratio": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.crossing_ratio.html",
+  "chapters": [
+   1,
+   3,
+   4,
+   5,
+   7,
+   8,
+   15
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch01a_first_look",
+   "ch05a_methods",
+   "ch05b_weighting",
+   "ch08a_context_anchor",
+   "ch15a_benchmark"
+  ],
+  "examples": [
+   "07_cells_and_capacity",
+   "10_component_maps"
+  ]
+ },
+ "per_element_crossings": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.per_element_crossings.html",
+  "chapters": [
+   1,
+   4
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch01a_first_look",
+   "ch04a_counting"
+  ],
+  "examples": []
+ },
+ "bond_energy": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.bond_energy.html",
+  "chapters": [
+   1,
+   5,
+   9,
+   15
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [
+   "ch01a_first_look",
+   "ch05a_methods",
+   "ch05b_weighting",
+   "ch09a_metrics"
+  ],
+  "examples": []
+ },
+ "relation_crossings": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.relation_crossings.html",
+  "chapters": [
+   4,
+   6
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04b_beyond"
+  ],
+  "examples": [
+   "01_quickstart"
+  ]
+ },
+ "total_objective": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.total_objective.html",
+  "chapters": [
+   4,
+   6,
+   7,
+   15
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04b_beyond",
+   "ch06a_star",
+   "ch06c_dsm_modules",
+   "ch15a_benchmark"
+  ],
+  "examples": [
+   "01_quickstart"
+  ]
+ },
+ "anchor_cost": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.anchor_cost.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08a_context_anchor"
+  ],
+  "examples": []
+ },
+ "probabilistic_crossings": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.probabilistic_crossings.html",
+  "chapters": [
+   4
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04b_beyond"
+  ],
+  "examples": []
+ },
+ "hyperedge_crossings": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.hyperedge_crossings.html",
+  "chapters": [
+   4
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04b_beyond"
+  ],
+  "examples": []
+ },
+ "path_crossings": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.path_crossings.html",
+  "chapters": [
+   4
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04b_beyond"
+  ],
+  "examples": []
+ },
+ "q_measure": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.q_measure.html",
+  "chapters": [
+   14
+  ],
+  "chapter": 14,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "grouping_efficacy": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.grouping_efficacy.html",
+  "chapters": [
+   6,
+   9,
+   12
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [
+   "ch06c_dsm_modules",
+   "ch09a_metrics",
+   "ch12a_views"
+  ],
+  "examples": []
+ },
+ "morans_i": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.morans_i.html",
+  "chapters": [
+   5
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [
+   "ch05a_methods"
+  ],
+  "examples": []
+ },
+ "bandwidth": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.bandwidth.html",
+  "chapters": [
+   3,
+   15
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "anti_robinson_events": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.anti_robinson_events.html",
+  "chapters": [
+   5
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "msr": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.msr.html",
+  "chapters": [
+   9,
+   10,
+   14
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [
+   "ch09a_metrics",
+   "ch10b_intervals_srd",
+   "ch14c_ranking"
+  ],
+  "examples": [
+   "08_ranking_and_consensus",
+   "10_component_maps"
+  ]
+ },
+ "kendall_distance": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.kendall_distance.html",
+  "chapters": [
+   4,
+   7,
+   11
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04b_beyond",
+   "ch07a_relation_weights",
+   "ch11b_conflicts"
+  ],
+  "examples": [
+   "09_mcdm_conflict_map"
+  ]
+ },
+ "stability": {
+  "module": "cocross.metrics",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.metrics.stability.html",
+  "chapters": [
+   7,
+   8,
+   10,
+   14
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [
+   "ch07b_signed_uncertain",
+   "ch10b_intervals_srd"
+  ],
+  "examples": [
+   "08_ranking_and_consensus"
+  ]
+ },
+ "refine_orders": {
+  "module": "cocross.refine",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.refine.refine_orders.html",
+  "chapters": [
+   6,
+   8,
+   15
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch06c_dsm_modules"
+  ],
+  "examples": []
+ },
+ "pairwise_cost": {
+  "module": "cocross.refine",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.refine.pairwise_cost.html",
+  "chapters": [
+   5
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [
+   "ch05a_methods"
+  ],
+  "examples": []
+ },
+ "sift_order": {
+  "module": "cocross.refine",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.refine.sift_order.html",
+  "chapters": [
+   5
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [
+   "ch05a_methods"
+  ],
+  "examples": []
+ },
+ "adjacent_exchange": {
+  "module": "cocross.refine",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.refine.adjacent_exchange.html",
+  "chapters": [
+   5
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [
+   "ch05a_methods"
+  ],
+  "examples": []
+ },
+ "element_crossings": {
+  "module": "cocross.refine",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.refine.element_crossings.html",
+  "chapters": [
+   6,
+   14
+  ],
+  "chapter": 14,
+  "appendix": null,
+  "worked": [
+   "ch06b_chain_cycle",
+   "ch06c_dsm_modules"
+  ],
+  "examples": []
+ },
+ "crossing_matrix": {
+  "module": "cocross.exact",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.exact.crossing_matrix.html",
+  "chapters": [
+   4
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04a_counting"
+  ],
+  "examples": []
+ },
+ "solve_lop": {
+  "module": "cocross.exact",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.exact.solve_lop.html",
+  "chapters": [
+   4,
+   5,
+   15
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "one_sided_exact": {
+  "module": "cocross.exact",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.exact.one_sided_exact.html",
+  "chapters": [
+   4,
+   5
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04a_counting"
+  ],
+  "examples": []
+ },
+ "one_sided_bruteforce": {
+  "module": "cocross.exact",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.exact.one_sided_bruteforce.html",
+  "chapters": [
+   5
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [
+   "ch05a_methods"
+  ],
+  "examples": []
+ },
+ "order_cost": {
+  "module": "cocross.exact",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.exact.order_cost.html",
+  "chapters": [
+   4,
+   5
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch05a_methods"
+  ],
+  "examples": []
+ },
+ "transform_matrix": {
+  "module": "cocross.weights",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.weights.transform_matrix.html",
+  "chapters": [
+   5,
+   7,
+   15
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [
+   "ch05b_weighting"
+  ],
+  "examples": []
+ },
+ "apply_transform": {
+  "module": "cocross.weights",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.weights.apply_transform.html",
+  "chapters": [
+   7
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [],
+  "examples": [
+   "02_weighted_links"
+  ]
+ },
+ "apply_element_weights": {
+  "module": "cocross.weights",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.weights.apply_element_weights.html",
+  "chapters": [
+   7
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "split_signed": {
+  "module": "cocross.weights",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.weights.split_signed.html",
+  "chapters": [
+   7
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [
+   "ch07b_signed_uncertain"
+  ],
+  "examples": [
+   "03_signed_relations"
+  ]
+ },
+ "to_signed": {
+  "module": "cocross.weights",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.weights.to_signed.html",
+  "chapters": [
+   7
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "negative_share": {
+  "module": "cocross.weights",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.weights.negative_share.html",
+  "chapters": [
+   7
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [
+   "ch07b_signed_uncertain"
+  ],
+  "examples": [
+   "03_signed_relations"
+  ]
+ },
+ "alpha_cut": {
+  "module": "cocross.weights",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.weights.alpha_cut.html",
+  "chapters": [
+   7
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "sample_weights": {
+  "module": "cocross.weights",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.weights.sample_weights.html",
+  "chapters": [
+   7
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [
+   "ch07b_signed_uncertain"
+  ],
+  "examples": []
+ },
+ "ContextualOrders": {
+  "module": "cocross.context",
+  "kind": "class",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.context.ContextualOrders.html",
+  "chapters": [
+   15
+  ],
+  "chapter": 15,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "contextual_orders": {
+  "module": "cocross.context",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.context.contextual_orders.html",
+  "chapters": [
+   8,
+   15
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08a_context_anchor"
+  ],
+  "examples": [
+   "04_context_and_anchors"
+  ]
+ },
+ "tension": {
+  "module": "cocross.context",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.context.tension.html",
+  "chapters": [
+   7,
+   8,
+   12,
+   15
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [
+   "ch07a_relation_weights",
+   "ch08a_context_anchor",
+   "ch12a_views"
+  ],
+  "examples": [
+   "04_context_and_anchors",
+   "05_cyclic_schema"
+  ]
+ },
+ "derived_relation": {
+  "module": "cocross.context",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.context.derived_relation.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "add_derived": {
+  "module": "cocross.context",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.context.add_derived.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "balance_weights": {
+  "module": "cocross.context",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.context.balance_weights.html",
+  "chapters": [
+   7
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [
+   "ch07a_relation_weights"
+  ],
+  "examples": []
+ },
+ "records_schema": {
+  "module": "cocross.context",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.context.records_schema.html",
+  "chapters": [
+   4
+  ],
+  "chapter": 4,
+  "appendix": null,
+  "worked": [
+   "ch04b_beyond"
+  ],
+  "examples": []
+ },
+ "fit_sequence": {
+  "module": "cocross.dynamic",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.dynamic.fit_sequence.html",
+  "chapters": [
+   8,
+   12,
+   14
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08a_context_anchor",
+   "ch08b_time"
+  ],
+  "examples": [
+   "12_temporal_orders"
+  ]
+ },
+ "temporal_drift": {
+  "module": "cocross.dynamic",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.dynamic.temporal_drift.html",
+  "chapters": [
+   8,
+   14
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08b_time"
+  ],
+  "examples": [
+   "12_temporal_orders"
+  ]
+ },
+ "temporal_crossings": {
+  "module": "cocross.dynamic",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.dynamic.temporal_crossings.html",
+  "chapters": [
+   8,
+   14
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08b_time"
+  ],
+  "examples": []
+ },
+ "insert_elements": {
+  "module": "cocross.dynamic",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.dynamic.insert_elements.html",
+  "chapters": [
+   8,
+   14
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08b_time"
+  ],
+  "examples": [
+   "12_temporal_orders"
+  ]
+ },
+ "Cells": {
+  "module": "cocross.cells",
+  "kind": "class",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.cells.Cells.html",
+  "chapters": [
+   1,
+   6,
+   9,
+   12,
+   14
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [
+   "ch06c_dsm_modules",
+   "ch09b_capacity",
+   "ch14b_traceability"
+  ],
+  "examples": [
+   "07_cells_and_capacity",
+   "10_component_maps"
+  ]
+ },
+ "segment": {
+  "module": "cocross.cells",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.cells.segment.html",
+  "chapters": [
+   1,
+   4,
+   6,
+   8,
+   9,
+   10,
+   13,
+   14,
+   15
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [
+   "ch01a_first_look",
+   "ch04b_beyond",
+   "ch06a_star",
+   "ch06c_dsm_modules",
+   "ch09a_metrics",
+   "ch09b_capacity",
+   "ch10b_intervals_srd",
+   "ch13a_anomalies",
+   "ch14a_tools",
+   "ch14c_ranking"
+  ],
+  "examples": [
+   "06_dsm_mdm",
+   "07_cells_and_capacity",
+   "08_ranking_and_consensus",
+   "10_component_maps"
+  ]
+ },
+ "joint_segment": {
+  "module": "cocross.cells",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.cells.joint_segment.html",
+  "chapters": [
+   9,
+   12,
+   14
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [
+   "ch12a_views",
+   "ch14b_traceability"
+  ],
+  "examples": []
+ },
+ "pareto_front": {
+  "module": "cocross.cells",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.cells.pareto_front.html",
+  "chapters": [
+   9,
+   14
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [
+   "ch09b_capacity",
+   "ch14a_tools"
+  ],
+  "examples": [
+   "07_cells_and_capacity"
+  ]
+ },
+ "tool_switches": {
+  "module": "cocross.cells",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.cells.tool_switches.html",
+  "chapters": [
+   9,
+   14
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [
+   "ch09b_capacity",
+   "ch14a_tools"
+  ],
+  "examples": []
+ },
+ "cell_metrics": {
+  "module": "cocross.cells",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.cells.cell_metrics.html",
+  "chapters": [
+   6,
+   9,
+   12,
+   14
+  ],
+  "chapter": 9,
+  "appendix": null,
+  "worked": [
+   "ch06c_dsm_modules",
+   "ch09a_metrics",
+   "ch12a_views",
+   "ch14c_ranking"
+  ],
+  "examples": []
+ },
+ "cohesive_order": {
+  "module": "cocross.cells",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.cells.cohesive_order.html",
+  "chapters": [
+   6,
+   9,
+   12,
+   14,
+   15
+  ],
+  "chapter": 15,
+  "appendix": null,
+  "worked": [
+   "ch06a_star",
+   "ch06c_dsm_modules",
+   "ch14a_tools",
+   "ch14b_traceability",
+   "ch15a_benchmark"
+  ],
+  "examples": []
+ },
+ "CohesiveOrder": {
+  "module": "cocross.cells",
+  "kind": "class",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.cells.CohesiveOrder.html",
+  "chapters": [
+   6
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "oriented": {
+  "module": "cocross.rank",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.rank.oriented.html",
+  "chapters": [
+   8,
+   10,
+   12,
+   14
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch10b_intervals_srd"
+  ],
+  "examples": [
+   "04_context_and_anchors",
+   "08_ranking_and_consensus",
+   "10_component_maps"
+  ]
+ },
+ "linear_ordering_cost": {
+  "module": "cocross.rank",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.rank.linear_ordering_cost.html",
+  "chapters": [
+   10,
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch10a_aggregation"
+  ],
+  "examples": []
+ },
+ "kemeny_refine": {
+  "module": "cocross.rank",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.rank.kemeny_refine.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch10a_aggregation"
+  ],
+  "examples": []
+ },
+ "kemeny_exact": {
+  "module": "cocross.rank",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.rank.kemeny_exact.html",
+  "chapters": [
+   10,
+   11
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch10a_aggregation"
+  ],
+  "examples": []
+ },
+ "consensus": {
+  "module": "cocross.rank",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.rank.consensus.html",
+  "chapters": [
+   4,
+   5,
+   8,
+   10,
+   11,
+   14,
+   15
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08a_context_anchor",
+   "ch10a_aggregation",
+   "ch10b_intervals_srd",
+   "ch14c_ranking"
+  ],
+  "examples": [
+   "04_context_and_anchors",
+   "08_ranking_and_consensus"
+  ]
+ },
+ "rank_intervals": {
+  "module": "cocross.rank",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.rank.rank_intervals.html",
+  "chapters": [
+   7,
+   10,
+   12,
+   14
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch07b_signed_uncertain",
+   "ch10b_intervals_srd",
+   "ch14c_ranking"
+  ],
+  "examples": [
+   "08_ranking_and_consensus"
+  ]
+ },
+ "leagues": {
+  "module": "cocross.rank",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.rank.leagues.html",
+  "chapters": [
+   7,
+   10,
+   12,
+   14
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch07b_signed_uncertain",
+   "ch10b_intervals_srd",
+   "ch14c_ranking"
+  ],
+  "examples": [
+   "08_ranking_and_consensus"
+  ]
+ },
+ "serialrank": {
+  "module": "cocross.rank",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.rank.serialrank.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "srd": {
+  "module": "cocross.rank",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.rank.srd.html",
+  "chapters": [
+   10,
+   12
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch10b_intervals_srd"
+  ],
+  "examples": [
+   "08_ranking_and_consensus",
+   "10_component_maps"
+  ]
+ },
+ "srd_random": {
+  "module": "cocross.rank",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.rank.srd_random.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch10b_intervals_srd"
+  ],
+  "examples": []
+ },
+ "kendall_tau_distance": {
+  "module": "cocross.rank",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.rank.kendall_tau_distance.html",
+  "chapters": [
+   10,
+   11,
+   14
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch10a_aggregation",
+   "ch11a_methods",
+   "ch11b_conflicts",
+   "ch14b_traceability"
+  ],
+  "examples": [
+   "08_ranking_and_consensus"
+  ]
+ },
+ "aggregate": {
+  "module": "cocross.rank",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.rank.aggregate.html",
+  "chapters": [
+   10,
+   12
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch10a_aggregation",
+   "ch10b_intervals_srd"
+  ],
+  "examples": []
+ },
+ "compare_aggregations": {
+  "module": "cocross.rank",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.rank.compare_aggregations.html",
+  "chapters": [
+   10,
+   14
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [
+   "ch10a_aggregation",
+   "ch14c_ranking"
+  ],
+  "examples": []
+ },
+ "Aggregation": {
+  "module": "cocross.rank",
+  "kind": "class",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.rank.Aggregation.html",
+  "chapters": [
+   10
+  ],
+  "chapter": 10,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "decision_chain": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.decision_chain.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11a_methods",
+   "ch11b_conflicts"
+  ],
+  "examples": [
+   "09_mcdm_conflict_map"
+  ]
+ },
+ "ahp_priorities": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.ahp_priorities.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11a_methods"
+  ],
+  "examples": []
+ },
+ "consistency_ratio": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.consistency_ratio.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11a_methods"
+  ],
+  "examples": []
+ },
+ "ahp_tree": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.ahp_tree.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11a_methods"
+  ],
+  "examples": []
+ },
+ "ahp_global_priorities": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.ahp_global_priorities.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11a_methods"
+  ],
+  "examples": []
+ },
+ "anp_supermatrix": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.anp_supermatrix.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11a_methods"
+  ],
+  "examples": []
+ },
+ "anp_limit_priorities": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.anp_limit_priorities.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11a_methods"
+  ],
+  "examples": []
+ },
+ "qfd_houses": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.qfd_houses.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11a_methods"
+  ],
+  "examples": []
+ },
+ "qfd_propagate": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.qfd_propagate.html",
+  "chapters": [
+   11,
+   14
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11a_methods",
+   "ch14b_traceability"
+  ],
+  "examples": []
+ },
+ "dematel": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.dematel.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11a_methods"
+  ],
+  "examples": []
+ },
+ "preference_matrix": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.preference_matrix.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11a_methods"
+  ],
+  "examples": []
+ },
+ "promethee_flows": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.promethee_flows.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11a_methods"
+  ],
+  "examples": []
+ },
+ "topsis": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.topsis.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11a_methods"
+  ],
+  "examples": []
+ },
+ "PrometheeComparison": {
+  "module": "cocross.mcdm",
+  "kind": "class",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.PrometheeComparison.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "promethee_vs_crossing": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.promethee_vs_crossing.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11b_conflicts"
+  ],
+  "examples": [
+   "09_mcdm_conflict_map"
+  ]
+ },
+ "conflict_matrix": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.conflict_matrix.html",
+  "chapters": [
+   11,
+   12,
+   14
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch11b_conflicts",
+   "ch14c_ranking"
+  ],
+  "examples": [
+   "09_mcdm_conflict_map"
+  ]
+ },
+ "conflict_index": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.conflict_index.html",
+  "chapters": [
+   11,
+   14
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11b_conflicts",
+   "ch14c_ranking"
+  ],
+  "examples": [
+   "09_mcdm_conflict_map"
+  ]
+ },
+ "axis_order": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.axis_order.html",
+  "chapters": [
+   10,
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11b_conflicts"
+  ],
+  "examples": [
+   "09_mcdm_conflict_map"
+  ]
+ },
+ "trade_off_pairs": {
+  "module": "cocross.mcdm",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.mcdm.trade_off_pairs.html",
+  "chapters": [
+   11
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch11b_conflicts"
+  ],
+  "examples": [
+   "09_mcdm_conflict_map"
+  ]
+ },
+ "link_crossings": {
+  "module": "cocross.anomaly",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.anomaly.link_crossings.html",
+  "chapters": [
+   13
+  ],
+  "chapter": 13,
+  "appendix": null,
+  "worked": [
+   "ch13a_anomalies"
+  ],
+  "examples": []
+ },
+ "link_scores": {
+  "module": "cocross.anomaly",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.anomaly.link_scores.html",
+  "chapters": [
+   13
+  ],
+  "chapter": 13,
+  "appendix": null,
+  "worked": [
+   "ch13a_anomalies"
+  ],
+  "examples": [
+   "11_anomalies"
+  ]
+ },
+ "element_scores": {
+  "module": "cocross.anomaly",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.anomaly.element_scores.html",
+  "chapters": [
+   13
+  ],
+  "chapter": 13,
+  "appendix": null,
+  "worked": [
+   "ch13a_anomalies"
+  ],
+  "examples": [
+   "07_cells_and_capacity",
+   "11_anomalies"
+  ]
+ },
+ "StructureTest": {
+  "module": "cocross.anomaly",
+  "kind": "class",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.anomaly.StructureTest.html",
+  "chapters": [
+   13
+  ],
+  "chapter": 13,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "structure_test": {
+  "module": "cocross.anomaly",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.anomaly.structure_test.html",
+  "chapters": [
+   13,
+   15
+  ],
+  "chapter": 13,
+  "appendix": null,
+  "worked": [
+   "ch13a_anomalies",
+   "ch15a_benchmark"
+  ],
+  "examples": [
+   "11_anomalies"
+  ]
+ },
+ "bipartite": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.bipartite.html",
+  "chapters": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   9,
+   12,
+   14,
+   15
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch12a_views"
+  ],
+  "examples": []
+ },
+ "bipartite_compare": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.bipartite_compare.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "sweep_steps": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.sweep_steps.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "heatmap": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.heatmap.html",
+  "chapters": [
+   1,
+   5,
+   6,
+   7,
+   8,
+   9,
+   12,
+   14
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch01a_first_look",
+   "ch05a_methods",
+   "ch05b_weighting",
+   "ch06c_dsm_modules",
+   "ch08a_context_anchor",
+   "ch09a_metrics",
+   "ch09b_capacity",
+   "ch12a_views",
+   "ch14a_tools",
+   "ch14b_traceability"
+  ],
+  "examples": []
+ },
+ "block_matrix": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.block_matrix.html",
+  "chapters": [
+   3,
+   12
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch03a_structured_matrices"
+  ],
+  "examples": []
+ },
+ "multipartite": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.multipartite.html",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   12,
+   15
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch02a_knowledge_graph",
+   "ch03a_structured_matrices",
+   "ch12a_views"
+  ],
+  "examples": []
+ },
+ "alluvial": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.alluvial.html",
+  "chapters": [
+   8,
+   12,
+   14
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "mosaic": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.mosaic.html",
+  "chapters": [
+   3,
+   6,
+   7,
+   9,
+   12,
+   14
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch06a_star",
+   "ch07a_relation_weights",
+   "ch12a_views"
+  ],
+  "examples": [
+   "01_quickstart",
+   "02_weighted_links",
+   "03_signed_relations",
+   "06_dsm_mdm",
+   "07_cells_and_capacity",
+   "11_anomalies"
+  ]
+ },
+ "chain": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.chain.html",
+  "chapters": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "chapter": 11,
+  "appendix": null,
+  "worked": [
+   "ch03a_structured_matrices",
+   "ch04b_beyond",
+   "ch06b_chain_cycle",
+   "ch07b_signed_uncertain",
+   "ch11a_methods",
+   "ch11b_conflicts",
+   "ch14b_traceability",
+   "ch15a_benchmark"
+  ],
+  "examples": [
+   "05_cyclic_schema",
+   "07_cells_and_capacity",
+   "09_mcdm_conflict_map"
+  ]
+ },
+ "star": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.star.html",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch03a_structured_matrices",
+   "ch06a_star",
+   "ch06c_dsm_modules",
+   "ch07a_relation_weights",
+   "ch08b_time",
+   "ch10b_intervals_srd",
+   "ch12a_views",
+   "ch14c_ranking"
+  ],
+  "examples": [
+   "01_quickstart",
+   "02_weighted_links",
+   "04_context_and_anchors",
+   "11_anomalies"
+  ]
+ },
+ "parallel_lists": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.parallel_lists.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "radial": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.radial.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [],
+  "examples": [
+   "05_cyclic_schema"
+  ]
+ },
+ "schema_graph": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.schema_graph.html",
+  "chapters": [
+   2,
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch12a_views"
+  ],
+  "examples": [
+   "04_context_and_anchors"
+  ]
+ },
+ "convergence": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.convergence.html",
+  "chapters": [
+   6,
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch06a_star",
+   "ch06b_chain_cycle"
+  ],
+  "examples": []
+ },
+ "before_after": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.before_after.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [],
+  "examples": [
+   "01_quickstart"
+  ]
+ },
+ "rank_bump": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.rank_bump.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [],
+  "examples": [
+   "08_ranking_and_consensus",
+   "12_temporal_orders"
+  ]
+ },
+ "conflict_map": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.conflict_map.html",
+  "chapters": [
+   11,
+   12,
+   14
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch11b_conflicts",
+   "ch14c_ranking"
+  ],
+  "examples": [
+   "09_mcdm_conflict_map"
+  ]
+ },
+ "component_maps": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.component_maps.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [],
+  "examples": [
+   "10_component_maps"
+  ]
+ },
+ "component_order": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.component_order.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [],
+  "examples": [
+   "10_component_maps"
+  ]
+ },
+ "small_multiples": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.small_multiples.html",
+  "chapters": [
+   8,
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch08b_time"
+  ],
+  "examples": [
+   "12_temporal_orders"
+  ]
+ },
+ "aggregated": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.aggregated.html",
+  "chapters": [
+   11,
+   12,
+   15
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch11a_methods",
+   "ch12a_views"
+  ],
+  "examples": []
+ },
+ "to_html": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.to_html.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch12a_views"
+  ],
+  "examples": []
+ },
+ "caption": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.caption.html",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [
+   "ch12a_views"
+  ],
+  "examples": []
+ },
+ "show_captions": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.show_captions.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "Theme": {
+  "module": "cocross.viz",
+  "kind": "class",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.Theme.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "get_theme": {
+  "module": "cocross.viz",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.get_theme.html",
+  "chapters": [
+   12
+  ],
+  "chapter": 12,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "make_star": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.make_star.html",
+  "chapters": [
+   3,
+   6,
+   7,
+   13
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch06a_star",
+   "ch06c_dsm_modules"
+  ],
+  "examples": [
+   "01_quickstart",
+   "02_weighted_links",
+   "11_anomalies"
+  ]
+ },
+ "make_chain": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.make_chain.html",
+  "chapters": [
+   3,
+   4,
+   6,
+   15
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch04b_beyond",
+   "ch06b_chain_cycle",
+   "ch15a_benchmark"
+  ],
+  "examples": []
+ },
+ "make_cycle": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.make_cycle.html",
+  "chapters": [
+   3,
+   6
+  ],
+  "chapter": 6,
+  "appendix": null,
+  "worked": [
+   "ch06b_chain_cycle"
+  ],
+  "examples": [
+   "05_cyclic_schema"
+  ]
+ },
+ "make_dsm": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.make_dsm.html",
+  "chapters": [
+   3,
+   6
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch06c_dsm_modules"
+  ],
+  "examples": [
+   "06_dsm_mdm"
+  ]
+ },
+ "make_signed": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.make_signed.html",
+  "chapters": [
+   3,
+   14
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [],
+  "examples": [
+   "03_signed_relations"
+  ]
+ },
+ "make_temporal": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.make_temporal.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch08b_time"
+  ],
+  "examples": [
+   "12_temporal_orders"
+  ]
+ },
+ "make_overlapping": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.make_overlapping.html",
+  "chapters": [
+   3,
+   15
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "make_cell_formation": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.make_cell_formation.html",
+  "chapters": [
+   9,
+   12,
+   13
+  ],
+  "chapter": 13,
+  "appendix": null,
+  "worked": [
+   "ch09a_metrics",
+   "ch12a_views"
+  ],
+  "examples": [
+   "04_context_and_anchors",
+   "11_anomalies"
+  ]
+ },
+ "tool_assignment": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.tool_assignment.html",
+  "chapters": [
+   7,
+   9,
+   14
+  ],
+  "chapter": 7,
+  "appendix": null,
+  "worked": [
+   "ch09b_capacity",
+   "ch14a_tools"
+  ],
+  "examples": [
+   "07_cells_and_capacity"
+  ]
+ },
+ "traceability_qfd": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.traceability_qfd.html",
+  "chapters": [
+   7,
+   14
+  ],
+  "chapter": 14,
+  "appendix": null,
+  "worked": [
+   "ch07b_signed_uncertain",
+   "ch14b_traceability"
+  ],
+  "examples": [
+   "06_dsm_mdm"
+  ]
+ },
+ "university_ranking": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.university_ranking.html",
+  "chapters": [
+   8,
+   10,
+   14
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch10b_intervals_srd",
+   "ch14c_ranking"
+  ],
+  "examples": [
+   "08_ranking_and_consensus",
+   "09_mcdm_conflict_map",
+   "10_component_maps"
+  ]
+ },
+ "flavour_network_synthetic": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.flavour_network_synthetic.html",
+  "chapters": [
+   8
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "make_ocel_log": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.make_ocel_log.html",
+  "chapters": [
+   2,
+   3
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "order_agreement": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.order_agreement.html",
+  "chapters": [
+   3,
+   5
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch03a_structured_matrices",
+   "ch05a_methods",
+   "ch05b_weighting"
+  ],
+  "examples": []
+ },
+ "block_contiguity": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.block_contiguity.html",
+  "chapters": [
+   2,
+   3,
+   5,
+   6,
+   8,
+   14,
+   15
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch02a_knowledge_graph",
+   "ch03a_structured_matrices",
+   "ch05a_methods",
+   "ch05b_weighting",
+   "ch06a_star",
+   "ch06b_chain_cycle",
+   "ch06c_dsm_modules",
+   "ch08a_context_anchor",
+   "ch14a_tools",
+   "ch15a_benchmark"
+  ],
+  "examples": [
+   "01_quickstart",
+   "02_weighted_links",
+   "03_signed_relations",
+   "04_context_and_anchors",
+   "05_cyclic_schema",
+   "06_dsm_mdm",
+   "07_cells_and_capacity",
+   "12_temporal_orders"
+  ]
+ },
+ "davis_southern_women": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.davis_southern_women.html",
+  "chapters": [
+   1,
+   5
+  ],
+  "chapter": 1,
+  "appendix": null,
+  "worked": [
+   "ch01a_first_look",
+   "ch05a_methods"
+  ],
+  "examples": []
+ },
+ "les_miserables": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.les_miserables.html",
+  "chapters": [
+   3,
+   14
+  ],
+  "chapter": 14,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "product_knowledge_graph": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.product_knowledge_graph.html",
+  "chapters": [
+   2,
+   8,
+   14
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [
+   "ch02a_knowledge_graph",
+   "ch08a_context_anchor"
+  ],
+  "examples": []
+ },
+ "bipartite_pattern": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.bipartite_pattern.html",
+  "chapters": [
+   3,
+   4,
+   5,
+   15
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch03a_structured_matrices",
+   "ch04b_beyond",
+   "ch05b_weighting"
+  ],
+  "examples": []
+ },
+ "make_multipartite": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.make_multipartite.html",
+  "chapters": [
+   3,
+   12
+  ],
+  "chapter": 3,
+  "appendix": null,
+  "worked": [
+   "ch03a_structured_matrices"
+  ],
+  "examples": []
+ },
+ "supplier_timeline": {
+  "module": "cocross.datasets",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.datasets.supplier_timeline.html",
+  "chapters": [
+   8,
+   13,
+   14
+  ],
+  "chapter": 8,
+  "appendix": null,
+  "worked": [
+   "ch13a_anomalies"
+  ],
+  "examples": []
+ },
+ "from_excel_mdm": {
+  "module": "cocross.io",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.io.from_excel_mdm.html",
+  "chapters": [
+   2,
+   15
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [
+   "ch02b_long_tables"
+  ],
+  "examples": [
+   "06_dsm_mdm"
+  ]
+ },
+ "to_excel_mdm": {
+  "module": "cocross.io",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.io.to_excel_mdm.html",
+  "chapters": [
+   2,
+   15
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [
+   "ch02b_long_tables"
+  ],
+  "examples": [
+   "06_dsm_mdm"
+  ]
+ },
+ "from_networkx": {
+  "module": "cocross.io",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.io.from_networkx.html",
+  "chapters": [
+   2
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "to_networkx": {
+  "module": "cocross.io",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.io.to_networkx.html",
+  "chapters": [
+   2
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "to_graphml": {
+  "module": "cocross.io",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.io.to_graphml.html",
+  "chapters": [
+   2
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [],
+  "examples": [
+   "06_dsm_mdm"
+  ]
+ },
+ "from_ocel": {
+  "module": "cocross.io",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.io.from_ocel.html",
+  "chapters": [
+   2
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "to_hatvis": {
+  "module": "cocross.io",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.io.to_hatvis.html",
+  "chapters": [
+   2
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "from_blockclust": {
+  "module": "cocross.io",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.io.from_blockclust.html",
+  "chapters": [
+   2,
+   9,
+   15
+  ],
+  "chapter": 15,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "from_triples": {
+  "module": "cocross.io",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.io.from_triples.html",
+  "chapters": [
+   2,
+   14
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [
+   "ch02a_knowledge_graph"
+  ],
+  "examples": []
+ },
+ "to_triples": {
+  "module": "cocross.io",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.io.to_triples.html",
+  "chapters": [
+   2,
+   14
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [
+   "ch02a_knowledge_graph"
+  ],
+  "examples": []
+ },
+ "from_rdf": {
+  "module": "cocross.io",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.io.from_rdf.html",
+  "chapters": [
+   2
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [
+   "ch02a_knowledge_graph"
+  ],
+  "examples": []
+ },
+ "read_turtle": {
+  "module": "cocross.io",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.io.read_turtle.html",
+  "chapters": [
+   2
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [
+   "ch02a_knowledge_graph"
+  ],
+  "examples": []
+ },
+ "write_turtle": {
+  "module": "cocross.io",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.io.write_turtle.html",
+  "chapters": [
+   2
+  ],
+  "chapter": 2,
+  "appendix": null,
+  "worked": [
+   "ch02a_knowledge_graph"
+  ],
+  "examples": []
+ },
+ "SeriationResult": {
+  "module": "cocross.seriate",
+  "kind": "class",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.seriate.SeriationResult.html",
+  "chapters": [
+   5
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [],
+  "examples": []
+ },
+ "seriate": {
+  "module": "cocross.seriate",
+  "kind": "function",
+  "top_level": true,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.seriate.seriate.html",
+  "chapters": [
+   1,
+   4,
+   5,
+   6,
+   7,
+   8,
+   14,
+   15
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [
+   "ch01a_first_look",
+   "ch04a_counting",
+   "ch04b_beyond",
+   "ch05a_methods",
+   "ch05b_weighting",
+   "ch08a_context_anchor",
+   "ch15a_benchmark"
+  ],
+  "examples": []
+ },
+ "one_sided": {
+  "module": "cocross.seriate",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.seriate.one_sided.html",
+  "chapters": [
+   4,
+   5,
+   8
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [
+   "ch04a_counting",
+   "ch05a_methods",
+   "ch05b_weighting",
+   "ch08a_context_anchor"
+  ],
+  "examples": []
+ },
+ "compare": {
+  "module": "cocross.seriate",
+  "kind": "function",
+  "top_level": false,
+  "api": "https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.seriate.compare.html",
+  "chapters": [
+   1,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "chapter": 5,
+  "appendix": null,
+  "worked": [
+   "ch01a_first_look",
+   "ch04b_beyond",
+   "ch05a_methods",
+   "ch05b_weighting",
+   "ch13a_anomalies"
+  ],
+  "examples": []
+ }
+}

@@ -1,0 +1,517 @@
+\chapter{Context, anchors and time}\label{ch:context}
+
+\begin{roadmap}
+Not every table of a schema should shape the orders equally, sometimes the analyst knows in advance what an order should follow, and tables that are repeated over time should be read as one story. After this chapter the reader can give each table a role (core, context or supplementary) and choose the coupling of a context table, show descriptive tables in a finished order and test whether they agree with it, pull a set towards a goal with a soft or a fixed anchor, let every table keep a local order tied to a consensus, use the relations implied by a chain, co-order a sequence of periods so that the pictures stay comparable and a structural break still shows, and place new elements without a refit. Every section is a small case study that states the task, explains the algorithm, shows the implementation, presents the result and evaluates it.
+\end{roadmap}
+
+\section{Not every table should pull equally}\label{sec:context:roles}
+
+Tables arrive in rounds and with different standing. An analyst of university performance starts with the indicator table, adds the publication profile by field because it explains some of the differences, and is asked at the end how the priorities of different stakeholders fit the picture. If every table entered the objective with full weight, each addition would reshuffle the orders, and the picture built around the first table would dissolve. The role of a relation, introduced in \cref{sec:schemas:roles} and tried on a tiny star in \cref{sec:coorder:targeted}, controls this: a small circle of core tables decides the orders, context tables refine them with a reduced pull, and supplementary tables are only drawn in the finished orders. An anchor acts on a set instead of a relation and pulls its order towards a goal. \Cref{tab:context:roles} summarises the four, and \cref{fig:context:roles} draws them on the schema used in the first half of this chapter.
+
+\begin{table}[tbp]\centering
+\caption{Roles of relations and anchors of sets.}\label{tab:context:roles}
+{\small\begin{tabularx}{\textwidth}{@{}l>{\raggedright}p{0.2\textwidth}>{\raggedright}X>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+Role & Shapes the order? & When & Analogy\\
+\midrule
+Core & with full weight & the tables the question is about & --\\
+Context & with its coupling $\kappa\in(0,1]$ & background that should refine & side information in clustering\\
+Supplementary & no; placed afterwards & interpretation and testing & supplementary points in correspondence analysis\\
+Anchor (of a set) & pulls towards or fixes a target order & goal-oriented views, time & semi-supervised ranking\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[setn, minimum width=14mm] (U) at (0,0) {university};
+\node[setn, minimum width=14mm] (I) at (3.4,0) {indicator};
+\node[setn, minimum width=14mm] (F) at (0,-1.8) {field};
+\node[setn, minimum width=14mm] (S) at (6.6,0) {stakeholder};
+\node[setn, minimum width=14mm, draw=fcverm!80, fill=fcverm!6] (G) at (-3.2,0) {goal: impact};
+\draw[rel] (U) -- node[rellbl, above=2pt]{performance} (I);
+\draw[ctxrel] (U) -- node[rellbl, left=3pt]{profile} (F);
+\draw[suprel] (I) -- node[rellbl, above=2pt]{weights} (S);
+\draw[fcverm, thick, decorate, decoration={coil, aspect=0, segment length=4pt, amplitude=2.5pt}] (G) -- node[rellbl, above=4pt, text=fcverm]{anchor $\mu$} (U);
+\node[note, anchor=north] at (1.7,-0.45) {core};
+\node[note, anchor=west] at (0.15,-1.3) {context, coupling $\kappa$};
+\node[note, anchor=north] at (5.0,-0.45) {supplementary};
+\end{tikzpicture}
+\caption{The roles on the university schema. The performance table (universities by indicators) is core; the publication profile (universities by fields) is context with coupling $\kappa$; the stakeholder weights of the indicators are supplementary; an anchor of strength $\mu$ can pull the university order towards a goal such as citation impact.}\label{fig:context:roles}
+\end{figure}
+
+The schema comes from \code{datasets.university\_ranking}: \cx{ch08_uni_n} universities with \cx{ch08_uni_ind} bibliometric indicators of the kind published by the Leiden ranking, their publication profile over \cx{ch08_uni_fields} broad fields, and the weights that \cx{ch08_uni_stake} stakeholder groups give to the indicators. The data are synthetic but follow the structure of real rankings: four latent university types (comprehensive, technical, medical and social), a size, a region and a latent impact. The roles are stored with the schema, and the strength of a relation is its weight times its coupling, zero for a supplementary table:
+
+\begin{lstlisting}
+from cocross import CoCross, datasets
+
+s, truth = datasets.university_ranking()
+for r in s.relations:
+    print(f"{r.name:20s} {r.source}-{r.target:12s}"
+          f" {r.role:13s} strength {r.strength:.2f}")
+m = CoCross(random_state=0).fit(s)
+print({k: round(v, 3) for k, v in m.crossing_ratios_.items()})
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+performance          university-indicator    core          strength 1.00
+profile              university-field        context       strength 0.50
+stakeholder weights  stakeholder-indicator    supplementary strength 0.00
+{'performance': 0.848, 'profile': 0.629, 'stakeholder weights': 0.652}
+\end{lstlisting}
+
+The crossing ratios of the dense performance table are high, around \cx{ch08_cp_perf_05}, because almost every university has a value on every indicator: in a dense table most pairs of links cross whatever the order (\cref{ch:crossings}), so differences between orders show in the second decimal. The profile table, with a few dominant fields per university, reaches lower values. Changing one role at a time shows what each role does to these numbers.
+
+\section{Context tables and their coupling}\label{sec:context:coupling}
+
+The task is to order the universities by their indicator profile and to let the publication profile refine the order without taking it over. Two universities with similar indicators should end up next to each other if they also publish in the same fields, but the field profile alone should not move a university away from its indicator neighbours. A context relation with coupling $\kappa$ does exactly this: it enters every barycentre with $\kappa$ times its normal pull.
+
+\subsection{A context link pulls with reduced strength}
+
+The algorithm is easiest to see on one element, drawn in \cref{fig:context:coupling}. A unit $u$ has two core links, to features at positions $0.1$ and $0.2$, and one context link, to a region at position $0.9$. With all relations unscaled, the barycentre of $u$ is
+\begin{equation}\label{eq:context:coupling}
+  b_u(\kappa) = \frac{\sum_{\text{core}} w_{uv}\,x_v + \kappa \sum_{\text{context}} w_{uv}\,x_v}{\sum_{\text{core}} w_{uv} + \kappa \sum_{\text{context}} w_{uv}}
+  = \frac{0.1 + 0.2 + 0.9\,\kappa}{2 + \kappa} ,
+\end{equation}
+which is $0.15$ for $\kappa = 0$, $0.3$ for $\kappa = 0.5$ and $0.4$ for $\kappa = 1$. The context link moves $u$ towards the region, but never further than a core link of the same weight would. In a real fit the relations are also balanced by the relation weighting of \cref{ch:weights}, and the coupling multiplies the balanced pull, so that $\kappa = 0.5$ means half the pull of a core table of the same size.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[fcgray, thin] (0,2) -- (9,2);
+\foreach \t/\l in {0/0,9/1} { \draw[fcgray] (\t,1.93) -- (\t,2.07); \node[posl, above] at (\t,2.07) {\l}; }
+\node[coln] (f1) at (0.9,2) {f1};
+\node[coln] (f2) at (1.8,2) {f2};
+\node[thirdn] (r) at (8.1,2) {r};
+\node[rown] (u) at (3.0,0.5) {$u$};
+\draw[lnk={1.2pt}] (u) -- (f1);
+\draw[lnk={1.2pt}] (u) -- (f2);
+\draw[ctxlnk={1.2pt}] (u) -- node[bary, above, sloped, text=fcgray]{context, coupling $\kappa$} (r);
+\draw[fcgray, thin] (0,-0.8) -- (9,-0.8);
+\foreach \k/\b/\c in {0/0.15/fcverm, 0.5/0.3/fcorange, 1/0.4/fcgreen} {
+  \node[xdot, minimum size=4pt, fill=\c] at ({9*\b},-0.8) {};
+}
+\draw[fcverm, thin] (1.35,-0.8) -- (1.35,-1.25) node[bary, below, text=fcverm!80!black] {$\kappa=0$: $0.15$};
+\draw[fcorange, thin] (2.7,-0.8) -- (2.7,-0.35) node[bary, above, text=fcorange!80!black] {$\kappa=0.5$: $0.3$};
+\draw[fcgreen, thin] (3.6,-0.8) -- (3.6,-1.25) node[bary, below right=0pt and -4pt, text=fcgreen!70!black] {$\kappa=1$: $0.4$};
+\node[layerlbl, anchor=east] at (-0.2,2) {positions};
+\node[layerlbl, anchor=east] at (-0.2,-0.8) {$b_u$};
+\end{tikzpicture}
+\caption{A context link pulls with a reduced strength. Unit $u$ has core links to features f1 and f2 at positions $0.1$ and $0.2$ and a context link to region r at $0.9$. Its barycentre moves from $0.15$ (context ignored) to $0.3$ ($\kappa = 0.5$) and $0.4$ ($\kappa = 1$, the context link counts like a core link).}\label{fig:context:coupling}
+\end{figure}
+
+The package gives the same numbers with \code{order.set\_pull}, here without relation scaling so that the hand calculation applies:
+
+\begin{lstlisting}
+import numpy as np
+from cocross import Schema, order
+
+x = {"unit": np.array([0.5]), "feature": np.array([0.1, 0.2, 0.7]),
+     "region": np.array([0.9])}
+for kappa in (0.0, 0.5, 1.0):
+    s = Schema()
+    s.add_relation("unit", "feature", np.array([[1.0, 1.0, 0.0]]))
+    if kappa == 0:
+        s.add_relation("unit", "region", [[1.0]], role="supplementary")
+    else:
+        s.add_relation("unit", "region", [[1.0]], role="context",
+                       coupling=kappa)
+    num, den = order.set_pull(s, "unit", x, "none")
+    print(f"kappa {kappa:.1f}: barycentre {num[0] / den[0]:.3f}")
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+kappa 0.0: barycentre 0.150
+kappa 0.5: barycentre 0.300
+kappa 1.0: barycentre 0.400
+\end{lstlisting}
+
+\subsection{The coupling traces a trade-off curve}
+
+The implementation is one argument of \code{add\_relation(..., role="context", coupling=kappa)}; the coupling sweep below rebuilds the university schema with the profile table supplementary ($\kappa = 0$), as context with seven couplings and as core ($\kappa = 1$). \Cref{fig:context:sweep} plots the crossing ratios of the two tables. At $\kappa = 0$ the profile table is only drawn in the order chosen by the indicators and has a ratio of \cx{ch08_cp_prof_00}, close to random; the performance table has its best value, \cx{ch08_cp_perf_00}. As the coupling grows, the profile table becomes cleaner and the performance table pays, until at $\kappa = 1$ the ratios are \cx{ch08_cp_prof_10} and \cx{ch08_cp_perf_10}. The right panel draws the same numbers as a trade-off curve, with the coupling written at each point.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch08_coupling_sweep}
+\caption{The coupling of the profile table. Left: crossing ratios of the core performance table and the context profile table as the coupling grows from 0 (supplementary) to 1 (core). Right: the same as a trade-off curve, with the coupling at each point; the first small couplings buy much clarity of the profile for little loss on performance.}\label{fig:context:sweep}
+\end{figure}
+
+\Cref{fig:context:couplingheat} shows the two tables at three couplings, the universities in rows and in the same order in both tables. Without coupling, the profile table is a speckled pattern; at $\kappa = 0.3$ its dominant fields begin to form vertical runs; at $\kappa = 1$ they are clear, while the performance table on the left of each pair keeps its broad gradient from strong to weak universities, a little blurred.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch08_coupling_heat}
+\caption{The performance table (left of each pair, universities by nine indicators) and the profile table (right of each pair, universities by five fields) at couplings 0, 0.3 and 1 of the profile table. Each pair shares the university order; the number above a panel is its crossing ratio.}\label{fig:context:couplingheat}
+\end{figure}
+
+\subsection{Choosing the coupling at the knee}
+
+The trade-off curve is steep at first and flat later, and the knee is where to stop. At $\kappa = 0.3$ the profile table has gained \cx{ch08_cp_prof_gain03}\,\% of its crossing ratio, while the performance table has lost \cx{ch08_cp_perf_loss03}\,\%; beyond $\kappa = 0.5$ every further gain on the profile costs as much on the performance table. The coupling does not hide the disagreement between the two tables: it stays visible in the crossings of both, and \code{context.tension} reports it in one number per table (\cref{ch:weights}). At the default $\kappa = 0.5$ the tensions are \cx{ch08_tension_performance} for performance and \cx{ch08_tension_profile} for profile: the core table carries a little more than its share of the crossings, which is the intended asymmetry of the roles.
+
+\section{Supplementary tables: drawn, not fitted}\label{sec:context:supplementary}
+
+The task is to show tables in the finished orders that must not change them: the weights that stakeholders give to the indicators, the type of each university and its region. They are there to interpret the order, and the question is whether they agree with it.
+
+The algorithm treats a supplementary relation as one with strength zero. It never enters a barycentre of a set that has active relations, so the orders of the core and context tables are exactly those of the fit without it. A set that is touched only by supplementary relations, such as the stakeholders, gets its order in a single barycentre step from the finished orders of its neighbours, as supplementary rows are projected onto the axes of a correspondence analysis. The implementation is the role argument:
+
+\begin{lstlisting}[numbers=none]
+s.add_relation("university", "type", T, name="is of type",
+               role="supplementary")
+s.add_relation("university", "region", R, name="located in",
+               role="supplementary")
+\end{lstlisting}
+
+\noindent where \code{T} and \code{R} are binary university-by-type and university-by-region tables. Fitting the extended schema gives \cx{ch08_sup_core_same} university, indicator and field orders as the fit without the two tables, as it should.
+
+\Cref{fig:context:supplementary} shows the result. The stakeholder weights, top left, are drawn with the indicators in the co-ordered order, \cx{ch08_sup_ind_order}, which runs from the size-independent excellence indicators to the collaboration, open-access and industry indicators; the projection puts the research funder, who weights excellence most, first and the industry partner last. The strips at the top right draw the type and the region of every university in the co-ordered university order. The types form long runs, with the social-science universities at one end and the medical ones at the other; the regions are scattered over the whole order.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch08_supplementary}
+\caption{Supplementary tables in the finished orders of the university schema. Top left: stakeholder weights of the indicators. Top right: university type and region along the co-ordered university order. Bottom: crossing ratio of the type and the region tables in the fitted order (vertical line) against 300 random university orders (histogram).}\label{fig:context:supplementary}
+\end{figure}
+
+The evaluation turns the visual impression into a test. If a supplementary table agrees with the order, its crossing ratio in the fitted order is lower than in random orders of the shared set. The bottom panels compare the observed ratio with \cx{ch08_sup_nrand} random university orders, in each of which the columns of the supplementary table are placed by the same barycentre step (\code{seriate.one\_sided}). The type table has a ratio of \cx{ch08_sup_ty_obs} against a random mean of \cx{ch08_sup_ty_rand}, and no random order comes close (empirical $p = \cx{ch08_sup_ty_p}$): the indicator and field profiles explain the type of a university. The region table has \cx{ch08_sup_rg_obs} against \cx{ch08_sup_rg_rand} ($p = \cx{ch08_sup_rg_p}$): the region plays no role in the order, and a reader who sees two neighbouring universities from the same region should not read anything into it. \Cref{ch:anomalies} turns this comparison into a general test of structure.
+
+\section{Anchors and goal-oriented views}\label{sec:context:anchor}
+
+The task is to order the universities by citation impact, the goal of many rankings, while keeping the indicator table readable. A ranking by impact alone sorts one column; a co-ordering alone ignores the goal. An anchor gives the set a target position $t_u$ for every element and adds a spring towards it.
+
+\subsection{An anchor adds a spring to the target}
+
+With an anchor, the energy of \cref{ch:crossings} gains a term $\mu\,(x_u - t_u)^2$ for every element of the anchored set, and the barycentre update becomes the minimiser of the energy plus this term (\cref{app:proofs}),
+\begin{equation}\label{eq:context:anchor}
+  x_u \leftarrow \frac{\sum_m\lambda_m\sum_v w_{uv}\,x_v + \mu\, t_u}{\sum_m\lambda_m\sum_v w_{uv} + \mu} ,
+\end{equation}
+a weighted mean of the barycentre of the links and the target. \Cref{fig:context:spring} draws it for one element whose links put it at $0.2$ and whose target is $0.8$. The strength $\mu$ is given relative to the average pull of the set, so that strength one means that the goal pulls as hard as the links of a typical element; an element with few links follows the goal more readily than one with many. With \code{fixed=True} the set keeps the target order exactly and is never updated, which is how a priority order of criteria or the sequence of periods enters a schema. The objective of the estimator adds the anchor cost, the mean squared distance of the anchored positions from their targets (\code{metrics.anchor\_cost}), so the run it returns is the best compromise between crossings and goal.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[fcgray, thin] (0,0) -- (9,0);
+\foreach \t/\l in {0/0,9/1} { \draw[fcgray] (\t,-0.07) -- (\t,0.07); \node[posl, below] at (\t,-0.07) {\l}; }
+\node[coln] (a) at (1.0,1.4) {}; \node[coln] (b) at (1.8,1.4) {}; \node[coln] (c) at (2.6,1.4) {};
+\node[posl, above=2pt] at (b.north) {neighbours};
+\node[bary] (bb) at (1.8,0) {}; \node[xdot, minimum size=4pt, fill=fcbrand] at (1.8,0) {};
+\node[bary, below=3pt] at (1.8,0) {barycentre $0.2$};
+\node[xdot, minimum size=5pt, fill=fcverm] at (7.2,0) {};
+\node[bary, below=3pt, text=fcverm] at (7.2,0) {target $0.8$};
+\node[rown] (u) at (4.2,0.9) {$u$};
+\draw[lnk] (u) -- (a); \draw[lnk] (u) -- (b); \draw[lnk] (u) -- (c);
+\draw[fcverm, thick, decorate, decoration={coil, aspect=0, segment length=4pt, amplitude=2.5pt}] (u) -- node[bary, above=5pt, text=fcverm]{spring $\mu$} (7.2,0.9);
+\draw[fcverm, densely dotted] (7.2,0.9) -- (7.2,0);
+\foreach \m/\x/\c/\d in {0/0.2/fcbrand/-0.75, 1/0.5/fcorange/-0.75, 3/0.65/fcgreen/-1.25} {
+  \draw[\c, thick] ({9*\x},-0.55) -- ({9*\x},\d);
+  \node[bary, below, text=\c!80!black] at ({9*\x},\d) {$\mu=\m$: $\x$};
+}
+\end{tikzpicture}
+\caption{A soft anchor. The links of $u$ put its barycentre at $0.2$; a spring of strength $\mu$ pulls it towards its target $0.8$. With the links pulling with total weight one, the new position is $(0.2 + 0.8\,\mu)/(1 + \mu)$: $0.2$ without anchor, $0.5$ for $\mu = 1$, $0.65$ for $\mu = 3$.}\label{fig:context:spring}
+\end{figure}
+
+\begin{apibox}{Schema.anchor(set\_name, target=None, order=None, strength=1.0, fixed=False)}
+\code{target}: a score per element; the target order sorts it ascending (pass the negative score to put the highest first). \code{order}: the target order itself, element indices first to last. \code{strength}: the pull $\mu$ towards the target, relative to the average pull of the set's links. \code{fixed}: keep the target order exactly. \code{metrics.anchor\_cost(schema, orders)} reports how far the anchored sets are from their targets. An anchored set is skipped by refinement unless \code{refine\_orders(..., include\_anchored=True)} is asked for.
+\end{apibox}
+
+\subsection{Anchoring the universities to impact}
+
+The implementation anchors the universities to the negative impact score, so that the highest impact comes first, and refits:
+
+\begin{lstlisting}
+impact = truth["impact"][-1]
+goal = s.copy()
+goal.anchor("university", target=-impact, strength=1.0)
+m = CoCross(random_state=0).fit(goal)
+tau = kendalltau(m.positions_["university"], -impact).statistic
+print(f"tau with impact {tau:.2f}",
+      f"performance ratio {m.crossing_ratios_['performance']:.3f}",
+      f"anchor cost {metrics.anchor_cost(goal, m.orders_):.3f}")
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+tau with impact 0.89 performance ratio 0.843 anchor cost 0.105
+\end{lstlisting}
+
+\Cref{fig:context:anchorsweep} repeats the fit for seven strengths. Without an anchor the university order agrees with the impact order only moderately (Kendall's $\tau = \cx{ch08_an_tau_00}$), because impact is one of several directions in the indicator table. At strength one the agreement is \cx{ch08_an_tau_10}, at strength four \cx{ch08_an_tau_40}, and the fixed anchor reaches \cx{ch08_an_tau_fixed} by construction. The right panel shows who pays. The performance table hardly notices: its ratio moves between \cx{ch08_an_perf_00} and \cx{ch08_an_perf_fixed}, because impact is itself a direction of the indicator profile. The profile table pays the full price, from \cx{ch08_an_prof_00} to \cx{ch08_an_prof_fixed}: universities of similar impact come from different fields, and an impact order mixes the field groups.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch08_anchor_sweep}
+\caption{Anchoring the universities to citation impact. Left: Kendall's tau between the university order and the impact order as the anchor strength grows; the dotted line is the fixed anchor. Right: crossing ratios of the performance table (core) and the profile table (context).}\label{fig:context:anchorsweep}
+\end{figure}
+
+\Cref{fig:context:anchorheat} shows the performance table with a strip of the impact score beside it, without anchor, at strength one and with a fixed anchor. Without anchor the impact strip is mottled; at strength one it is a smooth gradient with a few exceptions, and the table above and below keeps its blocks of similar indicator profiles; with the fixed anchor the strip is perfectly sorted.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch08_anchor_heat}
+\caption{The performance table with the impact score of every university (narrow strip, dark = high) without anchor, with a soft anchor of strength one and with a fixed anchor. The soft anchor sorts the strip almost completely while the table keeps its blocks.}\label{fig:context:anchorheat}
+\end{figure}
+
+\subsection{Reading the exceptions to the goal}
+
+The anchored view is most informative between the extremes. At strength one the anchor cost is \cx{ch08_an_cost_1}, which means that most universities sit close to their impact rank and a few are held away from it by their links. Those few are the interesting ones: a university whose indicator profile resembles that of universities with much higher or lower impact is pulled towards its profile neighbours and appears as a break in the smooth impact strip. A fixed anchor hides them, and no anchor hides the goal. The choice of strength is therefore a choice of how many exceptions the reader wants to see, and a strength between $0.5$ and $1$ is a good start when the goal and the tables are of similar importance.
+
+\section{Contextual orders: one order per table}\label{sec:context:local}
+
+The task is to find out which table would like a different university order. The coupling of \cref{sec:context:coupling} and the tension of \cref{ch:weights} answer it indirectly, through crossings; contextual orders answer it directly, with orders.
+
+One order per set is the strongest form of agreement between tables. Van Beusekom, Meulemans and Speckmann showed for a collection of graphs on one vertex set that an order designed for the whole collection is at least as good as ordering the union graph \cite{beusekom:2022}, and later relaxed the requirement: every graph may have its own order, tied to a common one, so that small local differences are allowed where they make a graph much clearer \cite{beusekom:2024}. \code{context.contextual\_orders} generalises the relaxation to schemas (\cref{alg:context:local}). Every active relation gets its own local orders of the sets it touches; each local fit anchors its sets to the consensus order with strength $c/(1-c)$ for a coupling $c\in[0,1)$ (a fixed anchor at $c = 1$); the consensus is then updated as the strength-weighted mean position of the local orders. With coupling zero every table is ordered on its own, with coupling one there is a single order.
+
+\begin{algobox}{Contextual orders}{context:local}
+\KwIn{schema; coupling $c\in[0,1]$; alternations $T$}
+\KwOut{consensus order of every set, local orders per relation, bending}
+consensus $\leftarrow$ orders of a CoCross fit of the whole schema\;
+\For{$t = 1,\dots,T$}{
+  \ForEach{active relation $m$}{
+    fit $m$ alone, its sets anchored to the consensus with strength $c/(1-c)$ (fixed if $c = 1$)\;
+  }
+  \ForEach{set $A$}{consensus$(A) \leftarrow$ order of the strength-weighted mean scaled position of its local orders\;}
+}
+bending$(m, A) \leftarrow$ normalised Kendall distance between the local order of $A$ in $m$ and the consensus\;
+\end{algobox}
+
+The implementation is a single call; the result reports the bending of every set in every relation and the crossing ratio of every relation under its local orders:
+
+\begin{lstlisting}
+co = context.contextual_orders(s, coupling=0.05, random_state=0)
+for rel, bend in co.bending.items():
+    b = {k: round(v, 3) for k, v in bend.items()}
+    print(f"{rel:12s} bending {b}  ratio {co.crossing_ratios[rel]:.3f}")
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+performance  bending {'university': 0.113, 'indicator': 0.0}  ratio 0.814
+profile      bending {'university': 0.244, 'field': 0.0}  ratio 0.546
+\end{lstlisting}
+
+\Cref{fig:context:contextual} follows the bending and the local ratios as the coupling grows. The profile table bends the university order about twice as much as the performance table at every weak coupling (\cx{ch08_ctx_bend_prof_00} against \cx{ch08_ctx_bend_perf_00} at zero), and its local ratio, \cx{ch08_ctx_ratio_prof_005} at coupling $0.05$, is much better than the \cx{ch08_ctx_ratio_prof_02} it has once both tables share the consensus. From coupling $0.2$ on the bending vanishes: an anchor of strength $0.25$ already holds the local fits at the consensus, because the profile table pulls only weakly on sixty universities with five columns.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch08_contextual}
+\caption{Contextual orders of the university schema. Left: bending (normalised Kendall distance from the consensus) of the university order in each table as the coupling to the consensus grows. Right: crossing ratio of each table under its local orders.}\label{fig:context:contextual}
+\end{figure}
+
+\Cref{fig:context:alluvial} makes the bending visible. Its three columns are the local university order of the performance table, the consensus and the local order of the profile table at coupling $0.05$, joined by bands; a crossing of two bands is a pair of universities that swap places. There are \cx{ch08_ctx_swaps_pc} swaps between the performance order and the consensus and \cx{ch08_ctx_swaps_cp} between the consensus and the profile order. The three highlighted universities, \cx{ch08_ctx_top}, are those whose positions differ most between the two local orders (up to \cx{ch08_ctx_top_disp} places): their field profile places them among universities with quite different indicators.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch08_contextual_alluvial}
+\caption{Local university order of the performance table, the consensus and the local order of the profile table (coupling 0.05), joined by bands. The three highlighted universities move most between the two local orders.}\label{fig:context:alluvial}
+\end{figure}
+
+The evaluation is a statement about the tables, not about the method. A table that bends the common order much has a structure of its own that the other tables do not share; here the profile table organises the universities by field, the performance table by strength, and the consensus is a compromise that serves the performance table better. If the bending of a table is large and its local ratio much better than its ratio in the consensus, it deserves a picture of its own; if both are small, one order for all tables loses nothing.
+
+\section{Derived relations: what a chain implies}\label{sec:context:derived}
+
+The task is to see a table that was never recorded. Recipes are linked to their ingredients and ingredients to their key aroma compounds, so recipes are linked to compounds through their ingredients. The same composition appears in ecology, where sites are linked to environmental variables and to species and species to traits, and the indirect link between traits and environment through the sites is the fourth-corner problem \cite{doledec:1996,dray:2008}.
+
+The algorithm composes the chain. For sets $A$, $B$ and $C$ with relations $\mW_{AB}$ and $\mW_{BC}$, the derived relation is
+\begin{equation}\label{eq:context:derived}
+  \mW_{AC} = \mW_{AB}\,\mW_{BC}, \qquad (w_{AC})_{ik} = \sum_j (w_{AB})_{ij}\,(w_{BC})_{jk},
+\end{equation}
+the number (or weight) of paths from $i$ to $k$ through the middle set. \Cref{fig:context:derived} computes it on a small example. Two normalisations are offered: \code{"row"} divides each row of $\mW_{AB}$ by its sum first, so that a recipe with many ingredients does not get large values everywhere, and \code{"mean"} divides by the size of the middle set.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+% W_AB 3x3
+\foreach \r/\row in {0/{1,1,0},1/{0,1,1},2/{0,0,1}} {
+  \foreach \v [count=\c from 0] in \row { \ifnum\v=1 \node[cell1] at (\c,-\r) {}; \else \node[cell0] at (\c,-\r) {}; \fi }
+}
+\node[matlbl, above] at (1,0.6) {$\mW_{AB}$};
+\foreach \l [count=\r from 0] in {a1,a2,a3} { \node[matlbl, left] at (-0.6,-\r) {\l}; }
+\foreach \l [count=\c from 0] in {b1,b2,b3} { \node[matlbl, below] at (\c,-2.6) {\l}; }
+\node at (3.8,-1) {$\times$};
+% W_BC 3x2
+\foreach \r/\row in {0/{1,0},1/{1,1},2/{0,1}} {
+  \foreach \v [count=\c from 0] in \row { \ifnum\v=1 \node[cell1] at (6+\c,-\r) {}; \else \node[cell0] at (6+\c,-\r) {}; \fi }
+}
+\node[matlbl, above] at (6.5,0.6) {$\mW_{BC}$};
+\foreach \l [count=\r from 0] in {b1,b2,b3} { \node[matlbl, left] at (5.4,-\r) {\l}; }
+\foreach \l [count=\c from 0] in {c1,c2} { \node[matlbl, below] at (6+\c,-2.6) {\l}; }
+\node at (8.6,-1) {$=$};
+% W_AC 3x2 path counts
+\node[cellw=90] at (10.4,0) {}; \node[matlbl, text=white] at (10.4,0) {2};
+\node[cellw=45] at (11.4,0) {}; \node[matlbl] at (11.4,0) {1};
+\node[cellw=45] at (10.4,-1) {}; \node[matlbl] at (10.4,-1) {1};
+\node[cellw=90] at (11.4,-1) {}; \node[matlbl, text=white] at (11.4,-1) {2};
+\node[cell0] at (10.4,-2) {}; \node[matlbl] at (10.4,-2) {0};
+\node[cellw=45] at (11.4,-2) {}; \node[matlbl] at (11.4,-2) {1};
+\node[matlbl, above] at (10.9,0.6) {$\mW_{AC}$};
+\foreach \l [count=\r from 0] in {a1,a2,a3} { \node[matlbl, left] at (9.8,-\r) {\l}; }
+\foreach \l [count=\c from 0] in {c1,c2} { \node[matlbl, below] at (10.4+\c,-2.6) {\l}; }
+\end{tikzpicture}
+\caption{A derived relation counts paths through the middle set. Element a1 reaches c1 through b1 and b2 (two paths) and c2 through b2 (one path), so its row of the derived table is $(2, 1)$.}\label{fig:context:derived}
+\end{figure}
+
+The implementation is \code{context.derived\_relation(schema, a, b, c)}, which returns the matrix, and \code{context.add\_derived}, which adds it to the schema, by default as a supplementary relation. On the synthetic flavour network of \code{datasets.flavour\_network\_synthetic}, \cx{ch08_der_nrec} recipes of four cuisines, \cx{ch08_der_ning} ingredients and \cx{ch08_der_ncomp} compounds:
+
+\begin{lstlisting}
+from cocross import CoCross, context, datasets
+
+base, truth = datasets.flavour_network_synthetic(random_state=0)
+s = base.copy()
+rel = context.add_derived(s, "recipe", "ingredient", "compound",
+                          name="recipe-compound")
+print(rel.role, rel.matrix.shape, "links", rel.matrix.nnz)
+m = CoCross(random_state=0).fit(s)
+for k, v in m.crossing_ratios_.items():
+    print(f"{k:19s} ratio {v:.3f}")
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+supplementary (48, 18) links 290
+recipe-ingredient   ratio 0.233
+ingredient-compound ratio 0.278
+recipe-compound     ratio 0.522
+\end{lstlisting}
+
+The derived table is much denser than the two it comes from (density \cx{ch08_der_density}, path counts up to \cx{ch08_der_maxval}), because every shared ingredient adds a link. \Cref{fig:context:derivedheat} shows the recipe--ingredient table and the derived recipe--compound table in the orders of the chain, first with the derived table supplementary and then as a context relation with coupling $0.5$. As a supplementary table it measures how far the indirect structure follows the direct one: a ratio of \cx{ch08_der_rc_00} says that recipes of one cuisine share compounds, but less clearly than they share ingredients. As context it pulls the compounds into an order that makes the indirect table cleaner (\cx{ch08_der_rc_05}), and the recipe--ingredient table loses nothing.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch08_derived}
+\caption{The recipe--ingredient table and the derived recipe--compound table in the co-ordered orders of the chain recipe--ingredient--compound, with the derived table supplementary (left pair) and as context with coupling 0.5 (right pair). The numbers give the crossing ratios.}\label{fig:context:derivedheat}
+\end{figure}
+
+\Cref{tab:context:derived} evaluates the four roles of the derived table. Its own ratio falls as its coupling grows, the recipe--ingredient table stays where it is, and the ingredient--compound table pays, because compounds shared across cuisines can no longer sit where their ingredients alone would put them. With the derived table as core, the four cuisines come out as four clean runs of recipes (contiguity \cx{ch08_der_cont_10}); the context couplings in between are not monotone in this respect, a reminder that contiguity of planted groups and crossings measure different things. A derived table is therefore an ally when the question is about the end sets of the chain, and a supplementary view otherwise.
+
+\begin{table}[tbp]\centering
+\caption{The derived recipe--compound table as supplementary, context and core relation: crossing ratios of the three tables and block contiguity of the four cuisines in the recipe order.}\label{tab:context:derived}
+{\small\cxtable{ch08_derived_table}}
+\end{table}
+
+\section{Time: a sequence of tables}\label{sec:context:time}
+
+Tables that are repeated over time form a sequence of schemas with the same sets, and the reader wants to follow the elements from one period to the next. Ordering every period alone gives the best single pictures but a sequence that is hard to follow; linking the periods trades a little clarity within each period for comparability across them, and the link must not be so strong that it hides real change. A record of suppliers and parts with one planted change shows all three effects.
+
+\subsection{Suppliers and parts over six periods}
+
+A purchasing department records every period which supplier delivers which parts and how often. The data of \code{datasets.supplier\_timeline} imitate such a record: \cx{ch08_t_periods} periods, \cx{ch08_t_sup} suppliers and \cx{ch08_t_parts} parts in \cx{ch08_t_fam} families that lie on a line, so that a supplier of one family also delivers a few parts of the neighbouring families. About \cx{ch08_t_links} supplier--part pairs are active in a period, with delivery counts as link weights. From period to period a few parts drift to a neighbouring family and volumes change; at period \cx{ch08_t_break} one supplier, \cx{ch08_t_switched}, changes its business and jumps from family \cx{ch08_t_from} to family \cx{ch08_t_to}. The task is to draw the six tables so that the stable structure is easy to follow and the break is easy to see.
+
+\subsection{Ordering every period alone}
+
+The naive solution co-orders every period on its own. \Cref{fig:context:timealone} shows the six tables as small multiples (\code{viz.small\_multiples}). Each is a clean band of four families with a crossing ratio between \cx{ch08_t_ind_min} and \cx{ch08_t_ind_max}, and each is the best picture of its period. Read as a sequence they are harder to follow: the families are in the same places, but the suppliers inside them trade places from period to period, and between periods 4 and 5 the whole order is reversed, which the note under the panel reports as a change of most pairs.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch08_time_independent}
+\caption{The supplier--part table of six periods, each co-ordered on its own. The panel title gives the crossing ratio; the note under a panel gives the share of supplier pairs whose order changed since the previous period. Between periods 4 and 5 the order is reversed.}\label{fig:context:timealone}
+\end{figure}
+
+The reversal is harmless for a single picture, since an order and its reverse are the same seriation, but it destroys the comparison. \Cref{fig:context:drift} measures the change between consecutive periods with \code{dynamic.temporal\_drift}, the normalised Kendall distance between consecutive orders. Counted with direction, the drift between periods 4 and 5 is \cx{ch08_dr_flip}, nearly a complete reversal; ignoring the direction (\code{undirected=True}) the drift is at most \cx{ch08_dr_und_max}, so the independent orders do change from period to period, but mostly within the families. The coupled fit of the next subsection keeps the drift at an average of \cx{ch08_dr_cpl_mean}.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.8\textwidth]{ch08_time_drift}
+\caption{Drift of the supplier order between consecutive periods (normalised Kendall distance): independent fits with the direction kept and ignored, and the coupled fit with temporal coupling 0.25.}\label{fig:context:drift}
+\end{figure}
+
+\Cref{fig:context:alluvial2} (top) follows the suppliers through the independent orders with \code{viz.alluvial}: a box per supplier and period, bands joining a supplier across periods, the number of swapped pairs under each gap. The independent orders are turned to agree with the previous period before drawing, so the reversal is removed, and still \cx{ch08_to_tc_00} pairs swap over the five gaps. The switching supplier \cx{ch08_t_switched} (highlighted) wanders: it moves down within its family between periods 2 and 3 and jumps to its new family between periods 3 and 4, among many smaller moves of other suppliers.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch08_time_alluvial_a}\\[2pt]
+\cxfig[\textwidth]{ch08_time_alluvial_b}
+\caption{The supplier orders of six periods as rank flows. Top: independent fits (each turned to agree with the previous period). Bottom: fits linked by a temporal coupling of 0.25. The switching supplier is highlighted; the numbers under the gaps count swapped pairs.}\label{fig:context:alluvial2}
+\end{figure}
+
+\subsection{Linking each period to the previous one}
+
+The algorithm of \code{dynamic.fit\_sequence} co-orders the periods one after the other and anchors every set to its order in the previous period (\cref{fig:context:sequence}). From the second period on, each element $u$ that existed in the previous period gets as its target $t_u$ its scaled position in the previous order, matched by label; an element that is new gets the neutral target $0.5$. The anchor is soft, with the temporal coupling $\mu$ as its strength in \cref{eq:context:anchor}, and the previous order is also the starting point of the sweeps. A strong coupling keeps the orders stable, a weak one lets them follow the data. The price is counted in temporal crossings, the pairs of elements that swap between two periods, which are the crossings of the bands of the alluvial view: \code{dynamic.temporal\_crossings(order1, order2)} returns their number, the unnormalised Kendall distance.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \t in {1,2,3} {
+  \node[data, minimum width=18mm] (d\t) at ({3.3*(\t-1)},1.4) {schema $t{=}\t$};
+  \node[block, minimum width=18mm] (f\t) at ({3.3*(\t-1)},0) {CoCross};
+  \node[result, minimum width=18mm] (o\t) at ({3.3*(\t-1)},-1.4) {orders $t{=}\t$};
+  \draw[arrow] (d\t) -- (f\t);
+  \draw[arrow] (f\t) -- (o\t);
+}
+\node (dots) at (9.6,0) {$\cdots$};
+\draw[arrow] (o1.east) -- ++(0.35,0) |- node[note, pos=0.75, above]{anchor $\mu$} (f2.west);
+\draw[arrow] (o2.east) -- ++(0.35,0) |- node[note, pos=0.75, above]{anchor $\mu$} (f3.west);
+\draw[arrow] (o3.east) -- ++(0.35,0) |- (dots.west);
+\end{tikzpicture}
+\caption{The temporal coupling of \code{fit\_sequence}. Every period is co-ordered on its own schema; from the second period on, each set is anchored with strength $\mu$ to its order in the previous period (matched by element labels, new elements in the middle) and the sweeps start from that order.}\label{fig:context:sequence}
+\end{figure}
+
+The implementation fits the six schemas alone and linked, and compares the drift and the mean crossing ratio:
+
+\begin{lstlisting}
+import numpy as np
+from cocross import CoCross, datasets, dynamic
+
+schemas, truth = datasets.supplier_timeline(random_state=0)
+alone = [CoCross(random_state=0).fit(s) for s in schemas]
+linked = dynamic.fit_sequence(schemas, temporal_coupling=0.25,
+                              random_state=0)
+for name, ms in (("alone", alone), ("linked", linked)):
+    drift = dynamic.temporal_drift(ms, "supplier", undirected=True)
+    ratio = np.mean([m.crossing_ratios_["supplies"] for m in ms])
+    print(f"{name:6s} drift {np.round(drift, 3)}  mean ratio {ratio:.3f}")
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+alone  drift [0.029 0.047 0.069 0.083 0.033]  mean ratio 0.163
+linked drift [0.011 0.    0.029 0.    0.   ]  mean ratio 0.169
+\end{lstlisting}
+
+\begin{apibox}{dynamic.fit\_sequence(schemas, temporal\_coupling=0.5, coupling=None, sets=None, **cocross\_kw)}
+\code{schemas}: one schema per period; sets matched by name, elements by label. \code{temporal\_coupling}: strength of the soft anchor to the previous order (0 fits every period alone; \code{coupling} is an alias). \code{sets}: the sets to stabilise (all shared sets by default; sets with a user anchor keep it). Returns one fitted \code{CoCross} per period. \code{dynamic.temporal\_drift(models, set\_name=None, undirected=False)} gives the normalised Kendall distance between consecutive orders (per set when \code{set\_name} is omitted), \code{dynamic.temporal\_crossings(order1, order2)} the number of swapped pairs, and \code{metrics.stability(orders)} one minus the mean pairwise distance of any collection of orders.
+\end{apibox}
+
+\subsection{Stable pictures with a visible break}
+
+The linked fits are drawn as small multiples in \cref{fig:context:timelinked}. The tables look alike from period to period, so that a reader can compare the same region of two panels, and the notes under the panels report changes of a few per cent at most. The mean crossing ratio rises only from \cx{ch08_to_ratio_00} to \cx{ch08_to_ratio_025}. The rank flows of \cref{fig:context:alluvial2} (bottom) show what was bought: \cx{ch08_to_tc_025} swaps instead of \cx{ch08_to_tc_00}, three of the five gaps without a single swap, and one clean jump of the switching supplier between periods 3 and 4, from the band of its old family to that of its new one.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch08_time_coupled}
+\caption{The supplier--part tables of \cref{fig:context:timealone} fitted as a sequence with temporal coupling 0.25. The orders stay comparable between panels, and the changes are a few per cent of the supplier pairs.}\label{fig:context:timelinked}
+\end{figure}
+
+\Cref{fig:context:break} turns the rank flows into a table of jumps: for every supplier and every pair of consecutive periods, the number of positions it moved in the linked fit. Most cells are empty or pale. The column of \cx{ch08_t_switched}, framed, has a single dark cell at the transition into period \cx{ch08_t_break}, a jump of \cx{ch08_br_jump} positions, while the second largest jump at that transition is \cx{ch08_br_second}. A structural break thus appears as an isolated large jump in a quiet table, which is easy to find automatically by ranking the jumps.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch08_time_break}
+\caption{Jumps of every supplier (columns, in the order of period 1) between consecutive periods (rows) in the linked fit. The framed column is the switching supplier; its single large jump marks the structural break.}\label{fig:context:break}
+\end{figure}
+
+\subsection{Choosing the strength of the link}
+
+The temporal coupling trades stability against faithfulness, and \cref{fig:context:tradeoff} measures both over six values. The left panel plots the temporal crossings of the whole sequence against the mean crossing ratio within the periods. Independent fits have \cx{ch08_to_tc_00} swaps; a coupling of $0.1$ removes most of them (\cx{ch08_to_tc_01}) without raising the ratio; $0.25$ and $0.5$ leave \cx{ch08_to_tc_025}; from coupling one on the orders are frozen, with no swap at all and a mean ratio of \cx{ch08_to_ratio_10}. The right panel asks whether the break is still visible: it compares the jump of the switching supplier at the break with the largest jump of any other supplier at any transition. Up to $0.25$ the switching supplier makes the largest jump (\cx{ch08_to_jump_025} against \cx{ch08_to_other_025}); at $0.5$ its jump comes one period late; from one on it does not move at all, and the break is hidden.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch08_time_tradeoff}
+\caption{Choosing the temporal coupling. Left: temporal crossings (swaps over all periods) against the mean crossing ratio within periods, with the coupling at each point. Right: jump of the switching supplier at the break and the largest jump of any other supplier; strong couplings freeze the orders and hide the break.}\label{fig:context:tradeoff}
+\end{figure}
+
+The evaluation gives a rule that holds beyond this example: choose the weakest coupling that removes the reversals and most of the small swaps, and check with the jumps that known or suspected changes are still visible. Here that is $0.1$ to $0.25$. A coupling large enough to freeze the orders turns the sequence into one picture repeated six times; it is useful for a presentation, where the reader should compare values in fixed places, but not for discovery.
+
+\section{New elements arriving}\label{sec:context:insert}
+
+The task is to keep a fitted order up to date when new elements arrive between full refits, for example new suppliers in a live dashboard. A refit may move every element, which confuses users who know where to look; placing the new elements without moving the old ones keeps the picture familiar.
+
+The algorithm of \code{dynamic.insert\_elements} computes the barycentre of each new element from its links to the fitted orders of the other sets, with the same relation scaling and mirror rule as the fit, and inserts it between the old elements whose positions enclose its barycentre; several new elements in one gap are sorted by their barycentres, and elements without links go last. Nothing else moves. With \code{inplace=True} the model itself is extended: its schema gets the new rows, and its orders, positions and crossing ratios are updated.
+
+The implementation holds out four of the \cx{ch08_t_sup} suppliers of the last period, fits the remaining twenty and inserts the four:
+
+\begin{lstlisting}
+model = CoCross(random_state=0).fit(old)          # 20 suppliers
+order = dynamic.insert_elements(model, "supplier", {"supplies": W[hold]},
+                                labels=["new1", "new2", "new3", "new4"],
+                                inplace=True)
+print("positions of the new suppliers:",
+      [int(np.where(order == 20 + k)[0][0]) for k in range(4)])
+print("ratio after insertion", round(model.crossing_ratios_["supplies"], 3))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+positions of the new suppliers: [21, 5, 16, 8]
+ratio after insertion 0.201
+\end{lstlisting}
+
+\Cref{fig:context:insert} shows the result. In the table on the left the four inserted suppliers, \cx{ch08_ins_new} (marked in the row labels), sit inside the bands of their families. The crossing ratio after insertion is \cx{ch08_ins_ratio}, against \cx{ch08_ins_ref} for a full refit of all twenty-four suppliers, and the order after insertion agrees with the refit order to \cx{ch08_ins_agree} (one minus the undirected Kendall distance).
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch08_insert}
+\caption{New suppliers placed without a refit. Left: the supplier--part table of the last period after inserting four held-out suppliers (red labels) into the order fitted on the other twenty. Right: crossing ratio after inserting a growing number of held-out suppliers and after a full refit (mean of three random hold-outs).}\label{fig:context:insert}
+\end{figure}
+
+The evaluation on the right of the figure asks how long insertion is good enough. With up to eight new suppliers, a third of the set, the ratio after insertion stays within a few hundredths of the refit (\cx{ch08_ins_ratio_4m} for four); with twelve new suppliers, half the set, it has risen to \cx{ch08_ins_ratio_12} against \cx{ch08_ins_ref_12} for the refit, and the agreement with the refit order has fallen to \cx{ch08_ins_agree_12}. The old order was fitted on too few elements to give the new ones a good frame. A practical rule is to insert while the new elements are a small minority, and to refit with \code{fit\_sequence}, anchored to the current order, when they are no longer.
+
+\input{worked/ch08a}
+\input{worked/ch08b}
+
+\begin{summarybox}{Context, anchors and time}
+\begin{itemize}
+\item Core tables decide the orders, context tables refine them with a coupling $\kappa$, supplementary tables are placed in the finished orders; the coupling moves the compromise along a trade-off curve whose knee is the natural choice.
+\item A supplementary table can be tested: its crossing ratio in the fitted order against random orders tells whether the order explains it.
+\item An anchor adds a spring of strength $\mu$ towards a target order; a soft anchor shows the goal and its exceptions, a fixed anchor imposes the goal.
+\item Contextual orders give every table a local order tied to a consensus; the bending shows which table would like a different picture.
+\item A chain of relations implies derived relations, $\mW_{AC} = \mW_{AB}\mW_{BC}$, which can be shown or used as context.
+\item A sequence of periods is co-ordered with a temporal coupling: the weakest coupling that removes reversals and most swaps keeps the pictures comparable and leaves a structural break visible as an isolated jump.
+\item New elements are inserted at their barycentres without moving the old ones while they are a minority; then refit.
+\end{itemize}
+\end{summarybox}

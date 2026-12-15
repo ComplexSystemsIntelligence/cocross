@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper,twoside,openany]{book}
+\input{preamble}
+\newcommand{\fcversion}{1.0}
+\newcommand{\fcdate}{December 2026}
+% \cx{key} prints a number computed by build_figures.py (figures/numbers.json -> numbers.tex)
+\newcommand{\cx}[1]{\ifcsname cx@#1\endcsname\csname cx@#1\endcsname\else\textbf{??#1}\fi}
+\IfFileExists{numbers.tex}{\input{numbers}}{}
+\addbibresource{references.bib}
+\hypersetup{pdftitle={Seeing Structure in Linked Tables: Co-Ordering Many Matrices by Crossing Minimisation},pdfauthor={J\'anos Abonyi},pdfsubject={The cocross package},pdfkeywords={matrix reordering, seriation, crossing minimisation, co-clustering, linked matrices, multi-relational data, ranking, multi-criteria decision making, cell formation, design structure matrix, Python}}
+\begin{document}
+\pagenumbering{alph}
+\IfFileExists{cover/cover.pdf}{\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}\cleardoublepage}{}
+\frontmatter
+\input{titlepage}
+\cleardoublepage
+\input{chapters/00_preface}
+\cleardoublepage
+\tableofcontents
+\mainmatter
+\part{Foundations}
+\input{chapters/01_seeing}
+\input{chapters/02_schemas}
+\input{chapters/03_multipartite}
+\input{chapters/04_crossings}
+\part{Algorithms}
+\input{chapters/05_single}
+\input{chapters/06_coorder}
+\part{Extensions}
+\input{chapters/07_weights}
+\input{chapters/08_context}
+\input{chapters/09_cells}
+\input{chapters/10_rankings}
+\input{chapters/11_decisions}
+\input{chapters/12_views}
+\input{chapters/13_anomalies}
+\part{Applications and evaluation}
+\input{chapters/14_cases}
+\input{chapters/15_limits}
+\appendix
+\input{chapters/A_software}
+\input{chapters/B_api}
+\input{chapters/C_data}
+\input{chapters/D_reference}
+\input{chapters/E_proofs}
+\backmatter
+\fcbibliography
+\IfFileExists{cover/cover.pdf}{\clearpage
+\ifodd\value{page}\null\thispagestyle{empty}\newpage\fi
+\includepdf[pages=2,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}}{}
+\end{document}

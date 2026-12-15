@@ -1,0 +1,43 @@
+{
+  "title": "cocross: co-ordering many linked matrices by crossing minimisation",
+  "upload_type": "software",
+  "version": "1.0",
+  "description": "<p><b>cocross</b> is a Python package that orders many linked matrices at once. Entity sets (parts, tools, machines, criteria, decision makers, periods) and the weighted relations between them form a relational schema: a star, a chain, a cycle, a design structure matrix or any graph. <code>CoCross</code> gives every set one order so that every relation shows its block structure with as few crossing links as possible. It generalises the co-crossing minimisation of a star schema (Pigler, Fogarassy-Vathy and Abonyi, 2016) to any schema through one weighted placement energy whose set-wise minimiser is the barycentre, with a joint spectral start, restarts, adjacent exchange and sifting, and an exact one-sided solution as a linear ordering problem for small sets.</p><p>Relations may be weighted, signed, one-mode, context or supplementary, and sets may be anchored to a goal. The orders are cut into cells by optimal one-dimensional segmentation under capacity limits, read as rankings (Kemeny refinement, consensus, rank intervals, leagues, SerialRank, sum of ranking differences) and as the conflicts of multi-criteria decisions (decision chains, AHP, ANP, QFD, DEMATEL, PROMETHEE, conflict maps); crossing contributions score anomalous links and a permutation test checks whether a block structure exists at all. A catalogue of static views and self-contained interactive HTML draws the result.</p><p>The archive contains the source code, the tests, the example and benchmark scripts with their recorded outputs, the documentation sources and the LaTeX sources of the companion book <i>Seeing Structure in Linked Tables: Co-Ordering Many Matrices by Crossing Minimisation</i>.</p>",
+  "notes": "Code: MIT License. Book: CC BY 4.0. Documentation: https://complexsystemsintelligence.github.io/cocross. Supported by the National Research, Development and Innovation Office (NKFIH), project ADVANCED_26 – 157695.",
+  "creators": [
+    {
+      "name": "Abonyi, János",
+      "affiliation": "University of Pannonia, Veszprém, Hungary",
+      "orcid": "0000-0001-8593-1493"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "seriation",
+    "matrix reordering",
+    "crossing minimisation",
+    "co-clustering",
+    "multi-relational data",
+    "block diagonal form",
+    "cell formation",
+    "design structure matrix",
+    "ranking",
+    "multi-criteria decision making",
+    "visualisation",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.12700/aph.13.2.2016.2.12",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://complexsystemsintelligence.github.io/cocross",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

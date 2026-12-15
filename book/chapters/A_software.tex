@@ -1,0 +1,108 @@
+\chapter{Software overview}\label{app:software}
+
+The package \texttt{cocross} is written in Python (version 3.10 or later) and depends only on NumPy, SciPy, pandas, scikit-learn and NetworkX. It is installed with \code{pip install cocross}; the extra \code{pip install "cocross[plot]"} adds matplotlib for the static views, and \code{"cocross[rdf]"} adds rdflib for reading RDF files in any serialisation (a plain subset of Turtle is read without it); reading and writing Excel workbooks needs openpyxl, as it does in pandas. The source, the documentation with its example gallery, and the scripts that build this book are in the repository named on the imprint page; the package is released under the MIT licence. This appendix describes how the package is organised, the three objects that hold it together (the schema, the estimator and the fitted orders), how the views receive their data, and how the book is rebuilt from the repository. The calls and parameters of every public function are listed in \cref{app:api,app:reference}, and the design decisions behind the interface are discussed in \cref{ch:limits}.
+
+\section{Modules and how they fit together}\label{sec:app:modules}
+
+The package is organised around one data object, the \code{Schema}, and one estimator, \code{CoCross}; every other module produces a schema, works on a schema, works on fitted orders, or draws them. \Cref{fig:app:architecture} shows the modules in five layers. Data enter through the readers of \code{io} or the generators of \code{datasets} and become a schema. The algorithms order the sets of the schema: \code{estimator} holds the co-ordering of a whole schema, built from the update rules, starts and sweep schedules of \code{order}, the local searches of \code{refine} and the exact solvers of \code{exact}; \code{seriate} orders one table by the classical methods; \code{weights}, \code{context} and \code{dynamic} change what is ordered, by transforming link values, adding context and derived relations, or linking schemas over time. \code{metrics} measures orders and is called by every other layer. The analysis modules read fitted orders as cells, rankings, decision conflicts or anomalies, and the views and exports present the results.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm and 4mm,
+  mod/.style={draw=fcbrand, fill=white, rounded corners=1.5pt, minimum height=6mm, minimum width=15mm, inner sep=2pt, font=\scriptsize\ttfamily},
+  layer/.style={draw=fcgray!60, fill=#1, rounded corners=3pt, inner sep=3pt},
+  lname/.style={font=\scriptsize\sffamily\bfseries, text=fcink, anchor=west}]
+% layer 3: algorithms (placed first; everything is centred on it)
+\node[mod] (est) at (0,0) {estimator};
+\node[mod, right=of est] (ord) {order};
+\node[mod, right=of ord] (ref) {refine};
+\node[mod, right=of ref] (exa) {exact};
+\node[mod, below=3mm of est] (ser) {seriate};
+\node[mod, right=of ser] (wts) {weights};
+\node[mod, right=of wts] (ctx) {context};
+\node[mod, right=of ctx] (dyn) {dynamic};
+\coordinate (mid) at ($(ord.east)!0.5!(ref.west)$);
+% layers 1 and 2: data and schema
+\node[mod, minimum width=34mm, above=12mm of mid] (sch) {schema};
+\node[mod, above=10mm of sch, xshift=-10mm] (io) {io};
+\node[mod, above=10mm of sch, xshift=10mm] (ds) {datasets};
+% layer 4: analysis
+\node[mod, below=10mm of ser] (cel) {cells};
+\node[mod, right=of cel] (rnk) {rank};
+\node[mod, right=of rnk] (mcd) {mcdm};
+\node[mod, right=of mcd] (ano) {anomaly};
+% layer 5: views
+\node[mod, minimum width=34mm, below=10mm of $(rnk.south)!0.5!(mcd.south)$] (viz) {viz};
+% metrics column
+\begin{scope}[on background layer]
+\node[layer=fcgreen!6, fit=(io)(ds)] (L1) {};
+\node[layer=fcbrand!5, fit=(sch)] (L2) {};
+\node[layer=fcbrand!5, fit=(est)(exa)(ser)(dyn)] (L3) {};
+\node[layer=fcverm!5, fit=(cel)(ano)] (L4) {};
+\node[layer=fcverm!5, fit=(viz)] (L5) {};
+\end{scope}
+\path let \p1 = (L3.north), \p2 = (L4.south) in
+  node[mod, minimum width=13mm, minimum height=\y1-\y2, anchor=north west] (met) at ([xshift=8mm]L3.north east) {metrics};
+\node[lname] at ([xshift=-6mm]L3.west |- L1.center) [anchor=east] {input};
+\node[lname] at ([xshift=-6mm]L3.west |- L2.center) [anchor=east] {data model};
+\node[lname] at ([xshift=-6mm]L3.west) [anchor=east] {algorithms};
+\node[lname] at ([xshift=-6mm]L3.west |- L4.center) [anchor=east] {analysis};
+\node[lname] at ([xshift=-6mm]L3.west |- L5.center) [anchor=east] {output};
+\draw[arrow] (L1.south) -- (L2.north);
+\draw[arrow] (L2.south) -- (L2.south |- L3.north);
+\draw[arrow] (L3.south -| mid) -- (mid |- L4.north);
+\draw[arrow] (L4.south -| mid) -- (mid |- L5.north);
+\draw[arrow] (met.west |- L3.east) -- (L3.east);
+\draw[arrow] (met.west |- L4.east) -- (L4.east);
+\end{tikzpicture}
+\caption{The modules of \texttt{cocross} in five layers. Readers and generators produce a schema; the algorithms order its sets; the analysis modules read the orders as cells, rankings, conflicts and anomalies; the views draw everything. The measures of \texttt{metrics} are used by the algorithms and the analysis alike.}\label{fig:app:architecture}
+\end{figure}
+
+\Cref{tab:app:modules} lists the modules with their main contents and the chapters that explain them. Every module can be imported on its own, and the most used names are also available at the top level (\code{cocross.CoCross}, \code{cocross.Schema}, \code{cocross.crossings}, \code{cocross.segment} and others). The analysis modules, the datasets, the readers and the views are imported on first use, so that \code{import cocross} stays fast and matplotlib is needed only when a view is drawn.
+
+\begin{table}[tbp]\centering
+\caption{Modules of \texttt{cocross} and the chapters that explain them.}\label{tab:app:modules}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright}X>{\raggedright\arraybackslash}p{0.13\textwidth}@{}}
+\toprule
+Module & Contents & Chapters\\
+\midrule
+\code{schema} & entity sets, relations (two-mode, one-mode, signed, masked), roles, anchors, schema shapes, structured block matrix, multipartite graph & \ref{ch:schemas}, \ref{ch:multipartite}\\
+\code{estimator} & \code{CoCross}: spectral start, sweeps, restarts, damping, refinement, multilevel & \ref{ch:coorder}\\
+\code{order} & barycentre and median updates, spectral and random starts, sweep schedules, coarsening & \ref{ch:crossings}, \ref{ch:coorder}\\
+\code{seriate} & single-table methods: one-sided heuristics, alternation, rank order clustering, bond energy, spectral seriation, reciprocal averaging, leaf ordering, annealing, comparison & \ref{ch:single}\\
+\code{refine} & adjacent exchange, sifting, min--max refinement, per-element crossings & \ref{ch:coorder}\\
+\code{exact} & crossing matrix, linear ordering by mixed-integer programming, brute force & \ref{ch:crossings}\\
+\code{metrics} & crossings and their pair rules, expected crossings, ratios, objective, bond energy, Moran's $I$, bandwidth, efficacy, MSR, Kendall distance, stability & \ref{ch:crossings}, \ref{ch:cells}\\
+\code{weights} & transforms of link values, element weights, signed helpers, sampling of uncertain weights, $\alpha$-cuts & \ref{ch:weights}\\
+\code{context} & contextual orders, tension, balanced relation weights, derived relations & \ref{ch:context}\\
+\code{dynamic} & sequences of schemas, temporal drift and crossings, insertion of new elements & \ref{ch:context}\\
+\code{cells} & optimal segmentation, joint segmentation, capacity, Pareto front, tool switches, cell metrics, cell-preserving co-ordering & \ref{ch:cells}\\
+\code{rank} & orientation, Kemeny solutions, rank aggregation, rank intervals, leagues, SerialRank, SRD & \ref{ch:rankings}\\
+\code{mcdm} & decision chains, AHP, ANP, DEMATEL, PROMETHEE, TOPSIS, QFD, conflict matrices & \ref{ch:decisions}\\
+\code{anomaly} & crossing scores of links and elements, permutation test of structure & \ref{ch:anomalies}\\
+\code{viz} & the static views of \cref{ch:views}, themes, captions and the interactive page & \ref{ch:views}\\
+\code{datasets} & generators with planted structure, real and flagship instances, scoring helpers & \ref{app:data}\\
+\code{io} & spreadsheets, graphs, GraphML, event logs, RDF triples and Turtle, hypergraphs, blocks & \ref{ch:schemas}\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{The schema}\label{sec:app:schema}
+
+A \code{Schema} holds named entity sets and the relations between them. An \code{EntitySet} has a name, the labels of its elements and optional element weights, such as volumes or capacities. A \code{Relation} connects a source set to a target set through a sparse matrix of link values; it is one-mode when source and target are the same set. Every relation carries a role (\code{core}, \code{context} or \code{supplementary}, see \cref{ch:context}), a coupling that scales the pull of a context relation, a weight that scales its share of the objective, a flag for signed link values and an optional mask of unobserved entries, which are treated as unknown rather than as zero. An \code{Anchor} attached to a set pulls its order towards a target order, softly or exactly. The free-form dictionary \code{meta} keeps provenance, such as the source of a dataset or the identifiers of an RDF graph.
+
+A schema is built with \code{add\_set} and \code{add\_relation}, from a long table with \code{Schema.from\_long}, from a dictionary of matrices with \code{Schema.from\_matrices}, or by one of the readers of \code{cocross.io}. It answers questions about its own shape: \code{kind} names the shape of its graph (pair, star, chain, tree, cycle or general), \code{neighbours} and \code{incident} walk the graph, \code{block\_matrix} returns the structured block matrix of \cref{ch:multipartite}, and \code{to\_multipartite} the labelled multipartite graph. A fitted estimator keeps the schema it was fitted on as \code{schema\_}, so that every later step knows which tables the orders belong to.
+
+\section{The estimator and the orders}\label{sec:app:estimator}
+
+\code{CoCross} follows the conventions of scikit-learn. Its parameters are set in the constructor and returned by \code{get\_params}; \code{fit(schema)} returns the estimator, and the results are attributes with a trailing underscore: \code{orders\_}, \code{positions\_}, \code{crossings\_}, \code{crossing\_ratios\_}, \code{objective\_}, \code{history\_} and \code{n\_iter\_}. A fit is deterministic for a given \code{random\_state}. The methods \code{summary}, \code{reordered} and \code{labels} print the result, return the reordered matrices and list the element labels in the found orders.
+
+Orders are always dictionaries from set names to NumPy arrays of element indices, listed from first to last; positions are their inverse, and \code{order\_to\_pos} and \code{pos\_to\_order} convert between the two. Every function that consumes a fit, from \code{cells.segment} to the views, accepts any object with the two attributes \code{orders\_} and \code{schema\_}. The result of \code{cells.cohesive\_order} is such an object, and so is an order computed elsewhere once it is wrapped together with its schema; \cref{sec:limits:api} shows how this is used to bring one's own orders into the analysis. Single tables have their own entry point, \code{seriate.seriate}, which returns a \code{SeriationResult} with a row order, a column order and their crossings.
+
+\section{Views and exports}\label{sec:app:views}
+
+The static views of \code{cocross.viz} are functions that take a fitted model (or a schema with orders, a relation, a matrix or a data frame) and return a matplotlib figure. They share a theme (\code{viz.DEFAULT} or a custom \code{viz.Theme}), label elements only where the labels can be printed at five points or more, and keep their explanatory caption out of the drawing: \code{viz.caption(fig)} returns it as a draft for a caption in a document, and \code{viz.show\_captions(True)} draws it inside the figure. \code{viz.to\_html} writes a single self-contained page with linked table and layer views, highlighting, and the pinning of elements followed by a new sweep in the browser, without any network access. Results leave the package as data frames (\code{Cells.to\_frame}, \code{seriate.compare}, \code{rank.compare\_aggregations}), as spreadsheets (\code{io.to\_excel\_mdm}), as graphs (\code{io.to\_networkx}, \code{io.to\_graphml}) and as RDF triples with the found positions (\code{io.to\_triples}).
+
+\section{Reproducing the book}\label{sec:app:build}
+
+Every number, table and figure of the book is computed from the package by scripts in the repository, so the book cannot disagree with the software it describes. \code{python book/build\_figures.py} runs the figure script of every chapter (\texttt{book/figs/chNN.py}), writes the figures to \texttt{book/figures} and the quoted numbers to \texttt{book/figures/numbers}; \code{python book/build\_numbers.py} turns the numbers into the macros used in the text and generates \cref{app:api,app:reference} from the documentation strings; \code{python book/build\_worked.py} runs the worked examples of \texttt{examples/book} cell by cell and writes their sections with code, output and figures; and \code{latexmk -xelatex main.tex} typesets the book. The two benchmark reports of \cref{ch:limits} are rebuilt with \code{python benchmarks/run.py} and \code{python benchmarks/seriation.py}. The same worked examples appear, with their outputs, in the example gallery of the documentation.

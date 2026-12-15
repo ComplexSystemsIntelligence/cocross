@@ -1,0 +1,453 @@
+\chapter{From orders to cells}\label{ch:cells}
+
+\begin{roadmap}
+An order shows groups to the eye, but it does not say where one group ends and the next begins. This chapter turns orders into cells. It first defines what a cell is and how its quality is measured: exceptional elements, voids, density, grouping efficiency and efficacy, the weighted efficacy, the mean squared residue, modularity and bond energy, each with a hand example on the running table and with the difference between weighted and binarised tables made explicit. It then cuts an order exactly by dynamic programming, with the table of the programme drawn for six machines, chooses the number of cells, cuts several relations at once, respects a capacity such as a tool magazine, reads the order as a production sequence with tool switches, and finally lets cells overlap. After the chapter the reader can segment any co-ordered set, judge the cells with the right measure, and explain why a weighted and a binarised table give different cells.
+\end{roadmap}
+
+\section{What a cell is}\label{sec:cells:what}
+
+A cell is a group of rows together with a group of columns that belong to each other. In the machine--part table of \cref{ch:seeing} a cell is a set of machines and the set of parts these machines make; in a design structure matrix it is a module of components; in a document--term table a topic with its documents. Once a good order has been found, the groups are runs of neighbours, so a cell is a rectangle on the diagonal of the reordered table. Turning an order into cells means drawing these rectangles, and judging cells means comparing what falls inside the rectangles with what falls outside.
+
+\Cref{sec:seeing:workflow} cut the running example into its two cells and named the two kinds of imperfection, the \emph{exceptional element}, a link outside every cell, and the \emph{void}, an empty entry inside a cell. \Cref{fig:cells:anatomy} recalls them in the planted order: the single exceptional element is the link from M4 to P6, and the four voids are the missing links of M2 to P5, M4 to P4, M1 to P3 and M5 to P1. The two-layer drawing on the right adds the view of this book: the links of each cell form a bundle, and the exceptional link is the only line that leaves its bundle and crosses over to the other one.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=4.4mm, y=4.4mm]
+  % matrix in planted order: rows M2 M6 M4 M3 M1 M5, columns P4 P2 P7 P5 P1 P6 P3
+  \def\rowsP{{"M2","M6","M4","M3","M1","M5"}}
+  \foreach \lab [count=\j from 0] in {P4,P2,P7,P5,P1,P6,P3} {\node[matlbl] at (\j, 1) {\lab};}
+  \foreach \lab [count=\i from 0] in {M2,M6,M4,M3,M1,M5} {\node[matlbl, anchor=east] at (-0.6, -\i) {\lab};}
+  \foreach \i/\row in {0/{1,1,1,0,0,0,0}, 1/{1,1,1,1,0,0,0}, 2/{0,1,1,1,0,1,0},
+                       3/{0,0,0,0,1,1,1}, 4/{0,0,0,0,1,1,0}, 5/{0,0,0,0,0,1,1}} {
+    \foreach \v [count=\j from 0] in \row {
+      \ifnum\v=1 \node[cell1, minimum size=4.2mm] at (\j, -\i) {};
+      \else \node[cell0, minimum size=4.2mm] at (\j, -\i) {}; \fi
+    }
+  }
+  \node[cellneg, minimum size=4.2mm] at (5, -2) {};
+  \foreach \x/\y in {3/0, 0/2, 6/4, 4/5} {\draw[fcverm, line width=0.7pt] (\x, -\y) circle (1.4mm);}
+  \draw[cellframe, draw=fcgreen, line width=1.1pt] (-0.5, 0.5) rectangle (3.5, -2.5);
+  \draw[cellframe, draw=fcgreen, line width=1.1pt] (3.5, -2.5) rectangle (6.5, -5.5);
+  \node[font=\scriptsize\sffamily, text=fcgreen, anchor=west] at (6.7, 0) {cell 1};
+  \node[font=\scriptsize\sffamily, text=fcgreen, anchor=west] at (6.7, -5) {cell 2};
+  \draw[->, fcverm, thin] (5.6, -1.2) -- (5.15, -1.75);
+  \node[font=\scriptsize\sffamily, text=fcverm, anchor=south west] at (5.0, -1.3) {exceptional};
+  \draw[->, fcverm, thin] (2.0, -7.0) -| (0, -2.35);
+  \node[font=\scriptsize\sffamily, text=fcverm, anchor=west] at (2.1, -7.0) {void (one of four)};
+  % two-layer drawing
+  \begin{scope}[xshift=52mm, x=10mm, y=5.6mm]
+    \node[layerlbl] at (0, 1.1) {machines};
+    \node[layerlbl] at (2.6, 1.1) {parts};
+    \foreach \lab [count=\i from 0] in {M2,M6,M4,M3,M1,M5} {\node[rown] (m\i) at (0, -\i*1.08) {\lab};}
+    \foreach \lab [count=\j from 0] in {P4,P2,P7,P5,P1,P6,P3} {\node[coln] (p\j) at (2.6, -\j*0.92) {\lab};}
+    \foreach \i/\j in {0/0,0/1,0/2,1/0,1/1,1/2,1/3,2/1,2/2,2/3,3/4,3/5,3/6,4/4,4/5,5/5,5/6} {
+      \draw[lnk] (m\i) -- (p\j);
+    }
+    \draw[hilnk] (m2) -- (p5);
+  \end{scope}
+\end{tikzpicture}
+\caption{The running example in its planted order with its two cells (green frames). The vermilion entry is the exceptional element, the only link between the groups, and the circles mark the four voids, empty entries inside the cells. On the right the same table as a two-layer drawing: each cell is a bundle of links, and the exceptional link is the only one that leaves its bundle.}\label{fig:cells:anatomy}
+\end{figure}
+
+The definitions are short. Let every row $i$ and every column $j$ carry a cell label, $\ell_i$ and $\ell'_j$; an entry $(i,j)$ is \emph{inside} when $\ell_i = \ell'_j$ and \emph{outside} otherwise. A link is a non-zero entry, $e$ is the number of links and $e_{\text{in}}$ the number inside, so that the exceptional elements number $e_{\text{out}} = e - e_{\text{in}}$. If $N_{\text{in}}$ entries lie inside, the voids number $v = N_{\text{in}} - e_{\text{in}}$. On the running example $e = \cx{ch09_run_links}$, $e_{\text{in}} = \cx{ch09_run_inside}$, $e_{\text{out}} = \cx{ch09_run_exc}$, $N_{\text{in}} = \cx{ch09_run_entries_in}$ (twelve entries in the first cell and nine in the second) and $v = \cx{ch09_run_voids}$. Every measure of this chapter is built from these few counts, or from the same counts with link values in place of ones.
+
+Cells are cut from an order, but the measures do not need one. They take any labelling of the rows and columns, which is why the same function scores the planted cells, the cells found by segmentation, and the groups of a clustering method that knows nothing about orders. The order matters in two places only: the segmentation of \cref{sec:cells:dp} looks for cells that are runs of the order, and the bond energy of \cref{sec:cells:values} scores the order itself.
+
+\section{Counting links inside and outside the cells}\label{sec:cells:counting}
+
+The oldest measures of cell quality come from cellular manufacturing, where a machine--part incidence table is cut into machine groups and part families and a good cut has few exceptional elements and few voids. Two numbers are not one, however, and a cut with two exceptional elements and no void cannot be compared with one with one exceptional element and three voids without a rule that weighs the two. The measures below are such rules; Sarker reviews the many proposals of the manufacturing literature \cite{sarker:2001}.
+
+The simplest rule is the \emph{density} of the cells, the share of inside entries that are links,
+\begin{equation}\label{eq:cells:density}
+  \delta = \frac{e_{\text{in}}}{N_{\text{in}}} = \frac{e_{\text{in}}}{e_{\text{in}} + v} .
+\end{equation}
+It counts voids and ignores exceptional elements, so it rewards small, tight cells and is maximised trivially by cells of single links. On the running example $\delta = \cx{ch09_run_inside}/\cx{ch09_run_entries_in} = \cx{ch09_run_density}$; the first cell has density $\cx{ch09_run_cell0_density}$ and the second $\cx{ch09_run_cell1_density}$. Density is a good description of each cell, as the per-cell values show, but a poor objective on its own.
+
+Chandrasekharan and Rajagopalan combined the two kinds of error into the \emph{grouping efficiency} \cite{chandrasekharan:1986}. It averages the share of ones among the inside entries and the share of zeros among the outside entries,
+\begin{equation}\label{eq:cells:efficiency}
+  \eta = q\,\eta_1 + (1-q)\,\eta_2, \qquad
+  \eta_1 = \frac{e_{\text{in}}}{N_{\text{in}}}, \qquad
+  \eta_2 = \frac{N_{\text{out}} - e_{\text{out}}}{N_{\text{out}}} ,
+\end{equation}
+with $N_{\text{out}}$ the number of outside entries and $q = 0.5$ by default. The running example has $N_{\text{out}} = \cx{ch09_run_entries_out}$ outside entries, of which $\cx{ch09_run_zeros_out}$ are zeros, so $\eta_1 = \cx{ch09_run_inside}/\cx{ch09_run_entries_in}$, $\eta_2 = \cx{ch09_run_zeros_out}/\cx{ch09_run_entries_out}$ and $\eta = \cx{ch09_run_eff}$. The weakness of the measure is visible in $\eta_2$. In a large table with many cells almost every outside entry is a zero, so $\eta_2$ is close to one whatever the cells are, and the efficiency stays high even for poor cuts.
+
+Kumar and Chandrasekharan repaired this with the \emph{grouping efficacy} \cite{kumar:1990}, which counts both errors against the links instead of against the entries,
+\begin{equation}\label{eq:cells:efficacy}
+  \Gamma = \frac{e - e_{\text{out}}}{e + v} = \frac{e_{\text{in}}}{e + v} .
+\end{equation}
+It is one for a perfect block diagonal and falls with every exceptional element (the numerator loses a link) and every void (the denominator gains one). The empty outside entries do not appear at all, so the size of the table no longer inflates the score. On the running example $\Gamma = (\cx{ch09_run_links} - \cx{ch09_run_exc})/(\cx{ch09_run_links} + \cx{ch09_run_voids}) = \cx{ch09_run_ge}$. Grouping efficacy is the standard measure of cell formation and the default objective of the segmentation in this book.
+
+The code computes all measures in one call. \code{cells.cell\_metrics} takes the table and the cell label of every row and column; the listing scores the planted cells of the counts version of the running example, once with the links counted as ones and once with their values.
+
+\begin{lstlisting}[language=Python]
+from cocross.cells import cell_metrics
+
+W = np.array([[4, 5, 2, 0, 0, 0, 0],      # M2
+              [3, 5, 4, 2, 0, 0, 0],      # M6
+              [0, 2, 3, 4, 0, 1, 0],      # M4
+              [0, 0, 0, 0, 5, 3, 2],      # M3
+              [0, 0, 0, 0, 4, 4, 0],      # M1
+              [0, 0, 0, 0, 0, 2, 5]])     # M5
+rows, cols = [0, 0, 0, 1, 1, 1], [0, 0, 0, 0, 1, 1, 1]
+for weighted in (False, True):
+    r = cell_metrics(W, rows, cols, weighted=weighted)
+    print(f"weighted={weighted}: exc {r['exceptional']}, "
+          f"voids {r['voids']}, GE {r['grouping_efficacy']:.3f}, "
+          f"wGE {r['weighted_grouping_efficacy']:.3f}, "
+          f"Q {r['modularity']:.3f}")
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+weighted=False: exc 1, voids 4, GE 0.773, wGE 0.805, Q 0.432
+weighted=True: exc 1, voids 4, GE 0.773, wGE 0.805, Q 0.472
+\end{lstlisting}
+
+The counts of exceptional elements and voids, and the grouping efficacy, do not depend on the switch: they are defined on the links as ones. The weighted efficacy is always reported in its weighted form, and the modularity, like the density, the efficiency, the residue and the bond energy, follows the switch. The next section explains the weighted versions. \Cref{fig:cells:running} shows the same cells as the package draws them: \code{viz.heatmap} with the cells of a segmentation outlines the exceptional link in vermilion and circles the voids, and with link values it writes each value into its cell. The segmentation, which is the subject of \cref{sec:cells:dp}, finds exactly the planted cells, with $\cx{ch09_runseg_exc}$ exceptional element and $\cx{ch09_runseg_voids}$ voids, in both versions of the table.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.92\textwidth]{ch09_running_heatmap}
+\caption{The running example as drawn by the heat-map view with the cells of a segmentation: (a) the counts version with the value of every link, (b) the binarised version. Green frames are the cells, the vermilion outline marks the exceptional link and the circles the voids.}\label{fig:cells:running}
+\end{figure}
+
+\section{Measures that use the link values}\label{sec:cells:values}
+
+Counting links as ones throws information away. A machine that makes a part once a year and a machine that makes it every day are both a one in the binarised table, and an exceptional link of the first kind is a nuisance while one of the second kind is a production problem. Four measures use the values: a weighted grouping efficacy, the mean squared residue, the modularity and the bond energy. Each answers a different question, and the hand examples below show which.
+
+\subsection{Weighted grouping efficacy and density}
+
+The weighted efficacy measures every link in units of the mean link weight $\bar w = W/e$, where $W$ is the total weight. A link of weight $w$ counts as $w/\bar w$ ones, so a heavy link counts more than one and a light link less, while a void still counts as one missing link of average weight. With $W_{\text{out}}$ the weight of the exceptional links the efficacy becomes
+\begin{equation}\label{eq:cells:wefficacy}
+  \Gamma_w = \frac{W - W_{\text{out}}}{W + \bar w\, v} .
+\end{equation}
+On binary data $\bar w = 1$ and $\Gamma_w = \Gamma$. On the counts version of the running example $W = \cx{ch09_run_W}$, $e = \cx{ch09_run_links}$, so $\bar w = \cx{ch09_run_wbar}$; the exceptional link has weight $W_{\text{out}} = \cx{ch09_run_Wout}$, and $\Gamma_w = (\cx{ch09_run_W} - \cx{ch09_run_Wout})/(\cx{ch09_run_W} + \cx{ch09_run_wbar}\cdot\cx{ch09_run_voids}) = \cx{ch09_run_wge}$, higher than the unweighted $\cx{ch09_run_ge}$. The light exceptional link costs less than one average link. If the same link had weight five, the total would be $\cx{ch09_run_heavy_W}$ and $\Gamma_w$ would drop to $\cx{ch09_run_heavy_wge}$, while the unweighted efficacy would stay at $\cx{ch09_run_heavy_ge}$. This is exactly the distinction the binarised table cannot make.
+
+The unit of the mean link weight is a deliberate choice. Counting a void as one missing link of average weight keeps the two kinds of error on the same scale, so a weighted efficacy of one still means a perfect block diagonal and the values remain comparable with the unweighted ones; measuring links by their raw weight would let the efficacy of a table of counts depend on the unit in which the counts happen to be recorded. The weighted density follows the same rule, $\delta_w = e^*_{\text{in}}/(e^*_{\text{in}} + v)$ with $e^*_{\text{in}} = W_{\text{in}}/\bar w$, and its pooled form over all cells is the \code{"density"} objective of the segmentation. When all links carry the same value the weighted and unweighted measures coincide, so \code{cell\_metrics} switches to the weighted version only when the absolute link values differ.
+
+\subsection{Mean squared residue}
+
+Some tables have no zeros: a table of indicator values, of expression levels or of ratings. Every entry is a link, density and efficacy are one for every cut, and cells are not dense but \emph{coherent}. Cheng and Church called a block coherent when its rows are shifted copies of each other \cite{cheng:2000}. For a cell with rows $I$ and columns $J$ the residue of an entry is what remains after removing the row mean, the column mean and the cell mean,
+\begin{equation}\label{eq:cells:msr}
+  r_{ij} = w_{ij} - w_{iJ} - w_{Ij} + w_{IJ}, \qquad
+  H(I,J) = \frac{1}{|I|\,|J|}\sum_{i\in I,\,j\in J} r_{ij}^2 ,
+\end{equation}
+where $w_{iJ}$, $w_{Ij}$ and $w_{IJ}$ are the means of row $i$, of column $j$ and of the whole cell. \Cref{fig:cells:msr} works two small cells by hand. In the left cell the second row is the first plus two, so every entry is explained by its row and column means and every residue is zero. In the right cell the second row runs the other way; the row means are equal, the column means are flat, and the residues are $\pm 1$ in the outer columns, so $H = 4/6 = 2/3$. The package reports the residues summed over all cells and divided by $N_{\text{in}}$; lower is better, and the \code{"msr"} objective minimises it. On the running example the binarised residue is $\cx{ch09_run_msr}$ and the counts residue $\cx{ch09_run_wmsr}$, in the squared units of the link values.
+
+The residue looks at the values inside the cells only, so it is blind to exceptional elements, and it is not scale free: doubling every value multiplies it by four. It is therefore a measure for comparing cuts of the same table, not tables. As an objective of the segmentation it is applied to bands of rows taken over all columns, the natural form for a table without zeros, where a column has no cell of its own; the residue always falls when a band is split, so the number of bands is chosen at the elbow of its curve (\cref{sec:cells:k}).
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=7mm, y=6mm, font=\scriptsize\sffamily]
+  \node[layerlbl] at (1, 1.3) {coherent cell};
+  \foreach \v [count=\j from 0] in {1,2,3} {\node[cellw={20}, minimum size=5.6mm] at (\j, 0) {\v};}
+  \foreach \v [count=\j from 0] in {3,4,5} {\node[cellw={45}, minimum size=5.6mm] at (\j, -1) {\v};}
+  \node[text=fcgray, anchor=west] at (2.6, 0) {mean 2};
+  \node[text=fcgray, anchor=west] at (2.6, -1) {mean 4};
+  \foreach \v [count=\j from 0] in {2,3,4} {\node[text=fcgray] at (\j, -1.8) {\v};}
+  \node[text=fcgray, anchor=east] at (-0.6, -1.8) {column mean};
+  \node at (1, -2.7) {all residues $0$, \ $H = 0$};
+  \begin{scope}[xshift=52mm]
+    \node[layerlbl] at (1, 1.3) {incoherent cell};
+    \foreach \v [count=\j from 0] in {1,2,3} {\node[cellw={20}, minimum size=5.6mm] at (\j, 0) {\v};}
+    \foreach \v [count=\j from 0] in {3,2,1} {\node[cellw={20}, minimum size=5.6mm] at (\j, -1) {\v};}
+    \node[text=fcgray, anchor=west] at (2.6, 0) {mean 2};
+    \node[text=fcgray, anchor=west] at (2.6, -1) {mean 2};
+    \foreach \v [count=\j from 0] in {2,2,2} {\node[text=fcgray] at (\j, -1.8) {\v};}
+    \node at (1, -2.7) {residues $-1, 0, 1$ and $1, 0, -1$, \ $H = 2/3$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The mean squared residue of two small cells, worked by hand. Left: the second row is the first shifted by two, row and column means explain every entry and the residue is zero. Right: the rows run in opposite directions, the means explain nothing, and the residues in the outer columns are plus and minus one.}\label{fig:cells:msr}
+\end{figure}
+
+\subsection{Modularity}
+
+Modularity asks whether the cells hold more weight than chance would put there. For a bipartite table Barber compares the weight inside each cell with the weight expected from the row and column sums alone \cite{barber:2007},
+\begin{equation}\label{eq:cells:modularity}
+  Q = \frac{1}{E}\sum_{i,j}\Bigl(w_{ij} - \frac{k_i d_j}{E}\Bigr)\,[\ell_i = \ell'_j] ,
+\end{equation}
+with row sums $k_i$, column sums $d_j$ and total $E$. For a symmetric one-mode table, such as a design structure matrix, it equals Newman's modularity \cite{newman:2006}. Modularity is zero for a single cell holding everything (observed and expected weight are both $E$) and for cells that hold only what chance predicts, and it is positive when the cells are denser than the margins explain. Unlike efficacy it is a sum over the cells, which matters for the segmentation: the dynamic programme of \cref{sec:cells:dp} maximises it directly.
+
+The left panel of \cref{fig:cells:modbond} computes $Q$ for the binarised running example. The row sums of the first cell's machines add up to $\cx{ch09_run_rowsum_a}$ and the column sums of its parts to $\cx{ch09_run_colsum_a}$, so chance would put $\cx{ch09_run_rowsum_a}\cdot\cx{ch09_run_colsum_a}/\cx{ch09_run_links} = \cx{ch09_run_exp_a}$ links into it, against $\cx{ch09_run_cell0_links}$ observed. The second cell has an expected $\cx{ch09_run_exp_b}$ against $\cx{ch09_run_cell1_links}$ observed. The excesses add up, divided by $E = \cx{ch09_run_links}$, to $Q = \cx{ch09_run_q}$; with the counts, $Q = \cx{ch09_run_wq}$. The highest value a cut can reach depends on the margins, so modularity values are compared between cuts of the same table, not between tables.
+
+\subsection{Bond energy}
+
+The bond energy of McCormick, Schweitzer and White scores the order, not the cells \cite{mccormick:1972}. It sums the products of horizontally and vertically adjacent entries,
+\begin{equation}\label{eq:cells:bond}
+  \mathrm{BE} = \sum_{i,j} w_{ij}\,(w_{i,j+1} + w_{i+1,j}) ,
+\end{equation}
+so for a binary table it counts the pairs of neighbouring ones. The right panel of \cref{fig:cells:modbond} draws these bonds as short segments: the planted order has $\cx{ch09_run_be}$ of them, the recorded order of \cref{ch:seeing} only $\cx{ch09_run_be_recorded}$. Bond energy needs no cells, which makes it a measure of how compact the order is before any cut, and it is the objective of the classical bond energy algorithm discussed in \cref{ch:single}. With the counts the products of the values are summed, here $\cx{ch09_run_wbe}$, so heavy links next to heavy links dominate.
+
+Two properties make bond energy a useful companion of the crossing count. It splits into a horizontal part that depends only on the column order and a vertical part that depends only on the row order, so it rewards each order separately, and it is local: it sees only neighbours, while crossings compare every pair of links. A high bond energy with many crossings indicates an order that is compact in small patches but not globally consistent; a low crossing count with a low bond energy indicates a globally consistent order of a table with diffuse blocks. Reporting both, as the benchmark of \cref{ch:single} does, separates the two cases.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=4.6mm, y=4.6mm]
+  \foreach \i/\row in {0/{1,1,1,0,0,0,0}, 1/{1,1,1,1,0,0,0}, 2/{0,1,1,1,0,1,0},
+                       3/{0,0,0,0,1,1,1}, 4/{0,0,0,0,1,1,0}, 5/{0,0,0,0,0,1,1}} {
+    \foreach \v [count=\j from 0] in \row {
+      \ifnum\v=1 \node[cell1, minimum size=4.4mm] at (\j, -\i) {};
+      \else \node[cell0, minimum size=4.4mm] at (\j, -\i) {}; \fi
+    }
+  }
+  \foreach \v [count=\i from 0] in {3,4,4,3,2,2} {\node[matlbl, text=fcgray] at (7.0, -\i) {\v};}
+  \foreach \v [count=\j from 0] in {2,3,3,2,2,4,2} {\node[matlbl, text=fcgray] at (\j, -6.1) {\v};}
+  \node[matlbl, text=fcgray, anchor=west] at (7.4, -2.5) {$k_i$};
+  \node[matlbl, text=fcgray, anchor=north] at (3, -6.5) {$d_j$};
+  \draw[cellframe, draw=fcgreen, line width=1pt] (-0.5, 0.5) rectangle (3.5, -2.5);
+  \draw[cellframe, draw=fcgreen, line width=1pt] (3.5, -2.5) rectangle (6.5, -5.5);
+  \node[font=\scriptsize\sffamily, align=left, anchor=west] at (-0.6, 1.9)
+       {cell 1: observed \cx{ch09_run_cell0_links}, expected \cx{ch09_run_exp_a}};
+  \node[font=\scriptsize\sffamily, align=left, anchor=west] at (-0.6, 1.1)
+       {cell 2: observed \cx{ch09_run_cell1_links}, expected \cx{ch09_run_exp_b}};
+  \begin{scope}[xshift=50mm]
+    \foreach \i/\row in {0/{1,1,1,0,0,0,0}, 1/{1,1,1,1,0,0,0}, 2/{0,1,1,1,0,1,0},
+                         3/{0,0,0,0,1,1,1}, 4/{0,0,0,0,1,1,0}, 5/{0,0,0,0,0,1,1}} {
+      \foreach \v [count=\j from 0] in \row {
+        \ifnum\v=1 \node[cellw={30}, minimum size=4.4mm] at (\j, -\i) {};
+        \else \node[cell0, minimum size=4.4mm] at (\j, -\i) {}; \fi
+      }
+    }
+    % horizontal bonds
+    \foreach \i/\a in {0/0,0/1,1/0,1/1,1/2,2/1,2/2,3/4,3/5,4/4,5/5} {\draw[fcverm, line width=1.5pt, line cap=round] (\a, -\i) -- ++(1, 0);}
+    % vertical bonds
+    \foreach \i/\a in {0/0,0/1,0/2,1/1,1/2,1/3,3/4,3/5,4/5,2/5} {\draw[fcverm, line width=1.5pt, line cap=round] (\a, -\i) -- ++(0, -1);}
+    \node[font=\scriptsize\sffamily, anchor=west] at (-0.6, 1.5) {\cx{ch09_run_be} bonds between adjacent ones};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two value-based measures on the binarised running example. Left: modularity compares the links inside each cell with the number expected from the row sums (right margin) and column sums (bottom margin). Right: bond energy counts the pairs of horizontally or vertically adjacent ones, drawn as vermilion segments; it scores the order and needs no cells.}\label{fig:cells:modbond}
+\end{figure}
+
+\subsection{Weighted, unweighted and binarised side by side}
+
+The measures can now be compared on one table. \Cref{tab:cells:metrics} collects every measure for the planted cells of the running example in four versions: the counts table scored unweighted and weighted, the counts table with a heavy exceptional link of weight five, and the binarised table. The counts of exceptional elements and voids are properties of the pattern and do not change; in the weighted column the exceptional elements are reported by their weight. The unweighted and the binarised columns agree everywhere, because the unweighted version counts every link as a one. The weighted column shows the two effects of the values: the light exceptional link raises the weighted efficacy above the unweighted one, the heavy one in the third column lowers it below, and the modularity rises because the heavy links sit inside the cells.
+
+The table also shows which measures can be compared across its columns. Exceptional elements, voids and the unweighted efficacy describe the pattern and are the same in every column. The weighted efficacy and density are comparable with their unweighted counterparts, because they measure links in units of the mean link. The residue and the bond energy are not: they carry the units of the values, so the weighted column is larger simply because the counts are larger than one. Modularity is a share of the total weight and stays comparable, which is one reason to prefer it when tables with different value scales have to be compared.
+
+\begin{table}[tbp]\centering\small
+\caption{Every cell measure for the planted cells of the running example. Unweighted and weighted: the counts table with links counted as ones and with their values. Heavy exception: the same table with the exceptional link raised to five. Binarised: the binary table. In the efficacy row the weighted columns give the weighted grouping efficacy.}\label{tab:cells:metrics}
+\cxtable{ch09_metrics_table}
+\end{table}
+
+\subsection{Which measure to use}
+
+The measures behave differently when the cells deteriorate, and \cref{fig:cells:response} shows how, on planted cell formation instances of thirty machines and sixty parts where the true cells are known and only the noise changes. Panel (a) adds voids inside the cells: efficacy and density fall steeply and together, efficiency falls slowly, and modularity falls only a little, because the voids also lower the row and column sums and with them the weight that chance would place inside the cells. Panel (b) adds exceptional entries outside the cells: density does not notice them at all, efficacy and modularity fall, and efficiency again falls slowly. Panel (c) keeps the noise fixed and changes the number of planted cells: the efficiency stays at about $\cx{ch09_resp_eff_k10}$ from two to ten cells, while the efficacy falls from $\cx{ch09_resp_ge_k2}$ to $\cx{ch09_resp_ge_k10}$ because a fixed share of exceptional entries means more of them in a table with more, smaller cells. Modularity rises over the first cells because its largest possible value grows with the number of cells: $K$ perfect cells of equal weight give $Q = 1 - 1/K$. The flat efficiency curve is the inflation by empty outside entries that made Kumar and Chandrasekharan propose the efficacy.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch09_metric_response}
+\caption{How four cell measures react to noise on planted cell formation instances with thirty machines and sixty parts, averaged over four instances: (a) growing share of voids inside the cells, (b) growing share of exceptional entries outside them, (c) growing number of planted cells at fixed noise.}\label{fig:cells:response}
+\end{figure}
+
+The practical advice follows from these curves and from the hand examples. For binary tables use the grouping efficacy: it weighs both errors, ignores the empty outside entries and is comparable between tables. For weighted tables use the weighted efficacy or density, which keep the meaning of efficacy but let heavy links count more. For tables without zeros, where every entry carries a value, use the mean squared residue. Use modularity when the margins are very uneven, for example when a few rows or columns carry most of the weight, because it discounts what the margins already explain, and when the number of cells should be chosen by the measure itself. Report density per cell and bond energy as descriptions, not as objectives. Grouping efficiency is worth computing only to compare with older studies.
+
+\section{Cutting an order exactly}\label{sec:cells:dp}
+
+Finding cells from scratch is a clustering problem, and clustering is hard: the number of ways to split thirty machines into five groups exceeds $10^{18}$. Once an order is fixed the problem changes completely. A cell is now a run of consecutive elements, and choosing $K$ cells means choosing $K-1$ cut points among $n-1$ gaps, which a dynamic programme does exactly. This is the reason for the two-step approach of the book: the hard combinatorial work goes into the order, where crossing minimisation has good heuristics, and the cut along the order is then exact.
+
+\subsection{The recursion}
+
+Let the elements of the segmented set be in their order at positions $1,\dots,n$, and let $g(q,p)$ be the value of a cell that holds positions $q+1$ to $p$. If the value of a segmentation is the sum of the values of its cells, the best value $f(p,k)$ of cutting the first $p$ positions into $k$ cells satisfies
+\begin{equation}\label{eq:cells:dp}
+  f(0,0) = 0, \qquad f(p,k) = \max_{q < p}\; f(q,k-1) + g(q,p) ,
+\end{equation}
+because the last of the $k$ cells starts after some position $q$ and the first $q$ positions must then be cut into $k-1$ cells as well as possible. The table $f$ has $(n+1)(K+1)$ entries and each takes a maximum over at most $n$ values, so the programme runs in $\mathcal{O}(n^2K)$ time. Storing the maximising $q$ with each entry lets the cut points be traced back from $f(n,K)$.
+
+Two details make the recursion work on a two-mode table. First, the value of a run of rows depends on which columns belong to it. The package assigns every column to the run that holds the weighted median of its links, the run where the column carries at least half its weight, so the value of a run is fixed by the run alone and the programme stays exact for this rule. After the programme every column is re-assigned to the cell where it has most weight, and a few alternating rounds re-cut the rows for these assignments while the score improves (\code{refine\_rounds}). Second, efficacy and density are ratios, not sums. Dinkelbach's method turns a ratio into a sequence of sums \cite{dinkelbach:1967}: for a guess $\lambda$ of the best ratio, the programme maximises the sum of the linearised cell values, inside links minus $\lambda$ times voids, and the ratio of the resulting cut becomes the next guess. The guesses increase and stop at the optimum after a few rounds. Modularity is a sum over cells from the start, and the residue is minimised as a sum.
+
+\begin{algobox}{Exact segmentation of an order}{alg:cells:segment}
+\KwIn{order $\pi$ of the segmented set ($n$ elements); relation(s) to the other sets; objective; largest number of cells $K$; smallest cell size; optional capacity}
+\KwOut{cut points of the best segmentation, cells of every linked set}
+assign every column to the run holding the weighted median of its links\;
+compute the value $g(q,p)$ of every run from prefix sums\;
+mark runs that are too small or exceed the capacity as forbidden\;
+\Repeat(\tcp*[f]{Dinkelbach; one pass for sums}){the ratio no longer increases}{
+  $f(0,0)\leftarrow 0$\;
+  \For{$k \leftarrow 1$ \KwTo $K$}{
+    \For{$p \leftarrow 1$ \KwTo $n$}{
+      $f(p,k) \leftarrow \max_{q<p} f(q,k-1) + g_\lambda(q,p)$; remember the best $q$\;
+    }
+  }
+  $\lambda \leftarrow$ ratio of the best cut\;
+}
+choose $K$ by the objective (best score, or elbow for the residue); trace back the cuts\;
+assign every linked element to the cell where it has most weight; re-cut while the score improves\;
+\end{algobox}
+
+\subsection{The programme by hand}
+
+The recursion is easiest to follow on the six machines of the running example in their planted order, with modularity as the objective because it is a plain sum; \cref{fig:cells:dp} shows the two tables of the programme. Panel (a) holds the value $g(q,p)$ of every possible run: the row is the position $q$ after which the run starts and the column the position $p$ where it ends. The run of the first three machines, $g(0,3) = \cx{ch09_dp_g03}$, and the run of the last three, $g(3,6) = \cx{ch09_dp_g36}$, are the best single cells; the run of all six, $g(0,6) = \cx{ch09_dp_f1}$, has zero modularity as every single cell does. Panel (b) fills $f(p,k)$ row by row. The row $k=1$ copies $g(0,p)$. For $k=2$ and $p=6$ the programme compares every last cut $q$: $f(3,1) + g(3,6) = \cx{ch09_dp_f13} + \cx{ch09_dp_g36}$ wins against, for example, $f(2,1) + g(2,6) = \cx{ch09_dp_f12} + \cx{ch09_dp_g26}$, so $f(6,2) = \cx{ch09_dp_f2}$ with the last cut after position $\cx{ch09_dp_cut2}$. The best three-cell cut reaches only $f(6,3) = \cx{ch09_dp_f3}$, because any third cell splits a good one, so modularity chooses two cells. Tracing back from $f(6,2)$ through the highlighted entries gives the planted cells.
+
+\begin{figure}[tbp]\centering
+\resizebox{\textwidth}{!}{\cxtable{ch09_dp}}
+\caption{The dynamic programme on the six machines of the running example (planted order, modularity). (a) The value of a cell holding positions $q+1$ to $p$. (b) The best value of cutting the first $p$ positions into $k$ cells, with the position $q$ of the last cut below each value. Highlighted entries form the best two-cell segmentation: cells $1$--$3$ and $4$--$6$.}\label{fig:cells:dp}
+\end{figure}
+
+The package call is one line. \code{cells.segment} takes a fitted model (or a dict of orders with the schema), the set to cut and the objective; the listing fits the running example and cuts the machines with three objectives.
+
+\begin{lstlisting}[language=Python]
+from cocross.cells import segment
+
+model = CoCross(random_state=0).fit(rx.schema("binary"))
+for obj in ("efficacy", "modularity", "msr"):
+    c = segment(model, on="machines", objective=obj)
+    print(obj, c.n_cells, c.sizes, round(c.score, 3))
+names = c.set_labels
+for k in range(c.n_cells):
+    print(k, [names["machines"][i] for i in c.members(k)],
+          [names["parts"][j] for j in c.members(k, "parts")])
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+efficacy 2 [3 3] 0.773
+modularity 2 [3 3] 0.432
+msr 2 [3 3] 0.075
+0 ['M2', 'M6', 'M4'] ['P4', 'P2', 'P7', 'P5']
+1 ['M5', 'M3', 'M1'] ['P3', 'P6', 'P1']
+\end{lstlisting}
+
+All three objectives find the planted cells; the co-ordered order happens to list the second cell in the opposite direction, which does not matter for the cells. The \code{Cells} result holds the cut positions, the cell label of every element of every linked set, the exceptional links and voids of every relation, the cell profiles, the score and the objective curve.
+
+\begin{apibox}{cells.segment(model\_or\_orders, schema=None, on=None, objective="efficacy", n\_cells="auto", capacity=None, capacity\_relation=None, min\_size=1, relation=None, max\_cells=20, max\_positions=1500, refine\_rounds=5)}
+\code{model\_or\_orders}: a fitted \code{CoCross}, a dict of orders with \code{schema}, or a matrix already in its order. \code{on}: the set whose order is cut. \code{objective}: \code{"efficacy"} (binarised links), \code{"density"} (weighted efficacy), \code{"modularity"} or \code{"msr"}. \code{n\_cells}: a number, or \code{"auto"} to take the best score up to \code{max\_cells} (the elbow of the curve for \code{"msr"}). \code{capacity}, \code{capacity\_relation}: at most \code{capacity} distinct linked elements per cell. \code{min\_size}: smallest cell. \code{relation}: the relation to cut by (default the first active relation of \code{on}). \code{max\_positions}: cuts on a coarse grid for very long orders. \code{refine\_rounds}: re-cutting rounds after the columns are assigned. Returns a \code{Cells} object: \code{n\_cells}, \code{boundaries}, \code{sizes}, \code{labels}, \code{members(k, set)}, \code{exceptional}, \code{voids}, \code{profiles}, \code{score}, \code{efficacy}, \code{relation\_efficacy}, \code{curve}, \code{loads}, \code{table}.
+\end{apibox}
+
+\subsection{A realistic table}
+
+The same steps work unchanged on tables far too large to cut by hand. \Cref{fig:cells:cf} applies them to a cell formation instance of $\cx{ch09_cf_machines}$ machines and $\cx{ch09_cf_parts}$ parts with $\cx{ch09_cf_planted}$ planted cells, a quarter of the cell entries emptied and a few per cent exceptional entries added; the planted cells have an efficacy of $\cx{ch09_cf_planted_ge}$. The table is co-ordered and the machines are cut with the efficacy objective. The heat map shows the machines in their co-ordered order and every part in the column block of the cell it is assigned to, in the co-ordered order within the block, with the cells framed and the exceptional links outlined; this is the figure that the first edition drew with the mosaic view, where three quarters of the area were empty blocks. The segmentation finds $\cx{ch09_cf_cells}$ cells with efficacy $\cx{ch09_cf_ge}$, $\cx{ch09_cf_exc}$ exceptional links and $\cx{ch09_cf_voids}$ voids. The adjusted Rand index of the machine cells against the planted ones is $\cx{ch09_cf_ari}$ and of the part cells $\cx{ch09_cf_ari_part}$: the large cells are found, and the extra cells are small pieces that the efficacy prefers to cut off because they raise the share of links inside.
+
+Reading the figure from the cells outwards gives the practical result. Each frame is a machine group with its part family; the outlined entries outside the frames are the parts that would have to travel between groups, and the empty places inside the frames are the machines a family passes by without using. Rows or columns with several outlined entries are the candidates for duplication: a machine bought twice, or a part routed differently, removes them. Some exceptional entries are caused by the order itself, where two rows of different cells interleave; the cell-preserving co-ordering of \cref{ch:coorder} removes those, while the segmentation, which takes the order as given, cannot. The next section shows how the number of cells is chosen and why the objectives disagree about it.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.92\textwidth]{ch09_cells_heatmap}
+\caption{A cell formation instance (thirty machines, sixty parts, five planted cells) cut into cells by the efficacy objective. The machines are in their co-ordered order, the parts grouped by their cells and co-ordered within each group. Green frames are the cells, vermilion outlines the exceptional links; the empty places inside the frames are the voids.}\label{fig:cells:cf}
+\end{figure}
+
+\section{Choosing the number of cells}\label{sec:cells:k}
+
+The dynamic programme gives the best segmentation for every number of cells $K$ at once, as the last column of the table $f$. Choosing $K$ is then a question of reading this curve, and \cref{fig:cells:ncells} draws it for the four objectives on the instance of \cref{fig:cells:cf}. The dotted line marks the five planted cells and the circle the number each objective chooses.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch09_ncells}
+\caption{Score of the best segmentation against the number of cells for the four objectives on the instance of the previous figure. The dotted line marks the five planted cells, the circle the number of cells each objective chooses: the maximum of the curve for the first three, the elbow for the mean squared residue, which always falls.}\label{fig:cells:ncells}
+\end{figure}
+
+Efficacy and density rise steeply up to five cells and then stay almost flat; their maximum lies at $\cx{ch09_ncells_efficacy}$ cells, slightly beyond the planted number, because cutting off a small piece with many voids raises the ratio a little. Modularity peaks at $\cx{ch09_ncells_modularity}$ cells: cutting a true cell in two removes more observed weight from inside the cells than the reduction of the expected weight gives back. The residue falls with every additional cell, since smaller cells are always more coherent, so it has no maximum; the package takes the elbow of the curve, the point farthest below the chord from $K=1$ to the largest $K$, here $\cx{ch09_ncells_msr}$ cells.
+
+The flat top of the efficacy curve is a warning, not a defect. It says that several numbers of cells are almost equally good, and the choice among them belongs to the analyst. When the cells will become machine groups in a factory, a small number of larger cells is usually preferred; when they will become topics of a document collection, finer cells may be welcome. Fixing \code{n\_cells}, setting \code{min\_size} to forbid tiny cells, or switching to modularity are the three ways to express this preference. The worked example at the end of the chapter compares them on the same instance.
+
+\section{Weighted or binarised cells}\label{sec:cells:weighted}
+
+Weighted tables are often binarised before cells are cut, because the classical measures of cell formation are defined for zeros and ones. The hand example of \cref{sec:cells:values} showed that binarising changes the scores; this section shows that it can change the cells themselves. The table of \cref{fig:cells:wb} has $\cx{ch09_wb_rows}$ machines and $\cx{ch09_wb_cols}$ products in four groups. Inside the groups the links are heavy, between three and six. The second and third groups are also tied by many light links of weight one, occasional use of a machine by products of the neighbouring group, and a few light links are scattered elsewhere; the mean link weight is $\cx{ch09_wb_wbar}$.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch09_weighted_binary}
+\caption{One weighted machine--product table in its co-ordered orders, cut twice. (a) Cut by the binarised score (grouping efficacy): the light occasional links between two groups count as full links and the two groups merge into one cell. (b) Cut by the weighted score (density): the light links become cheap exceptional elements (vermilion outlines) and the four groups are separated.}\label{fig:cells:wb}
+\end{figure}
+
+The binarised score sees the occasional links as full links. Between the second and third groups they are so many that a merged cell has fewer voids than two separate cells have exceptional elements, so the efficacy objective cuts $\cx{ch09_wb_cells_bin}$ cells and merges the two groups (panel a). The weighted score measures each light link as a fraction of the mean link, so the same links are cheap exceptional elements, and the density objective cuts the $\cx{ch09_wb_cells_w}$ groups (panel b). \Cref{tab:cells:wb} scores both cuts with both versions of the measures. The binarised cut has only $\cx{ch09_wb_bin_exc}$ exceptional elements but $\cx{ch09_wb_bin_voids}$ voids; the weighted cut has $\cx{ch09_wb_w_exc}$ exceptional links, all of them light, so their weight is also $\cx{ch09_wb_w_excw}$, and only $\cx{ch09_wb_w_voids}$ voids. Each cut wins under its own measure, and the modularity, which uses the weights, prefers the weighted cut in its weighted version.
+
+\begin{table}[tbp]\centering\small
+\caption{The two cuts of the previous figure scored by both versions of the measures: exceptional elements (count and weight), voids, grouping efficacy (GE), weighted grouping efficacy and modularity ($Q$).}\label{tab:cells:wb}
+\resizebox{\textwidth}{!}{\cxtable{ch09_wb_table}}
+\end{table}
+
+Neither answer is wrong. If any use of a machine by a product forces the two into the same cell, for example because the machine must be physically nearby, the binarised cut is right. If occasional use can be served by moving the part, the weighted cut is right and the light links are exactly the exceptional elements a planner would accept. The choice is a statement about the meaning of the link values, and it should be made explicitly, not by default. The package makes the default visible: \code{cell\_metrics} chooses the weighted version when the absolute link values differ, and \code{segment} uses binarised links for \code{"efficacy"} and the values for \code{"density"}, \code{"modularity"} and \code{"msr"}.
+
+\section{Cutting several relations at once}\label{sec:cells:joint}
+
+A schema with several relations offers several views of the same set, and each view may show only part of its structure. A product set linked to features, suppliers and production sites is a star (\cref{ch:schemas}); the features may separate some product groups, the suppliers others. Cutting the product order by one relation uses one view; \code{cells.joint\_segment} cuts it by all of them, with the objective summed over the relations (weighted by \code{weights}), so that a cut is good only when it is good for the relations together. The dynamic programme is the same: the value of a run is the sum of its values in the relations, which keeps it additive.
+
+\Cref{fig:cells:joint} shows a star built to make the point. Thirty-two products fall into four groups; the features merge the first two groups, the suppliers the last two and the sites the middle two, so no relation alone separates all four. The star is co-ordered, and the mosaic view draws the three relations side by side with the product order shared by all blocks. \Cref{tab:cells:joint} compares the cuts. Each relation alone produces four or five cells, but their adjusted Rand index against the planted groups is only $\cx{ch09_joint_features_ari}$, because each merges two groups and splits another by noise. The joint cut finds $\cx{ch09_joint_cells}$ cells with an index of $\cx{ch09_joint_ari}$. Its efficacy in each relation is lower than the efficacy of the cut made for that relation alone, which is the price of serving three relations with one cut; the cells it finds are the only ones that are true for all three.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch09_joint}
+\caption{A star with a product set at the centre and three leaf relations, each of which separates only some of four product groups, co-ordered and cut jointly. The mosaic view shares the product order across the three blocks; the green frames are the joint cells, the same rows in every block.}\label{fig:cells:joint}
+\end{figure}
+
+\begin{table}[tbp]\centering\small
+\caption{Cutting the product order of the star by one relation at a time and by all three jointly: number of cells, adjusted Rand index (ARI) of the product cells against the planted groups, and grouping efficacy in the relation(s) used.}\label{tab:cells:joint}
+\cxtable{ch09_joint_table}
+\end{table}
+
+The same mechanism handles one-mode relations. A set with a one-mode table, such as components with their design structure matrix, is cut along its single order with the one-mode table on the diagonal; with a two-mode relation in addition, the joint cut finds modules that are coherent both in their internal dependencies and in their links to the other set. When the order itself does not keep modules together, cutting it cannot recover them; the cell-preserving co-ordering of \cref{ch:coorder} (\code{cells.cohesive\_order}) alternates segmentation and ordering so that the cells stay runs of the order.
+
+\section{Capacity and the Pareto front}\label{sec:cells:capacity}
+
+Cells in practice have limits. A group of products can be made on one machine only if all the tools it needs fit into the machine's tool magazine, which has a fixed number of pockets. Darányi and co-authors formulated this tool assignment problem and solved it with a multi-objective hierarchical clustering \cite{daranyi:2023}. Along an order the limit is easy to respect: the load of a run of products is the number of distinct tools linked to them, the dynamic programme forbids every run whose load exceeds the capacity, and the result is still exact. The \code{capacity} and \code{capacity\_relation} arguments of \code{segment} do this.
+
+The tool assignment instance of \code{cocross.datasets} has $\cx{ch09_tool_products}$ products, $\cx{ch09_tool_tools}$ tools, $\cx{ch09_tool_machines}$ machines and magazines of $\cx{ch09_tool_magazine}$ pockets; products come in families with their own tool kits, and some general tools are used by many families. \Cref{fig:cells:capacity}(a) shows the co-ordered product--tool table cut without a limit: $\cx{ch09_cap_free_cells}$ cells with efficacy $\cx{ch09_cap_free_ge}$, the largest needing $\cx{ch09_cap_free_maxload}$ tools. The vertical stripes are the general tools, which are needed in almost every cell and therefore count as exceptional links of whichever cell they are assigned to. Since the largest load is below the magazine, imposing the actual magazine changes nothing. Panel (b) imposes a tighter magazine of $\cx{ch09_cap_tight}$ pockets: the programme now needs $\cx{ch09_cap_cells}$ cells, splits the large families, and the largest load is exactly $\cx{ch09_cap_maxload}$. Among the cells are single products that the order placed between families; forbidding them with \code{min\_size=3} gives $\cx{ch09_cap_min3_cells}$ cells without a limit, but no feasible cut with the tight magazine at all, a reminder that size and capacity limits interact.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch09_capacity}
+\caption{The product--tool table of the tool assignment instance, cut by the efficacy objective (a) without a capacity limit and (b) with a magazine of thirty tools per cell. The products are in their co-ordered order, the tools grouped by the cell they are assigned to. The vertical stripes are general tools used by many families.}\label{fig:cells:capacity}
+\end{figure}
+
+How much does a smaller magazine cost? \code{cells.pareto\_front} answers this for every number of cells at once: it runs the programme with the capacity as the quantity to minimise and reports, for each $K$, the smallest magazine that admits a segmentation into $K$ cells, together with the extra load, the number of tools that have to be loaded into more than one cell. \Cref{fig:cells:pareto} plots the front. One cell needs all $\cx{ch09_tool_cap_k1}$ tools, two cells need $\cx{ch09_tool_cap_k2}$, four need $\cx{ch09_tool_cap_k4}$; the real magazine of $\cx{ch09_tool_magazine}$ is reached with $\cx{ch09_tool_kmin}$ cells (circle), at the price of $\cx{ch09_tool_extra_kmin}$ duplicated tools. Further cells lower the required magazine more and more slowly, to $\cx{ch09_tool_cap_kmax}$ at $\cx{ch09_tool_kmax}$ cells, while the duplicated tools keep growing, to $\cx{ch09_tool_extra_kmax}$. Read the other way, the front gives the fewest cells for a given magazine, which is the question of the planner who has to buy machines.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.95\textwidth]{ch09_pareto}
+\caption{The Pareto front of the tool assignment instance. (a) The smallest magazine that admits a segmentation of the co-ordered products into a given number of cells; the dashed line is the actual magazine and the circle the fewest cells that fit it. (b) The extra load, tools that must be loaded into several cells.}\label{fig:cells:pareto}
+\end{figure}
+
+\section{Tool switching along the order}\label{sec:cells:switching}
+
+If the products are made one after another on the same machine, the order itself matters, not only the cells. Each job needs a few tools, the magazine holds a limited number, and a tool missing for the next job has to be switched in. For a fixed sequence the best switching policy is known: before each job, load the missing tools and remove the tools whose next use lies farthest in the future (keep tool needed soonest, KTNS), which Tang and Denardo proved optimal \cite{tang:1988}. The hard part is the sequence, and a co-ordered product list is a natural candidate, because co-ordering puts products with similar tool needs next to each other, which makes each tool's column in the product--tool table a run of consecutive ones. A tool whose column is one run is loaded once and never removed while it is needed.
+
+\Cref{fig:cells:ktns} works the policy by hand on five jobs, five tools and a magazine of three. The magazine starts with the three tools needed soonest, T1, T2 and T3. Jobs J1 and J2 find their tools. Job J3 needs T4: of the tools in the magazine T2 is needed again latest (by J5), so T2 goes out. Job J4 needs T5, and T4 is never needed again, so it goes out. Job J5 needs T2 back, which costs a third switch. The package confirms $\cx{ch09_ktns_sw}$ switches, and the better sequence J1, J5, J3, J2, J4, which keeps the jobs with T1 and T2 together, needs $\cx{ch09_ktns_sw_better}$.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=11mm, y=5.2mm, font=\scriptsize\sffamily]
+  \foreach \lab [count=\j from 1] in {J1,J2,J3,J4,J5} {\node[font=\scriptsize\sffamily\bfseries] at (\j, 1) {\lab};}
+  \foreach \lab [count=\i from 1] in {T1,T2,T3,T4,T5} {\node[anchor=east] at (0.4, -\i+1) {\lab};}
+  % needs: J1 T1 T2; J2 T2 T3; J3 T1 T4; J4 T3 T5; J5 T1 T2
+  \foreach \j/\row in {1/{1,1,0,0,0}, 2/{0,1,1,0,0}, 3/{1,0,0,1,0}, 4/{0,0,1,0,1}, 5/{1,1,0,0,0}} {
+    \foreach \v [count=\i from 1] in \row {
+      \ifnum\v=1 \node[cell1, minimum width=7mm, minimum height=4.4mm] at (\j, -\i+1) {};
+      \else \node[cell0, minimum width=7mm, minimum height=4.4mm] at (\j, -\i+1) {}; \fi
+    }
+  }
+  \node[anchor=east, font=\scriptsize\sffamily\bfseries] at (0.4, -5.2) {magazine};
+  \foreach \j/\a/\b/\c in {1/T1/T2/T3, 2/T1/T2/T3, 3/T1/T4/T3, 4/T1/T5/T3, 5/T1/T5/T2} {
+    \node[draw=fcgray, minimum width=7mm, minimum height=4mm] at (\j, -5.2) {\a};
+    \node[draw=fcgray, minimum width=7mm, minimum height=4mm] at (\j, -6.0) {\b};
+    \node[draw=fcgray, minimum width=7mm, minimum height=4mm] at (\j, -6.8) {\c};
+  }
+  \node[draw=fcverm, fill=fcverm!15, minimum width=7mm, minimum height=4mm] at (3, -6.0) {T4};
+  \node[draw=fcverm, fill=fcverm!15, minimum width=7mm, minimum height=4mm] at (4, -6.0) {T5};
+  \node[draw=fcverm, fill=fcverm!15, minimum width=7mm, minimum height=4mm] at (5, -6.8) {T2};
+  \foreach \j/\t in {3/T2, 4/T4, 5/T3} {\node[text=fcverm] at (\j, -7.8) {out \t};}
+  \node[text=fcgray, anchor=west] at (5.5, -6.0) {\shortstack[l]{loaded tools\\ in vermilion}};
+\end{tikzpicture}
+\caption{Tool switching by hand. Top: the tools each of five jobs needs. Bottom: the magazine of three pockets before each job under the policy that removes the tool needed farthest in the future; the three vermilion entries are the switches.}\label{fig:cells:ktns}
+\end{figure}
+
+\code{cells.tool\_switches} counts the switches of the order of a set under KTNS, together with the initial load and the number of breaks, the runs of consecutive jobs per tool minus one, which are the switches of a magazine that keeps only the tools of the current job. \Cref{fig:cells:switches} compares sequences of the tool assignment instance for magazines from twenty to eighty pockets. With the actual magazine of forty pockets the co-ordered sequence needs $\cx{ch09_sw_cc40}$ switches after the first load of $\cx{ch09_sw_initial}$ tools, the sequence that lists the planted families one after another also $\cx{ch09_sw_fam40}$, and random sequences $\cx{ch09_sw_rnd40}$ on average. The breaks show why: the co-ordered order has $\cx{ch09_sw_breaks_cc}$ breaks against $\cx{ch09_sw_breaks_rnd}$ for a random order, so the tool columns are far closer to runs. With a small magazine of twenty pockets the planted family order is better than the co-ordered one, because a family's tools then fill the magazine and the order of families matters more than the order inside them.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.62\textwidth]{ch09_switches}
+\caption{Tool switches of the tool assignment instance under the keep-tool-needed-soonest policy for growing magazines: the co-ordered product order, the planted family order and twenty random sequences (mean and range).}\label{fig:cells:switches}
+\end{figure}
+
+The connection to crossings is direct. A tool column is a run of ones exactly when the product--tool table has the consecutive ones property for that column, and spectral seriation recovers such orders when they exist \cite{atkins:1998}. Crossing minimisation does not optimise switches, but it favours orders with few breaks, and it does so for all relations of a schema at once, so the same order can also respect the machine--operator or product--fixture tables. For a dedicated solution the co-ordered sequence is a good start for a local search on the switches themselves.
+
+\section{Overlapping cells}\label{sec:cells:overlap}
+
+Cells along an order cannot overlap, but real groups often do: a component belongs to two modules, a customer to two segments, a part to two families. The multi-block clustering of Kosztyán, Telcs and Abonyi finds overlapping blocks in high-dimensional binary data, each block a subset of elements in several dimensions \cite{kosztyan:2022}. Co-ordering and block finding help each other. The co-ordered tables are a good start for the block search, and the blocks can be drawn on co-ordered tables, where overlapping blocks become visible as overlapping rectangles.
+
+The link is made by treating the blocks as a set of their own. Every block becomes an element of a new set \emph{block}, and its relation to every dimension is membership: the block is linked to the elements it contains. \code{io.from\_blockclust} builds this star with the blocks at the centre; the membership weight can be the purity of the block, its significance, or the contribution of each element, and elements that the block search tested and rejected can enter as negative links that push them away from the block. With \code{co\_membership=True} every dimension also receives a one-mode context relation that counts the blocks two elements share. Co-ordering the star places overlapping blocks next to each other and puts the elements shared by two blocks between them.
+
+\Cref{fig:cells:overlap} shows a table of sixty rows and forty columns with four planted blocks, of which a third of the rows belong to two blocks. The blocks enter as a hub set and the schema is co-ordered. Panel (b) draws the membership of the rows in the blocks in the co-ordered row order: the blocks form a staircase, and the rows that belong to two blocks sit exactly where two steps meet. Of the $\cx{ch09_ov_shared}$ rows that belong to two blocks, $\cx{ch09_ov_between}$ lie between the centres of their two blocks. Panel (a) shows the data in the same order, where the blocks overlap as a band instead of separating into rectangles. A segmentation of this order would have to put every shared row into one cell; the membership table keeps the overlap and shows it.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch09_overlap}
+\caption{Overlapping blocks entered as a hub set and co-ordered with the data. (a) The table of sixty rows and forty columns in the co-ordered orders. (b) The membership of the rows in the four blocks in the same row order: rows shared by two blocks lie where two blocks meet.}\label{fig:cells:overlap}
+\end{figure}
+
+Overlap also appears inside ordinary segmentations, in disguise. A row whose links are spread evenly over two cells is assigned to one of them and leaves exceptional links in the other; the vertical stripes of the general tools in \cref{fig:cells:capacity} are columns of this kind. Such elements are candidates for an overlapping description, and the cell profiles of a \code{Cells} result, the mean link weight of every cell to every element of the other set, show them as elements with two high profile values. The cell-preserving ordering of \cref{ch:coorder} goes one step further and recognises elements linked to most cells as buses, which get a cell of their own.
+
+\input{worked/ch09a}
+\input{worked/ch09b}
+
+\begin{summarybox}{From orders to cells}
+\begin{itemize}
+\item A cell is a group of rows with a group of columns. Links outside the cells are exceptional elements, empty entries inside them are voids, and every cell measure is built from these counts or their weighted versions.
+\item Grouping efficacy weighs both errors against the links and is the measure for binary tables; grouping efficiency is inflated by the empty outside entries. The weighted efficacy measures links in units of the mean link, the mean squared residue judges tables without zeros, modularity discounts what the margins explain, and bond energy scores the order itself.
+\item Weighted and binarised tables can give different cells: binarising turns occasional light links into full links and can merge groups. The choice is a statement about what the link values mean.
+\item Once the order is fixed, cells are runs, and the best cut points are found exactly by dynamic programming; ratio objectives are handled by Dinkelbach's method, and the curve of the best score over the number of cells shows how many cells the data support.
+\item Several relations are cut jointly by summing their objectives; a capacity such as a tool magazine is checked per cell, and the Pareto front gives the magazine every number of cells needs.
+\item Read as a production sequence, a co-ordered order has few tool switches, because it turns tool columns into runs; overlapping blocks enter as a hub set and are drawn on the co-ordered tables.
+\end{itemize}
+\end{summarybox}

@@ -1,0 +1,39 @@
+                        P  P_top10  P_top1  PP_top10  PP_top1  PP_collab  PP_int_collab  PP_industry  PP_OA
+prospective student  0.05     0.05    0.05      0.25     0.10       0.05           0.20         0.05   0.20
+research funder      0.10     0.15    0.15      0.20     0.20       0.05           0.05         0.00   0.10
+industry partner     0.10     0.05    0.05      0.10     0.05       0.15           0.10         0.40   0.00
+policy maker         0.20     0.10    0.05      0.10     0.05       0.10           0.15         0.10   0.15
+
+CoCross: schema star, objective 1.2484, sweeps 7
+  weights                      core          crossings          1.6  ratio 0.581
+  performance                  core          crossings        284.3  ratio 0.667
+stakeholder : industry partner, policy maker, prospective student, research funder
+criterion   : PP_industry, PP_collab, PP_int_collab, PP_OA, P, PP_top10, PP_top1, P_top10, P_top1
+alternative : U01, U11, U06, U51, U36, U41, U46, U21, U26, U31, U56, U16
+
+conflict between criteria (share of discordant pairs):
+               PP_industry  PP_collab  PP_int_collab  PP_OA  PP_top1  PP_top10  P_top1  P_top10     P
+PP_industry           0.00       0.42           0.48   0.48     0.56      0.55    0.65     0.65  0.65
+PP_collab             0.42       0.00           0.24   0.30     0.50      0.55    0.42     0.44  0.41
+PP_int_collab         0.48       0.24           0.00   0.27     0.44      0.55    0.47     0.50  0.44
+PP_OA                 0.48       0.30           0.27   0.00     0.41      0.52    0.52     0.53  0.53
+PP_top1               0.56       0.50           0.44   0.41     0.00      0.11    0.33     0.39  0.52
+PP_top10              0.55       0.55           0.55   0.52     0.11      0.00    0.35     0.41  0.53
+P_top1                0.65       0.42           0.47   0.52     0.33      0.35    0.00     0.03  0.15
+P_top10               0.65       0.44           0.50   0.53     0.39      0.41    0.03     0.00  0.12
+P                     0.65       0.41           0.44   0.53     0.52      0.53    0.15     0.12  0.00
+axis order with the fewest adjacent crossings: ['PP_industry', 'PP_collab', 'PP_int_collab', 'PP_OA', 'PP_top1', 'PP_top10', 'P_top1', 'P_top10', 'P']
+conflict index (0 = criteria agree, 1 = unrelated): 0.86
+
+stakeholder          conflict  Kendall distance  net-flow cost  crossing cost  top three (crossing)
+prospective student      0.86                 3          19.75          19.35  U56, U26, U21
+research funder          0.74                 3          16.40          15.80  U56, U26, U46
+industry partner         0.98                 7          21.35          20.75  U01, U46, U56
+policy maker             0.88                 2          20.20          19.75  U46, U26, U56
+
+  a   b  a_better  b_better  strength
+U01 U16       0.5       0.5       0.5
+U06 U16       0.5       0.5       0.5
+U11 U16       0.5       0.5       0.5
+U16 U36       0.5       0.5       0.5
+U16 U41       0.5       0.5       0.5

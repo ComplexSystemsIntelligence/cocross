@@ -1,0 +1,268 @@
+\chapter{Anomalies and statistical tests}\label{ch:anomalies}
+
+\begin{roadmap}
+The crossings that remain after co-ordering are not all alike. Most are the unavoidable price of noise and of dense blocks; a few belong to links that do not fit anywhere, and some tables have no structure to fit at all. This chapter turns crossings into evidence. It defines the crossing contribution of a link and its ratio to the random-order expectation, sums them per element, and measures on planted anomalies how well they find exceptional links, corrupted rows and errors in one table of a schema, compared with the distance of a link from the diagonal and with residuals against blocks and against independence. It closes with a permutation test of the question that should come before any interpretation: does the table have a structure at all? After the chapter you will be able to rank suspicious links and elements with \code{anomaly.link\_scores} and \code{anomaly.element\_scores}, know when these scores find what they are meant to find and when a cell-based residual is better, and test a co-ordered table with \code{anomaly.structure\_test}.
+\end{roadmap}
+
+\section{Links that do not fit}\label{sec:anomalies:links}
+
+A co-ordered table with clean blocks still has a few entries outside them: a part that visits a machine of another cell, a requirement allocated to a function of another subsystem, a payment between a customer and a merchant that have nothing else in common. In the two-layer drawing such an entry is a long line that runs against the others, and it crosses many of them. The number of crossings a link takes part in is therefore a natural measure of how badly it fits the order, and it has an exact meaning: removing the link removes exactly the crossings it takes part in, so its crossing count is the drop of the objective without it.
+
+Which links does a given link cross? Draw the table as a matrix in the two orders and look at the cell $(i,j)$ of the link. Another link $(k,l)$ crosses it exactly when it lies in one of two quadrants: rows above $i$ and columns right of $j$, or rows below $i$ and columns left of $j$ (\cref{ch:crossings}). Links in the same row or the same column share an end and never cross it. The crossing contribution of the link is its weight times the weight in the two quadrants,
+\begin{equation}\label{eq:anomalies:contrib}
+  s_{ij} = w_{ij}\Bigl(\sum_{k \prec i}\sum_{l \succ j} w_{kl} + \sum_{k \succ i}\sum_{l \prec j} w_{kl}\Bigr) ,
+\end{equation}
+where $k \prec i$ means that $k$ comes before $i$ in the order of the rows. Summed over all links, every crossing is counted twice, once from each of its two links, so $\sum s_{ij} = 2C$.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+\input{figures/ch13_quadrant_tikz}
+\end{tikzpicture}
+\caption{The crossings of one link, the exceptional entry M4--P6 of the running example, in the planted order. (a) In the matrix, a link crosses exactly the links in the two shaded quadrants: rows above and columns to the right, rows below and columns to the left. Here two links (orange) lie in them. (b) The same two crossings in the two-layer drawing.}\label{fig:anomalies:quadrants}
+\end{figure}
+
+\Cref{fig:anomalies:quadrants} applies this to the running example of Part I in its planted order, with the machines M2, M6, M4 in the first group and M3, M1, M5 in the second. The exceptional entry M4--P6 links machine M4 of the first group to part P6 of the second. The quadrant above it and to the right holds no link, because the first group does not use P3; the quadrant below it and to the left holds the two links of M3 and M1 to P1. The link takes part in \cx{ch13_run_exc_cross} of the \cx{ch13_run_total} crossings of the table.
+
+A raw count favours links in busy regions: a link with many potential partners collects crossings even in a good order. The scores therefore compare the count with its expectation. If both orders were drawn at random, every pair of links that share no end would cross with probability one half, so the expected contribution of a link is half the weight of the links that share neither its row nor its column, times its own weight,
+\begin{equation}\label{eq:anomalies:expected}
+  \E[s_{ij}] = \tfrac12\, w_{ij}\bigl(W - r_i - c_j + w_{ij}\bigr) ,
+\end{equation}
+with $W$ the total weight, $r_i$ the row sum and $c_j$ the column sum. The crossing ratio $s_{ij}/\E[s_{ij}]$ is about 1 for a link in a random order, below 1 for a link that fits the order and above 1 for a link that runs against it. For M4--P6, the eighteen links of the table minus the four of M4 and the four of P6, with the link itself added back once because both sums contain it, leave eleven, so $\E[s] = \cx{ch13_run_exc_exp}$ and the ratio is \cx{ch13_run_exc_ratio}.
+
+\code{anomaly.link\_crossings} returns the contributions of all links of one matrix at once. It does not compare pairs of links: it builds a summed-area table of the link weights in the positions of the two orders, from which each quadrant sum of \cref{eq:anomalies:contrib} is two look-ups, so all contributions cost one pass over the table and one over the links (a sort-based sweep replaces the table for very large layers). With the matrix of the running example in its planted order:
+
+\begin{lstlisting}
+import numpy as np
+from cocross import Schema, anomaly
+
+W = np.array([[1, 1, 1, 0, 0, 0, 0],   # M2
+              [1, 1, 1, 1, 0, 0, 0],   # M6
+              [0, 1, 1, 1, 0, 1, 0],   # M4
+              [0, 0, 0, 0, 1, 1, 1],   # M3
+              [0, 0, 0, 0, 1, 1, 0],   # M1
+              [0, 0, 0, 0, 0, 1, 1]])  # M5
+rows, cols, w, contrib = anomaly.link_crossings(W)
+print("total crossings:", contrib.sum() / 2)
+k = np.flatnonzero((rows == 2) & (cols == 5))[0]
+print("link M4-P6:", contrib[k])
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+total crossings: 13.0
+link M4-P6: 2.0
+\end{lstlisting}
+
+\code{anomaly.link\_scores} works on a schema and a set of orders, either a fitted model or a dictionary, and returns a data frame with one row per link of every relation: the element indices and labels, the weight, the crossing contribution, its expectation and the ratio, sorted by the ratio. A link that is unusual in one table of a schema is found even when the other tables are clean (\cref{sec:anomalies:schema}).
+
+\begin{lstlisting}
+s = Schema()
+s.add_set("machines", ["M2", "M6", "M4", "M3", "M1", "M5"])
+s.add_set("parts", ["P4", "P2", "P7", "P5", "P1", "P6", "P3"])
+s.add_relation("machines", "parts", W, name="uses")
+orders = {"machines": np.arange(6), "parts": np.arange(7)}
+cols_ = ["source_label", "target_label", "crossings", "expected", "ratio"]
+print(anomaly.link_scores(s, orders)[cols_].head(5).round(2))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+  source_label target_label  crossings  expected  ratio
+0           M4           P2        3.0       6.0   0.50
+1           M2           P7        3.0       6.5   0.46
+2           M3           P3        3.0       7.0   0.43
+3           M1           P1        3.0       7.5   0.40
+4           M4           P6        2.0       5.5   0.36
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\cxfig[0.7\textwidth]{ch13_running}
+\caption{Crossing scores of the running example in its planted order. Every link is a cell; the number in it is its crossing contribution, the shade its crossing ratio. The grey numbers at the margins are the element ratios of \cref{sec:anomalies:elements}. The planted exceptional entry M4--P6 is framed.}\label{fig:anomalies:running}
+\end{figure}
+
+The result is a lesson about what the scores measure, and \cref{fig:anomalies:running} shows it for the whole table. In the planted order every ratio is well below 1; their mean is \cx{ch13_run_planted_mean}, against \cx{ch13_run_rand_mean} in a random order. The link with the highest ratio is \cx{ch13_run_top} (\cx{ch13_run_top_cross} crossings against \cx{ch13_run_top_exp} expected), a link at the edge of the first block, and the planted exception M4--P6 comes only \cx{ch13_run_exc_rank}th. The order has accommodated the exception: M4 stands at the bottom of the first group, next to the second, and P6 stands among the first columns of the second group, so the link between them is short and crosses little. Co-ordering minimises crossings, and an exceptional link that can be made short by placing the blocks it joins next to each other will be made short. The scores find links that the order could not accommodate, which is not the same as the links that a human would call exceptions. \Cref{sec:anomalies:planted} measures how much this matters.
+
+\begin{apibox}{anomaly.link\_scores(schema, orders, relation=None, weighted=True, sort=True)}
+\code{schema}: the schema. \code{orders}: a fitted \code{CoCross} (or any result with \code{orders\_}) or a dictionary set name $\to$ order. \code{relation}: score only this relation; default all. \code{weighted}: weight the crossings by the product of the link weights; \code{False} counts them. \code{sort}: sort by the ratio, largest first. Returns a data frame with \code{relation}, \code{source}, \code{target} (element indices), \code{source\_label}, \code{target\_label}, \code{weight}, \code{crossings}, \code{expected} and \code{ratio}. Related: \code{anomaly.link\_crossings(matrix, row\_order=None, col\_order=None, signed=False, weighted=True)} returns the row and column indices, weights and contributions of the links of one matrix (negative links at their mirror position with \code{signed=True}).
+\end{apibox}
+
+\section{Elements that do not fit}\label{sec:anomalies:elements}
+
+What holds for links holds for elements: a row whose links cross many others sits in the wrong place for its links, or has no right place at all. \code{anomaly.element\_scores} adds up the crossing contributions of the links of every element of a set and divides the sum by the sum of their expectations, so that the element ratio is again about 1 in a random order. For the running example in its planted order:
+
+\begin{lstlisting}
+print(anomaly.element_scores(s, orders, "machines").round(2))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+   element label  crossings  expected  ratio
+0        4    M1        4.0      14.0   0.29
+1        2    M4        6.0      24.0   0.25
+2        3    M3        5.0      20.0   0.25
+3        1    M6        6.0      25.0   0.24
+4        0    M2        4.0      20.0   0.20
+5        5    M5        1.0      14.0   0.07
+\end{lstlisting}
+
+All six machines fit; M1, whose part P1 also serves M3, is the most tangled with a ratio of \cx{ch13_run_el_top_ratio}. A small table with two clean groups has no anomalous element, and the scores say so: every element ratio is far below 1.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch13_elements}
+\caption{Element scores of a cell formation table with 24 machines, 48 parts and two corrupted rows. Left: the crossing ratio of every machine in the co-ordered order; one machine's links were replaced by random links (vermilion), another's were half moved to a second cell (purple). Right: the rank of the two corrupted machines among the 24 over ten tables.}\label{fig:anomalies:elements}
+\end{figure}
+
+On larger tables the element scores separate two kinds of corrupted rows that a reader might expect to look alike. \Cref{fig:anomalies:elements} takes a cell formation table with four cells and corrupts two machines. The first is a data error: its routing was entered at random, with the right number of parts but no relation to its cell. The second is a machine shared by two cells: half of its parts were moved to another cell. In the table on the left, the random row has the largest ratio, \cx{ch13_el_ratio0} against a median of \cx{ch13_el_ratio_med}; over ten tables (right) it ranks first \cx{ch13_el_rand_top} times out of ten. The shared machine is not found; its median rank is \cx{ch13_el_split_med}. The reason is the same as for the exceptional link: co-ordering places the shared machine between the two cells it serves, where its links are short. A random row has no such place, because its links point everywhere. Element scores therefore find rows without structure, such as mistyped records, and the cells of \cref{ch:cells} find rows that belong to two groups, as exceptional elements of the segmentation.
+
+\begin{apibox}{anomaly.element\_scores(schema, orders, set\_name, relation=None, weighted=True)}
+\code{schema}, \code{orders}: as for \code{link\_scores}. \code{set\_name}: the set to score. \code{relation}: only this relation; default every relation that touches the set. \code{weighted}: weight the crossings. Returns a data frame with \code{element} (index), \code{label}, \code{crossings}, \code{expected} and \code{ratio}, sorted by the ratio, largest first.
+\end{apibox}
+
+\section{Finding planted exceptions}\label{sec:anomalies:planted}
+
+How well do crossing scores find exceptional links in practice? The question needs data with known answers, and planted anomalies provide them. The generator \code{datasets.make\_cell\_formation} draws machine--part tables with a given number of cells, voids inside the cells and a share of exceptional links outside them, and it returns the exceptional links with the table. A table with 24 machines, 48 parts, four cells and 3 per cent exceptional links has \cx{ch13_ph_k} planted exceptions among \cx{ch13_ph_links} links. The natural test is precision at $k$: flag as many links as there are planted exceptions, the $k$ links with the largest ratio, and count how many of them are planted.
+
+\begin{lstlisting}
+from cocross import CoCross, datasets
+
+s, truth = datasets.make_cell_formation(
+    24, 48, 4, voids=0.15, exceptional=0.03, random_state=0)
+model = CoCross(random_state=0).fit(s)
+scores = anomaly.link_scores(s, model)
+k = len(truth["exceptional"])
+top = set(zip(scores.source[:k], scores.target[:k]))
+print("planted:", k, " found among the top", k, ":",
+      len(top & set(truth["exceptional"])))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+planted: 27  found among the top 27 : 14
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\cxfig{ch13_planted_heatmap}
+\caption{A co-ordered cell formation table with \cx{ch13_ph_k} planted exceptional links (vermilion frames) and the \cx{ch13_ph_k} links with the largest crossing ratio (green circles). Flagged exceptions far from their cells are found; exceptions between neighbouring cells, and links at the edges of the cells, compete for the remaining places.}\label{fig:anomalies:plantedheatmap}
+\end{figure}
+
+\Cref{fig:anomalies:plantedheatmap} shows where the \cx{ch13_ph_hit} hits and the misses lie. The exceptions that link a cell to a distant one, in the corners of the heat map, are all flagged. The misses are exceptions between neighbouring cells, which co-ordering has made short, and the false alarms are ordinary links at the edges of the cells, whose quadrants reach into the neighbouring blocks. A precision of \cx{ch13_ph_prec}, against \cx{ch13_ph_base} for a random guess, is much better than chance and far from perfect.
+
+A fair judgement needs a comparison, and four other scores are at hand. The distance of a link from the diagonal, $\lvert x_i - x_j\rvert$ with the scaled positions of \cref{ch:crossings}, measures how long the link is drawn; it is the square root of the link's unweighted term in the quadratic energy that the barycentre method minimises. The block residual uses the cells of \cref{ch:cells}: segment the co-ordered table, compute the density $d_{IJ}$ of the block of cell $I$ of the rows and cell $J$ of the columns, and score a link in that block by $1 - d_{IJ}$, so that a link in an almost empty block is surprising. The independence residual ignores the order and the cells: under independence of rows and columns, a link between a row with $r_i$ links and a column with $c_j$ links is expected with weight $r_i c_j/W$, and $1 - r_ic_j/W$ is large for a link between two rarely linked elements. The raw crossing contribution, without the division by its expectation, completes the list.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch13_pr_curves}
+\caption{Precision against recall for five anomaly scores, averaged over eight tables. Left: cell formation tables with four cells and 3 per cent exceptional links. Right: banded tables (a continuous gradient, no cells) with ten planted links far from the band. The crossing ratio and the crossing contribution almost coincide.}\label{fig:anomalies:pr}
+\end{figure}
+
+\Cref{fig:anomalies:pr} compares the five scores on two kinds of tables, and \cref{tab:anomalies:patk} gives their precision at $k$. On the cell formation tables (left), the block residual is almost perfect: the exceptions are by definition the links outside the planted cells, and the segmentation recovers the cells, so every exception lies in a sparse block; in the table of \cref{fig:anomalies:plantedheatmap} the segmentation flags \cx{ch13_ph_cellexc} exceptional links, and \cx{ch13_ph_cellhit} of them are planted. The three order-based scores, crossing ratio, crossing contribution and distance from the diagonal, find the exceptions far from their cells first, with perfect precision up to a recall of about 0.4, and then fall steeply, because the remaining exceptions lie between neighbouring cells; the independence residual is useless, because exceptional links do not connect rarely used machines or parts. On the banded tables (right) the picture changes. A band has no cells, and the segmentation cuts it into blocks that do not describe it; the order-based scores now find the planted far links almost perfectly, and the block residual loses precision as recall grows.
+
+\begin{table}[tbp]\centering
+\caption{Precision at $k$ of five anomaly scores ($k$ = number of planted anomalies), mean of eight tables of each kind.}\label{tab:anomalies:patk}
+{\small\cxtable{ch13_patk}}
+\end{table}
+
+\begin{figure}[tbp]\centering
+\cxfig{ch13_share}
+\caption{Precision at $k$ against the share of exceptional links in cell formation tables (six tables per share), for four scores and for a random guess.}\label{fig:anomalies:share}
+\end{figure}
+
+The share of exceptional links matters as well (\cref{fig:anomalies:share}). With few exceptions (about \cx{ch13_share_n_lo} per table at 1 per cent) the crossing ratio flags \cx{ch13_share_lo} of them in its top $k$, ten times better than a random guess; as exceptions become common they dominate the top of the list and the precision rises to \cx{ch13_share_hi} at 10 per cent (about \cx{ch13_share_n_hi} exceptions). The block residual stays at or above \cx{ch13_share_block_min} throughout. The comparison has a clear message. When the structure is a set of cells and the anomalies are defined by them, segment the table and use the cells; when the structure is a gradient, a sequence or anything else that cells describe badly, the crossing scores need no segmentation, no number of cells and no model, and they work. Both are cheap, and computing both and looking at the links they agree on is a good default.
+
+\section{Errors in one table of a schema}\label{sec:anomalies:schema}
+
+In a schema with several relations, an error is usually confined to one table: a batch of supplier assignments mis-keyed, one export that mixed up two codes. \code{link\_scores} scores the links of every relation with the same orders, so the question is whether the corrupted relation stands out from the clean ones. A star schema of products linked to suppliers, plants and customers, four planted groups and no noise, gets \cx{ch13_star_nerr} errors in one relation, links from products to plants of another group.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch13_star}
+\caption{The thirty links with the largest crossing ratio in a star schema of products with suppliers, plants and customers, after errors were planted in the product--plant relation. Bar colour: the relation of the link; black outline: a planted error.}\label{fig:anomalies:star}
+\end{figure}
+
+\Cref{fig:anomalies:star} lists the thirty links with the largest ratio over all \cx{ch13_star_links} links of the three relations. The top of the list belongs to the corrupted product--plant relation: \cx{ch13_star_top12_bad} of the first twelve links come from it, and the first clean link appears in place \cx{ch13_star_first_clean}. Further down, links of the clean relations at the edges of their blocks mix in. Over six such schemas the precision at $k$ is \cx{ch13_star_prec}. The scores point to the right table and to its worst errors, and the remaining errors are again those that link neighbouring groups. Because all relations share the orders of their common sets, an error in one table cannot be hidden by moving elements without paying in the other tables, which is what makes the scores of a schema more informative than those of a single table.
+
+\section{Is there any structure?}\label{sec:anomalies:test}
+
+Co-ordering always produces a picture. A random table, ordered to minimise its crossings, also shows something that looks like blocks, because the optimiser exploits every accidental concentration of links. Before the blocks of a table are interpreted, it is worth asking whether a table without structure would have looked just as good. The crossing ratio of the fitted orders is the natural statistic, but its reference value is not 1, the ratio of random orders (\cref{ch:crossings}); it is the ratio that the optimiser reaches on tables without structure, which is far below 1.
+
+The structure test answers the question by permutation. Shuffle the entries of every row of the table independently, which keeps the row sums and the distribution of the link weights and destroys any structure shared by the rows. Co-order the shuffled table with the same settings and record its crossing ratio. Repeat this $B$ times. If the table has no structure beyond its row sums, the observed ratio is just one more draw from the same distribution; if it has, the observed ratio is smaller than most shuffled ones. The $p$-value is the share of shuffled tables whose fitted ratio is at least as small as the observed one, counting the observed table itself,
+\begin{equation}\label{eq:anomalies:p}
+  p = \frac{1 + \#\{b : F_b \le F_{\text{obs}}\}}{1 + B} ,
+\end{equation}
+so that it is never zero and its smallest value is $1/(1+B)$. A one-mode table keeps one order for rows and columns, and the shuffle moves the entries of a row among the off-diagonal positions. \Cref{fig:anomalies:perm} and \cref{alg:anomalies:structure} summarise the procedure.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[node distance=6mm and 9mm]
+  \node[data] (w) {observed\\table $\mW$};
+  \node[block, right=of w] (fit) {co-order};
+  \node[result, right=of fit] (fobs) {observed\\ratio $F_{\text{obs}}$};
+  \node[block, below=10mm of w] (shuf) {shuffle every\\row of $\mW$};
+  \node[block, right=of shuf] (fit2) {co-order\\(same settings)};
+  \node[result, right=of fit2] (fb) {null ratios\\$F_1,\dots,F_B$};
+  \node[result, right=14mm of fobs, yshift=-8mm] (p) {$p$-value};
+  \draw[arrow] (w) -- (fit);
+  \draw[arrow] (fit) -- (fobs);
+  \draw[arrow] (w) -- (shuf);
+  \draw[arrow] (shuf) -- (fit2);
+  \draw[arrow] (fit2) -- (fb);
+  \draw[arrow] (fobs.east) -| (p.north);
+  \draw[arrow] (fb.east) -| (p.south);
+  \node[note, below=1mm of fit2] {repeated $B$ times};
+\end{tikzpicture}
+\caption{The permutation test of structure. The observed table and $B$ row-shuffled copies are co-ordered with the same settings; the $p$-value is the share of shuffled tables that reach a crossing ratio at least as small as the observed one.}\label{fig:anomalies:perm}
+\end{figure}
+
+\begin{algobox}{Permutation test of structure}{anomalies:structure}
+\KwIn{table $\mW$; co-ordering settings; number of permutations $B$}
+\KwOut{observed fitted ratio, null ratios and $p$-value}
+$F_{\text{obs}} \leftarrow$ crossing ratio of $\mW$ after co-ordering\;
+\For{$b \leftarrow 1$ \KwTo $B$}{
+  $\mW_b \leftarrow$ $\mW$ with the entries of every row shuffled independently\;
+  $F_b \leftarrow$ crossing ratio of $\mW_b$ after co-ordering with the same settings\;
+}
+$p \leftarrow (1 + \#\{b: F_b\le F_{\text{obs}}\})/(1+B)$\;
+\Return{$F_{\text{obs}}$, $(F_b)$, $p$}
+\end{algobox}
+
+\code{anomaly.structure\_test} carries out the test and returns a \code{StructureTest} with the observed ratio, the null ratios, the $p$-value, a standardised distance $z = (\bar F - F_{\text{obs}})/s_F$ and the effect $F_{\text{obs}}/\bar F$, the observed ratio as a fraction of the mean null ratio. For a table of 30 objects and 24 attributes with three weak blocks:
+
+\begin{lstlisting}
+s, _ = datasets.make_star(30, (24,), n_blocks=3, density=0.45,
+                          noise=0.12, random_state=1)
+res = anomaly.structure_test(s.relations[0], n_perm=99, random_state=0)
+print(res)
+print("null mean:", res.null.mean().round(3),
+      " null min:", res.null.min().round(3))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+StructureTest(statistic=0.4864, p_value=0.0100, z=4.20, effect=0.885, n_perm=99)
+null mean: 0.55  null min: 0.515
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\cxfig{ch13_null}
+\caption{Null distributions of the structure test with \cx{ch13_null_perm} row shuffles each. Left: a table with three weak blocks; right: a table of the same size and density without structure. Grey: the fitted crossing ratios of the shuffled tables; vermilion: the observed ratio.}\label{fig:anomalies:null}
+\end{figure}
+
+\Cref{fig:anomalies:null} shows the two cases the test must tell apart. The table with three weak blocks (left), with link probability 0.45 inside the blocks and 0.12 outside, has a fitted ratio of \cx{ch13_null_obs}; its shuffled versions reach \cx{ch13_null_mean} on average and no less than \cx{ch13_null_min}, so none of them is as good and $p = \cx{ch13_null_p}$, the smallest value \cx{ch13_null_perm} shuffles allow. A table of the same size and density \cx{ch13_null_density} without any structure (right) has a fitted ratio of \cx{ch13_flat_obs}, in the middle of its null distribution (mean \cx{ch13_flat_mean}), and $p = \cx{ch13_flat_p}$. The numbers carry the main lesson of the section: the fitted ratios of tables without structure are near one half, not near one, so a fitted ratio of one half says nothing by itself; only the comparison with the fitted ratios of shuffled tables does. The test is calibrated: of \cx{ch13_calib_n} tables without structure, each tested with 39 shuffles, \cx{ch13_calib_rej} was rejected at the 5 per cent level, and the mean $p$-value was \cx{ch13_calib_mean}, as it should be for uniform $p$-values.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch13_power}
+\caption{Power of the structure test on tables with three blocks and link probability 0.15 outside them (\cx{ch13_pow_reps} tables per point, \cx{ch13_pow_perm} shuffles each). Left: the share of tests that reject at the 5 per cent level; the dotted line is the level, the dashed line marks the tables without structure. Right: the mean effect.}\label{fig:anomalies:power}
+\end{figure}
+
+How strong must a structure be to be detected? \Cref{fig:anomalies:power} varies the link probability inside three blocks from 0.15, no structure, to 0.6, with 0.15 outside, for tables of 30 and 60 objects. Without structure the test rejects at about its level (\cx{ch13_pow_null_rej} on average). For a contrast of 0.5 against 0.15 the share of rejections is \cx{ch13_pow_60_50} with 60 objects but only \cx{ch13_pow_30_50} with 30, while for a contrast of 0.3 against 0.15 the share is only \cx{ch13_pow_60_30} even with 60 objects. The test has little power for weak contrasts because its reference is demanding: the optimiser makes structureless tables look tidy, so a structure must go well beyond what it can create from noise, and the effect (right) falls clearly below 1 only for strong contrasts. More objects help, as in any test, and so do more shuffles, which lower the smallest attainable $p$-value (\cx{ch13_pow_minp} with \cx{ch13_pow_perm} shuffles).
+
+The choice of null model deserves a word. Shuffling within rows keeps every row sum but not the column sums, so a table whose only feature is a few very popular columns is compared with shuffled tables in which popularity is spread evenly; such a table may appear structured, and the structure it has is real but uninteresting. Swap randomisation, which exchanges the corners of $2\times2$ submatrices and keeps both margins, is the stricter alternative for binary tables; the package does not offer it, but the test is a short loop around \code{CoCross} and the shuffle is easily replaced. In a schema with several relations, the test is applied to one relation at a time, and when many relations or many tables are tested, the usual corrections for multiple testing apply.
+
+\begin{apibox}{anomaly.structure\_test(matrix\_or\_relation, n\_perm=199, random\_state=None, **cocross\_kw)}
+\code{matrix\_or\_relation}: an array, sparse matrix, data frame or a schema \code{Relation}; a one-mode relation keeps one order for rows and columns. \code{n\_perm}: number of shuffles $B$. \code{random\_state}: seed. \code{**cocross\_kw}: passed to \code{CoCross} (default \code{n\_init=2}, \code{max\_iter=15}); use the settings of the analysis that is being tested. Returns a \code{StructureTest} with \code{statistic}, \code{null}, \code{p\_value}, \code{z} and \code{effect}.
+\end{apibox}
+
+\section{Uses of crossing scores, and their limits}\label{sec:anomalies:uses}
+
+Crossing scores turn a co-ordered drawing into a ranked list of suspects, and the list is useful wherever a table records relations that are expected to follow groups. In transaction data, customers against merchants or accounts against counterparties, a payment between parties that belong to different groups is a candidate for fraud review. In production data, a routing that sends a part to a machine of another cell is either a data error or an unusual routing that costs transport and planning effort. In engineering data, an allocation of a requirement to a function of another subsystem, or a test that verifies a component outside its subsystem, is a traceability question. In each case the scores do not decide; they order the cases for a human to look at, and the drawing shows why a case was flagged.
+
+The limits follow from what a crossing is. A link that the order can make short does not cross much, so exceptions between neighbouring groups are found less well than exceptions between distant groups, and an element that bridges two groups is placed between them rather than flagged. When the structure is a set of clear cells, the cell-based residual of \cref{sec:anomalies:planted} is the better detector, and the exceptional links and elements of a segmentation (\cref{ch:cells}) are the natural list. Missing links do not cross anything: an untested requirement or an orphan test in a traceability chain is a gap, found by following the chain rather than by crossing scores (\cref{ch:cases}). And no score means anything if the table has no structure, which is why the structure test comes first: a significant test says that the blocks are worth reading, the scores then say which links do not fit them.
+
+\input{worked/ch13a}
+
+\begin{summarybox}{Anomalies and statistical tests}
+\begin{itemize}
+\item The crossing contribution of a link is the weight of the links in its two crossing quadrants times its own weight, the drop of the objective without it; divided by its random-order expectation it is the crossing ratio, about 1 in a random order.
+\item \code{anomaly.link\_scores} scores every link of every relation of a schema, \code{anomaly.element\_scores} every element of a set; \code{anomaly.link\_crossings} gives the contributions of one matrix.
+\item Co-ordering hides exceptions it can accommodate: exceptions between distant groups and random rows are found, exceptions between neighbouring groups and elements shared by two groups much less well.
+\item With clear cells, a residual against the block densities finds planted exceptions almost perfectly; with gradients, the crossing scores are better; computing both is cheap.
+\item A co-ordered random table also looks structured; the structure test compares the fitted crossing ratio with those of row-shuffled tables and gives a calibrated permutation $p$-value.
+\end{itemize}
+\end{summarybox}

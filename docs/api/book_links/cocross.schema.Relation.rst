@@ -1,0 +1,4 @@
+.. admonition:: In the book
+   :class: seealso
+
+   Explained in `Chapter 7, Weights, signs and uncertainty in multipartite networks <../../book/07-weights-signs-and-uncertainty-in.html>`__; also used in `Chapter 2 <../../book/02-linked-tables-labelled-graphs-and.html>`__, `Chapter 4 <../../book/04-crossings-and-barycentric-coordinates.html>`__, `Chapter 12 <../../book/12-a-catalogue-of-views.html>`__, `Chapter 13 <../../book/13-anomalies-and-statistical-tests.html>`__, `Chapter 15 <../../book/15-evaluation-limits-and-software-design.html>`__. Worked examples with parameter studies: :ref:`sphx_glr_auto_examples_book_ch04b_beyond.py`, :ref:`sphx_glr_auto_examples_book_ch07a_relation_weights.py`. All parameters are tabulated in Appendix D, *Parameter reference*, of the `PDF <../../cocross-book.pdf>`__.

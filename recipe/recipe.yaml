@@ -1,0 +1,72 @@
+# conda-forge recipe (v1 format, rattler-build) for cocross.
+# After the release on PyPI: fill in the sha256 of the sdist
+#   curl -sL https://pypi.org/pypi/cocross/1.0/json | python -c "import json,sys; \
+#     print([u['digests']['sha256'] for u in json.load(sys.stdin)['urls'] if u['packagetype']=='sdist'][0])"
+# and submit the recipe to conda-forge/staged-recipes as recipes/cocross/recipe.yaml.
+schema_version: 1
+
+context:
+  name: cocross
+  version: "1.0"
+  python_min: "3.10"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 0000000000000000000000000000000000000000000000000000000000000000  # TODO: from PyPI after the release
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling >=1.25
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - numpy >=1.26
+    - scipy >=1.11
+    - scikit-learn >=1.6
+    - pandas >=2
+    - networkx >=3
+  run_constraints:
+    - matplotlib-base >=3.8
+    - openpyxl >=3.1
+
+tests:
+  - python:
+      imports:
+        - cocross
+        - cocross.metrics
+        - cocross.order
+      pip_check: true
+      python_version: ${{ python_min }}.*
+  - script:
+      - python -c "import numpy as np, cocross; s = cocross.Schema(); s.add_relation('a', 'b', np.eye(4)); print(cocross.CoCross(n_init=1, random_state=0).fit(s).summary())"
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  homepage: https://complexsystemsintelligence.github.io/cocross
+  repository: https://github.com/ComplexSystemsIntelligence/cocross
+  documentation: https://complexsystemsintelligence.github.io/cocross
+  summary: Co-ordering many linked matrices by crossing minimisation.
+  description: |
+    cocross gives every entity set of a relational schema (a star, a chain, a cycle,
+    a design structure matrix or any graph of linked tables) one order so that every
+    relation shows its blocks with as few crossing links as possible. The orders can
+    be cut into cells, read as rankings and as the conflicts of multi-criteria
+    decisions, tested, and drawn as static or interactive linked views.
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - abonyilab  # GitHub handle of the maintainer; check before submitting

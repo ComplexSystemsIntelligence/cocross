@@ -1,0 +1,362 @@
+\chapter{Evaluation, limits and software design}\label{ch:limits}
+
+\begin{roadmap}
+The fourteen chapters before this one built a method and showed it at work. This last chapter steps back and asks how good the method is, where it fails and how the software is put together. After reading it you will be able to judge a co-ordered picture by three yardsticks (the exact optimum, a planted truth and chance), to read the two benchmark reports that come with the package, to estimate how long a fit of your data will take and how much memory it needs, to recognise the four kinds of data on which co-ordering misleads (modules that must stay whole, very dense tables, overlapping groups and consecutive-ones tables) together with the remedy for each, to extend the package with your own orders, start points and local searches, and to choose between \texttt{cocross} and the other software for ordering tables.
+\end{roadmap}
+
+\section{Three yardsticks for an order}\label{sec:limits:design}
+
+An order of a table cannot be checked against a single right answer, because most tables have none. Three yardsticks are nevertheless available, and each answers a different question. The first is the exact optimum of the crossing objective, which tells how far a heuristic is from the best possible order; it can be computed only for small problems, but for those it is unambiguous. The second is a planted truth: a generator from \cref{ch:multipartite} hides blocks, bands or modules in a table, shuffles the rows and columns, and the method is asked to find them again. The third is chance: a table of the same size and density without any structure, which shows how good an order looks when there is nothing to find. A method is trustworthy when it comes close to the exact optimum on small problems, recovers planted structure when there is some, and does not invent structure when there is none.
+
+The three yardsticks can be read on the running example of Part~I, the table of six machines and seven parts of \cref{ch:seeing}, which is small enough for the exact solver of \code{seriate} to prove its optimum. The listing enters the table in its recorded order, orders it exactly and by the barycentre, and prints the crossings of the orders together with their expectation under random orders.
+
+\begin{lstlisting}[language=Python]
+import numpy as np
+from cocross import metrics, seriate
+
+W = np.array([[1, 0, 0, 0, 0, 1, 0],    # M1   (columns P1 ... P7)
+              [0, 1, 0, 1, 0, 0, 1],    # M2
+              [1, 0, 1, 0, 0, 1, 0],    # M3
+              [0, 1, 0, 0, 1, 1, 1],    # M4
+              [0, 0, 1, 0, 0, 1, 0],    # M5
+              [0, 1, 0, 1, 1, 0, 1]])   # M6
+exact = seriate.seriate(W, "exact")
+bary = seriate.seriate(W, "barycenter", random_state=0)
+print("recorded order:", metrics.crossings(W))
+print("exact optimum: ", exact.crossings, exact.info["optimal"])
+print("barycentre:    ", bary.crossings)
+print("expected:      ", metrics.expected_crossings(W))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+recorded order: 51.0
+exact optimum:  11.0 True
+barycentre:     11.0
+expected:       58.5
+\end{lstlisting}
+
+\Cref{fig:limits:yardsticks} places these numbers on one axis of crossings. On the right is chance: random orders give \cx{ch15_rx_expected} crossings on average, with a standard deviation of \cx{ch15_rx_sd} (the band), and the recorded order, with \cx{ch15_rx_recorded} crossings, lies inside the band, so it carries no information for the reader. On the left are the planted order, with \cx{ch15_rx_planted} crossings, and the proved optimum, \cx{ch15_rx_exact}, which the barycentre reaches. The optimum lies below the planted truth, an effect that returns on every benchmark of this chapter, and both lie far outside anything chance produces. Their crossing ratios, the crossings divided by the expectation, are \cx{ch15_rx_ratio_exact} and \cx{ch15_rx_ratio_planted}, against \cx{ch15_rx_ratio_recorded} for the recorded order.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=0.155cm, y=1cm, font=\footnotesize]
+\fill[fcgray!18] (\cx{ch15_rx_lo},-0.18) rectangle (\cx{ch15_rx_hi},0.18);
+\draw[-{Latex[length=2mm]}, fcink] (0,0) -- (76,0);
+\foreach \v in {0,10,...,70} {\draw[fcink] (\v,0) -- (\v,-0.1) node[below, font=\scriptsize] {\v};}
+\node[font=\scriptsize] at (38,-0.75) {number of crossings};
+\draw[fcgreen, line width=1.2pt] (\cx{ch15_rx_exact},0) -- (\cx{ch15_rx_exact},1.1);
+\node[fcgreen, anchor=south east, align=right, inner sep=1pt] at (\cx{ch15_rx_exact},1.1) {exact optimum\\ and barycentre: \cx{ch15_rx_exact}};
+\draw[fcblue, line width=1.2pt] (\cx{ch15_rx_planted},0) -- (\cx{ch15_rx_planted},0.55);
+\node[fcblue, anchor=south west, align=left, inner sep=1pt] at (\cx{ch15_rx_planted},0.55) {planted order: \cx{ch15_rx_planted}};
+\draw[fcverm, line width=1.2pt] (\cx{ch15_rx_recorded},0) -- (\cx{ch15_rx_recorded},0.55);
+\node[fcverm, anchor=south east, align=right, inner sep=1pt] at (\cx{ch15_rx_recorded},0.55) {recorded order: \cx{ch15_rx_recorded}};
+\draw[fcink, line width=1.2pt] (\cx{ch15_rx_expected},0) -- (\cx{ch15_rx_expected},1.1);
+\node[fcink, anchor=south, align=center, inner sep=1pt] at (\cx{ch15_rx_expected},1.1) {expected under\\ random orders: \cx{ch15_rx_expected}};
+\end{tikzpicture}
+\caption{The three yardsticks on the running example: the proved optimum, reached by the barycentre, and the planted order on the left; the recorded order and the expectation under random orders on the right, where the grey band spans one standard deviation of the crossings of random orders on either side of their mean.}\label{fig:limits:yardsticks}
+\end{figure}
+
+The package carries two benchmark scripts that apply these yardsticks to many instances, and the figures of the next four sections are drawn from their output. \texttt{benchmarks/run.py} evaluates the co-ordering of whole schemas: stars, chains, cycles, twisted cycles and design structure matrices with planted blocks, the one-sided problem against its exact optimum, the runtime of counting and fitting as the data grow, and the multilevel scheme. \texttt{benchmarks/seriation.py} evaluates the single-table methods of \cref{ch:single} on the pattern gallery of \cref{ch:multipartite} and on two real tables. Both write their raw results as CSV files and a report in Markdown to \texttt{benchmarks/results} (\texttt{benchmark.md} and \texttt{seriation.md}); the figure script of this chapter reads the CSV files, so the book always quotes the last run. \Cref{fig:limits:design} shows the plan that both scripts follow.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[node distance=3mm and 6mm, font=\footnotesize,
+  every node/.append style={font=\footnotesize}]
+\node[data, text width=26mm] (gen) {generators with a planted truth\\ \scriptsize stars, chains, cycles, DSMs, patterns};
+\node[data, text width=26mm, below=of gen] (real) {real tables\\ \scriptsize Davis, Les Mis\'erables};
+\node[data, text width=26mm, below=of real] (rnd) {random tables\\ \scriptsize same size and density};
+\node[block, minimum width=0pt, text width=21mm, right=8mm of real] (meth) {methods\\ \scriptsize CoCross variants, single-table methods, exact solver};
+\node[block, minimum width=0pt, text width=22mm, right=6mm of meth] (yard) {yardsticks\\ \scriptsize gap to the optimum, objective relative to the truth, crossing ratio, bond energy, time};
+\node[result, text width=18mm, right=6mm of yard] (rep) {reports\\ \scriptsize CSV files and Markdown};
+\draw[arrow] (gen.east) -- ++(4mm,0) |- (meth.west);
+\draw[arrow] (real.east) -- (meth.west);
+\draw[arrow] (rnd.east) -- ++(4mm,0) |- (meth.west);
+\draw[arrow] (meth) -- (yard);
+\draw[arrow] (yard) -- (rep);
+\node[note, below=3mm of yard, text width=24mm] {exact optimum only for small problems};
+\end{tikzpicture}
+\caption{The plan of the two benchmark scripts. Instances come from generators with a planted truth, from real tables and from random tables without structure; every method orders every instance, and the orders are scored by the yardsticks before the results are written as CSV files and Markdown reports.}\label{fig:limits:design}
+\end{figure}
+
+The yardsticks are measured in units that were introduced earlier in the book. The crossing ratio of \cref{ch:crossings} divides the weighted crossings of an order by their expectation under random orders, so that $1$ means no better than chance and values far below $1$ mean many links run in parallel. For a whole schema the objective is the sum of the crossing ratios of the core relations, and the benchmark of schemas reports it relative to the objective of the planted orders: a value below $1$ means that the method found orders with fewer crossings than those used to generate the data. This is not a paradox. Within a planted block the order of the elements is arbitrary, and noise links make the planted orders sub-optimal for the table that was actually drawn, so a good optimiser beats the truth on its own objective. Whether it also keeps the planted blocks together is a separate question, and the second half of the chapter shows that the answer is not always yes.
+
+\section{How close the heuristics come to the optimum}\label{sec:limits:exact}
+
+The cleanest test of a heuristic is the one-sided problem of \cref{ch:crossings}: one side of a table fixed, the other free, and the exact optimum computable as a linear ordering problem. The benchmark draws tables with $10$ to $25$ free rows and a fixed column order, with noise $0.05$ or $0.2$, five seeds each, and solves every instance exactly with the mixed-integer solver of \code{exact.solve\_lop}. Optimality was proved in \cx{ch15_one_proved}\,\% of the runs, and the solver needed on average \cx{ch15_one_exact_s25}\,s for $25$ free elements, so these instances are large enough to be non-trivial and small enough to be certain.
+
+\Cref{fig:limits:onesided} shows the excess of five heuristics over the optimum. Each dot is one instance, and the short bar marks the mean of a method for one size. The plain barycentre is on average \cx{ch15_one_bary_mean}\,\% above the optimum, with a worst case of \cx{ch15_one_bary_max}\,\%; the median is on average \cx{ch15_one_median_mean}\,\% above it but has the worst single instance, \cx{ch15_one_median_max}\,\%. A pass of adjacent exchanges after the barycentre leaves at most \cx{ch15_one_adj_max}\,\%, and sifting after the barycentre reaches the optimum in every run (worst case \cx{ch15_one_sift_max}\,\%), as does sifting from a random start. Two lessons follow. The barycentre is a very good first step but rarely the last one, and the cheap local searches of \cref{ch:coorder} close almost the whole remaining gap. Noise does not make the problem harder for the heuristics: with $20$\,\% noise the barycentre is closer to the optimum than with $5$\,\%, presumably because noisy rows have more links, and the barycentre of a row with many links depends less on the position of any one of them.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch15_onesided}
+\caption{Excess crossings of five one-sided heuristics over the exact optimum, for tables with 10 to 25 free rows and two noise levels. Each dot is one instance and each bar the mean of a method; sifting after the barycentre and sifting from a random start reach the optimum in every instance.}\label{fig:limits:onesided}
+\end{figure}
+
+The one-sided result does not carry over to whole schemas without a caveat. In a schema every set is free, the objective couples many relations, and no exact solver is practical beyond small cases (\cref{ch:crossings} explains why the problem is NP-hard). The proved optimality of the one-sided steps therefore guarantees only that each step of a sweep is close to the best response to the other orders, not that the sweep ends at the global optimum. For whole schemas the planted truth has to stand in for the optimum, which is the subject of the next section.
+
+\section{Co-ordering planted schemas}\label{sec:limits:planted}
+
+The benchmark of schemas generates five kinds of instance with the generators of \cref{ch:multipartite}: a star with a centre of $60$ elements and three leaves, a chain of four sets, a cycle of four sets, a twisted cycle in which the blocks of the last relation do not match those of the first, and a design structure matrix of $60$ components with buses. Each is drawn with noise $0.02$, $0.05$ and $0.1$ and two seeds, \cx{ch15_pl_instances} instances in all. Seven methods order every instance: random orders, one spectral seriation of the union graph with raw weights, the balanced spectral start of \code{order.spectral\_orders} alone, one barycentre run from a random start, the median and the barycentre with the default eight starts, and the barycentre followed by sifting.
+
+\Cref{fig:limits:planted} plots the objective of each method relative to the planted objective, one panel per kind of schema and one line per method. Random orders lie far above the plot (on average \cx{ch15_pl_random} times the planted objective) and are left out. The dashed line at $1$ is the planted truth. On the star the two spectral methods are no better than the truth, at about \cx{ch15_pl_star02_union} with little noise, while every sweep-based method is well below it; on the chain and the cycle the spectral methods are below $1$ but clearly above the sweeps. The twisted cycle and the design structure matrix give the lowest relative values, because their planted orders are far from crossing-optimal: the twist makes one relation disagree with the others, and the buses of a DSM, which the generator puts at the end, cross almost everything there. Barycentre with sifting is the best method in \cx{ch15_pl_sift_best} of the \cx{ch15_pl_cells} combinations of kind and noise.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch15_planted}
+\caption{Objective of six methods relative to the objective of the planted orders on planted schemas, by kind of schema and noise (mean of two seeds). Values below the dashed line mean fewer crossings than the planted truth; sweeps with several starts and a final sifting are the best in every panel.}\label{fig:limits:planted}
+\end{figure}
+
+Averaged over all instances, the union-graph seriation reaches \cx{ch15_pl_union} of the planted objective and the balanced spectral start \cx{ch15_pl_spectral}; one barycentre run from a random start reaches \cx{ch15_pl_one}, the median and the barycentre with eight starts \cx{ch15_pl_median} and \cx{ch15_pl_bary}, and the barycentre with sifting \cx{ch15_pl_sift}. The differences between the last four are small next to the gap between them and the spectral methods. A single run from a random start is cheap, \cx{ch15_pl_t_one}\,s per instance against \cx{ch15_pl_t_bary}\,s for eight starts and \cx{ch15_pl_t_sift}\,s with sifting, but on \cx{ch15_pl_one_loses} combinations it ends worse than the spectral start alone; restarts and the spectral start are insurance against bad local optima rather than a source of large average gains. The median beats the barycentre on \cx{ch15_pl_median_wins} of the fifteen combinations, which agrees with its robustness to stray links (\cref{ch:crossings}). The spectral start itself takes about \cx{ch15_pl_t_spec}\,ms, so there is no reason ever to skip it.
+
+The relative objective says nothing about whether the planted blocks were found. All sweep-based methods reach fewer crossings than the planted orders, and on a star with noise $0.1$ barycentre with sifting stands at \cx{ch15_pl_star10_sift} of the planted objective; the price of these savings is paid in contiguity of the blocks, as \cref{sec:limits:modules} shows. A benchmark of crossings alone would call every one of these orders a success.
+
+\section{Single-table methods side by side}\label{sec:limits:seriation}
+
+The benchmark of single-table methods runs the fifteen methods of \code{seriate.METHODS} on the eight patterns of \code{datasets.bipartite\_pattern} (blocks, bicliques, checkerboard, nested, banded, staircase, power-law and random), each with four groups and \cx{ch15_ser_noise}\,\% of the entries flipped, at two sizes ($30\times40$ and $200\times300$) and with \cx{ch15_ser_seeds} seeds. Rows and columns are shuffled before ordering. The six patterns from blocks to staircase are called structured below; the power-law table has a degree structure but no groups, and the random table has nothing to find.
+
+\Cref{fig:limits:seriation} is the main result: one row per method, one column per pattern, and the mean crossing ratio in each cell, with light cells for low ratios. The crossing heuristics (barycentre, median, greedy insertion, adjacent exchange, sifting, the exact one-sided alternation and simulated annealing) form a nearly uniform light band. On the structured $30\times40$ tables their mean ratios range from \cx{ch15_ser_s_anneal} for annealing and sifting to \cx{ch15_ser_s_barycenter} for the plain barycentre, while the planted orders have \cx{ch15_ser_s_planted}. At $200\times300$ the same methods reach \cx{ch15_ser_l_sifting} to \cx{ch15_ser_l_barycenter} against \cx{ch15_ser_l_planted} for the planted orders. Reciprocal averaging is the best method that does not count crossings, at \cx{ch15_ser_s_ra} and \cx{ch15_ser_l_ra}; spectral seriation follows at \cx{ch15_ser_s_spectral} and \cx{ch15_ser_l_spectral}.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch15_seriation_heat}
+\caption{Mean crossing ratio of fifteen single-table methods on eight patterns with 5\,\% noise, for small and large tables (three seeds). Light cells are good orders; the crossing heuristics form a uniform light band, rank order clustering, bond energy and optimal leaf ordering fall behind, and the exact method refuses the large tables.}\label{fig:limits:seriation}
+\end{figure}
+
+The darker rows of the figure are the classical methods of combinatorial data analysis, and each has a clear reason for its place. Rank order clustering sorts rows and columns by their binary patterns read as numbers, so a single stray entry in a leading column moves a row far away; its mean ratios are \cx{ch15_ser_s_roc} and \cx{ch15_ser_l_roc}, and on the nested $30\times40$ tables it is worse than random, at \cx{ch15_ser_nested_roc}. Bond energy (\cx{ch15_ser_s_bea} and \cx{ch15_ser_l_bea}) and optimal leaf ordering (\cx{ch15_ser_s_olo} and \cx{ch15_ser_l_olo}) order the rows and the columns separately: each puts the rows of a block together and the columns of a block together, but nothing makes the sequence of row blocks follow the sequence of column blocks, and a misaligned sequence costs many crossings. The nested column shows a different effect. The planted nested order, with the staircase in the upper left corner as ecologists draw it, has a ratio of \cx{ch15_ser_nested_planted}, and so does the order by degree; crossing minimisers turn the staircase to the other diagonal by reversing one side. For this convention, crossings are the wrong yardstick.
+
+The random column calibrates the scale. On random $30\times40$ tables the best method reaches a ratio of \cx{ch15_ser_s_random_best}, on random $200\times300$ tables \cx{ch15_ser_l_random_best}. A ratio around these values on real data of the same size and density means no structure beyond chance; \cref{sec:limits:chance} returns to this point, because the value depends strongly on size and density.
+
+\subsection{Two criteria that disagree}
+
+Crossings are one criterion among several, and the classical methods were designed for others. \Cref{fig:limits:criteria} places every method by its mean crossing ratio on the structured tables (horizontal axis) and its bond energy relative to the best bond energy any method reached on the same table (vertical axis); open circles are the small tables, filled circles the large ones, and a thin line joins the two points of a method. Bond energy, the sum of products of neighbouring entries of \cref{ch:single}, rewards neighbouring rows and columns that look alike, whatever happens elsewhere in the table. The two criteria pull apart. Bond energy ordering reaches \cx{ch15_crit_bea_bond} of the best bond energy on the small tables, as it should, but ranks \cx{ch15_crit_bea_rank}th of \cx{ch15_crit_nmethods} by crossings; annealing on crossings is first by crossings and reaches \cx{ch15_crit_anneal_bond} of the best bond energy. Optimal leaf ordering sits near bond energy, high on the vertical axis and far to the right.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.8\textwidth]{ch15_criteria}
+\caption{Every single-table method placed by its mean crossing ratio and its relative bond energy on the structured tables, small (open circles) and large (filled circles). Crossing heuristics are in the upper left, classical seriation methods high but far to the right: the two criteria reward different orders.}\label{fig:limits:criteria}
+\end{figure}
+
+The disagreement is not a defect of either criterion but a difference in what they reward. Bond energy and leaf ordering look only at neighbours, so they produce tight local similarity and do not care about the sequence of blocks; crossings look at every pair of links, so they care about the global arrangement and tolerate some local roughness. For a single table whose rows and columns may be read separately, as in a dendrogram-ordered heat map, the local criteria are fine. For linked tables, where the order of a set must serve several relations and the reader follows links from one table to the next, the global criterion is the one that matters, which is why \texttt{cocross} is built on crossings. The package reports both (\code{metrics.bond\_energy} and \code{metrics.crossing\_ratio}), and \code{seriate.compare} prints them side by side, so that the choice can be made with the numbers in view.
+
+\subsection{Time against quality}
+
+The last view of the single-table benchmark weighs quality against time. \Cref{fig:limits:time} plots, on logarithmic axes, the mean time per $200\times300$ table against the crossings above the fewest any method found on the same table. On the large tables the plain barycentre needs \cx{ch15_tq_l_bary_t}\,s and stays \cx{ch15_tq_l_bary_gap}\,\% above the best order found; the median needs \cx{ch15_tq_l_median_t}\,s for a gap of \cx{ch15_tq_l_median_gap}\,\%, sifting \cx{ch15_tq_l_sift_t}\,s and greedy insertion \cx{ch15_tq_l_greedy_t}\,s. Reciprocal averaging needs only about \cx{ch15_tq_l_ra_t}\,ms but leaves \cx{ch15_tq_l_ra_gap}\,\%. The exact method is the slowest on the small tables (\cx{ch15_tq_s_exact_t}\,s per table) and is not run on the large ones, because it refuses sides of more than $60$ elements.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch15_time_quality}
+\caption{Mean time per table against the crossings above the best order found on the same table, for the structured patterns of 200 by 300 (gaps below 0.03\,\% are drawn at 0.03\,\%). Blue: crossing heuristics; green: spectral and correspondence methods; vermilion: classical seriation; grey: random order and order by degree.}\label{fig:limits:time}
+\end{figure}
+
+The two real tables of the benchmark tell the same story at a smaller scale. On the Southern Women table of \cref{ch:seeing} the barycentre and the local searches reach a crossing ratio of \cx{ch15_real_davis_bary}, bond energy \cx{ch15_real_davis_bea} and optimal leaf ordering \cx{ch15_real_davis_olo}. On the Les Mis\'erables co-appearance table, which is one-mode, annealing reaches \cx{ch15_real_les_anneal}, the barycentre \cx{ch15_real_les_bary} and reciprocal averaging \cx{ch15_real_les_ra}, while rank order clustering stays at \cx{ch15_real_les_roc}. In practice the barycentre with a local search is the default for one table, reciprocal averaging is a fast and respectable alternative when time matters more than the last per cent, and annealing is worth its time only when the last per cent matters.
+
+\section{Runtime, memory and scale}\label{sec:limits:runtime}
+
+The cost of co-ordering is dominated by two operations, and both grow with the number of links rather than with the number of elements. Counting the weighted crossings of a relation sorts its links and counts the inversions of their column positions by merging (\cref{ch:crossings}), which needs $O(E\log E)$ operations for $E$ links in the classical form and $O(E\log^2E)$ array operations in the vectorised form of the package. One barycentre update of a set visits every link incident to it once, so a sweep over a schema costs $O(E)$ plus the sorting of the sets. A fit repeats sweeps until the objective stops improving and keeps the best of several starts, so its cost is the cost of a sweep times the number of sweeps and starts.
+
+The scaling benchmark measures both operations on sparse planted chains of two relations and stars of three, from about six hundred to a million links. \Cref{fig:limits:scaling}, left, plots the time of one fit (one start, at most eight sweeps) and of one crossing count against the number of links, on logarithmic axes. Both curves are nearly straight lines of slope one: a least-squares fit of the chain times from ten thousand links upwards gives a slope of \cx{ch15_sc_slope}, the star \cx{ch15_sc_slope_star}, so doubling the data a little more than doubles the time. The largest instance, a chain with \cx{ch15_sc_links_max} links and \cx{ch15_sc_elements_max} elements, needed \cx{ch15_sc_count_max}\,s for one crossing count and \cx{ch15_sc_fit_max}\,s for one fit on a shared two-core machine. The default fit with eight starts costs about eight times as much.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch15_scaling}
+\caption{Left: time of one fit and of one crossing count against the number of links, for sparse chains and stars; the dotted line has slope one. Right: the default eight starts on the full schema against the multilevel scheme on a chain and a star of more than a hundred thousand links; the numbers above the bars are the objectives reached.}\label{fig:limits:scaling}
+\end{figure}
+
+The multilevel scheme of \cref{ch:coorder} attacks the factor of eight. It cuts every large set into runs of its spectral order, runs the restarts on the coarse schema, expands the best coarse orders and finishes with sweeps on the full schema. The right panel of \cref{fig:limits:scaling} compares it with the default on a chain of \cx{ch15_ml_chain_links} links and a star of \cx{ch15_ml_star_links} links. On the chain the multilevel fit took \cx{ch15_ml_chain_ml}\,s instead of \cx{ch15_ml_chain_plain}\,s and reached the same objective, \cx{ch15_ml_chain_obj}; on the star it took \cx{ch15_ml_star_ml}\,s instead of \cx{ch15_ml_star_plain}\,s, with objectives that agree to three decimals (\cx{ch15_ml_star_obj}). For sets of thousands of elements, \code{CoCross(multilevel=True)} is therefore the setting of choice.
+
+Memory grows linearly with the links as well, because every relation is kept as a sparse matrix and the sweeps work on its index arrays. The figure script measures the peak memory of one fit with Python's \code{tracemalloc}: \cx{ch15_mem_peak_small}\,MB for a chain with \cx{ch15_mem_links_small} links and \cx{ch15_mem_peak_large}\,MB for \cx{ch15_mem_links_large} links, about \cx{ch15_mem_bytes_per_link} bytes per additional link. A table with ten million links therefore fits in the memory of a laptop. Three parts of the package do not follow this rule and are meant for moderate sizes: the exact solvers, which are exponential or solve integer programmes; the cell-preserving order and the classical seriation methods, which work on dense copies of the tables; and the static views, which draw every cell and every link and bin the elements of sets with more than $1200$ elements by default (\cref{ch:views}). What does not scale at all is the eye. A co-ordered table of a hundred thousand rows has to be aggregated before it can be seen, and the aggregation decides what is shown; for such data the cells and the measures of the package are more useful than any picture.
+
+\section{When there is nothing to see}\label{sec:limits:chance}
+
+The most common misuse of any reordering method is to interpret a picture that would have looked the same for random data. An optimiser always finds some accidental concentration of links, so a co-ordered random table has a crossing ratio well below one, and how far below depends on the size and the density of the table. \Cref{fig:limits:null} measures this dependence. Each blue line shows the crossing ratio that the barycentre reaches on random tables of one density, for sizes from $10\times13$ to $320\times426$; the band around each line spans three seeds. The vermilion line shows tables of the same sizes with four planted blocks and $5$\,\% noise.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch15_null}
+\caption{Crossing ratio of the barycentre order on random tables of three densities and on tables with four planted blocks, against the size of the table (three seeds; bands from the smallest to the largest value). Small and sparse random tables reach ratios that would look like strong structure on large tables.}\label{fig:limits:null}
+\end{figure}
+
+The figure contains the most important warning of this chapter. A random $80\times106$ table reaches a ratio of \cx{ch15_null_80_05} with density $0.05$, \cx{ch15_null_80_20} with density $0.2$ and \cx{ch15_null_80_50} with density $0.5$. A random $20\times26$ table with density $0.05$ reaches \cx{ch15_null_20_05}: on so small and sparse a table almost every set of links can be drawn without crossings, structure or not. As the tables grow the random ratios rise towards one (\cx{ch15_null_320_05} and \cx{ch15_null_320_50} for the largest tables), while the planted tables stay near \cx{ch15_null_blocks_320}. Below about $40\times53$ the planted blocks and a random table of density $0.05$ cannot be told apart by their ratios at all. A crossing ratio is therefore meaningful only against the ratio of random tables of the same size and density.
+
+The remedy is cheap and should be routine. The permutation test of \cref{ch:anomalies} shuffles the entries of every row of a relation, co-orders the shuffled tables with the same settings, and compares the observed crossing ratio with theirs; it answers exactly the question of the figure for the table at hand. For a schema with several tables the test should be run per relation, because one strongly structured table can make the whole objective look good while another contributes only noise. The same caution applies to small differences between orders. Two orders with nearly equal objectives can look quite different, because blocks can be listed in any order and the order inside a block is arbitrary; the rank intervals of \cref{ch:weights} show how much of an order is determined by the data. A finding that rests on the exact position of an element inside a block says more about the optimiser than about the data.
+
+\section{When modules must stay whole}\label{sec:limits:modules}
+
+Fewer crossings do not always mean better blocks, and the design structure matrix is where this matters most. Engineers read a DSM as a set of modules, dense diagonal blocks of components that interact strongly, and expect every module to be one run of consecutive components \cite{steward:1981,eppinger:2012}. The crossing objective does not insist on this. \Cref{fig:limits:dsm} shows a generated DSM of \cx{ch15_dsm_n} components with \cx{ch15_dsm_modules} modules and \cx{ch15_dsm_buses} bus components that interface with every module, in three orders; the coloured strips along the edges give the planted module of every component, with the buses in black. The planted order on the left keeps every module whole (contiguity \cx{ch15_dsm_planted_contig}) at a crossing ratio of \cx{ch15_dsm_planted_ratio}. The CoCross order in the middle has far fewer crossings, a ratio of \cx{ch15_dsm_found_ratio}, but its strips are broken: two modules are interleaved and a bus sits inside a module, and the contiguity of \code{datasets.block\_contiguity} falls to \cx{ch15_dsm_found_contig}.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch15_dsm_heat}
+\caption{A design structure matrix with four modules and two bus components in the planted order, the CoCross order and the cohesive order of the cell-preserving co-ordering. The coloured strips give the planted module of every component (buses in black); the cohesive order keeps every module whole at a crossing ratio slightly below that of CoCross.}\label{fig:limits:dsm}
+\end{figure}
+
+The decomposition of the crossings in \cref{tab:limits:decomp} explains the breakup, here for the same generator without buses. Each crossing is a pair of links, and a pair is of one of three kinds: two links inside the same module, links inside two different modules, or a pair in which at least one link is a noise link between modules (the column headed noise link). In the planted order the second kind cannot occur, because the modules occupy disjoint runs of rows and columns. The table shows that the planted order nevertheless pays for \cx{ch15_dec_planted_noise} of its \cx{ch15_dec_planted_tot} crossings with the \cx{ch15_dec_noise_links} noise links among \cx{ch15_dec_links}: a noise link from one module to another spans the whole distance between them and crosses most of the links it passes. CoCross cuts the crossings with noise links to \cx{ch15_dec_found_noise} by moving the components that carry them towards their partners, and pays \cx{ch15_dec_found_two} crossings between modules that now overlap. The trade is good for the objective and bad for the reader.
+
+\begin{table}[tbp]\centering
+\caption{Crossings of a DSM with four modules and no buses, split by the kind of link pair, in three orders. Interleaving modules creates crossings between modules but removes more crossings with noise links; the cohesive order removes both.}\label{tab:limits:decomp}
+{\small\setlength{\tabcolsep}{5pt}\cxtable{ch15_dsm_decomp}}
+\end{table}
+
+The reason lies in what a crossing count can see. The crossings between two links of the same module depend only on the relative order of that module's components, so they are the same whether the module is one run or spread over the whole order. The only force that keeps a module together is the crossings it would create with links of other modules if it were spread out, and when modules are sparse this force is weak next to the pull of noise links and buses. A bus is the extreme case: it interfaces with every module, so no position is good for it, and the optimiser puts it wherever its crossings are cheapest, often in the middle of a module.
+
+The remedy, introduced in \cref{ch:coorder} and detailed in \cref{ch:cells}, is to make the modules part of the search. \code{cells.cohesive\_order} alternates an exact segmentation of the current order into cells, moves of single components between cells, an ordering of the cells as units by block-level barycentres, and an ordering of the members inside each cell; it returns the best round whose crossing objective is within a tolerance of the start. The right panel of \cref{fig:limits:dsm} shows its result with the modularity objective: every module whole (contiguity \cx{ch15_dsm_cohesive_contig}), the buses found and put together as a cell of their own, and a crossing ratio of \cx{ch15_dsm_cohesive_ratio}, slightly below that of CoCross. The last row of \cref{tab:limits:decomp} shows why the ratio can fall: with whole modules there are no crossings between modules, and ordering the members inside each cell lowers the crossings within the modules, for a total of \cx{ch15_dec_coh_tot} against \cx{ch15_dec_found_tot}.
+
+\Cref{fig:limits:dsmseeds} repeats the experiment on ten generated DSMs, with two buses (left) and without (right), and places every order by its crossing ratio and its contiguity. The planted orders (stars) are whole but have high ratios. CoCross (circles) has a mean contiguity of \cx{ch15_dsms_bus_found_contig} with buses and \cx{ch15_dsms_nobus_found_contig} without, down to \cx{ch15_dsms_bus_found_min} and \cx{ch15_dsms_nobus_found_min} on the worst seeds. The cohesive order with the grouping-efficacy objective (triangles) raises the means to \cx{ch15_dsms_bus_eff_contig} and \cx{ch15_dsms_nobus_eff_contig}; with the modularity objective (squares) to \cx{ch15_dsms_bus_mod_contig} and \cx{ch15_dsms_nobus_mod_contig}, at mean ratios of \cx{ch15_dsms_bus_mod_ratio} and \cx{ch15_dsms_nobus_mod_ratio} against \cx{ch15_dsms_bus_found_ratio} and \cx{ch15_dsms_nobus_found_ratio} for CoCross. The grey segments join the CoCross and modularity orders of the same seed; they are nearly vertical, which means that contiguity is bought at almost no cost in crossings.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch15_dsm_seeds}
+\caption{Module contiguity against crossing ratio for ten generated DSMs, with and without bus components, in the planted order, the CoCross order and the cohesive orders with two cell objectives. Grey segments join the CoCross and modularity orders of one DSM.}\label{fig:limits:dsmseeds}
+\end{figure}
+
+The two cell objectives behave differently, and the difference decided the default. Grouping efficacy prefers small dense cells and cuts sparse modules into pieces, while modularity compares the links inside a cell with their expectation and keeps the modules whole; modularity was better or equal in every family of schemas tried during the development of the function, and it is the default objective of \code{cohesive\_order}. For design structure matrices, and for any table whose groups must stay together, the recommendation is therefore to fit CoCross first and then call \code{cohesive\_order(model)}. On noisy chains the same effect appears in a milder form, and there the median update of \cref{ch:coorder} is a second remedy, because a single stray link moves the median of a component less than its barycentre.
+
+\section{When the table is very dense}\label{sec:limits:dense}
+
+Crossings measure order in tables whose links are a minority of the possible entries. When most entries are links, every pair of rows has links to most columns, and the crossing count becomes dominated by the background. \Cref{fig:limits:dense} shows what happens on $60\times80$ tables with three planted blocks whose contrast stays the same while the fill grows: the probability of a link is $0.3$ higher inside a block than outside it, and the outside probability runs from $0$ to $0.7$. The left panel plots the crossing ratio of the planted order, of the barycentre order, and of the barycentre order of a random table with the same fill. The right panel plots how well the barycentre and optimal leaf ordering recover the row blocks, measured by the adjusted Rand index between the planted blocks and a cut of each order into three equal runs; the index is $1$ for identical groupings and close to $0$ for groupings that agree only by chance.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch15_dense}
+\caption{Block tables with constant contrast and growing fill. Left: crossing ratio of the planted order, of the barycentre order and of the barycentre order of a random table of the same fill. Right: recovery of the planted row blocks by the barycentre and by optimal leaf ordering (adjusted Rand index; five seeds).}\label{fig:limits:dense}
+\end{figure}
+
+Both panels say that a dense table is a weak signal for crossings. At the lowest fill the planted order has a ratio of \cx{ch15_dense_planted_0} and the barycentre recovers the blocks perfectly (adjusted Rand index \cx{ch15_dense_ari_0}). At a fill of \cx{ch15_dense_fill_lo} the planted order already has \cx{ch15_dense_planted_lo}, practically the same as the barycentre order of a random table, \cx{ch15_dense_null_lo}; the barycentre order of the structured table is lower, \cx{ch15_dense_found_lo}, and the recovery falls to \cx{ch15_dense_ari_lo}. At a fill of \cx{ch15_dense_fill_hi} all three ratios are crowded near one (\cx{ch15_dense_planted_hi}, \cx{ch15_dense_found_hi} and \cx{ch15_dense_null_hi}), and the recovery stays around one half (\cx{ch15_dense_ari_mid} at a fill of $0.5$). Optimal leaf ordering, which works on cosine similarities of rows, is better at low fill (\cx{ch15_dense_olo_lo} against \cx{ch15_dense_ari_lo}) and worse in the middle (\cx{ch15_dense_olo_mid} against \cx{ch15_dense_ari_mid}); no method recovers the blocks reliably once the background fills.
+
+Three practical rules follow. First, a crossing ratio near one on a dense table does not mean that the table has no structure; it means that the ratio is the wrong scale, and the comparison must be made with a random table of the same fill, as in the left panel. Second, transforms that remove the background are no cure on their own. On the tables of the figure the \code{chi2} transform of \code{weights.transform\_matrix} (\cref{ch:weights}) gives a recovery of \cx{ch15_dense_chi_lo} at a fill of \cx{ch15_dense_fill_lo}, against \cx{ch15_dense_ari_lo} without it, and the \code{residual} transform \cx{ch15_dense_res_lo}, falling to \cx{ch15_dense_res_mid} at a fill of $0.5$, because the signed residuals of a dense binary table are dominated by noise. What helps is information that the dense table does not hold by itself: a threshold on link strengths that a domain expert can defend, or a second, sparser table that carries the same groups and can enter as a context relation (\cref{ch:context}). Third, dense real-valued tables, such as performance scores or correlations, are often better served by methods made for dissimilarity matrices, collected in the R package \texttt{seriation} \cite{hahsler:2008,hahsler:2017}; co-ordering still works on them, as the university ranking of \cref{ch:cases} shows, but its result is then often close to sorting by the first axis of correspondence analysis.
+
+\section{When groups overlap}\label{sec:limits:overlap}
+
+A cell along an order is a run of consecutive elements, so an element that belongs to two groups can sit between them but cannot be inside both runs. Whether this matters depends on the pattern of the overlaps. \Cref{fig:limits:overlap} shows two tables with four row groups, co-ordered by CoCross, with the group memberships of the rows drawn as coloured marks to the left of each heat map; a row with two memberships has two marks. On the left, generated by \code{datasets.make\_overlapping}, each group shares rows only with the next one, so the overlaps form a chain; the co-ordered table shows four runs that overlap like roof tiles, and the largest spread of a group, the length of the stretch of the order between its first and last member divided by its size, is only \cx{ch15_ov1_maxspread}. On the right, one group shares rows with each of the three others. A line can give a group at most two neighbours, so no order can show this pattern: the hub group is split, with a spread of \cx{ch15_ov2_maxspread}.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch15_overlap}
+\caption{Two tables with four overlapping row groups after co-ordering; the marks to the left of each heat map give the groups of every row, one column of marks per group. Overlaps that form a chain fit on a line (left); a group that overlaps three others is split (right).}\label{fig:limits:overlap}
+\end{figure}
+
+Cutting such an order into cells loses the overlap entirely. A segmentation into four cells assigns each of the \cx{ch15_ov_cells_shared_one} shared rows of the right-hand table to exactly one cell, so the analyst who reads only the cells never learns that these rows belong to two groups. When overlap is the point of the analysis, as with modules that share components or customers in several segments, a method that finds overlapping blocks should find the groups, and co-ordering should only draw them. The multi-block clustering of Koszty\'an, Telcs and Abonyi \cite{kosztyan:2022}, Boolean matrix factorisation \cite{marette:2023} and biclustering by greedy deletion \cite{cheng:2000} or by crossing minimisation in bipartite graphs \cite{erten:2009} are such methods.
+
+The package connects to them through \code{io.from\_blockclust}, which turns the blocks found by any of these methods into a new hub set of a star: every block becomes an element of the hub, linked to its members in every mode, and every mode gets a context relation that counts how often two elements share a block. For the right-hand table this gives a schema of \cx{ch15_ov_hub_sets} sets and \cx{ch15_ov_hub_rel} relations. Co-ordering it cannot change the geometry of the line (the hub group still spreads by \cx{ch15_ov3_maxspread}), but the hub set is now drawn as a layer of its own, and every membership is visible as a link to a block element instead of being hidden by the cut into runs. A picture in the style of the hub layer, of set-based views such as Parallel Sets \cite{kosara:2006} or of bicluster views \cite{sun:2016,sun:2022}, is the honest way to show overlap.
+
+\section{When the pattern is a band}\label{sec:limits:c1p}
+
+A table has the consecutive-ones property when its columns can be ordered so that the ones of every row are consecutive; banded and staircase tables are the typical examples, and Robinson matrices are their one-mode relatives. Such tables have a known exact solution without noise: spectral seriation recovers the consecutive-ones order from the Fiedler vector \cite{atkins:1998}. One might expect the joint spectral start of CoCross, which works on all relations at once, to be weaker on such tables than Atkins' method, which looks at one table only. It is not: on noise-free banded and staircase tables the joint spectral start and \code{seriate(method="spectral")} both recover a consecutive-ones order in every instance tried (\cref{ch:coorder}), and so do the barycentre, sifting, reciprocal averaging and optimal leaf ordering in every one of the \cx{ch15_c1p_seeds} seeds of \cref{fig:limits:c1p}.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch15_c1p}
+\caption{Agreement of five methods with the planted order of banded and staircase tables of 30 by 40 as the share of flipped entries grows (ten seeds). Without noise every method recovers the band; with noise the spectral methods fall behind and optimal leaf ordering and sifting stay closest to the band.}\label{fig:limits:c1p}
+\end{figure}
+
+The figure shows what happens when entries are flipped. The vertical axis is the agreement of the found order with the planted order, the mean absolute Kendall correlation of the row and column positions, so that $1$ means the band was found exactly up to reversal. With $5$\,\% noise, spectral seriation keeps an agreement of \cx{ch15_c1p_banded_spectral_agree05} on banded tables, sifting \cx{ch15_c1p_banded_sifting_agree05} and optimal leaf ordering \cx{ch15_c1p_banded_olo_agree05}. One eigenvector of a noisy similarity matrix is a fragile summary, because flipped entries make the similarities of distant rows non-zero, while the crossing heuristics and leaf ordering use the whole table and degrade gracefully.
+
+At $10$\,\% noise a quieter point appears: fewer crossings no longer mean a better band. On banded tables sifting reaches a crossing ratio of \cx{ch15_c1p_banded_sifting_ratio10}, below the planted order's \cx{ch15_c1p_banded_planted_ratio10}, with an agreement of \cx{ch15_c1p_banded_sifting_agree10}; optimal leaf ordering has more crossings (\cx{ch15_c1p_banded_olo_ratio10}) and a better agreement (\cx{ch15_c1p_banded_olo_agree10}). On staircase tables sifting is the best on both counts. A band is a one-dimensional structure whose natural criterion is the distance of the ones from the diagonal, and when that is what the reader wants to see, the agreement of the band itself, or for one-mode tables \code{metrics.bandwidth}, should guide the choice between the orders, with crossings as a second opinion.
+
+\begin{hintbox}{Before reading a co-ordered picture}
+\begin{itemize}
+\item Compare the crossing ratio of every relation with that of random tables of the same size and density, or run \code{anomaly.structure\_test} on it.
+\item When groups must stay whole, measure them along the order and call \code{cells.cohesive\_order}; try \code{method="median"} on noisy data.
+\item Make dense tables sparse before ordering them, with a threshold that can be defended, and judge their ratios against a random table of the same fill.
+\item When groups overlap, find them with a block method and draw them as a hub set with \code{io.from\_blockclust}.
+\item For bands and gradients, check the agreement of the band itself, not only the crossings.
+\item Report the relation weights, couplings, transforms and settings with every figure.
+\end{itemize}
+\end{hintbox}
+
+\section{Other limits in brief}\label{sec:limits:other}
+
+Four further limits are more conceptual than numerical and were discussed where they arise; they are collected here so that the list is complete. The first is structure that is not a line. An order places every element on a line, and data whose structure is two-dimensional or cyclic, such as cities that vary with latitude and longitude or a process whose last state leads back to the first, cannot be drawn on a line without cutting it somewhere. The co-ordered table then shows a band that folds back on itself or two gradients interleaved. Correspondence analysis with two or more axes, or a two-dimensional layout of the elements, is the better tool, and comparing the first correspondence axis with the order (\cref{ch:weights}) detects the case.
+
+The second is tables that disagree. Co-ordering finds a compromise between tables, and a compromise between tables that group the same set differently shows each grouping only in part. The tension of the relations and the bending of contextual orders (\cref{ch:context}) diagnose the situation; the remedy is a decision about which table leads, expressed by roles and couplings, or a separate order for each table. Relation weights, couplings and transforms are choices of the analyst, and the package cannot tell which is right; they should be reported with every published figure, like the parameters of any statistical model.
+
+The third is a claim of optimality. The algorithms of \cref{ch:single,ch:coorder} are heuristics for an NP-hard problem, and a claim that an order is the best possible needs an exact solver, which is available only for one-sided problems and small tables. Where optimality matters, as in a consensus ranking that decides a prize, the exact Kemeny ranking of \cref{ch:rankings} or the one-sided exact solution should be computed, with the heuristic order as a start. The fourth is prediction. Co-ordering describes the tables at hand and says nothing about new data: a cell found in last year's routing sheets is a hypothesis about next year's production, and a link with a high crossing score in \cref{ch:anomalies} is a suspect that someone has to check. Prediction, classification and causal questions need models of their own; co-ordering helps to choose their variables, to group their inputs and to show their results.
+
+\section{The design of the programming interface}\label{sec:limits:api}
+
+The package is organised around three ideas, and each of them was chosen so that the rest of the book could be written with a small vocabulary. The first is that the data model is a schema: a set of named entity sets and a set of relations between them, each relation a sparse matrix with a role, a coupling and a weight (\cref{ch:schemas}). Every input format of \code{cocross.io} produces a schema and every analysis consumes one, so a reader of RDF triples, a reader of event logs and a hand-built table meet in the same object. The second is that an order is a dictionary from set names to arrays of element indices, listed from first to last; positions are their inverse, and \code{order\_to\_pos} and \code{pos\_to\_order} convert between the two. The third is that the estimator follows the conventions of scikit-learn: its parameters are set in the constructor and returned by \code{get\_params}, \code{fit} returns the estimator, results are attributes with a trailing underscore, and a fit is deterministic for a given \code{random\_state}. The module map and the full list of functions are in \cref{app:software,app:api}.
+
+These three choices make the package open at well-defined points, which \cref{fig:limits:api} draws along the life of a fit. A schema can be built by hand, by any reader, or by a user's own code; relation roles, couplings, weights, element weights and anchors of \cref{ch:weights,ch:context} change what the fit optimises without changing the algorithm. A fit can start from any orders through \code{CoCross(init=orders)}. The default start is available on its own as well: \code{order.spectral\_orders} returns the spectral start orders and \code{order.spectral\_coordinates} the values they sort, the joint Fiedler vector of all sets scaled to the unit interval, which is a one-dimensional embedding of every element that can be plotted, perturbed or blended with domain knowledge into a start of one's own. The fitted orders can be polished by \code{refine\_orders}, with the sum or the maximum of the crossings as objective and with groups that must stay runs; \code{CoCross(refine="max")} applies sifting and then the min--max refinement inside the fit. Above all, every function downstream of the fit, from \code{cells.segment} and \code{cohesive\_order} to the ranking functions and every view, accepts any object that has two attributes, \code{orders\_} and \code{schema\_}. A result of \code{cells.cohesive\_order} is such an object, and so is any order computed elsewhere once it is wrapped with its schema. Results that hold their orders under another name are wrapped in the same way: the \code{ContextualOrders} returned by \code{context.contextual\_orders} (\cref{ch:context}) keeps a consensus order of every set in \code{consensus} and the local orders of every relation in \code{local}, and a namespace with \code{orders\_=result.consensus} and the schema passes the consensus to the cells and the views.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[node distance=5mm and 6mm, font=\footnotesize,
+  ext/.style={note, draw=fcgray, dashed, rounded corners=2pt, text width=21mm, minimum height=10mm, font=\scriptsize\itshape}]
+\node[data, text width=21mm, minimum height=17mm] (sch) {schema\\ \scriptsize sets, relations, roles, weights, anchors};
+\node[block, minimum width=0pt, minimum height=17mm, text width=21mm, right=6mm of sch] (fit) {{\scriptsize\code{CoCross}}\\ {\scriptsize\code{fit(schema)}}\\ \scriptsize spectral start, sweeps, restarts};
+\node[result, minimum height=17mm, text width=21mm, right=6mm of fit] (mod) {fitted model\\ \scriptsize \code{orders\_}, \code{schema\_}, crossings, history};
+\node[block, minimum width=0pt, minimum height=17mm, text width=21mm, right=6mm of mod] (use) {cells, rankings, decisions, anomalies, views, export};
+\draw[arrow] (sch) -- (fit);
+\draw[arrow] (fit) -- (mod);
+\draw[arrow] (mod) -- (use);
+\node[ext, above=6mm of sch] (e1) {own readers and generators};
+\node[ext, above=6mm of fit] (e2) {own start orders\\ \code{init=orders}};
+\node[ext, above=6mm of mod] (e3) {local search\\ \code{refine\_orders}};
+\node[ext, above=6mm of use] (e4) {any object with \code{orders\_} and \code{schema\_}};
+\node[ext, below=6mm of sch] (e5) {transforms, element weights, roles};
+\node[ext, below=6mm of fit] (e6) {update rule, relation weighting, multilevel};
+\node[ext, below=6mm of mod] (e7) {cell-preserving order \code{cohesive\_order}};
+\node[ext, below=6mm of use] (e8) {themes, captions, interactive page};
+\foreach \a/\b in {e1/sch, e2/fit, e3/mod, e4/use} \draw[arrow] (\a) -- (\b);
+\foreach \a/\b in {e5/sch, e6/fit, e7/mod, e8/use} \draw[arrow] (\a) -- (\b);
+\end{tikzpicture}
+\caption{The life of a fit (solid boxes, left to right) and the points at which a user can plug in (dashed boxes): data and settings enter the schema, start orders and algorithmic options enter the fit, local searches and the cell-preserving order act on the fitted orders, and every downstream function accepts any object that carries orders and a schema.}\label{fig:limits:api}
+\end{figure}
+
+The listing below uses three of these points at once on a planted chain of four sets, \code{A} to \code{D}. It fits CoCross, wraps the planted orders in a plain namespace object, polishes them with sifting, uses the polished orders as the start of a single new run, and passes all four results to the same two functions: the objective of \code{metrics.total\_objective} and a segmentation into four cells.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python]
+from types import SimpleNamespace as Model
+from cocross import CoCross, cells, datasets, metrics, refine_orders
+
+s, truth = datasets.make_chain(noise=0.05, random_state=1)
+fitted = CoCross(random_state=0).fit(s)
+planted = Model(orders_=truth["orders"], schema_=s)
+sifted = refine_orders(s, planted.orders_, method="sifting")
+polished = Model(orders_=sifted, schema_=s)
+warm = CoCross(init=sifted, n_init=1, random_state=0).fit(s)
+for name, m in [("CoCross", fitted), ("planted", planted),
+                ("planted + sifting", polished), ("warm start", warm)]:
+    obj = metrics.total_objective(s, m.orders_)
+    eff = cells.segment(m, on="A", n_cells=4).efficacy
+    print(f"{name:18s} objective {obj:.3f}  efficacy {eff:.3f}")
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+CoCross            objective 1.117  efficacy 0.484
+planted            objective 1.325  efficacy 0.510
+planted + sifting  objective 1.104  efficacy 0.510
+warm start         objective 1.104  efficacy 0.510
+\end{lstlisting}
+\end{minipage}
+
+The output makes two points. The interface is uniform: a plain object with two attributes is accepted wherever a fitted model is. The extension points also pay off in practice: sifting from the planted orders reaches a lower objective than CoCross from its own start, while keeping the better cells of the planted orders, so on this instance the sweeps ended in a local optimum that a different start avoids. A warm start from the polished orders keeps them, because the sweeps never accept a worse objective. Domain knowledge that comes as an order, such as the sequence of process steps, a published ranking or the result of another method, can therefore enter the analysis at the start, be improved by the local search and be read with every tool of the book.
+
+Some extensions are deliberately not offered. The update rules, the relation weightings and the cell objectives are fixed lists checked by name rather than plug-in registries, because a new rule changes the meaning of every result downstream and should come with tests and documentation in the package itself. The views are matplotlib functions that return a figure, so a reader who wants another look takes the orders and draws it; the interactive page is a single self-contained HTML file without network access, so that it can be archived with the analysis. New readers, generators and measures need no registration at all: a function that returns a schema or takes a model is part of the ecosystem by construction.
+
+\section{How cocross relates to other software}\label{sec:limits:software}
+
+Ordering tables is an old problem with a large literature \cite{liiv:2010,behrisch:2016}, and several kinds of software address parts of what \texttt{cocross} does. \Cref{tab:limits:software} compares them by what they take as input, what they produce and what they optimise. The comparison concerns the scope of each tool, and each of them is the better choice for the problem it was made for.
+
+\begin{table}[tbp]\centering
+\caption{Software for ordering and grouping tables, by input, output and objective.}\label{tab:limits:software}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{0.2\textwidth}>{\raggedright}p{0.21\textwidth}>{\raggedright}p{0.2\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Tool & Input & Output & Objective and scope\\
+\midrule
+R package \texttt{seriation} \cite{hahsler:2008,hahsler:2017} & one dissimilarity matrix or one two-mode table & one order per mode & many seriation methods and criteria (bond energy, leaf ordering, travelling salesman, spectral, anti-Robinson); single tables\\\addlinespace[3pt]
+ReorderBench \cite{zhu:2025} & benchmark matrices with labelled patterns & scores of reordering methods & evaluation of matrix reordering for visualisation; not an ordering tool\\\addlinespace[3pt]
+Multi-block clustering \cite{kosztyan:2022} & high-dimensional binarised sparse data & overlapping blocks & finds significant blocks across modes; no order\\\addlinespace[3pt]
+DSM and MDM tools \cite{lindemann:2009,eppinger:2012,browning:2016} & design structure and multiple-domain matrices & modules, sequences & clustering of components into modules, sequencing of tasks to reduce feedback; engineering matrices\\\addlinespace[3pt]
+Layered graph drawing \cite{sugiyama:1981,junger:1997,matuszewski:1999} & layered (directed) graphs & coordinates of a drawing & crossing minimisation layer by layer; drawings, not tables\\\addlinespace[3pt]
+Matrix and multi-table views \cite{henry:2006,henry:2007,lex:2012,gratzl:2014} & networks, linked tabular data sets & interactive views & reordering and linking in the interface; analysis left to the user\\\addlinespace[3pt]
+\texttt{cocross} & any schema of linked tables, one- and two-mode, signed, weighted & one order per set, cells, rankings, conflicts, views & weighted crossings of all relations together, with roles, anchors and time\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+The closest relative for a single table is the R package \texttt{seriation}. It offers far more methods and criteria for one dissimilarity matrix than \code{cocross.seriate}, and for a single dense table whose rows and columns may be read separately it is the more complete tool. \texttt{cocross} reimplements a representative subset (rank order clustering, bond energy, spectral seriation, reciprocal averaging, optimal leaf ordering, annealing and the crossing heuristics) so that single-table results can be compared with co-ordered ones in the same units, and it adds the crossing criteria and the one-sided exact solver. ReorderBench plays the role of a common test set for reordering methods in visualisation and complements the pattern gallery of \code{datasets.bipartite\_pattern}.
+
+The multi-block clustering of Koszty\'an, Telcs and Abonyi finds what an order cannot: overlapping blocks in sparse data with many modes. The two tools are complementary, and \code{io.from\_blockclust} turns its blocks into a hub set that co-ordering can draw (\cref{sec:limits:overlap}). DSM and MDM tools address the engineering matrices of \cref{ch:cases} with objectives made for them, clustering components into modules with interface costs and sequencing tasks so that as few marks as possible remain on the feedback side of the diagonal; \texttt{cocross} reads and writes multiple-domain matrices as spreadsheets (\code{io.from\_excel\_mdm}, \code{io.to\_excel\_mdm}) and adds the co-ordering of all domains at once, while \code{cohesive\_order} gives it a module-preserving mode. Layered graph drawing is where the barycentre heuristic comes from \cite{sugiyama:1981,eades:1994}; its software draws graphs rather than tables and takes the layers as given, whereas \texttt{cocross} treats each table as a pair of layers and the schema as the graph of layers. Interactive systems for matrices and linked tables put the reordering into the hands of the analyst; the interactive page of \cref{ch:views}, with its pinning and re-sorting in the browser, borrows that idea.
+
+What none of these tools does, and what \texttt{cocross} was written for, is to order every set of a schema of many linked tables at once by one objective, so that the shared sets have one order everywhere, and to carry those orders on into cells, rankings, conflicts, anomalies and views. The limits described in this chapter mark where it should hand over to one of its neighbours.
+
+\input{worked/ch15a}
+
+\begin{summarybox}{Evaluation, limits and software design}
+\begin{itemize}
+\item Three yardsticks judge an order: the exact optimum (small problems), a planted truth (generated data) and chance (random tables of the same size and density); the benchmark scripts \texttt{benchmarks/run.py} and \texttt{benchmarks/seriation.py} apply them.
+\item The barycentre comes within a few per cent of the one-sided optimum, and sifting closes the gap; on planted schemas sweeps with restarts and sifting beat every spectral method and reach fewer crossings than the truth.
+\item Crossings and bond energy reward different orders; classical seriation methods order rows and columns separately and lose on crossings, crossing heuristics lose on bond energy.
+\item Time and memory grow linearly with the number of links; a million links take seconds to count and tens of seconds to fit, and the multilevel scheme cuts the cost of restarts.
+\item A crossing ratio means something only against random tables of the same size and density: small sparse random tables reach very low ratios.
+\item Fewer crossings can break modules; \code{cells.cohesive\_order} with the modularity objective keeps them whole at almost no cost in crossings.
+\item Dense tables, overlapping groups and noisy bands are weak spots: make dense tables sparse, find overlapping groups with a block method and draw them as a hub set, and judge bands by their bandwidth as well.
+\item The interface rests on a schema, orders as dictionaries and a scikit-learn estimator; any object with \code{orders\_} and \code{schema\_} works with every downstream function.
+\end{itemize}
+\end{summarybox}

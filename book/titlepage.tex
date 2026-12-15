@@ -1,0 +1,40 @@
+% Title page and imprint (verso). Version and date come from main.tex.
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0] at ([xshift=-22mm,yshift=-24mm]current page.north east) {\fclogo[0.42]};
+\end{tikzpicture}
+\vspace*{38mm}
+\noindent{\color{fcverm}\rule{1.6cm}{2.2pt}}\par\vspace{14pt}
+\noindent{\fcblack\fontsize{30}{35}\selectfont\color{fcink}Seeing Structure\\in Linked Tables\par}
+\vspace{14pt}
+\noindent{\fcmedium\fontsize{16}{20}\selectfont\color{fcbrand}Co-Ordering Many Matrices\\by Crossing Minimisation\par}
+\vspace{6pt}
+\noindent{\fcmedium\fontsize{12}{15}\selectfont\color{fcgray}With the {\ttfamily cocross} package for Python\par}
+\vspace{36mm}
+\noindent{\fcsemi\fontsize{15}{19}\selectfont\color{fcink}J\'anos Abonyi\par}
+\vspace{4pt}
+\noindent{\fclightface\fontsize{11}{14}\selectfont\color{fcgray}University of Pannonia, Veszpr\'em\par}
+\vfill
+\noindent{\fcmedium\small\color{fcgray}Version \fcversion\enspace\textperiodcentered\enspace\fcdate\par}
+\end{titlepage}
+\newpage
+\thispagestyle{empty}
+{\small\raggedright
+\vspace*{\fill}
+\noindent\textbf{Seeing Structure in Linked Tables. Co-Ordering Many Matrices by Crossing Minimisation}\\
+J\'anos Abonyi\\
+Version \fcversion, \fcdate
+
+\bigskip
+\noindent\textcopyright~2026 J\'anos Abonyi. This book is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0, \url{https://creativecommons.org/licenses/by/4.0/}): it may be copied, redistributed, and adapted for any purpose, provided the source is credited. The \texttt{cocross} software described in the book is released under the MIT License.
+
+\bigskip
+\noindent Software: \url{https://github.com/ComplexSystemsIntelligence/cocross}\\
+Documentation: \url{https://complexsystemsintelligence.github.io/cocross}\\
+Installation: \texttt{pip install cocross}
+
+\bigskip
+\noindent The package generalises the co-clustering by crossing minimisation of Pigler, Fogarassy-Vathy and Abonyi (Acta Polytechnica Hungarica 13(2), 2016) from a star of attribute tables to linked tables of any schema. Supported by the National Research, Development and Innovation Office (NKFIH), project ADVANCED\_26 -- 157695.
+
+\bigskip
+\noindent Typeset with \LaTeX\ in Libertinus Serif, Raleway, and IBM Plex Mono. Every figure that shows a computed result, and every number quoted from a computation, was produced by \texttt{book/build\_figures.py} with the package.\par}

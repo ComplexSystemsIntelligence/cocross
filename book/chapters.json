@@ -1,0 +1,107 @@
+[
+ {
+  "n": 1,
+  "label": "ch:seeing",
+  "file": "01_seeing",
+  "title": "Seeing structure by ordering",
+  "web": "01-seeing-structure-by-ordering.html"
+ },
+ {
+  "n": 2,
+  "label": "ch:schemas",
+  "file": "02_schemas",
+  "title": "Linked tables, labelled graphs and schemas",
+  "web": "02-linked-tables-labelled-graphs-and.html"
+ },
+ {
+  "n": 3,
+  "label": "ch:multipartite",
+  "file": "03_multipartite",
+  "title": "Bipartite and multipartite graphs",
+  "web": "03-bipartite-and-multipartite-graphs.html"
+ },
+ {
+  "n": 4,
+  "label": "ch:crossings",
+  "file": "04_crossings",
+  "title": "Crossings and barycentric coordinates",
+  "web": "04-crossings-and-barycentric-coordinates.html"
+ },
+ {
+  "n": 5,
+  "label": "ch:single",
+  "file": "05_single",
+  "title": "Ordering a single table",
+  "web": "05-ordering-a-single-table.html"
+ },
+ {
+  "n": 6,
+  "label": "ch:coorder",
+  "file": "06_coorder",
+  "title": "Co-ordering many tables",
+  "web": "06-co-ordering-many-tables.html"
+ },
+ {
+  "n": 7,
+  "label": "ch:weights",
+  "file": "07_weights",
+  "title": "Weights, signs and uncertainty in multipartite networks",
+  "web": "07-weights-signs-and-uncertainty-in.html"
+ },
+ {
+  "n": 8,
+  "label": "ch:context",
+  "file": "08_context",
+  "title": "Context, anchors and time",
+  "web": "08-context-anchors-and-time.html"
+ },
+ {
+  "n": 9,
+  "label": "ch:cells",
+  "file": "09_cells",
+  "title": "From orders to cells",
+  "web": "09-from-orders-to-cells.html"
+ },
+ {
+  "n": 10,
+  "label": "ch:rankings",
+  "file": "10_rankings",
+  "title": "Orders as rankings",
+  "web": "10-orders-as-rankings.html"
+ },
+ {
+  "n": 11,
+  "label": "ch:decisions",
+  "file": "11_decisions",
+  "title": "Crossings as conflicts in decisions",
+  "web": "11-crossings-as-conflicts-in-decisions.html"
+ },
+ {
+  "n": 12,
+  "label": "ch:views",
+  "file": "12_views",
+  "title": "A catalogue of views",
+  "web": "12-a-catalogue-of-views.html"
+ },
+ {
+  "n": 13,
+  "label": "ch:anomalies",
+  "file": "13_anomalies",
+  "title": "Anomalies and statistical tests",
+  "web": "13-anomalies-and-statistical-tests.html"
+ },
+ {
+  "n": 14,
+  "label": "ch:cases",
+  "file": "14_cases",
+  "title": "Case studies",
+  "web": "14-case-studies.html"
+ },
+ {
+  "n": 15,
+  "label": "ch:limits",
+  "file": "15_limits",
+  "title": "Evaluation, limits and software design",
+  "web": "15-evaluation-limits-and-software-design.html"
+ }
+]

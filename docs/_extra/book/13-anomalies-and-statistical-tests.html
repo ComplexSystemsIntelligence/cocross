@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>13 Anomalies and statistical tests · Seeing Structure in Linked Tables</title>
+<meta name="description" content="Open-access book on co-ordering linked tables with the cocross Python package: schemas of linked matrices, crossing minimisation, barycentre and spectral algorithms, weights and signs, context and anchors, cells, rankings, conflicts in decisions, views, anomalies and case studies." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/cocross/book/13-anomalies-and-statistical-tests.html" />
+<meta property="og:title" content="13 Anomalies and statistical tests · Seeing Structure in Linked Tables" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/cocross/book/13-anomalies-and-statistical-tests.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/cocross/book/cover.png" />
+<meta property="og:description" content="Open-access book on co-ordering linked tables with the cocross Python package: schemas of linked matrices, crossing minimisation, barycentre and spectral algorithms, weights and signs, context and anchors, cells, rankings, conflicts in decisions, views, anomalies and case studies." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='25' height='34' /><span><b>Seeing Structure in Linked Tables</b><small>Co-Ordering Many Matrices by Crossing Minimisation</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../cocross-book.pdf'>PDF</a><a href='../cocross-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/cocross' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-seeing-structure-by-ordering.html'><span class='num'>1</span>Seeing structure by ordering</a></li><li><a href='02-linked-tables-labelled-graphs-and.html'><span class='num'>2</span>Linked tables, labelled graphs and schemas</a></li><li><a href='03-bipartite-and-multipartite-graphs.html'><span class='num'>3</span>Bipartite and multipartite graphs</a></li><li><a href='04-crossings-and-barycentric-coordinates.html'><span class='num'>4</span>Crossings and barycentric coordinates</a></li><li><a href='05-ordering-a-single-table.html'><span class='num'>5</span>Ordering a single table</a></li><li><a href='06-co-ordering-many-tables.html'><span class='num'>6</span>Co-ordering many tables</a></li><li><a href='07-weights-signs-and-uncertainty-in.html'><span class='num'>7</span>Weights, signs and uncertainty in multipartite networks</a></li><li><a href='08-context-anchors-and-time.html'><span class='num'>8</span>Context, anchors and time</a></li><li><a href='09-from-orders-to-cells.html'><span class='num'>9</span>From orders to cells</a></li><li><a href='10-orders-as-rankings.html'><span class='num'>10</span>Orders as rankings</a></li><li><a href='11-crossings-as-conflicts-in-decisions.html'><span class='num'>11</span>Crossings as conflicts in decisions</a></li><li><a href='12-a-catalogue-of-views.html'><span class='num'>12</span>A catalogue of views</a></li><li class='current'><a href='13-anomalies-and-statistical-tests.html'><span class='num'>13</span>Anomalies and statistical tests</a></li><li><a href='14-case-studies.html'><span class='num'>14</span>Case studies</a></li><li><a href='15-evaluation-limits-and-software-design.html'><span class='num'>15</span>Evaluation, limits and software design</a></li><li><a href='a-software-overview.html'><span class='num'>A</span>Software overview</a></li><li><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-and-generators.html'><span class='num'>C</span>Data and generators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='e-proofs.html'><span class='num'>E</span>Proofs</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 13</span><br/><a id="x15-42600013"></a>Anomalies and statistical tests</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   The crossings that remain after co-ordering are not all alike. Most are the
+unavoidable price of noise and of dense blocks; a few belong to links
+that do not fit anywhere, and some tables have no structure to fit at
+all. This chapter turns crossings into evidence. It defines the crossing
+contribution of a link and its ratio to the random-order expectation,
+sums them per element, and measures on planted anomalies how well
+they find exceptional links, corrupted rows and errors in one table of a
+schema, compared with the distance of a link from the diagonal and
+with residuals against blocks and against independence. It closes with a
+permutation test of the question that should come before any interpretation:
+does the table have a structure at all? After the chapter you will be able
+to rank suspicious links and elements with <span class="ec-lmtt-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.link_scores.html" title="cocross.anomaly.link_scores in the API reference">link_scores</a></span> and
+<span class="ec-lmtt-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.element_scores.html" title="cocross.anomaly.element_scores in the API reference">element_scores</a></span>, know when these scores find what they are meant to
+find and when a cell-based residual is better, and test a co-ordered table with
+<span class="ec-lmtt-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.structure_test.html" title="cocross.anomaly.structure_test in the API reference">structure_test</a></span>.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">13.1   </span> <a id="x15-42700013.1"></a>Links that do not fit</h3>
+<!-- l. 9 --><p class="noindent">A co-ordered table with clean blocks still has a few entries outside them: a part
+that visits a machine of another cell, a requirement allocated to a function of
+another subsystem, a payment between a customer and a merchant that have
+nothing else in common. In the two-layer drawing such an entry is a long line
+that runs against the others, and it crosses many of them. The number of
+crossings a link takes part in is therefore a natural measure of how badly it fits
+the order, and it has an exact meaning: removing the link removes exactly the
+crossings it takes part in, so its crossing count is the drop of the objective
+without it.
+</p><!-- l. 11 --><p class="indent">   Which links does a given link cross? Draw the table as a matrix in the two orders and look
+at the cell <!-- l. 11 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>j</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> of the
+link. Another link <!-- l. 11 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>l</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+crosses it exactly when it lies in one of two quadrants: rows above
+<!-- l. 11 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> and columns
+                                                                     
+
+                                                                     
+right of <!-- l. 11 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>, or
+rows below <!-- l. 11 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> and
+columns left of <!-- l. 11 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>
+(chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>). Links in the same row or the same column share an end and never
+cross it. The crossing contribution of the link is its weight times the weight in the
+two quadrants, </p><table class="equation"><tr><td>
+<!-- l. 12 --><p class="indent">
+</p><!-- l. 12 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x15-427001r1"></mstyle><!-- endlabel --><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mrow><mo class="MathClass-open" fence="true" mathsize="1.61em">(</mo><mrow><msub><mrow><mo>∑</mo>
+</mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">≺</mo><mi>i</mi></mrow></msub><msub><mrow><mo> ∑</mo>
+</mrow><mrow><mi>l</mi><mo class="MathClass-rel" stretchy="false">≻</mo><mi>j</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">kl</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo><msub><mrow><mo> ∑</mo>
+</mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">≻</mo><mi>i</mi></mrow></msub><msub><mrow><mo> ∑</mo>
+</mrow><mrow><mi>l</mi><mo class="MathClass-rel" stretchy="false">≺</mo><mi>j</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">kl</mi></mrow></msub></mrow><mo class="MathClass-close" fence="true" mathsize="1.61em">)</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(13.1)</td></tr></table>
+<!-- l. 15 --><p class="indent">   where <!-- l. 15 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi> <mo class="MathClass-rel" stretchy="false">≺</mo><mi>i</mi></mrow></math> means
+that <!-- l. 15 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> comes
+before <!-- l. 15 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> in the
+order of the rows. Summed over all links, every crossing is counted twice, once from each of
+its two links, so <!-- l. 15 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn><mi>C</mi></mrow></math>.
+</p>
+<figure class="figure">
+<!-- l. 18 --><p class="noindent"><img alt="Figure 13.1" src="main_web102x.svg"/>
+<a id="x15-427002r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.1. </span></span><span class="content"><span class="ec-lmr-10">The crossings of one link, the exceptional entry M4–P6 of the running
+example, in the planted order. (a) In the matrix, a link crosses exactly the links in
+the two shaded quadrants: rows above and columns to the right, rows below and
+columns to the left. Here two links (orange) lie in them. (b) The same two crossings
+in the two-layer drawing.</span>
+</span></figcaption><!-- tex4ht:label?: x15-427002r1  -->
+</figure>
+<!-- l. 24 --><p class="indent">   Figure <a href="#x15-427002r1">13.1</a> applies this to the running example of Part I in its planted order,
+with the machines M2, M6, M4 in the first group and M3, M1, M5 in the second.
+The exceptional entry M4–P6 links machine M4 of the first group to part P6 of
+the second. The quadrant above it and to the right holds no link, because the
+first group does not use P3; the quadrant below it and to the left holds the two
+links of M3 and M1 to P1. The link takes part in 2 of the 13 crossings of the
+table.
+</p><!-- l. 26 --><p class="indent">   A raw count favours links in busy regions: a link with many potential
+partners collects crossings even in a good order. The scores therefore
+compare the count with its expectation. If both orders were drawn at
+random, every pair of links that share no end would cross with probability
+one half, so the expected contribution of a link is half the weight of the
+links that share neither its row nor its column, times its own weight,
+</p><table class="equation"><tr><td>
+<!-- l. 27 --><p class="indent">
+</p><!-- l. 27 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x15-427003r2"></mstyle><!-- endlabel --><mi>𝔼</mi><mo class="MathClass-open" stretchy="false">[</mo><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mo class="MathClass-close" stretchy="false">]</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle displaystyle="false"><mfrac><mrow><mn>1</mn>
+</mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><mi>W</mi> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>c</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(13.2)</td></tr></table>
+<!-- l. 30 --><p class="indent">   with <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> the total
+weight, <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub></math> the row sum
+and <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>c</mi></mrow><mrow><mi>j</mi></mrow></msub></math> the column sum.
+The crossing ratio <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mi>𝔼</mi><mo class="MathClass-open" stretchy="false">[</mo><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>
+is about 1 for a link in a random order, below 1 for a link that fits the order
+and above 1 for a link that runs against it. For M4–P6, the eighteen
+links of the table minus the four of M4 and the four of P6, with the link
+itself added back once because both sums contain it, leave eleven, so
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝔼</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>s</mi><mo class="MathClass-close" stretchy="false">]</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>5.5</mn></mrow></math> and
+the ratio is 0.36.
+</p><!-- l. 32 --><p class="indent"> <span class="ec-lmtt-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.link_crossings.html" title="cocross.anomaly.link_crossings in the API reference">link_crossings</a></span> returns the contributions of all links of one matrix
+at once. It does not compare pairs of links: it builds a summed-area table of the
+                                                                     
+
+                                                                     
+link weights in the positions of the two orders, from which each quadrant sum of
+eq. (<a href="#x15-427001r1">13.1</a>) is two look-ups, so all contributions cost one pass over the table
+and one over the links (a sort-based sweep replaces the table for very
+large layers). With the matrix of the running example in its planted
+order:
+</p>
+<!-- l. 34 -->
+<pre class="lstlisting" id="listing-460"><span class="label"><a id="x15-427004r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">numpy as np</span> 
+</span><span class="label"><a id="x15-427005r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Schema, anomaly</span> 
+</span><span class="label"><a id="x15-427006r3"></a></span> 
+<span class="label"><a id="x15-427007r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">W</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([[1, 1, 1, 0, 0, 0, 0],</span>   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">M2</span> 
+</span><span class="label"><a id="x15-427008r5"></a></span><span style="color:#000000">              <span class="ec-lmtt-9">[1, 1, 1, 1, 0, 0, 0],</span>   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">M6</span> 
+</span><span class="label"><a id="x15-427009r6"></a></span><span style="color:#000000">              <span class="ec-lmtt-9">[0, 1, 1, 1, 0, 1, 0],</span>   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">M4</span> 
+</span><span class="label"><a id="x15-427010r7"></a></span><span style="color:#000000">              <span class="ec-lmtt-9">[0, 0, 0, 0, 1, 1, 1],</span>   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">M3</span> 
+</span><span class="label"><a id="x15-427011r8"></a></span><span style="color:#000000">              <span class="ec-lmtt-9">[0, 0, 0, 0, 1, 1, 0],</span>   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">M1</span> 
+</span><span class="label"><a id="x15-427012r9"></a></span><span style="color:#000000">              <span class="ec-lmtt-9">[0, 0, 0, 0, 0, 1, 1]])</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">M5</span> 
+</span><span class="label"><a id="x15-427013r10"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cols, w, contrib = anomaly.<a class="api" href="../api/generated/cocross.anomaly.link_crossings.html" title="cocross.anomaly.link_crossings in the API reference">link_crossings</a>(W)</span> 
+</span><span class="label"><a id="x15-427014r11"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">total</span></span><span style="color:#008662"> <span class="ec-lmtt-9">crossings:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">contrib.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"> <span class="ec-lmtt-9">/ 2)</span> 
+</span><span class="label"><a id="x15-427015r12"></a></span><span style="color:#000000"><span class="ec-lmtt-9">k</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.flatnonzero((rows == 2) &amp; (cols == 5))[0]</span> 
+</span><span class="label"><a id="x15-427016r13"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">link</span></span><span style="color:#008662"> <span class="ec-lmtt-9">M4-P6:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">contrib[k])</span></span></pre>
+<!-- l. 49 -->
+<pre class="lstlisting" id="listing-461"><span class="label"><a id="x15-427017r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">total</span></span><span style="color:#000000"> <span class="ec-lmtt-9">crossings: 13.0</span> 
+</span><span class="label"><a id="x15-427018r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">link</span></span><span style="color:#000000"> <span class="ec-lmtt-9">M4-P6: 2.0</span></span></pre>
+<!-- l. 54 --><p class="indent"> <span class="ec-lmtt-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.link_scores.html" title="cocross.anomaly.link_scores in the API reference">link_scores</a></span> works on a schema and a set of orders, either a fitted
+model or a dictionary, and returns a data frame with one row per link of every
+relation: the element indices and labels, the weight, the crossing contribution, its
+expectation and the ratio, sorted by the ratio. A link that is unusual
+in one table of a schema is found even when the other tables are clean
+(section <a href="#x15-43000013.4">13.4</a>).
+</p>
+<!-- l. 56 -->
+<pre class="lstlisting" id="listing-462"><span class="label"><a id="x15-427019r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= Schema()</span> 
+</span><span class="label"><a id="x15-427020r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">add_set</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">machines</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x15-427021r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">add_set</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">parts</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P7</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x15-427022r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">add_relation</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">machines</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">parts</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">W, name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">uses</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x15-427023r5"></a></span><span style="color:#000000"><span class="ec-lmtt-9">orders</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">machines</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.arange(6),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">parts</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.arange(7)}</span> 
+</span><span class="label"><a id="x15-427024r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cols_</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">source_label</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">target_label</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">crossings</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">expected</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ratio</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x15-427025r7"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">anomaly</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/cocross.anomaly.link_scores.html" title="cocross.anomaly.link_scores in the API reference"><span class="ec-lmtt-9">link_scores</span></a></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">orders)[cols_].head(5).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
+<!-- l. 65 -->
+<pre class="lstlisting" id="listing-463"><span class="label"><a id="x15-427026r1"></a></span><span style="color:#000000">  <span class="ec-lmtt-9">source_label target_label  crossings  expected  ratio</span> 
+</span><span class="label"><a id="x15-427027r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">0</span></span><span style="color:#000000">           <span class="ec-lmtt-9">M4           P2        3.0       6.0   0.50</span> 
+</span><span class="label"><a id="x15-427028r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">1</span></span><span style="color:#000000">           <span class="ec-lmtt-9">M2           P7        3.0       6.5   0.46</span> 
+</span><span class="label"><a id="x15-427029r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">2</span></span><span style="color:#000000">           <span class="ec-lmtt-9">M3           P3        3.0       7.0   0.43</span> 
+</span><span class="label"><a id="x15-427030r5"></a></span><span style="color:#000000"><span class="ec-lmtt-9">3</span></span><span style="color:#000000">           <span class="ec-lmtt-9">M1           P1        3.0       7.5   0.40</span> 
+</span><span class="label"><a id="x15-427031r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">4</span></span><span style="color:#000000">           <span class="ec-lmtt-9">M4           P6        2.0       5.5   0.36</span></span></pre>
+<figure class="figure">
+<!-- l. 75 --><p class="noindent"><img alt="Figure 13.2" class="exfig" src="figures/ch13_running.png"/> <a id="x15-427032r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.2. </span></span><span class="content"><span class="ec-lmr-10">Crossing scores of the running example in its planted order. Every
+link is a cell; the number in it is its crossing contribution, the shade its crossing
+ratio. The grey numbers at the margins are the element ratios of section </span><a href="#x15-42800013.2"><span class="ec-lmr-10">13.2</span></a><span class="ec-lmr-10">. The
+planted exceptional entry M4–P6 is framed.</span> </span></figcaption><!-- tex4ht:label?: x15-427032r2  -->
+</figure>
+<!-- l. 79 --><p class="indent">   The result is a lesson about what the scores measure, and fig. <a href="#x15-427032r2">13.2</a> shows it
+for the whole table. In the planted order every ratio is well below 1; their mean is
+0.22, against 0.77 in a random order. The link with the highest ratio is M4–P2 (3
+crossings against 6 expected), a link at the edge of the first block, and the
+planted exception M4–P6 comes only 5th. The order has accommodated the
+exception: M4 stands at the bottom of the first group, next to the second, and P6
+stands among the first columns of the second group, so the link between
+them is short and crosses little. Co-ordering minimises crossings, and an
+exceptional link that can be made short by placing the blocks it joins
+next to each other will be made short. The scores find links that the
+order could not accommodate, which is not the same as the links that
+a human would call exceptions. Section <a href="#x15-42900013.3">13.3</a> measures how much this
+matters.
+</p>
+<div class="box apibox">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmtk-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.link_scores.html" title="cocross.anomaly.link_scores in the API reference">link_scores</a>(schema, orders, relation=None, weighted=True,
+sort=True)</span>
+</p><!-- l. 82 --><p class="indent"> <span class="ec-lmtt-10x-x-109">schema</span>: the schema. <span class="ec-lmtt-10x-x-109">orders</span>: a fitted <a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference"><span class="ec-lmtt-10x-x-109">CoCross</span></a> (or any result with <span class="ec-lmtt-10x-x-109">orders_</span>) or a dictionary
+set name <!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math>
+order. <span class="ec-lmtt-10x-x-109">relation</span>: score only this relation; default all. <span class="ec-lmtt-10x-x-109">weighted</span>: weight the
+crossings by the product of the link weights; <span class="ec-lmtt-10x-x-109">False</span> counts them. <span class="ec-lmtt-10x-x-109">sort</span>: sort by
+the ratio, largest first. Returns a data frame with <span class="ec-lmtt-10x-x-109">relation</span>, <span class="ec-lmtt-10x-x-109">source</span>, <span class="ec-lmtt-10x-x-109">target</span>
+(element indices), <span class="ec-lmtt-10x-x-109">source_label</span>, <span class="ec-lmtt-10x-x-109">target_label</span>, <span class="ec-lmtt-10x-x-109">weight</span>, <a class="api" href="../api/generated/cocross.metrics.crossings.html" title="cocross.metrics.crossings in the API reference"><span class="ec-lmtt-10x-x-109">crossings</span></a>, <span class="ec-lmtt-10x-x-109">expected</span>
+and <span class="ec-lmtt-10x-x-109">ratio</span>. Related: <span class="ec-lmtt-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.link_crossings.html" title="cocross.anomaly.link_crossings in the API reference">link_crossings</a>(matrix, row_order=None,
+col_order=None, signed=False, weighted=True)</span> returns the row and column
+indices, weights and contributions of the links of one matrix (negative links at
+their mirror position with <span class="ec-lmtt-10x-x-109">signed=True</span>).
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">13.2   </span> <a id="x15-42800013.2"></a>Elements that do not fit</h3>
+<!-- l. 87 --><p class="noindent">What holds for links holds for elements: a row whose links cross many
+others sits in the wrong place for its links, or has no right place at all.
+<span class="ec-lmtt-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.element_scores.html" title="cocross.anomaly.element_scores in the API reference">element_scores</a></span> adds up the crossing contributions of the links of
+every element of a set and divides the sum by the sum of their expectations, so
+                                                                     
+
+                                                                     
+that the element ratio is again about 1 in a random order. For the running
+example in its planted order:
+</p>
+<!-- l. 89 -->
+<pre class="lstlisting" id="listing-464"><span class="label"><a id="x15-428001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">anomaly</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/cocross.anomaly.element_scores.html" title="cocross.anomaly.element_scores in the API reference"><span class="ec-lmtt-9">element_scores</span></a></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">orders,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">machines</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
+<!-- l. 92 -->
+<pre class="lstlisting" id="listing-465"><span class="label"><a id="x15-428002r1"></a></span><span style="color:#000000">   <span class="ec-lmtt-9">element label  crossings  expected  ratio</span> 
+</span><span class="label"><a id="x15-428003r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">0</span></span><span style="color:#000000">        <span class="ec-lmtt-9">4    M1        4.0      14.0   0.29</span> 
+</span><span class="label"><a id="x15-428004r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">1</span></span><span style="color:#000000">        <span class="ec-lmtt-9">2    M4        6.0      24.0   0.25</span> 
+</span><span class="label"><a id="x15-428005r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">2</span></span><span style="color:#000000">        <span class="ec-lmtt-9">3    M3        5.0      20.0   0.25</span> 
+</span><span class="label"><a id="x15-428006r5"></a></span><span style="color:#000000"><span class="ec-lmtt-9">3</span></span><span style="color:#000000">        <span class="ec-lmtt-9">1    M6        6.0      25.0   0.24</span> 
+</span><span class="label"><a id="x15-428007r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">4</span></span><span style="color:#000000">        <span class="ec-lmtt-9">0    M2        4.0      20.0   0.20</span> 
+</span><span class="label"><a id="x15-428008r7"></a></span><span style="color:#000000"><span class="ec-lmtt-9">5</span></span><span style="color:#000000">        <span class="ec-lmtt-9">5    M5        1.0      14.0   0.07</span></span></pre>
+<!-- l. 102 --><p class="indent">   All six machines fit; M1, whose part P1 also serves M3, is the most
+tangled with a ratio of 0.29. A small table with two clean groups has no
+anomalous element, and the scores say so: every element ratio is far below
+1.
+</p>
+<figure class="figure">
+<!-- l. 105 --><p class="noindent"><img alt="Figure 13.3" class="exfig" src="figures/ch13_elements.png"/> <a id="x15-428009r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.3. </span></span><span class="content"><span class="ec-lmr-10">Element scores of a cell formation table with 24 machines, 48 parts
+and two corrupted rows. Left: the crossing ratio of every machine in the co-ordered
+order; one machine’s links were replaced by random links (vermilion), another’s
+were half moved to a second cell (purple). Right: the rank of the two corrupted
+machines among the 24 over ten tables.</span> </span></figcaption><!-- tex4ht:label?: x15-428009r3  -->
+</figure>
+<!-- l. 109 --><p class="indent">   On larger tables the element scores separate two kinds of corrupted
+rows that a reader might expect to look alike. Figure <a href="#x15-428009r3">13.3</a> takes a cell
+formation table with four cells and corrupts two machines. The first is a
+data error: its routing was entered at random, with the right number
+of parts but no relation to its cell. The second is a machine shared by
+two cells: half of its parts were moved to another cell. In the table on
+the left, the random row has the largest ratio, 0.33 against a median of
+0.22; over ten tables (right) it ranks first 8 times out of ten. The shared
+machine is not found; its median rank is 14.5. The reason is the same as
+for the exceptional link: co-ordering places the shared machine between
+the two cells it serves, where its links are short. A random row has no
+such place, because its links point everywhere. Element scores therefore
+find rows without structure, such as mistyped records, and the cells of
+chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a> find rows that belong to two groups, as exceptional elements of the
+segmentation.
+</p>
+<div class="box apibox">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmtk-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.element_scores.html" title="cocross.anomaly.element_scores in the API reference">element_scores</a>(schema, orders, set_name, relation=None,
+weighted=True)</span>
+</p><!-- l. 112 --><p class="indent"> <span class="ec-lmtt-10x-x-109">schema</span>, <span class="ec-lmtt-10x-x-109">orders</span>: as for <a class="api" href="../api/generated/cocross.anomaly.link_scores.html" title="cocross.anomaly.link_scores in the API reference"><span class="ec-lmtt-10x-x-109">link_scores</span></a>. <span class="ec-lmtt-10x-x-109">set_name</span>: the set to score.
+<span class="ec-lmtt-10x-x-109">relation</span>: only this relation; default every relation that touches the set.
+<span class="ec-lmtt-10x-x-109">weighted</span>: weight the crossings. Returns a data frame with <span class="ec-lmtt-10x-x-109">element</span> (index),
+<span class="ec-lmtt-10x-x-109">label</span>, <a class="api" href="../api/generated/cocross.metrics.crossings.html" title="cocross.metrics.crossings in the API reference"><span class="ec-lmtt-10x-x-109">crossings</span></a>, <span class="ec-lmtt-10x-x-109">expected</span> and <span class="ec-lmtt-10x-x-109">ratio</span>, sorted by the ratio, largest
+first.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">13.3   </span> <a id="x15-42900013.3"></a>Finding planted exceptions</h3>
+<!-- l. 117 --><p class="noindent">How well do crossing scores find exceptional links in practice? The question needs
+data with known answers, and planted anomalies provide them. The generator
+<span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.make_cell_formation.html" title="cocross.datasets.make_cell_formation in the API reference">make_cell_formation</a></span> draws machine–part tables with a given
+number of cells, voids inside the cells and a share of exceptional links outside
+them, and it returns the exceptional links with the table. A table with
+24 machines, 48 parts, four cells and 3 per cent exceptional links has
+27 planted exceptions among 275 links. The natural test is precision at
+                                                                     
+
+                                                                     
+<!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>:
+flag as many links as there are planted exceptions, the
+<!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> links
+with the largest ratio, and count how many of them are planted.
+</p>
+<!-- l. 119 -->
+<pre class="lstlisting" id="listing-466"><span class="label"><a id="x15-429001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">CoCross, datasets</span> 
+</span><span class="label"><a id="x15-429002r2"></a></span> 
+<span class="label"><a id="x15-429003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">truth = datasets.<a class="api" href="../api/generated/cocross.datasets.make_cell_formation.html" title="cocross.datasets.make_cell_formation in the API reference">make_cell_formation</a>(</span> 
+</span><span class="label"><a id="x15-429004r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">24, 48, 4, voids=0.15, exceptional=0.03, random_state=0)</span> 
+</span><span class="label"><a id="x15-429005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= CoCross(random_state=0).fit(s)</span> 
+</span><span class="label"><a id="x15-429006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">scores</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= anomaly.<a class="api" href="../api/generated/cocross.anomaly.link_scores.html" title="cocross.anomaly.link_scores in the API reference">link_scores</a>(s, model)</span> 
+</span><span class="label"><a id="x15-429007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-9">k</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">truth</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">exceptional</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x15-429008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-9">top</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">set</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">scores</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">source</span></span><span style="color:#000000"><span class="ec-lmtt-9">[:</span></span><span style="color:#000000"><span class="ec-lmtt-9">k</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">scores.target[:k]))</span> 
+</span><span class="label"><a id="x15-429009r9"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">planted</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">found among the top"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x15-429010r10"></a></span><span style="color:#000000">      </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">top</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&amp;</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">set</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">truth</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">exceptional</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
+<!-- l. 131 -->
+<pre class="lstlisting" id="listing-467"><span class="label"><a id="x15-429011r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">planted</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">27  found among the top 27 : 14</span></span></pre>
+<figure class="figure">
+<!-- l. 136 --><p class="noindent"><img alt="Figure 13.4" class="exfig" src="figures/ch13_planted_heatmap.png"/> <a id="x15-429012r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.4. </span></span><span class="content"><span class="ec-lmr-10">A co-ordered cell formation table with 27 planted exceptional links
+(vermilion frames) and the 27 links with the largest crossing ratio (green circles).
+Flagged exceptions far from their cells are found; exceptions between neighbouring
+cells, and links at the edges of the cells, compete for the remaining places.</span> </span></figcaption><!-- tex4ht:label?: x15-429012r4  -->
+</figure>
+<!-- l. 140 --><p class="indent">   Figure <a href="#x15-429012r4">13.4</a> shows where the 14 hits and the misses lie. The exceptions that
+link a cell to a distant one, in the corners of the heat map, are all flagged. The
+misses are exceptions between neighbouring cells, which co-ordering has made
+short, and the false alarms are ordinary links at the edges of the cells,
+whose quadrants reach into the neighbouring blocks. A precision of 0.52,
+against 0.1 for a random guess, is much better than chance and far from
+perfect.
+</p><!-- l. 142 --><p class="indent">   A fair judgement needs a comparison, and four other
+scores are at hand. The distance of a link from the diagonal,
+<!-- l. 142 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math>
+with the scaled positions of chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>, measures how long the link is
+drawn; it is the square root of the link’s unweighted term in the quadratic
+energy that the barycentre method minimises. The block residual uses the
+cells of chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>: segment the co-ordered table, compute the density
+<!-- l. 142 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">IJ</mi></mrow></msub></math> of the block
+of cell <!-- l. 142 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>I</mi></math> of the
+rows and cell <!-- l. 142 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>J</mi></math>
+of the columns, and score a link in that block by
+<!-- l. 142 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">IJ</mi></mrow></msub></mrow></math>, so that
+a link in an almost empty block is surprising. The independence residual ignores the
+order and the cells: under independence of rows and columns, a link between a row with
+<!-- l. 142 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub></math> links and a column
+with <!-- l. 142 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>c</mi></mrow><mrow><mi>j</mi></mrow></msub></math> links is expected
+with weight <!-- l. 142 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mi>W</mi></mrow></math>,
+and <!-- l. 142 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mi>W</mi></mrow></math>
+is large for a link between two rarely linked elements. The raw crossing
+contribution, without the division by its expectation, completes the list.
+</p>
+<figure class="figure">
+<!-- l. 145 --><p class="noindent"><img alt="Figure 13.5" class="exfig" src="figures/ch13_pr_curves.png"/> <a id="x15-429013r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.5. </span></span><span class="content"><span class="ec-lmr-10">Precision against recall for five anomaly scores, averaged over eight
+tables. Left: cell formation tables with four cells and 3 per cent exceptional links.
+Right: banded tables (a continuous gradient, no cells) with ten planted links far
+from the band. The crossing ratio and the crossing contribution almost coincide.</span> </span></figcaption><!-- tex4ht:label?: x15-429013r5  -->
+</figure>
+<!-- l. 149 --><p class="indent">   Figure <a href="#x15-429013r5">13.5</a> compares the five scores on two kinds of tables, and table <a href="#x15-429014r1">13.1</a> gives their
+precision at <!-- l. 149 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>.
+On the cell formation tables (left), the block residual is almost perfect: the
+exceptions are by definition the links outside the planted cells, and the
+segmentation recovers the cells, so every exception lies in a sparse block; in the
+table of fig. <a href="#x15-429012r4">13.4</a> the segmentation flags 27 exceptional links, and 27 of them are
+planted. The three order-based scores, crossing ratio, crossing contribution and
+distance from the diagonal, find the exceptions far from their cells first,
+with perfect precision up to a recall of about 0.4, and then fall steeply,
+because the remaining exceptions lie between neighbouring cells; the
+independence residual is useless, because exceptional links do not connect
+rarely used machines or parts. On the banded tables (right) the picture
+changes. A band has no cells, and the segmentation cuts it into blocks
+that do not describe it; the order-based scores now find the planted far
+links almost perfectly, and the block residual loses precision as recall
+grows.
+</p>
+<div class="table">
+<!-- l. 151 --><p class="indent"> </p><figure class="float">
+<a id="x15-429014r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 13.1. </span></span><span class="content"><span class="ec-lmr-10">Precision at </span><!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+<span class="ec-lmr-10">of five anomaly scores (</span><!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+<span class="ec-lmr-10">= number of planted anomalies), mean of eight tables of each kind.</span> </span></figcaption><!-- tex4ht:label?: x15-429014r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-49"><colgroup id="TBL-49-1g"><col id="TBL-49-1"/><col id="TBL-49-2"/><col id="TBL-49-3"/></colgroup><tr id="TBL-49-1-"><td class="td11" id="TBL-49-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">score                        </span></td><td class="td11" id="TBL-49-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">cells, 3 % exceptions  </span></td><td class="td11" id="TBL-49-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">band, 10 far links  </span></td>
+</tr><tr id="TBL-49-2-"><td class="td11" id="TBL-49-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">crossing ratio              </span></td><td class="td11" id="TBL-49-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.53  </span></td><td class="td11" id="TBL-49-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.99  </span></td>
+</tr><tr id="TBL-49-3-"><td class="td11" id="TBL-49-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">crossing contribution    </span></td><td class="td11" id="TBL-49-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.53  </span></td><td class="td11" id="TBL-49-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.99  </span></td>
+</tr><tr id="TBL-49-4-"><td class="td11" id="TBL-49-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">distance from diagonal  </span></td><td class="td11" id="TBL-49-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.54  </span></td><td class="td11" id="TBL-49-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.99  </span></td>
+</tr><tr id="TBL-49-5-"><td class="td11" id="TBL-49-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">block residual             </span></td><td class="td11" id="TBL-49-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td><td class="td11" id="TBL-49-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.96  </span></td>
+</tr><tr id="TBL-49-6-"><td class="td11" id="TBL-49-6-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">independence residual   </span></td><td class="td11" id="TBL-49-6-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.02  </span></td><td class="td11" id="TBL-49-6-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<figure class="figure">
+<!-- l. 157 --><p class="noindent"><img alt="Figure 13.6" class="exfig" src="figures/ch13_share.png"/> <a id="x15-429015r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.6.                                   </span></span><span class="content"><span class="ec-lmr-10">Precision                                   at</span>
+<!-- l. 158 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+<span class="ec-lmr-10">against the share of exceptional links in cell formation tables (six tables per share),
+for four scores and for a random guess.</span> </span></figcaption><!-- tex4ht:label?: x15-429015r6  -->
+</figure>
+<!-- l. 161 --><p class="indent">   The share of exceptional links matters as well (fig. <a href="#x15-429015r6">13.6</a>). With few exceptions
+(about 8.7 per table at 1 per cent) the crossing ratio flags 0.36 of them in its top
+<!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>, ten
+times better than a random guess; as exceptions become common they dominate
+the top of the list and the precision rises to 0.73 at 10 per cent (about 79.5
+exceptions). The block residual stays at or above 0.97 throughout. The
+comparison has a clear message. When the structure is a set of cells and the
+anomalies are defined by them, segment the table and use the cells; when the
+structure is a gradient, a sequence or anything else that cells describe badly, the
+crossing scores need no segmentation, no number of cells and no model, and they
+work. Both are cheap, and computing both and looking at the links they agree on
+is a good default.
+</p>
+<h3 class="sectionHead"><span class="titlemark">13.4   </span> <a id="x15-43000013.4"></a>Errors in one table of a schema</h3>
+<!-- l. 165 --><p class="noindent">In a schema with several relations, an error is usually confined to one table: a
+batch of supplier assignments mis-keyed, one export that mixed up two codes.
+<a class="api" href="../api/generated/cocross.anomaly.link_scores.html" title="cocross.anomaly.link_scores in the API reference"><span class="ec-lmtt-10x-x-109">link_scores</span></a> scores the links of every relation with the same orders, so the
+question is whether the corrupted relation stands out from the clean ones. A star
+schema of products linked to suppliers, plants and customers, four planted groups
+and no noise, gets 12 errors in one relation, links from products to plants of
+another group.
+</p>
+<figure class="figure">
+<!-- l. 168 --><p class="noindent"><img alt="Figure 13.7" class="exfig" src="figures/ch13_star.png"/> <a id="x15-430001r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.7. </span></span><span class="content"><span class="ec-lmr-10">The thirty links with the largest crossing ratio in a star schema
+of products with suppliers, plants and customers, after errors were planted in the
+product–plant relation. Bar colour: the relation of the link; black outline: a planted
+error.</span> </span></figcaption><!-- tex4ht:label?: x15-430001r7  -->
+</figure>
+<!-- l. 172 --><p class="indent">   Figure <a href="#x15-430001r7">13.7</a> lists the thirty links with the largest ratio over all 414
+links of the three relations. The top of the list belongs to the corrupted
+product–plant relation: 8 of the first twelve links come from it, and the first clean
+link appears in place 6. Further down, links of the clean relations at
+the edges of their blocks mix in. Over six such schemas the precision at
+<!-- l. 172 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> is
+0.51. The scores point to the right table and to its worst errors, and the
+remaining errors are again those that link neighbouring groups. Because all
+relations share the orders of their common sets, an error in one table cannot be
+hidden by moving elements without paying in the other tables, which is what
+makes the scores of a schema more informative than those of a single
+table.
+</p>
+<h3 class="sectionHead"><span class="titlemark">13.5   </span> <a id="x15-43100013.5"></a>Is there any structure?</h3>
+<!-- l. 176 --><p class="noindent">Co-ordering always produces a picture. A random table, ordered to minimise its
+crossings, also shows something that looks like blocks, because the optimiser
+exploits every accidental concentration of links. Before the blocks of a table are
+interpreted, it is worth asking whether a table without structure would have
+looked just as good. The crossing ratio of the fitted orders is the natural statistic,
+but its reference value is not 1, the ratio of random orders (chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>); it is the
+ratio that the optimiser reaches on tables without structure, which is far below
+1.
+</p><!-- l. 178 --><p class="indent">   The structure test answers the question by permutation. Shuffle the entries of
+every row of the table independently, which keeps the row sums and the distribution
+of the link weights and destroys any structure shared by the rows. Co-order the
+shuffled table with the same settings and record its crossing ratio. Repeat this
+<!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>
+times. If the table has no structure beyond its row sums, the
+observed ratio is just one more draw from the same distribution; if
+it has, the observed ratio is smaller than most shuffled ones. The
+<!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>-value
+is the share of shuffled tables whose fitted ratio is at least as small as the
+observed one, counting the observed table itself, </p><table class="equation"><tr><td>
+<!-- l. 179 --><p class="indent">
+</p><!-- l. 179 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x15-431001r3"></mstyle><!-- endlabel --><mi>p</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>#</mi><mo class="MathClass-open" stretchy="false">{</mo><mi>b</mi> <mo class="MathClass-punc" stretchy="false">:</mo> <msub><mrow><mi>F</mi></mrow><mrow><mi>b</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">≤</mo><msub><mrow><mi>F</mi></mrow><mrow><mstyle class="text"><mtext>obs</mtext></mstyle></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo></mrow>
+<mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>B</mi></mrow></mfrac> <mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(13.3)</td></tr></table>
+<!-- l. 182 --><p class="indent">   so that it is never zero and its smallest value is
+<!-- l. 182 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>B</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>. A
+one-mode table keeps one order for rows and columns, and the shuffle moves the
+entries of a row among the off-diagonal positions. Figure <a href="#x15-431002r8">13.8</a> and algorithm <a href="#x15-431003r1">13.1</a>
+summarise the procedure.
+</p>
+<figure class="figure">
+<!-- l. 185 --><p class="noindent"><img alt="Figure 13.8" src="main_web103x.svg"/>
+<a id="x15-431002r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.8.  </span></span><span class="content"><span class="ec-lmr-10">The  permutation  test  of  structure.  The  observed  table  and</span>
+<!-- l. 202 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>
+<span class="ec-lmr-10">row-shuffled    copies    are    co-ordered    with    the    same    settings;    the</span>
+<!-- l. 202 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math><span class="ec-lmr-10">-value
+is the share of shuffled tables that reach a crossing ratio at least as small as the
+observed one.</span>
+</span></figcaption><!-- tex4ht:label?: x15-431002r8  -->
+</figure>
+<p><img alt="Algorithm" class="algobox" src="main_web104x.svg"/><a id="x15-431003r1"></a><a id="x15-431004r18"></a><a id="x15-431005r1"></a><a id="x15-431006r2"></a><a id="x15-431007r3"></a><a id="x15-431008r4"></a><a id="x15-431009r5"></a><a id="x15-431010r6"></a>
+</p><!-- l. 217 --><p class="indent"> <span class="ec-lmtt-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.structure_test.html" title="cocross.anomaly.structure_test in the API reference">structure_test</a></span> carries out the test and returns
+a <a class="api" href="../api/generated/cocross.anomaly.StructureTest.html" title="cocross.anomaly.StructureTest in the API reference"><span class="ec-lmtt-10x-x-109">StructureTest</span></a> with the observed ratio, the null ratios, the
+<!-- l. 217 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>-value, a standardised
+distance <!-- l. 217 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>z</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><mover accent="true"><mrow><mi>F</mi></mrow><mo accent="true">¯</mo></mover> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>F</mi></mrow><mrow><mstyle class="text"><mtext>obs</mtext></mstyle></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>F</mi> </mrow></msub></mrow></math> and
+the effect <!-- l. 217 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>F</mi></mrow><mrow><mstyle class="text"><mtext>obs</mtext></mstyle></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mover accent="true"><mrow><mi>F</mi></mrow><mo accent="true">¯</mo></mover></mrow></math>,
+the observed ratio as a fraction of the mean null ratio. For a table of 30 objects
+and 24 attributes with three weak blocks:
+</p>
+<!-- l. 219 -->
+<pre class="lstlisting" id="listing-468"><span class="label"><a id="x15-431011r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_ = datasets.<a class="api" href="../api/generated/cocross.datasets.make_star.html" title="cocross.datasets.make_star in the API reference">make_star</a>(30, (24,), n_blocks=3, density=0.45,</span> 
+</span><span class="label"><a id="x15-431012r2"></a></span><span style="color:#000000">                          <span class="ec-lmtt-9">noise=0.12, random_state=1)</span> 
+</span><span class="label"><a id="x15-431013r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= anomaly.<a class="api" href="../api/generated/cocross.anomaly.structure_test.html" title="cocross.anomaly.structure_test in the API reference">structure_test</a>(s.relations[0], n_perm=99, random_state=0)</span> 
+</span><span class="label"><a id="x15-431014r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x15-431015r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">null</span></span><span style="color:#008662"> <span class="ec-lmtt-9">mean:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">res.null.mean().</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x15-431016r6"></a></span><span style="color:#000000">      </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">null min:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">res.null.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">min</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
+<!-- l. 227 -->
+<pre class="lstlisting" id="listing-469"><span class="label"><a id="x15-431017r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">StructureTest</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">statistic</span></span><span style="color:#000000"><span class="ec-lmtt-9">=0.4864,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">p_value=0.0100, z=4.20, effect=0.885, n_perm=99)</span> 
+</span><span class="label"><a id="x15-431018r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">null</span></span><span style="color:#000000"> <span class="ec-lmtt-9">mean: 0.55  null min: 0.515</span></span></pre>
+<figure class="figure">
+<!-- l. 233 --><p class="noindent"><img alt="Figure 13.9" class="exfig" src="figures/ch13_null.png"/> <a id="x15-431019r9"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.9. </span></span><span class="content"><span class="ec-lmr-10">Null distributions of the structure test with 99 row shuffles each.
+Left: a table with three weak blocks; right: a table of the same size and density
+without structure. Grey: the fitted crossing ratios of the shuffled tables; vermilion:
+the observed ratio.</span> </span></figcaption><!-- tex4ht:label?: x15-431019r9  -->
+</figure>
+<!-- l. 237 --><p class="indent">   Figure <a href="#x15-431019r9">13.9</a> shows the two cases the test must tell apart. The table
+with three weak blocks (left), with link probability 0.45 inside the blocks
+and 0.12 outside, has a fitted ratio of 0.486; its shuffled versions reach
+0.55 on average and no less than 0.515, so none of them is as good and
+<!-- l. 237 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.01</mn></mrow></math>,
+the smallest value 99 shuffles allow. A table of the same size and
+density 0.25 without any structure (right) has a fitted ratio of
+0.536, in the middle of its null distribution (mean 0.533), and
+<!-- l. 237 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.53</mn></mrow></math>. The
+numbers carry the main lesson of the section: the fitted ratios of tables without
+structure are near one half, not near one, so a fitted ratio of one half says nothing
+by itself; only the comparison with the fitted ratios of shuffled tables
+does. The test is calibrated: of 20 tables without structure, each tested
+with 39 shuffles, 1 was rejected at the 5 per cent level, and the mean
+<!-- l. 237 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>-value was 0.53, as it should
+be for uniform <!-- l. 237 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>-values.
+</p>
+<figure class="figure">
+<!-- l. 240 --><p class="noindent"><img alt="Figure 13.10" class="exfig" src="figures/ch13_power.png"/> <a id="x15-431020r10"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.10. </span></span><span class="content"><span class="ec-lmr-10">Power of the structure test on tables with three blocks and link
+probability 0.15 outside them (16 tables per point, 29 shuffles each). Left: the share
+of tests that reject at the 5 per cent level; the dotted line is the level, the dashed
+line marks the tables without structure. Right: the mean effect.</span> </span></figcaption><!-- tex4ht:label?: x15-431020r10  -->
+</figure>
+<!-- l. 244 --><p class="indent">   How strong must a structure be to be detected? Figure <a href="#x15-431020r10">13.10</a> varies the link
+probability inside three blocks from 0.15, no structure, to 0.6, with 0.15
+outside, for tables of 30 and 60 objects. Without structure the test rejects
+at about its level (0.03 on average). For a contrast of 0.5 against 0.15
+the share of rejections is 1 with 60 objects but only 0.44 with 30, while
+for a contrast of 0.3 against 0.15 the share is only 0.25 even with 60
+objects. The test has little power for weak contrasts because its reference is
+demanding: the optimiser makes structureless tables look tidy, so a structure
+must go well beyond what it can create from noise, and the effect (right)
+falls clearly below 1 only for strong contrasts. More objects help, as in
+any test, and so do more shuffles, which lower the smallest attainable
+<!-- l. 244 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>-value
+(0.033 with 29 shuffles).
+</p><!-- l. 246 --><p class="indent">   The choice of null model deserves a word. Shuffling within rows keeps every
+row sum but not the column sums, so a table whose only feature is a few very
+popular columns is compared with shuffled tables in which popularity is spread
+evenly; such a table may appear structured, and the structure it has is real
+but uninteresting. Swap randomisation, which exchanges the corners of
+<!-- l. 246 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>2</mn></mrow></math>
+submatrices and keeps both margins, is the stricter alternative for binary tables;
+the package does not offer it, but the test is a short loop around <a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference"><span class="ec-lmtt-10x-x-109">CoCross</span></a> and the
+shuffle is easily replaced. In a schema with several relations, the test is applied to
+one relation at a time, and when many relations or many tables are tested, the
+usual corrections for multiple testing apply.
+</p>
+<div class="box apibox">
+<!-- l. 248 --><p class="noindent"><span class="ec-lmtk-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.structure_test.html" title="cocross.anomaly.structure_test in the API reference">structure_test</a>(matrix_or_relation, n_perm=199,
+random_state=None, **cocross_kw)</span>
+</p><!-- l. 249 --><p class="indent"> <span class="ec-lmtt-10x-x-109">matrix_or_relation</span>: an array, sparse matrix, data frame or a schema <a class="api" href="../api/generated/cocross.schema.Relation.html" title="cocross.schema.Relation in the API reference"><span class="ec-lmtt-10x-x-109">Relation</span></a>;
+a one-mode relation keeps one order for rows and columns. <span class="ec-lmtt-10x-x-109">n_perm</span>: number of
+shuffles <!-- l. 249 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>.
+<span class="ec-lmtt-10x-x-109">random_state</span>: seed. <span class="ec-lmtt-10x-x-109">**cocross_kw</span>: passed to <a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference"><span class="ec-lmtt-10x-x-109">CoCross</span></a> (default <span class="ec-lmtt-10x-x-109">n_init=2</span>,
+<span class="ec-lmtt-10x-x-109">max_iter=15</span>); use the settings of the analysis that is being tested. Returns a
+<a class="api" href="../api/generated/cocross.anomaly.StructureTest.html" title="cocross.anomaly.StructureTest in the API reference"><span class="ec-lmtt-10x-x-109">StructureTest</span></a> with <span class="ec-lmtt-10x-x-109">statistic</span>, <span class="ec-lmtt-10x-x-109">null</span>, <span class="ec-lmtt-10x-x-109">p_value</span>, <span class="ec-lmtt-10x-x-109">z</span> and <span class="ec-lmtt-10x-x-109">effect</span>.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">13.6   </span> <a id="x15-43200013.6"></a>Uses of crossing scores, and their limits</h3>
+<!-- l. 254 --><p class="noindent">Crossing scores turn a co-ordered drawing into a ranked list of suspects, and
+the list is useful wherever a table records relations that are expected
+to follow groups. In transaction data, customers against merchants or
+accounts against counterparties, a payment between parties that belong to
+different groups is a candidate for fraud review. In production data, a
+routing that sends a part to a machine of another cell is either a data
+error or an unusual routing that costs transport and planning effort. In
+engineering data, an allocation of a requirement to a function of another
+subsystem, or a test that verifies a component outside its subsystem, is a
+traceability question. In each case the scores do not decide; they order the
+cases for a human to look at, and the drawing shows why a case was
+flagged.
+</p><!-- l. 256 --><p class="indent">   The limits follow from what a crossing is. A link that the order can
+make short does not cross much, so exceptions between neighbouring
+groups are found less well than exceptions between distant groups, and an
+element that bridges two groups is placed between them rather than
+flagged. When the structure is a set of clear cells, the cell-based residual of
+section <a href="#x15-42900013.3">13.3</a> is the better detector, and the exceptional links and elements of a
+segmentation (chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>) are the natural list. Missing links do not cross
+anything: an untested requirement or an orphan test in a traceability chain
+is a gap, found by following the chain rather than by crossing scores
+(chapter <a href="14-case-studies.html#x16-44200014">14</a>). And no score means anything if the table has no structure,
+which is why the structure test comes first: a significant test says that
+the blocks are worth reading, the scores then say which links do not fit
+them.
+</p><!-- l. 2 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="worked-ch13a"><span class="titlemark">13.7   </span> <a id="x15-43300013.7"></a>Worked example: auditing a supplier-part table</h3><p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/cocross/blob/gh-pages/notebooks/auto_examples/book/ch13a_anomalies.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/book/ch13a_anomalies.html" target="_blank" rel="noopener">This example in the gallery, with its notebook and script: <code>ch13a_anomalies.py</code></a></p>
+<!-- l. 4 --><p class="noindent">This chapter turns crossings into evidence: a structure test first, then crossing
+scores for links and elements. This example audits a table of order volumes
+between 24 suppliers and 40 parts, into which mis-keyed orders and one
+corrupted supplier record were planted. It asks whether the table has a structure,
+which links and suppliers do not fit it, how the answer depends on the number
+                                                                     
+
+                                                                     
+and the size of the errors, and how the crossing scores compare with a residual
+against the cells.
+</p><!-- l. 12 --><p class="indent">   The example is the script <span class="ec-lmtt-10x-x-109">examples/book/ch13a_anomalies.py</span> of the
+repository; the  <a href="https://complexsystemsintelligence.github.io/cocross/auto_examples/book/ch13a_anomalies.html" target="_blank" rel="noopener">example gallery of the documentation</a> shows it with its outputs
+and offers it as a notebook.
+</p><!-- l. 14 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">13.7.1   </span> <a id="x15-43400013.7.1"></a>A clean table and planted errors</h4>
+<!-- l. 16 --><p class="noindent"><a class="api" href="../api/generated/cocross.datasets.supplier_timeline.html" title="cocross.datasets.supplier_timeline in the API reference"><span class="ec-lmtt-10x-x-109">supplier_timeline</span></a> draws supplier x part order volumes (counts from 1 to 10) in
+four families; its first period without noise is the clean table. Twelve mis-keyed
+orders are planted between suppliers and parts of different families, with volumes
+drawn like the real ones, and the record of supplier 0 is replaced by orders for
+random parts.
+</p>
+<!-- l. 22 -->
+<pre class="lstlisting" id="listing-470"><span class="label"><a id="x15-434001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">numpy as np</span> 
+</span><span class="label"><a id="x15-434002r2"></a></span> 
+<span class="label"><a id="x15-434003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">CoCross, Schema, anomaly, cells, datasets</span> 
+</span><span class="label"><a id="x15-434004r4"></a></span> 
+<span class="label"><a id="x15-434005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">schemas</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">truth = datasets.<a class="api" href="../api/generated/cocross.datasets.supplier_timeline.html" title="cocross.datasets.supplier_timeline in the API reference">supplier_timeline</a>(</span> 
+</span><span class="label"><a id="x15-434006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">n_periods=2, noise=0.0, random_state=3</span> 
+</span><span class="label"><a id="x15-434007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x15-434008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">A</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= schemas[0].relations[0].matrix.toarray()</span> 
+</span><span class="label"><a id="x15-434009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fam_s</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.asarray(truth[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">labels</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">][0][</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">supplier</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span> 
+<span class="label"><a id="x15-434010r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fam_p</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.asarray(truth[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">labels</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">][0][</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">part</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span> 
+<span class="label"><a id="x15-434011r11"></a></span> 
+<span class="label"><a id="x15-434012r12"></a></span> 
+<span class="label"><a id="x15-434013r13"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">def</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">plant(A, n_err, scale, seed):</span> 
+</span><span class="label"><a id="x15-434014r14"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">rng = np.random.default_rng(seed)</span> 
+</span><span class="label"><a id="x15-434015r15"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">B = A.copy()</span> 
+</span><span class="label"><a id="x15-434016r16"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">cand = np.argwhere((fam_s[:,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">None</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">!= fam_p[</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">None</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">:]) &amp; (B == 0))</span> 
+</span><span class="label"><a id="x15-434017r17"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">cand = cand[cand[:, 0] != 0]</span> 
+</span><span class="label"><a id="x15-434018r18"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">pick = cand[rng.choice(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">len</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">cand</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">n_err, replace=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">False</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span> 
+<span class="label"><a id="x15-434019r19"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">vals = rng.choice(A[A &gt; 0], n_err) * scale</span> 
+</span><span class="label"><a id="x15-434020r20"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">B[pick[:, 0], pick[:, 1]] = np.maximum(1, np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">vals</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x15-434021r21"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">k =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">int</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">((</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">B</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[0]</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">&gt; 0).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">sum</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x15-434022r22"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">B[0] = 0</span> 
+</span><span class="label"><a id="x15-434023r23"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">B[0, rng.choice(B.shape[1], k, replace=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">False</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= rng.integers(</span> 
+</span><span class="label"><a id="x15-434024r24"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">1, 8, k</span> 
+</span><span class="label"><a id="x15-434025r25"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x15-434026r26"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">s = Schema()</span> 
+</span><span class="label"><a id="x15-434027r27"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">s.add_set(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">supplier</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">S</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">i</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:02</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">d</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">range</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">B</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">shape</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[0])</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span> 
+<span class="label"><a id="x15-434028r28"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">s.add_set(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">part</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">P</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">j</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:02</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">d</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">j</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">range</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">B</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">shape</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[1])</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span> 
+<span class="label"><a id="x15-434029r29"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">s.add_relation(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">supplier</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">part</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">B, name=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">orders</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x15-434030r30"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">return</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">s, {(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">int</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">i</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">int</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">j</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">i, j</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">pick}</span> 
+</span><span class="label"><a id="x15-434031r31"></a></span> 
+<span class="label"><a id="x15-434032r32"></a></span> 
+<span class="label"><a id="x15-434033r33"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">errors = plant(A, 12, 1.0, 0)</span> 
+</span><span class="label"><a id="x15-434034r34"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">W</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= s.relation(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">orders</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">matrix</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">toarray</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span> 
+<span class="label"><a id="x15-434035r35"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x15-434036r36"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">W</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">shape</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">[0]}</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">suppliers, {W.shape[1]} parts, {int((W &gt; 0).sum())}"</span> 
+</span><span class="label"><a id="x15-434037r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">links, {len(errors)} planted errors"</span> 
+</span><span class="label"><a id="x15-434038r38"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 62 -->
+<pre class="lstlisting" id="listing-471"><span class="label"><a id="x15-434039r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">24</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">suppliers, 40 parts, 148 links, 12 planted errors</span></span></pre>
+<!-- l. 66 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">13.7.2   </span> <a id="x15-43500013.7.2"></a>Is there a structure at all?</h4>
+<!-- l. 68 --><p class="noindent">The structure test co-orders the table and 49 row-shuffled copies. A small p-value
+and an effect clearly below 1 say that the families are real and worth reading;
+only then do the scores below mean anything.
+</p>
+<!-- l. 72 -->
+<pre class="lstlisting" id="listing-472"><span class="label"><a id="x15-435001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">res</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= anomaly.<a class="api" href="../api/generated/cocross.anomaly.structure_test.html" title="cocross.anomaly.structure_test in the API reference">structure_test</a>(</span> 
+</span><span class="label"><a id="x15-435002r2"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">s.relation(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">orders</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">n_perm=49, random_state=0</span> 
+</span><span class="label"><a id="x15-435003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x15-435004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">res</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x15-435005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x15-435006r6"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">null</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">ratios: mean"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x15-435007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">res.null.mean().</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x15-435008r8"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">min"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x15-435009r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">res.null.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">min</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x15-435010r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 84 -->
+<pre class="lstlisting" id="listing-473"><span class="label"><a id="x15-435011r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">StructureTest</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">statistic</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=0.1741,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">p_value=0.0200, z=10.47, effect=0.438, n_perm=49)</span> 
+</span><span class="label"><a id="x15-435012r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">null</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">ratios: mean 0.398  min 0.354</span></span></pre>
+<!-- l. 89 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">13.7.3   </span> <a id="x15-43600013.7.3"></a>Co-ordering and the most suspicious links</h4>
+<!-- l. 91 --><p class="noindent"><a class="api" href="../api/generated/cocross.anomaly.link_scores.html" title="cocross.anomaly.link_scores in the API reference"><span class="ec-lmtt-10x-x-109">link_scores</span></a> ranks every link by its crossing ratio. The table marks the planted
+errors: seven of the first twelve links are planted, and a link of the corrupted
+supplier S00 also appears, because its random orders run against the
+families.
+</p>
+<!-- l. 96 -->
+<pre class="lstlisting" id="listing-474"><span class="label"><a id="x15-436001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">model</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= CoCross(random_state=0).fit(s)</span> 
+</span><span class="label"><a id="x15-436002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sc</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= anomaly.<a class="api" href="../api/generated/cocross.anomaly.link_scores.html" title="cocross.anomaly.link_scores in the API reference">link_scores</a>(s, model)</span> 
+</span><span class="label"><a id="x15-436003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sc</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">planted</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= [(a, b)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">errors</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">a, b</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">zip</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sc</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">source</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">sc.target)]</span> 
+</span><span class="label"><a id="x15-436004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">cols</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= [</span> 
+</span><span class="label"><a id="x15-436005r5"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">source_label</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x15-436006r6"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">target_label</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x15-436007r7"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">weight</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x15-436008r8"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">crossings</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x15-436009r9"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">expected</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x15-436010r10"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">ratio</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x15-436011r11"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">planted</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x15-436012r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span> 
+<span class="label"><a id="x15-436013r13"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sc</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">cols</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">].</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">head</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(12)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 111 -->
+<pre class="lstlisting" id="listing-475"><span class="label"><a id="x15-436014r1"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">source_label target_label  weight  crossings  expected  ratio  planted</span> 
+</span><span class="label"><a id="x15-436015r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">0</span></span><span style="color:#000000">           <span class="ec-lmtt-8x-x-90">S01          P38     3.0      510.0     810.0   0.63     True</span> 
+</span><span class="label"><a id="x15-436016r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">1</span></span><span style="color:#000000">           <span class="ec-lmtt-8x-x-90">S21          P39     4.0      652.0    1040.0   0.63     True</span> 
+</span><span class="label"><a id="x15-436017r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">2</span></span><span style="color:#000000">           <span class="ec-lmtt-8x-x-90">S19          P26     2.0      314.0     529.0   0.59     True</span> 
+</span><span class="label"><a id="x15-436018r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">3</span></span><span style="color:#000000">           <span class="ec-lmtt-8x-x-90">S00          P01     4.0      636.0    1086.0   0.59    False</span> 
+</span><span class="label"><a id="x15-436019r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">4</span></span><span style="color:#000000">           <span class="ec-lmtt-8x-x-90">S07          P05     6.0      906.0    1617.0   0.56     True</span> 
+</span><span class="label"><a id="x15-436020r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">5</span></span><span style="color:#000000">           <span class="ec-lmtt-8x-x-90">S01          P15     3.0      417.0     775.5   0.54     True</span> 
+</span><span class="label"><a id="x15-436021r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">6</span></span><span style="color:#000000">           <span class="ec-lmtt-8x-x-90">S12          P05     4.0      488.0    1066.0   0.46    False</span> 
+</span><span class="label"><a id="x15-436022r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">7</span></span><span style="color:#000000">           <span class="ec-lmtt-8x-x-90">S14          P15     2.0      228.0     515.0   0.44    False</span> 
+</span><span class="label"><a id="x15-436023r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">8</span></span><span style="color:#000000">           <span class="ec-lmtt-8x-x-90">S15          P35     4.0      460.0    1074.0   0.43     True</span> 
+</span><span class="label"><a id="x15-436024r11"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">9</span></span><span style="color:#000000">           <span class="ec-lmtt-8x-x-90">S14          P14     3.0      318.0     804.0   0.40    False</span> 
+</span><span class="label"><a id="x15-436025r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">10</span></span><span style="color:#000000">          <span class="ec-lmtt-8x-x-90">S21          P20     6.0      594.0    1539.0   0.39    False</span> 
+</span><span class="label"><a id="x15-436026r13"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">11</span></span><span style="color:#000000">          <span class="ec-lmtt-8x-x-90">S06          P01     3.0      294.0     802.5   0.37    False</span></span></pre>
+<!-- l. 127 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">13.7.4   </span> <a id="x15-43700013.7.4"></a>The scores from the matrix alone</h4>
+<!-- l. 129 --><p class="noindent"><a class="api" href="../api/generated/cocross.anomaly.link_crossings.html" title="cocross.anomaly.link_crossings in the API reference"><span class="ec-lmtt-10x-x-109">link_crossings</span></a> computes the same contributions from the matrix and the two
+orders; their sum is twice the weighted number of crossings, and the contribution
+of the top link agrees with <a class="api" href="../api/generated/cocross.anomaly.link_scores.html" title="cocross.anomaly.link_scores in the API reference"><span class="ec-lmtt-10x-x-109">link_scores</span></a>.
+</p>
+<!-- l. 133 -->
+<pre class="lstlisting" id="listing-476"><span class="label"><a id="x15-437001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">o_s</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">o_p = model.orders_[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">supplier</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">model.orders_[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">part</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span> 
+<span class="label"><a id="x15-437002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">r</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">c, w, contrib = anomaly.<a class="api" href="../api/generated/cocross.anomaly.link_crossings.html" title="cocross.anomaly.link_crossings in the API reference">link_crossings</a>(W, o_s, o_p)</span> 
+</span><span class="label"><a id="x15-437003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">top</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= sc.iloc[0]</span> 
+</span><span class="label"><a id="x15-437004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">k</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.flatnonzero((r == top.source) &amp; (c == top.target))[0]</span> 
+</span><span class="label"><a id="x15-437005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">weighted</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">crossings:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">contrib.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">sum</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">/ 2)</span> 
+</span><span class="label"><a id="x15-437006r6"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">top</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">link:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">contrib[k],</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">top.crossings)</span></span></pre>
+<!-- l. 141 -->
+<pre class="lstlisting" id="listing-477"><span class="label"><a id="x15-437007r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">weighted</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">crossings: 13517.0</span> 
+</span><span class="label"><a id="x15-437008r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">top</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">link: 510.0 = 510.0</span></span></pre>
+<!-- l. 146 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">13.7.5   </span> <a id="x15-43800013.7.5"></a>Suppliers that do not fit</h4>
+<!-- l. 148 --><p class="noindent"><a class="api" href="../api/generated/cocross.anomaly.element_scores.html" title="cocross.anomaly.element_scores in the API reference"><span class="ec-lmtt-10x-x-109">element_scores</span></a> adds the contributions of every supplier’s links. The corrupted
+record S00 has no place in any family and comes first; some suppliers with
+a planted error follow, their one wrong order diluted by their correct
+ones.
+</p>
+<!-- l. 153 -->
+<pre class="lstlisting" id="listing-478"><span class="label"><a id="x15-438001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">es</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= anomaly.<a class="api" href="../api/generated/cocross.anomaly.element_scores.html" title="cocross.anomaly.element_scores in the API reference">element_scores</a>(s, model,</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">supplier</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x15-438002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">with_err</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= {a</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">a, _</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">errors}</span> 
+</span><span class="label"><a id="x15-438003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">es</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">has</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">error"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= [e</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">with_err</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">e</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">es.element]</span> 
+</span><span class="label"><a id="x15-438004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">es</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">head</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(6)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 159 -->
+<pre class="lstlisting" id="listing-479"><span class="label"><a id="x15-438005r1"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">element label  crossings  expected  ratio  has error</span> 
+</span><span class="label"><a id="x15-438006r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">0</span></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">0   S00      924.0    3275.0   0.28      False</span> 
+</span><span class="label"><a id="x15-438007r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">1</span></span><span style="color:#000000">       <span class="ec-lmtt-8x-x-90">21   S21     2929.0   11610.5   0.25       True</span> 
+</span><span class="label"><a id="x15-438008r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">2</span></span><span style="color:#000000">       <span class="ec-lmtt-8x-x-90">19   S19     2236.0    8919.0   0.25       True</span> 
+</span><span class="label"><a id="x15-438009r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">3</span></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">6   S06     1241.0    5146.0   0.24      False</span> 
+</span><span class="label"><a id="x15-438010r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">4</span></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">4   S04     1159.0    4841.5   0.24      False</span> 
+</span><span class="label"><a id="x15-438011r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">5</span></span><span style="color:#000000">       <span class="ec-lmtt-8x-x-90">12   S12     1881.0    7948.0   0.24       True</span></span></pre>
+<!-- l. 169 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">13.7.6   </span> <a id="x15-43900013.7.6"></a>How many errors can be found?</h4>
+<!-- l. 171 --><p class="noindent">A parameter study: 4 to 40 planted errors, five tables each. The precision
+at k (k = number of errors, the links of S00 excluded) is given for the
+crossing ratio and for the block residual, which scores a link by one minus
+the density of its block among the cells found by <span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.segment.html" title="cocross.cells.segment in the API reference">segment</a></span>. Here
+the families are clear cells, and the block residual is the better detector
+at every level, as in this chapter. The crossing ratio improves as errors
+become common: with few errors, links at the edges of the families compete
+with them for the top places; with many, the errors fill the top of the
+list.
+</p>
+<!-- l. 181 -->
+<pre class="lstlisting" id="listing-480"><span class="label"><a id="x15-439001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">def</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">block_residual(s, model):</span> 
+</span><span class="label"><a id="x15-439002r2"></a></span><span style="color:#000000">    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-72">"""</span></span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-72">One</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-72">minus the link density of the block of every link."""</span> 
+</span><span class="label"><a id="x15-439003r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">cl = cells.<a class="api" href="../api/generated/cocross.cells.segment.html" title="cocross.cells.segment in the API reference">segment</a>(model, s)</span> 
+</span><span class="label"><a id="x15-439004r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">B = s.relation(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">orders</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">matrix</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">toarray</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">&gt; 0</span> 
+</span><span class="label"><a id="x15-439005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">lr, lc = cl.labels[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">supplier</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cl.labels[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">part</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span> 
+<span class="label"><a id="x15-439006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">out = {}</span> 
+</span><span class="label"><a id="x15-439007r7"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">a, b</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">zip</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(*</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">np</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">nonzero</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">B</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x15-439008r8"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">block = B[np.ix_(lr == lr[a], lc == lc[b])]</span> 
+</span><span class="label"><a id="x15-439009r9"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">out[(a, b)] = 1 - block.mean()</span> 
+</span><span class="label"><a id="x15-439010r10"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">return</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">out</span> 
+</span><span class="label"><a id="x15-439011r11"></a></span> 
+<span class="label"><a id="x15-439012r12"></a></span> 
+<span class="label"><a id="x15-439013r13"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">def</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">precision(s, errors, model):</span> 
+</span><span class="label"><a id="x15-439014r14"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">sc = anomaly.<a class="api" href="../api/generated/cocross.anomaly.link_scores.html" title="cocross.anomaly.link_scores in the API reference">link_scores</a>(s, model)</span> 
+</span><span class="label"><a id="x15-439015r15"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">sc = sc[sc.source != 0]</span> 
+</span><span class="label"><a id="x15-439016r16"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">k =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">len</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">errors</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x15-439017r17"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">keys =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">list</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">zip</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sc</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">source</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">sc.target))</span> 
+</span><span class="label"><a id="x15-439018r18"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">p_cross = np.mean([x</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">errors</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">x</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">keys[:k]])</span> 
+</span><span class="label"><a id="x15-439019r19"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">br = block_residual(s, model)</span> 
+</span><span class="label"><a id="x15-439020r20"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">br = {x: v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">x, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">br.items()</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">if</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">x[0] != 0}</span> 
+</span><span class="label"><a id="x15-439021r21"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">best =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">sorted</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">br</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">key=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">x: -br[x])[:k]</span> 
+</span><span class="label"><a id="x15-439022r22"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">return</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">p_cross, np.mean([x</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">errors</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">x</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">best])</span> 
+</span><span class="label"><a id="x15-439023r23"></a></span> 
+<span class="label"><a id="x15-439024r24"></a></span> 
+<span class="label"><a id="x15-439025r25"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">errors</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">crossing ratio  block residual"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x15-439026r26"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">n_err</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(4, 12, 24, 40):</span> 
+</span><span class="label"><a id="x15-439027r27"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">vals = []</span> 
+</span><span class="label"><a id="x15-439028r28"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">seed</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">range</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(5)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x15-439029r29"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">si, ei = plant(A, n_err, 1.0, seed)</span> 
+</span><span class="label"><a id="x15-439030r30"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">mi = CoCross(random_state=0).fit(si)</span> 
+</span><span class="label"><a id="x15-439031r31"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">vals.append(precision(si, ei, mi))</span> 
+</span><span class="label"><a id="x15-439032r32"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">pc, pb = np.mean(vals, axis=0)</span> 
+</span><span class="label"><a id="x15-439033r33"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">n_err</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:6</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">d</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{pc:14.2f}  {pb:14.2f}"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 216 -->
+<pre class="lstlisting" id="listing-481"><span class="label"><a id="x15-439034r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">errors</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">crossing ratio  block residual</span> 
+</span><span class="label"><a id="x15-439035r2"></a></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">4            0.35            0.95</span> 
+</span><span class="label"><a id="x15-439036r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">12            0.47            0.78</span> 
+</span><span class="label"><a id="x15-439037r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">24            0.57            0.88</span> 
+</span><span class="label"><a id="x15-439038r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">40            0.58            0.73</span></span></pre>
+<!-- l. 224 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">13.7.7   </span> <a id="x15-44000013.7.7"></a>Small and large errors, weighted and unweighted</h4>
+<!-- l. 226 --><p class="noindent">A second study: the planted volumes are scaled from a tenth to three times the
+typical volume. The two scores react in opposite ways. The weighted barycentre
+pulls the ends of a heavy link together, so the order bends towards heavy errors
+and they cross less: their ratio falls. The raw contribution multiplies by the
+weight and still favours them. Light errors are ignored by the order, stay
+long and have high ratios but small contributions. The unweighted ratio
+(<span class="ec-lmtt-10x-x-109">weighted=False</span>) counts crossings only and follows the ratio, because the orders
+are the same.
+</p>
+<!-- l. 236 -->
+<pre class="lstlisting" id="listing-482"><span class="label"><a id="x15-440001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">scale</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">contribution  ratio  unweighted ratio"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x15-440002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">scale</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(0.1, 0.5, 1.0, 3.0):</span> 
+</span><span class="label"><a id="x15-440003r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">out = []</span> 
+</span><span class="label"><a id="x15-440004r4"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">seed</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">range</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(5)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x15-440005r5"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">si, ei = plant(A, 12, scale, seed)</span> 
+</span><span class="label"><a id="x15-440006r6"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">mi = CoCross(random_state=0).fit(si)</span> 
+</span><span class="label"><a id="x15-440007r7"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">row = []</span> 
+</span><span class="label"><a id="x15-440008r8"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">key, wtd</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span> 
+</span><span class="label"><a id="x15-440009r9"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">crossings</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">True</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x15-440010r10"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">ratio</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">True</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x15-440011r11"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">ratio</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">False</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x15-440012r12"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">):</span> 
+</span><span class="label"><a id="x15-440013r13"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">t = anomaly.<a class="api" href="../api/generated/cocross.anomaly.link_scores.html" title="cocross.anomaly.link_scores in the API reference">link_scores</a>(si, mi, weighted=wtd, sort=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">False</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x15-440014r14"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">t = t[t.source != 0].sort_values(key, ascending=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">False</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x15-440015r15"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">keys =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">list</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">zip</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">t</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">source</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">t.target))[:12]</span> 
+</span><span class="label"><a id="x15-440016r16"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">row.append(np.mean([x</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">ei</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">x</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">keys]))</span> 
+</span><span class="label"><a id="x15-440017r17"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">out.append(row)</span> 
+</span><span class="label"><a id="x15-440018r18"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">a, b, c = np.mean(out, axis=0)</span> 
+</span><span class="label"><a id="x15-440019r19"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">scale</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:5.1</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{a:12.2f}  {b:5.2f}  {c:16.2f}"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 257 -->
+<pre class="lstlisting" id="listing-483"><span class="label"><a id="x15-440020r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">scale</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">contribution  ratio  unweighted ratio</span> 
+</span><span class="label"><a id="x15-440021r2"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">0.1          0.08   0.68              0.65</span> 
+</span><span class="label"><a id="x15-440022r3"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">0.5          0.27   0.53              0.55</span> 
+</span><span class="label"><a id="x15-440023r4"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">1.0          0.35   0.47              0.47</span> 
+</span><span class="label"><a id="x15-440024r5"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">3.0          0.63   0.27              0.27</span></span></pre>
+<!-- l. 265 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">13.7.8   </span> <a id="x15-44100013.7.8"></a>Reading the results</h4>
+<!-- l. 267 --><p class="noindent">The audit runs in three steps. The structure test confirms that the supplier
+families are real. The link scores then rank the mis-keyed orders that cross
+families, together with the orders of the corrupted supplier record, which the
+element scores single out on their own. With clear families, the residual against
+the cells is the stronger detector; the crossing scores need no segmentation and
+stay useful when the families are less crisp. The choice between ratios and raw
+contributions decides whether small or large errors come first, so an audit should
+look at both lists. In a real audit the next step is to look at the flagged orders in
+the co-ordered heat map (chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a>) and to check the corresponding
+records.
+</p>
+<div class="box summarybox">
+<!-- l. 260 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Anomalies and statistical tests</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">The crossing contribution of a link is the weight of the links in its
+     two crossing quadrants times its own weight, the drop of the objective
+     without it; divided by its random-order expectation it is the crossing
+     ratio, about 1 in a random order.
+     </li>
+<li class="itemize"><span class="ec-lmtt-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.link_scores.html" title="cocross.anomaly.link_scores in the API reference">link_scores</a> </span> scores   every   link   of   every   relation   of
+     a   schema,   <span class="ec-lmtt-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.element_scores.html" title="cocross.anomaly.element_scores in the API reference">element_scores</a> </span> every   element   of   a   set;
+     <span class="ec-lmtt-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.link_crossings.html" title="cocross.anomaly.link_crossings in the API reference">link_crossings</a></span> gives the contributions of one matrix.
+     </li>
+<li class="itemize">Co-ordering hides exceptions it can accommodate: exceptions between
+     distant  groups  and  random  rows  are  found,  exceptions  between
+     neighbouring groups and elements shared by two groups much less
+     well.
+     </li>
+<li class="itemize">With clear cells, a residual against the block densities finds planted
+     exceptions almost perfectly; with gradients, the crossing scores are
+     better; computing both is cheap.
+     </li>
+<li class="itemize">A co-ordered random table also looks structured; the structure test
+     compares the fitted crossing ratio with those of row-shuffled tables and
+     gives a calibrated permutation <!-- l. 266 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>-value.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch13.html"></a> </p>
+<nav class='pager'><a class='prev' href='12-a-catalogue-of-views.html'><small>Previous</small>A catalogue of views</a><a class='next' href='14-case-studies.html'><small>Next</small>Case studies</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x15-42700013.1'>13.1 Links that do not fit</a></li><li><a href='#x15-42800013.2'>13.2 Elements that do not fit</a></li><li><a href='#x15-42900013.3'>13.3 Finding planted exceptions</a></li><li><a href='#x15-43000013.4'>13.4 Errors in one table of a schema</a></li><li><a href='#x15-43100013.5'>13.5 Is there any structure?</a></li><li><a href='#x15-43200013.6'>13.6 Uses of crossing scores, and their limits</a></li><li><a href='#x15-43300013.7'>13.7 Worked example: auditing a supplier-part table</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../cocross-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/cocross' target="_blank" rel="noopener">cocross</a> (MIT) · <code>pip install cocross</code></footer>
+</body>
+</html>

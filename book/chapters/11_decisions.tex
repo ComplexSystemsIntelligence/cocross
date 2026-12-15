@@ -1,0 +1,972 @@
+\chapter{Crossings as conflicts in decisions}\label{ch:decisions}
+
+\begin{roadmap}
+Methods of multi-criteria decision making work with linked tables: alternatives against criteria, criteria against criteria, stakeholders against criteria, customer needs against engineering characteristics. The first half of this chapter presents the classical methods one at a time, each worked by hand on a small purchase decision and then reproduced with \code{cocross.mcdm}: the decision matrix and its normalisation, the analytic hierarchy process with its pairwise comparisons, consistency ratio and hierarchy, the analytic network process with its supermatrix, DEMATEL, PROMETHEE with its six preference functions, TOPSIS and the house of quality of QFD. The second half reads the same tables through crossings. After the chapter you will be able to draw a decision problem so that its trade-offs become visible, measure how conflicting its criteria are, order criteria axes, co-order decision chains and chains of houses of quality, and explain why the PROMETHEE ranking and the DEMATEL cause--effect ranking are row-sum heuristics of linear ordering problems whose optimum can differ from them.
+\end{roadmap}
+
+\section{Decision problems are linked tables}\label{sec:decisions:intro}
+
+A decision starts with a set of alternatives, a set of criteria and judgements that connect them. A small workshop that wants to buy a machine tool is the running example of this chapter. Four suppliers have made offers, called A, B, C and D, and the buyer judges them on four criteria: the price in thousands of euros, the throughput in parts per hour, the precision on a ten-point scale given by a test cut, and the service on a ten-point scale from references (\cref{tab:decisions:offers}). Price is a cost, a criterion to be minimised; the other three are benefits. No offer is best on everything: the cheapest machine, C, is the slowest and the least precise, and the fastest, B, is the dearest. This is what makes the choice hard.
+
+\begin{table}[tbp]\centering
+\caption{The running decision of the chapter: four offers for a machine tool and the weights of the four criteria. Price is to be minimised, the other criteria are to be maximised.}\label{tab:decisions:offers}
+{\small\begin{tabular}{lrrrr}
+\toprule
+offer & price (k\texteuro) & throughput (parts/h) & precision (1--10) & service (1--10)\\
+\midrule
+A & 120 & 40 & 7 & 6\\
+B & 150 & 55 & 8 & 7\\
+C & 90 & 30 & 5 & 8\\
+D & 135 & 50 & 9 & 5\\
+\midrule
+direction & minimise & maximise & maximise & maximise\\
+weight & 0.47 & 0.28 & 0.16 & 0.09\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Every method of multi-criteria decision making arranges such information in tables and combines the tables into a ranking. The decision matrix is a table of alternatives against criteria. The pairwise comparisons of the analytic hierarchy process are a table of criteria against criteria, its hierarchy a chain of tables from the goal through the criteria to the alternatives. The supermatrix of the analytic network process consists of blocks that link clusters of elements in both directions. DEMATEL works with a table of factors against factors, PROMETHEE with a table of alternatives against alternatives, and quality function deployment with a chain of tables from customer needs through engineering characteristics to parts and processes. In the language of this book, all of these are relations between entity sets, and a decision model is a schema (\cref{ch:schemas}).
+
+The methods reduce the tables to one number per alternative, and in doing so they hide the disagreement that the tables contain. Two criteria that order the offers in opposite directions, two stakeholders who weigh the criteria differently, a ranking that contradicts what most criteria say about a pair of offers: all of these are visible as crossings when the tables are drawn, and countable as crossings when they are not. The chapter keeps the two views apart. \Crefrange{sec:decisions:matrix}{sec:decisions:qfd} present the methods one by one, with a hand calculation on the four offers and the same calculation in code, because the crossing reading makes sense only once the method is understood. \Crefrange{sec:decisions:schemas}{sec:decisions:dematelorder} then read the methods through crossings, and \cref{sec:decisions:limits} says what this reading adds and where it stops.
+
+\section{Normalising and weighting a decision matrix}\label{sec:decisions:matrix}
+
+The decision matrix holds the performance $g_k(a)$ of every alternative $a$ on every criterion $k$, with alternatives in rows and criteria in columns. Its columns are measured in different units, so they cannot be added before they are brought to a common scale, and the direction of every criterion has to be fixed first: for a cost such as price a smaller value is better. Three normalisations are in common use. Min--max normalisation maps the worst value of a column to 0 and the best to 1,
+\begin{equation}\label{eq:decisions:minmax}
+  r_k(a) = \frac{g_k(a) - g_k^{\min}}{g_k^{\max} - g_k^{\min}}\ \ \text{(benefit)},\qquad
+  r_k(a) = \frac{g_k^{\max} - g_k(a)}{g_k^{\max} - g_k^{\min}}\ \ \text{(cost)},
+\end{equation}
+where $g_k^{\min}$ and $g_k^{\max}$ are the smallest and the largest value of column $k$. Vector normalisation divides a column by its Euclidean length, and sum normalisation by its sum,
+\begin{equation}\label{eq:decisions:vecsum}
+  r_k(a) = \frac{g_k(a)}{\bigl(\sum_b g_k(b)^2\bigr)^{1/2}}\ \ \text{(vector)},\qquad
+  r_k(a) = \frac{g_k(a)}{\sum_b g_k(b)}\ \ \text{(sum)} .
+\end{equation}
+TOPSIS uses the vector normalisation (\cref{sec:decisions:topsis}), and the hierarchy of AHP produces the sum normalisation for measured criteria (\cref{sec:decisions:hierarchy}). Min--max normalisation stretches every column to the full unit interval, so small differences in a column with little spread count as much as large ones in a column with much spread; the other two keep the ratios of the raw values.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1.1cm, y=0.62cm]
+  % raw matrix
+  \node[font=\small\sffamily\bfseries, anchor=west] at (-0.6,5.6) {(a) recorded};
+  \foreach \c [count=\k from 0] in {price, through-, precision, service} {
+    \node[matlbl, font=\tiny\sffamily] at (\k,4.6) {\c};
+  }
+  \node[matlbl, font=\tiny\sffamily] at (1,4.2) {put};
+  \foreach \d [count=\k from 0] in {min, max, max, max} {
+    \node[posl] at (\k,3.75) {\d};
+  }
+  \foreach \a/\vals [count=\i from 0] in {A/{120,40,7,6}, B/{150,55,8,7}, C/{90,30,5,8}, D/{135,50,9,5}} {
+    \node[rown] at (-0.75,2.9-\i) {\a};
+    \foreach \v [count=\k from 0] in \vals {
+      \node[font=\scriptsize\sffamily] at (\k,2.9-\i) {\v};
+    }
+  }
+  \foreach \w [count=\k from 0] in {0.47,0.28,0.16,0.09} {
+    \node[font=\scriptsize\sffamily, text=fcbrand] at (\k,-1.35) {\w};
+  }
+  \node[posl, anchor=east] at (-0.45,-1.35) {weight};
+  % normalised matrix
+  \begin{scope}[xshift=5.45cm]
+  \node[font=\small\sffamily\bfseries, anchor=west] at (-0.6,5.6) {(b) min--max normalised};
+  \foreach \c [count=\k from 0] in {price, through-, precision, service} {
+    \node[matlbl, font=\tiny\sffamily] at (\k,4.6) {\c};
+  }
+  \node[matlbl, font=\tiny\sffamily] at (1,4.2) {put};
+  \foreach \a [count=\i from 0] in {A,B,C,D} {
+    \node[rown] at (-0.75,2.9-\i) {\a};
+    \foreach \k in {0,1,2,3} {
+      \pgfmathsetmacro{\v}{\cx{ch11_norm_\a_\k}}
+      \pgfmathsetmacro{\shade}{8+62*\v}
+      \node[rectangle, minimum width=0.95cm, minimum height=0.56cm, fill=fcbrand!\shade, draw=white] at (\k,2.9-\i) {};
+      \pgfmathtruncatemacro{\flag}{\v>0.6 ? 1 : 0}
+      \ifnum\flag=1
+        \node[font=\scriptsize\sffamily, text=white] at (\k,2.9-\i) {\cx{ch11_norm_\a_\k}};
+      \else
+        \node[font=\scriptsize\sffamily] at (\k,2.9-\i) {\cx{ch11_norm_\a_\k}};
+      \fi
+    }
+    \pgfmathsetmacro{\s}{\cx{ch11_saw_\a}}
+    \fill[fcverm!80] (3.8,2.9-\i-0.2) rectangle ++(1.6*\s,0.4);
+    \node[font=\scriptsize\sffamily, anchor=west] at (3.8+1.6*\s,2.9-\i) {\cx{ch11_saw_\a}};
+  }
+  \node[matlbl, font=\scriptsize\sffamily, anchor=west] at (3.75,4.6) {weighted sum};
+  \end{scope}
+\end{tikzpicture}
+\caption{The decision matrix of the four offers. (a) The recorded values, the direction of every criterion and the weights. (b) The values after min--max normalisation, with the price reversed so that 1 is always best, and the weighted sum of every offer drawn as a bar. The cheapest offer C wins although it is the slowest and the least precise, because price carries almost half of the weight.}\label{fig:decisions:matrix}
+\end{figure}
+
+The simplest way to combine the columns is the weighted sum $s(a) = \sum_k w_k\, r_k(a)$ with weights $w_k \ge 0$ that sum to one. \Cref{fig:decisions:matrix} does it by hand for the four offers. In the price column the cheapest offer C (90) gets 1, the dearest B (150) gets 0, and A (120) lies halfway, $r = (150-120)/(150-90) = \cx{ch11_norm_A_0}$. With the weights of \cref{tab:decisions:offers}, which the next section derives from pairwise comparisons, the weighted sums are \cx{ch11_saw_C} for C, \cx{ch11_saw_D} for D, \cx{ch11_saw_B} for B and \cx{ch11_saw_A} for A, so the ranking is \cx{ch11_saw_order}. C wins on price alone, D is a balanced second, and B and A are separated by a few thousandths, which is no difference for practical purposes.
+
+The same calculation in code uses \code{decision\_chain}, the builder of \cref{sec:decisions:chain}, whose \code{"performance"} relation is the min--max normalised matrix (stored as criteria $\times$ alternatives, hence the transpose):
+
+\begin{lstlisting}
+import numpy as np
+import pandas as pd
+from cocross import mcdm
+
+X = pd.DataFrame(
+    [[120, 40, 7, 6], [150, 55, 8, 7],
+     [90, 30, 5, 8], [135, 50, 9, 5]],
+    index=list("ABCD"),
+    columns=["price", "throughput", "precision", "service"],
+)
+w = np.array([0.47, 0.28, 0.16, 0.09])
+mx = [False, True, True, True]  # price is a cost
+chain = mcdm.decision_chain([w], X, maximise=mx)
+R = chain.relation("performance").matrix.toarray().T
+print(pd.DataFrame(R, index=X.index, columns=X.columns).round(2))
+print("weighted sum:", (R @ w).round(3))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+   price  throughput  precision  service
+A   0.50         0.4       0.50     0.33
+B   0.00         1.0       0.75     0.67
+C   1.00         0.0       0.00     1.00
+D   0.25         0.8       1.00     0.00
+weighted sum: [0.457 0.46  0.56  0.502]
+\end{lstlisting}
+
+A weighted sum is compensatory: a poor value on one criterion can be bought back by good values on others, at the exchange rate fixed by the weights and the normalisation. The result therefore depends on both. If the weight of price is varied from 0 to 1 while the other three weights keep their proportions, the winner changes twice, at the price weights \cx{ch11_saw_switch}: B wins below the first, D in the narrow band between them and C above the second. Min--max normalisation also depends on the set of alternatives, because the best and the worst value of every column define the scale: adding a fifth, very cheap offer changes the normalised prices of the four others and can reverse their order, the rank reversal that much of the decision literature discusses. The methods of the next sections handle these difficulties in different ways, and none of them removes the need to choose.
+
+\begin{apibox}{mcdm.decision\_chain(stakeholder\_weights, performance, stakeholders=None, criteria=None, alternatives=None, maximise=None, normalise=True, names=("stakeholder", "criterion", "alternative"))}
+\code{stakeholder\_weights}: stakeholders $\times$ criteria, the weight every stakeholder gives every criterion (one row for a single decision maker). \code{performance}: the decision matrix, alternatives $\times$ criteria, array or data frame (its labels are used). \code{maximise}: one flag per criterion, \code{False} for a cost, whose values are reversed. \code{normalise}: min--max normalisation of every criterion to $[0,1]$. Returns a \code{Schema} with the relations \code{"weights"} (stakeholder $\times$ criterion) and \code{"performance"} (criterion $\times$ alternative).
+\end{apibox}
+
+\section{Pairwise comparisons and priorities: AHP}\label{sec:decisions:ahp}
+
+Weights are hard to state directly, and the analytic hierarchy process of Saaty \cite{saaty:1977,saaty:1990} asks for something easier: for every pair of criteria, how many times more important is the first than the second? The answers are given on a scale from 1 (equally important) to 9 (extremely more important), with the reciprocal values for the reverse direction (\cref{tab:decisions:saaty}). They fill a positive reciprocal matrix $\mA$ with $a_{ij} = 1/a_{ji}$ and ones on the diagonal, so only the $n(n-1)/2$ entries above the diagonal are judged.
+
+\begin{table}[tbp]\centering
+\caption{Saaty's scale of pairwise judgements. The even values express intermediate judgements; the reciprocal of a value states the reverse comparison.}\label{tab:decisions:saaty}
+{\small\begin{tabular}{cl}
+\toprule
+$a_{ij}$ & criterion $i$ compared with criterion $j$\\
+\midrule
+1 & equally important\\
+3 & moderately more important\\
+5 & strongly more important\\
+7 & very strongly more important\\
+9 & extremely more important\\
+2, 4, 6, 8 & intermediate judgements\\
+1/3, 1/5, \dots & the reverse comparisons\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The buyer of the machine tool judges price twice as important as throughput, three times as important as precision and four times as important as service; throughput twice as important as precision and three times as important as service; and precision twice as important as service. \Cref{fig:decisions:ahp} shows the resulting matrix. If the judgements came from known weights, every entry would be a ratio $a_{ij} = w_i/w_j$ and the matrix would be consistent, $a_{ij}a_{jk} = a_{ik}$ for all triples. These judgements are not quite consistent: price is twice throughput and throughput twice precision, which would make price four times precision, but the buyer said three. Small inconsistencies like this are normal, and AHP turns the matrix into weights that respect it as well as possible.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1.12cm, y=0.6cm]
+  \foreach \c [count=\k from 0] in {price, through-, precision, service} {
+    \node[matlbl, font=\scriptsize\sffamily] at (\k,4.7) {\c};
+  }
+  \node[matlbl, font=\scriptsize\sffamily] at (1,4.25) {put};
+  \node[matlbl, font=\scriptsize\sffamily, text width=1.4cm, align=center] at (4.55,4.7) {row geom.\ mean};
+  \node[matlbl, font=\scriptsize\sffamily] at (5.75,4.7) {priority};
+  \node[matlbl, font=\scriptsize\sffamily, text width=1.5cm, align=center] at (7.35,4.7) {one power step};
+  \foreach \r/\vals [count=\i from 0] in {price/{1,2,3,4}, throughput/{1/2,1,2,3}, precision/{1/3,1/2,1,2}, service/{1/4,1/3,1/2,1}} {
+    \node[matlbl, font=\scriptsize\sffamily, anchor=east] at (-0.6,3.6-\i) {\r};
+    \foreach \v [count=\k from 0] in \vals {
+      \pgfmathtruncatemacro{\flag}{\k>\i ? 1 : (\k==\i ? 2 : 0)}
+      \ifcase\flag\relax
+        \node[rectangle, minimum width=1.06cm, minimum height=0.54cm, fill=fcpaper, draw=white] at (\k,3.6-\i) {};
+        \node[font=\scriptsize\sffamily, text=fcgray] at (\k,3.6-\i) {$\v$};
+      \or
+        \node[rectangle, minimum width=1.06cm, minimum height=0.54cm, fill=fcbrand!22, draw=white] at (\k,3.6-\i) {};
+        \node[font=\scriptsize\sffamily, text=fcink] at (\k,3.6-\i) {\v};
+      \or
+        \node[font=\scriptsize\sffamily, text=fcgray] at (\k,3.6-\i) {1};
+      \fi
+    }
+    \node[font=\scriptsize\sffamily] at (4.55,3.6-\i) {\cx{ch11_ahp_gm\i}};
+    \pgfmathsetmacro{\p}{\cx{ch11_ahp_g\i}}
+    \fill[fcverm!80] (5.3,3.6-\i-0.2) rectangle ++(1.4*\p,0.4);
+    \node[font=\scriptsize\sffamily, anchor=west] at (5.3+1.4*\p,3.6-\i) {\cx{ch11_ahp_g\i}};
+    \node[font=\scriptsize\sffamily, text=fcgray] at (7.35,3.6-\i) {\cx{ch11_ahp_pow\i}};
+  }
+  \draw[fcgray, line width=0.4pt] (4.0,0.25) -- (5.1,0.25);
+  \node[font=\scriptsize\sffamily] at (4.55,-0.2) {sum \cx{ch11_ahp_gmsum}};
+  \node[font=\scriptsize\sffamily, anchor=west, text=fcink] at (-2.1,-1.25)
+    {$\lambda_{\max} = \cx{ch11_ahp_lambda}$,\quad $\mathrm{CI} = (\lambda_{\max}-4)/3 = \cx{ch11_ahp_ci}$,\quad $\mathrm{RI}(4) = \cx{ch11_ri4}$,\quad $\mathrm{CR} = \mathrm{CI}/\mathrm{RI} = \cx{ch11_ahp_cr}$};
+\end{tikzpicture}
+\caption{The pairwise comparison matrix of the four criteria. The shaded entries above the diagonal are the buyer's judgements, the grey entries below it their reciprocals. The geometric mean of every row, divided by the sum of the geometric means, gives the priorities drawn as bars; one step of the power method from equal weights already comes close to them. The consistency ratio below the matrix is far under Saaty's limit of 0.1.}\label{fig:decisions:ahp}
+\end{figure}
+
+Two ways of computing the priorities are standard. Saaty's eigenvector method rests on the observation that a consistent matrix satisfies $\mA\vw = n\vw$: multiplying the matrix by the weight vector gives $n$ times the weights. For a matrix that is nearly consistent, the priorities are taken from the principal eigenvector,
+\begin{equation}\label{eq:decisions:eigen}
+  \mA \vw = \lambda_{\max}\, \vw,\qquad \textstyle\sum_i w_i = 1 ,
+\end{equation}
+which the power method finds by multiplying any positive start vector by $\mA$ again and again and rescaling it to sum one. From equal weights, one multiplication gives the row sums of $\mA$, which rescale to \cx{ch11_ahp_pow0}, \cx{ch11_ahp_pow1}, \cx{ch11_ahp_pow2} and \cx{ch11_ahp_pow3}, already near the eigenvector \cx{ch11_ahp_e0}, \cx{ch11_ahp_e1}, \cx{ch11_ahp_e2}, \cx{ch11_ahp_e3}. The geometric-mean method of Crawford and Williams \cite{crawford:1985} takes the geometric mean of every row and rescales: the row of price gives $(1\cdot2\cdot3\cdot4)^{1/4} = \cx{ch11_ahp_gm0}$, and dividing the four row means by their sum \cx{ch11_ahp_gmsum} gives the priorities in \cref{fig:decisions:ahp}. It is the least-squares solution on the logarithmic scale, and for a consistent matrix the two methods coincide. Here they differ by at most 0.001; rounded to two decimals, with service rounded down so that the weights sum to one, they are the weights 0.47, 0.28, 0.16 and 0.09 used throughout the chapter.
+
+The principal eigenvalue measures the inconsistency. It is at least $n$ for every positive reciprocal matrix and equals $n$ exactly for a consistent one, so Saaty defines the consistency index and the consistency ratio
+\begin{equation}\label{eq:decisions:cr}
+  \mathrm{CI} = \frac{\lambda_{\max} - n}{n - 1},\qquad
+  \mathrm{CR} = \frac{\mathrm{CI}}{\mathrm{RI}(n)} ,
+\end{equation}
+where the random index $\mathrm{RI}(n)$ is the mean consistency index of reciprocal matrices filled with random judgements (0.58 for three items, 0.90 for four, 1.12 for five). Saaty's rule of thumb accepts a matrix with $\mathrm{CR}\le 0.1$ and asks the decision maker to revise the judgements otherwise. The buyer's matrix has $\lambda_{\max} = \cx{ch11_ahp_lambda}$, $\mathrm{CI} = \cx{ch11_ahp_ci}$ and $\mathrm{CR} = \cx{ch11_ahp_cr}$, comfortably consistent. In code:
+
+\begin{lstlisting}
+A = np.array([[1, 2, 3, 4], [1/2, 1, 2, 3],
+              [1/3, 1/2, 1, 2], [1/4, 1/3, 1/2, 1]])
+w_eig, cr = mcdm.ahp_priorities(A)
+w_geo, _ = mcdm.ahp_priorities(A, method="geometric")
+print("eigenvector:", w_eig.round(3))
+print("geometric:  ", w_geo.round(3))
+print("CR:", round(cr, 4), " RI(4):", mcdm.RANDOM_INDEX[4])
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+eigenvector: [0.467 0.277 0.16  0.095]
+geometric:   [0.467 0.278 0.16  0.095]
+CR: 0.0115  RI(4): 0.9
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\cxfig{ch11_ahp_cr}
+\caption{What one judgement does to the consistency ratio and to the priorities. The judgement of price against precision is moved along the Saaty scale, all other judgements stay as recorded. Left: the consistency ratio, with Saaty's limit as a dashed line. Right: the priorities by the eigenvector method (solid) and the geometric-mean method (dashed).}\label{fig:decisions:ahpcr}
+\end{figure}
+
+How sensitive are the priorities to a single judgement, and when does the consistency ratio raise the alarm? \Cref{fig:decisions:ahpcr} moves the judgement of price against precision along the whole Saaty scale on a logarithmic axis and keeps the other five. The consistency ratio (left) is smallest at the recorded value 3, which lies between the 4 implied by the chain price--throughput--precision ($2\cdot2$) and the 2 implied by the chain price--service--precision ($4\cdot\frac12$), and it stays below 0.1 for every value from \cx{ch11_ahp_ok_lo} to \cx{ch11_ahp_ok_hi} (\cx{ch11_ahp_cr_at_9} at 9). Reversing the judgement is another matter: if the buyer had said that precision is three times as important as price, contradicting the other five judgements, the ratio would be \cx{ch11_ahp_bad_cr}, and at 1/9 it reaches \cx{ch11_ahp_cr_max}. The priorities (right) move smoothly with the judgement, price gaining what precision loses, and the eigenvector and geometric-mean priorities never differ by more than \cx{ch11_ahp_maxdiff}. The figure shows what the consistency ratio is good for: it detects judgements that contradict the others, but it cannot tell whether a consistent set of judgements is right.
+
+\begin{apibox}{mcdm.ahp\_priorities(pairwise, method="eigen")}
+\code{pairwise}: positive reciprocal matrix, $a_{ij}$ = how many times $i$ is preferred to $j$. \code{method}: \code{"eigen"} (Saaty's principal eigenvector) or \code{"geometric"} (row geometric means). Returns the priorities, summing to one, and Saaty's consistency ratio, which is a property of the matrix whichever priorities are used. Related: \code{mcdm.consistency\_ratio(pairwise)} returns the ratio alone; \code{mcdm.RANDOM\_INDEX} is Saaty's table of random indices by size (1.51 above ten items).
+\end{apibox}
+
+\section{A hierarchy of local priorities}\label{sec:decisions:hierarchy}
+
+AHP organises a decision as a hierarchy: the goal at the top, the criteria below it, possibly sub-criteria below them, and the alternatives at the bottom. Every element of a level receives local priorities for the elements of the next level, obtained from a pairwise comparison matrix of those elements with respect to it. The buyer compares the four criteria with respect to the goal, which gives the weights of the previous section, and then the four offers with respect to every criterion. For a measured criterion the comparison need not be asked: offer B delivers $55/30$ times the throughput of C, so the comparison matrix of the offers is the matrix of ratios $g(a)/g(b)$, which is consistent, and its priorities are the measurements divided by their sum, the sum normalisation of \cref{sec:decisions:matrix}. For price, a cost, the ratios are taken of the reciprocal prices, so that C, the cheapest, receives the largest local priority.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \node[setn, minimum width=30mm] (goal) at (4.5,3.4) {buy a machine tool};
+  \foreach \c/\w [count=\k from 0] in {price/0.47, throughput/0.28, precision/0.16, service/0.09} {
+    \node[setn, minimum width=19mm, font=\scriptsize\sffamily] (c\k) at (3*\k,1.9) {\c};
+    \pgfmathsetmacro{\lw}{0.4+4*\w}
+    \draw[rel, line width=\lw pt] (goal.south) -- (c\k.north) node[rellbl, pos=0.55, font=\scriptsize\sffamily, text=fcbrand] {\w};
+    \foreach \a [count=\i from 0] in {A,B,C,D} {
+      \node[font=\tiny\sffamily, text=fcgray] at (3*\k-0.42,1.25-0.3*\i) {\a};
+      \pgfmathsetmacro{\l}{\cx{ch11_loc_\k_\a}}
+      \fill[fcbrand!55] (3*\k-0.27,1.25-0.3*\i-0.09) rectangle ++(2.6*\l,0.18);
+      \node[font=\tiny\sffamily, anchor=west] at (3*\k-0.25+2.6*\l,1.25-0.3*\i) {\cx{ch11_loc_\k_\a}};
+    }
+  }
+  \foreach \a [count=\i from 0] in {A,B,C,D} {
+    \node[coln, minimum size=6mm] (a\i) at (1.5+2*\i,-0.95) {\a};
+    \node[font=\scriptsize\sffamily, text=fcverm, below=1pt of a\i] {\cx{ch11_glob_\a}};
+    \foreach \k in {0,1,2,3} {
+      \draw[fcbrand!35, line width=0.5pt] (3*\k,0.08) -- (a\i.north);
+    }
+  }
+  \node[layerlbl, anchor=east] at (-0.9,3.4) {goal};
+  \node[layerlbl, anchor=east] at (-0.9,1.9) {criteria};
+  \node[layerlbl, anchor=east] at (-0.9,0.8) {local};
+  \node[layerlbl, anchor=east] at (-0.9,-0.95) {offers};
+\end{tikzpicture}
+\caption{The AHP hierarchy of the purchase. The width of the upper links is the weight of a criterion; under every criterion the local priorities of the four offers are drawn as bars (from ratio comparisons of the measured values, reciprocal for the price). The global priority of an offer, written under it, is the weighted sum of its local priorities.}\label{fig:decisions:tree}
+\end{figure}
+
+The global priority of an alternative is the sum, over all paths from the goal to it, of the products of the local priorities along the path. With one level of criteria this is the weighted sum of the local priorities,
+\begin{equation}\label{eq:decisions:global}
+  p(a) = \sum_k w_k\, \ell_k(a) ,
+\end{equation}
+and with more levels it is the product of the local priority matrices, level after level. \Cref{fig:decisions:tree} draws the hierarchy of the purchase with its local and global priorities. C leads with \cx{ch11_glob_C}, followed by D (\cx{ch11_glob_D}), B (\cx{ch11_glob_B}) and A (\cx{ch11_glob_A}), the same order as the weighted sum of \cref{sec:decisions:matrix} but with much smaller differences. Sum normalisation keeps ratios, and the ratios of the measurements are modest: the dearest machine costs only $150/90$ times the cheapest, so the local priorities of every criterion lie between \cx{ch11_loc_min} and \cx{ch11_loc_max}, while min--max normalisation stretched them from 0 to 1. The ranking is the same; how decisive it looks depends on the normalisation.
+
+In code the levels are given as a list of matrices, goal $\times$ criteria and then criteria $\times$ alternatives, and \code{ahp\_global\_priorities} multiplies them; \code{ahp\_tree} turns the same list into a schema whose relations are the local priority tables:
+
+\begin{lstlisting}
+local = []
+for c in X.columns:
+    g = X[c].to_numpy(float)
+    g = 1 / g if c == "price" else g      # a cost: cheaper is better
+    local.append(mcdm.ahp_priorities(g[:, None] / g[None, :])[0])
+levels = [w[None, :], np.array(local)]   # goal x criteria, criteria x offers
+print(mcdm.ahp_global_priorities(levels).round(3))
+tree = mcdm.ahp_tree(levels, labels={"criterion": list(X.columns),
+                                     "alternative": list(X.index)})
+print(tree)
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+[0.24  0.25  0.259 0.251]
+Schema(sets=[goal(1), criterion(4), alternative(4)], relations=[goal-criterion[core], criterion-alternative[core]], kind='star')
+\end{lstlisting}
+
+The schema is a chain of three sets (with the criteria in the middle, the package reports it as a star), and deeper hierarchies give longer chains: sub-criteria add a level, and the default set names become \code{goal}, \code{criterion}, \code{subcriterion}, \dots, \code{alternative}. A hierarchy assumes that the criteria are independent of the alternatives and of each other. When they are not, the hierarchy becomes a network, the subject of the next section.
+
+\begin{apibox}{mcdm.ahp\_tree(levels, names=None, labels=None)}
+\code{levels}: local priorities level by level; \code{levels[0]} is goal $\times$ criteria (one row), the last is $\dots\times$ alternatives; row $i$ of a level holds the priorities of the next level under element $i$. \code{names}: set names, one more than the levels. \code{labels}: element names per set. Returns a chain \code{Schema}. Related: \code{mcdm.ahp\_global\_priorities(levels)} multiplies the levels and returns the global priorities of the last level.
+\end{apibox}
+
+\section{Feedback between clusters: ANP}\label{sec:decisions:anp}
+
+The analytic network process \cite{saaty:2004} drops the assumption that influence flows only downwards. Its elements are grouped in clusters, and any cluster may influence any other, itself included. The purchase becomes a network with two clusters, the criteria and the offers, and influence in both directions. The offers depend on the criteria as before: under every criterion they have local priorities. The criteria now also depend on the offers: given a particular offer, how important is each criterion? For the dear offer B the buyer would look harder at the price, for the slow offer C at the throughput, for D, whose service is poor, at the service. These feedback judgements are again priority vectors, one per offer, over price, throughput, precision and service: $(0.4, 0.3, 0.2, 0.1)$ for A, $(0.5, 0.2, 0.2, 0.1)$ for B, $(0.3, 0.4, 0.2, 0.1)$ for C and $(0.4, 0.3, 0.1, 0.2)$ for D. \Cref{fig:decisions:anp} places both kinds in one matrix.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % network
+  \begin{scope}
+    \draw[fcbrand, rounded corners=4pt, thick, fill=fcbrand!6] (-0.5,1.55) rectangle (3.5,2.55);
+    \draw[fcgreen!70!black, rounded corners=4pt, thick, fill=fcgreen!6] (-0.5,-0.55) rectangle (3.5,0.45);
+    \foreach \c [count=\k from 0] in {pr, th, pc, sv} {
+      \node[rown, minimum size=6mm] (n\k) at (\k,2.05) {\c};
+    }
+    \foreach \a [count=\i from 0] in {A,B,C,D} {
+      \node[coln, minimum size=5.6mm] (m\i) at (\i,-0.05) {\a};
+    }
+    \node[layerlbl, anchor=west] at (3.6,2.05) {criteria};
+    \node[layerlbl, anchor=west] at (3.6,-0.05) {offers};
+    \draw[arrow, fcbrand] (0.3,1.5) -- (0.3,0.5);
+    \draw[arrow, fcgreen!70!black] (2.3,0.5) -- (2.3,1.5);
+    \node[font=\scriptsize\sffamily, text=fcbrand, anchor=west, align=left] at (0.4,1.0) {local\\priorities};
+    \node[font=\scriptsize\sffamily, text=fcgreen!70!black, anchor=west, align=left] at (2.4,1.0) {feedback};
+  \end{scope}
+  % supermatrix
+  \begin{scope}[xshift=6.7cm, yshift=2.45cm, x=0.36cm, y=0.36cm]
+    \foreach \c [count=\k from 0] in {pr, th, pc, sv, A, B, C, D} {
+      \node[matlbl] at (\k,0.9) {\c};
+      \node[matlbl, anchor=east] at (-0.6,-\k) {\c};
+    }
+    % zero blocks
+    \foreach \i in {0,...,3} { \foreach \j in {0,...,3} {
+      \node[cell0, minimum size=3.4mm] at (\j,-\i) {};
+      \node[cell0, minimum size=3.4mm] at (\j+4,-\i-4) {};
+    }}
+    % feedback block: criteria rows x offer columns
+    \foreach \col/\vals [count=\j from 0] in {A/{40,30,20,10}, B/{50,20,20,10}, C/{30,40,20,10}, D/{40,30,10,20}} {
+      \foreach \v [count=\i from 0] in \vals {
+        \pgfmathsetmacro{\s}{1.6*\v}
+        \node[cellw={\s}, minimum size=3.4mm] at (\j+4,-\i) {};
+      }
+    }
+    % local priority block: offer rows x criterion columns
+    \foreach \k in {0,1,2,3} { \foreach \a [count=\i from 0] in {A,B,C,D} {
+      \pgfmathsetmacro{\s}{200*\cx{ch11_loc_\k_\a}}
+      \node[cellw={\s}, minimum size=3.4mm] at (\k,-\i-4) {};
+    }}
+    \draw[fcverm, line width=0.6pt] (-0.5,-3.5) -- (7.5,-3.5);
+    \draw[fcverm, line width=0.6pt] (3.5,0.5) -- (3.5,-7.5);
+    \node[font=\scriptsize\sffamily, text=fcgreen!70!black] at (5.5,-1.5) {};
+    \node[font=\scriptsize\sffamily, anchor=west, align=left] at (7.8,-1.5) {feedback\\(criteria $\leftarrow$ offers)};
+    \node[font=\scriptsize\sffamily, anchor=west, align=left] at (7.8,-5.5) {local priorities\\(offers $\leftarrow$ criteria)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The purchase as a network of two clusters. Left: influence flows from the criteria to the offers (local priorities) and back (feedback). Right: the supermatrix; column $j$ holds the priorities of all elements with respect to element $j$, the empty diagonal blocks say that no criterion influences another criterion and no offer another offer. The shade of a cell is its value; pr, th, pc and sv are price, throughput, precision and service.}\label{fig:decisions:anp}
+\end{figure}
+
+The supermatrix $\mW$ has one row and one column for every element of every cluster. Its column $j$ holds the priorities of all elements with respect to element $j$, so the block of the offer rows and the criterion columns is the table of local priorities, and the block of the criterion rows and the offer columns is the feedback. Every column sums to one; when a column has entries in several blocks, cluster weights say how the unit is divided among them. The priorities of the network are what remains after influence has travelled through it many times: the limit of $\mW^t\vx$ for a large number of steps $t$. A network of two clusters that influence only each other is periodic, however. After an odd number of steps all the weight sits in one cluster, after an even number in the other, and the powers never converge. The standard remedy is the Ces\`aro mean, the average of the first $t$ powers, which does converge,
+\begin{equation}\label{eq:decisions:cesaro}
+  \bar{\vx}_t = \frac{1}{t}\sum_{s=1}^{t} \mW^s \vx_0 ,
+\end{equation}
+and whose limit, rescaled within each cluster, gives the priorities of the elements of that cluster.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch11_anp_powers}
+\caption{Limit priorities of the purchase network. Left: the weight of the four offers in the successive powers of the supermatrix, starting with all weight on price; it alternates between the two clusters and is zero after every even power. Right: the Ces\`aro mean of the powers, rescaled within the offers, converges within a few steps.}\label{fig:decisions:anppowers}
+\end{figure}
+
+\Cref{fig:decisions:anppowers} shows both. Starting with all weight on the price, the first power moves it to the offers (in proportion to their local priorities on price), the second back to the criteria (in proportion to the feedback), and so on: the offers carry weight only after odd powers (left). The Ces\`aro mean (right) settles within a few steps. The limit gives the criteria the weights \cx{ch11_anp_c0}, \cx{ch11_anp_c1}, \cx{ch11_anp_c2} and \cx{ch11_anp_c3}. They were not given by the buyer; they follow from the feedback, and price weighs less than in the hierarchy. The offers end in the order \cx{ch11_anp_order}, with B, the fastest and dearest offer, now in front. All four priorities lie within a few hundredths of each other, so the network says above all that the decision is close, and that its outcome depends on how the buyer's attention shifts with the offers.
+
+\begin{lstlisting}
+F = np.array([[0.4, 0.5, 0.3, 0.4], [0.3, 0.2, 0.4, 0.3],
+              [0.2, 0.2, 0.2, 0.1], [0.1, 0.1, 0.1, 0.2]])
+clusters = {"criterion": list(X.columns), "alternative": list(X.index)}
+blocks = {("alternative", "criterion"): np.array(local).T,
+          ("criterion", "alternative"): F}
+limit = mcdm.anp_limit_priorities(clusters, blocks)
+print("offers:  ", limit["alternative"].round(3))
+print("criteria:", limit["criterion"].round(3))
+print(mcdm.anp_supermatrix(clusters, blocks))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+offers:   [0.239 0.256 0.253 0.252]
+criteria: [0.4   0.3   0.175 0.125]
+Schema(sets=[criterion(4), alternative(4)], relations=[alternative->criterion[core], criterion->alternative[core]], kind='pair')
+\end{lstlisting}
+
+The key \code{("alternative", "criterion")} names the block of the offer rows and the criterion columns, as in the supermatrix. As a schema, the network has one set per cluster and one relation per block, here two parallel relations between the same two sets; inner dependence within a cluster becomes a one-mode relation, and feedback among three or more clusters makes the schema a cycle or a general graph, which co-ordering handles as in \cref{ch:coorder}.
+
+\begin{apibox}{mcdm.anp\_limit\_priorities(clusters, blocks, cluster\_weights=None, max\_power=1000, tol=1e-12)}
+\code{clusters}: cluster name $\to$ element names (or their number). \code{blocks}: \code{(a, b)} $\to$ the supermatrix block of the rows of cluster \code{a} and the columns of cluster \code{b}. \code{cluster\_weights}: weights of the blocks; by default every column of the supermatrix is simply rescaled to sum one. \code{max\_power}, \code{tol}: the Ces\`aro mean of the powers stops when it changes by less than \code{tol} or after \code{max\_power} steps. Returns the priorities of every cluster's elements, rescaled within the cluster. Related: \code{mcdm.anp\_supermatrix(clusters, blocks, context=())} builds the schema; blocks listed in \code{context} get the context role.
+\end{apibox}
+
+\section{Cause and effect among factors: DEMATEL}\label{sec:decisions:dematel}
+
+DEMATEL (decision making trial and evaluation laboratory) looks at a different question: not which alternative is best, but which of several interrelated factors are causes and which are effects \cite{si:2018}. Experts rate the direct influence of every factor on every other on a scale from 0 (none) to 4 (very strong), which gives a square direct influence matrix $\mA$. Before the workshop introduces its new machine, the production manager rates four barriers: missing operator skills, maintenance, downtime and scrap. Skills influence maintenance (2), downtime (3) and scrap (3); maintenance influences skills a little (1), downtime strongly (3) and scrap a little (1); downtime influences maintenance (1) and scrap (2); scrap influences downtime (2). \Cref{fig:decisions:dematel} draws these judgements as a directed graph and as a matrix.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \begin{scope}
+    \node[rown, minimum size=11mm, font=\scriptsize\sffamily\bfseries] (S) at (0,2.6) {skills};
+    \node[rown, minimum size=11mm, font=\tiny\sffamily\bfseries] (M) at (3.2,2.6) {maint.};
+    \node[rown, minimum size=11mm, font=\tiny\sffamily\bfseries, fill=fcverm] (T) at (3.2,0) {downtime};
+    \node[rown, minimum size=11mm, font=\scriptsize\sffamily\bfseries, fill=fcverm] (Q) at (0,0) {scrap};
+    \draw[wed=1.6pt] (S) to[bend left=12] node[rellbl, font=\scriptsize\sffamily, text=fcink] {2} (M);
+    \draw[wed=0.8pt] (M) to[bend left=12] node[rellbl, font=\scriptsize\sffamily, text=fcink] {1} (S);
+    \draw[wed=2.2pt] (S) -- node[rellbl, font=\scriptsize\sffamily, text=fcink, pos=0.35] {3} (T);
+    \draw[wed=2.2pt] (S) to[bend right=12] node[rellbl, font=\scriptsize\sffamily, text=fcink] {3} (Q);
+    \draw[wed=2.2pt] (M) to[bend left=12] node[rellbl, font=\scriptsize\sffamily, text=fcink] {3} (T);
+    \draw[wed=0.8pt] (M) -- node[rellbl, font=\scriptsize\sffamily, text=fcink, pos=0.35] {1} (Q);
+    \draw[wed=0.8pt] (T) to[bend left=12] node[rellbl, font=\scriptsize\sffamily, text=fcink] {1} (M);
+    \draw[wed=1.6pt] (T) to[bend left=12] node[rellbl, font=\scriptsize\sffamily, text=fcink] {2} (Q);
+    \draw[wed=1.6pt] (Q) to[bend left=12] node[rellbl, font=\scriptsize\sffamily, text=fcink] {2} (T);
+  \end{scope}
+  \begin{scope}[xshift=6.3cm, yshift=2.6cm, x=0.82cm, y=0.55cm]
+    \foreach \c [count=\k from 0] in {sk, ma, do, sc} { \node[matlbl] at (\k,0.9) {\c}; }
+    \node[matlbl] at (4.3,0.9) {row sum};
+    \foreach \r/\vals/\rs [count=\i from 0] in {skills/{0,2,3,3}/8, maint./{1,0,3,1}/5, downtime/{0,1,0,2}/3, scrap/{0,0,2,0}/2} {
+      \node[matlbl, anchor=east] at (-0.55,-\i) {\r};
+      \foreach \v [count=\k from 0] in \vals {
+        \pgfmathsetmacro{\s}{18*\v}
+        \node[rectangle, minimum width=0.78cm, minimum height=0.5cm, fill=fcbrand!\s, draw=white] at (\k,-\i) {};
+        \node[font=\scriptsize\sffamily] at (\k,-\i) {\v};
+      }
+      \node[font=\scriptsize\sffamily] at (4.3,-\i) {\rs};
+    }
+    \node[matlbl, anchor=east] at (-0.55,-4.1) {column sum};
+    \foreach \v [count=\k from 0] in {1,3,8,6} { \node[font=\scriptsize\sffamily] at (\k,-4.1) {\v}; }
+    \node[font=\scriptsize\sffamily, text=fcverm, anchor=west] at (-0.6,-5.3) {$s = \max(8, 8) = \cx{ch11_dem_s}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The direct influence of four barriers to introducing the new machine, rated from 0 to 4. Left: as a directed graph, arrow width proportional to the rating; the two barriers that turn out to be effects are vermilion. Right: as a matrix with its row and column sums; the largest of them scales the matrix.}\label{fig:decisions:dematel}
+\end{figure}
+
+Influence propagates: missing skills cause more maintenance work, which causes more downtime. DEMATEL adds up the direct influence and all indirect influences along paths of every length. The matrix is first scaled by the largest row or column sum $s$, $\mX = \mA/s$, which makes the powers of $\mX$ shrink, and the total relation matrix is the sum of the geometric series,
+\begin{equation}\label{eq:decisions:total}
+  \mathbf{T} = \mX + \mX^2 + \mX^3 + \dots = \mX(\mI - \mX)^{-1} .
+\end{equation}
+Its row sums $D_i$ measure how much factor $i$ influences the others, its column sums $R_i$ how much it is influenced. The sum $D_i + R_i$, the prominence, says how central a factor is; the difference $D_i - R_i$, the relation, separates net causes ($D-R>0$) from net effects ($D-R<0$). By hand, with $s = \cx{ch11_dem_s}$: the direct influence of skills on downtime is $3/8 = \cx{ch11_dem_x02}$; paths of length two add $(2/8)(3/8)$ through maintenance and $(3/8)(2/8)$ through scrap, $\cx{ch11_dem_path2}$ together; longer paths add the rest of the total $t = \cx{ch11_dem_t02}$. In code:
+
+\begin{lstlisting}
+direct = np.array([[0, 2, 3, 3], [1, 0, 3, 1],
+                   [0, 1, 0, 2], [0, 0, 2, 0]])
+barriers = ["skills", "maintenance", "downtime", "scrap"]
+schema, table = mcdm.dematel(direct, labels=barriers)
+print(table.round(3))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+                 D      R    D+R    D-R   group
+skills       1.661  0.204  1.864  1.457   cause
+maintenance  1.114  0.631  1.745  0.482   cause
+downtime     0.615  1.642  2.257 -1.027  effect
+scrap        0.404  1.316  1.720 -0.912  effect
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\cxfig[0.62\textwidth]{ch11_dematel_map}
+\caption{The cause--effect diagram of the four barriers: prominence $D+R$ against relation $D-R$. Causes lie above the horizontal line, effects below it. Arrows show the total influences above their mean, wider for stronger influence.}\label{fig:decisions:dematelmap}
+\end{figure}
+
+The cause--effect diagram of \cref{fig:decisions:dematelmap} plots the prominence against the relation. Skills and maintenance are the causes, downtime and scrap the effects. Downtime is the most prominent barrier, involved in more influence than any other, yet it is an effect: fighting downtime directly treats a symptom, and the diagram points to operator skills, the strongest cause, as the lever. The arrows, drawn for total influences above their mean \cx{ch11_dem_thr}, show the routes: from skills to all three others, and from maintenance to downtime. \Cref{sec:decisions:dematelorder} reads the total relation matrix as a one-mode table and shows that ranking by $D-R$ is, once more, a row-sum heuristic of a linear ordering problem.
+
+\begin{apibox}{mcdm.dematel(direct, labels=None, name="factor", threshold=None)}
+\code{direct}: square direct influence matrix. \code{labels}: factor names. \code{name}: the set name of the schema. \code{threshold}: drop total relations below it (\code{"mean"}: the mean of the total relation matrix), the usual way to keep only the strong influences. Returns a one-mode \code{Schema} with the relation \code{"total"} (diagonal removed) and a data frame with \code{D}, \code{R}, \code{D+R}, \code{D-R} and \code{group} (cause or effect) per factor.
+\end{apibox}
+
+\section{Outranking by pairwise preferences: PROMETHEE}\label{sec:decisions:promethee}
+
+PROMETHEE \cite{brans:1985} compares the alternatives in pairs, criterion by criterion, instead of scoring each alternative on its own. For a criterion $k$ and two alternatives $a,b$, the difference $d = g_k(a) - g_k(b)$ (reversed for a cost) is turned into a preference degree $P_k(d)\in[0,1]$ by a preference function, and the preferences are aggregated with the weights,
+\begin{equation}\label{eq:decisions:pi}
+  \pi(a,b) = \sum_k w_k\, P_k\bigl(g_k(a) - g_k(b)\bigr) .
+\end{equation}
+Brans and Vincke proposed six shapes of preference function, the generalised criteria, all zero for $d\le 0$ (\cref{fig:decisions:preffunctions}). The usual criterion gives full preference to any positive difference. The U-shape ignores differences up to an indifference threshold $q$; the V-shape grows linearly up to a preference threshold $p$; the level criterion gives one half between $q$ and $p$ and one above $p$; the linear criterion combines an indifference zone up to $q$ with a linear rise to $p$; the Gaussian rises smoothly with spread $s$. The thresholds are in the units of the criterion, which is how PROMETHEE avoids normalisation: a buyer can say that price differences below 5\,k\texteuro{} do not matter and differences above 30\,k\texteuro{} matter fully.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch11_pref_functions}
+\caption{The six preference functions of PROMETHEE, drawn for an indifference threshold $q = 0.5$, a preference threshold $p = 1.5$ and a Gaussian spread $s = 1$. Each turns the difference $d$ between two alternatives on one criterion into a preference degree between 0 and 1.}\label{fig:decisions:preffunctions}
+\end{figure}
+
+From the aggregated preferences PROMETHEE computes, for every alternative, the leaving flow $\phi^+(a)$, the mean preference of $a$ over the others, and the entering flow $\phi^-(a)$, the mean preference of the others over $a$,
+\begin{equation}\label{eq:decisions:flows}
+  \phi^+(a) = \frac{1}{n-1}\sum_{b\ne a}\pi(a,b),\qquad
+  \phi^-(a) = \frac{1}{n-1}\sum_{b\ne a}\pi(b,a),\qquad
+  \phi(a) = \phi^+(a) - \phi^-(a) .
+\end{equation}
+PROMETHEE I keeps the two flows apart and ranks $a$ before $b$ only when both flows agree, a partial order that admits incomparable pairs; PROMETHEE II ranks by the net flow $\phi$, a complete order.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1.0cm, y=0.6cm]
+  \foreach \b [count=\j from 0] in {A,B,C,D} { \node[coln] at (\j,0.95) {\b}; }
+  \node[matlbl, font=\scriptsize\sffamily] at (4.35,0.95) {$\phi^+$};
+  \node[matlbl, font=\scriptsize\sffamily] at (5.35,0.95) {$\phi^-$};
+  \node[matlbl, font=\scriptsize\sffamily] at (6.45,0.95) {net flow $\phi$};
+  \foreach \a [count=\i from 0] in {A,B,C,D} {
+    \node[rown] at (-0.85,-\i) {\a};
+    \foreach \b [count=\j from 0] in {A,B,C,D} {
+      \ifnum\i=\j
+        \node[rectangle, minimum width=0.96cm, minimum height=0.54cm, fill=fcpaper, draw=white] at (\j,-\i) {};
+      \else
+        \pgfmathsetmacro{\v}{\cx{ch11_pi_\a\b}}
+        \pgfmathsetmacro{\s}{10+60*\v}
+        \node[rectangle, minimum width=0.96cm, minimum height=0.54cm, fill=fcbrand!\s, draw=white] at (\j,-\i) {};
+        \node[font=\scriptsize\sffamily] at (\j,-\i) {\cx{ch11_pi_\a\b}};
+      \fi
+    }
+    \node[font=\scriptsize\sffamily] at (4.35,-\i) {\cx{ch11_phip_\a}};
+    \node[font=\scriptsize\sffamily] at (5.35,-\i) {\cx{ch11_phim_\a}};
+    \pgfmathsetmacro{\f}{\cx{ch11_phiabs_\a}}
+    \ifnum\cx{ch11_phipos_\a}=1
+      \fill[fcblue!80] (6.45,-\i-0.22) rectangle ++(5*\f,0.44);
+    \else
+      \fill[fcverm!80] (6.45,-\i-0.22) rectangle ++(-5*\f,0.44);
+    \fi
+    \node[font=\scriptsize\sffamily, anchor=west] at (7.2,-\i) {\cx{ch11_phi_\a}};
+  }
+  \draw[fcgray] (6.45,0.4) -- (6.45,-3.4);
+  \node[posl] at (1.5,-4.0) {row $a$, column $b$: preference $\pi(a,b)$ of $a$ over $b$};
+\end{tikzpicture}
+\caption{PROMETHEE for the four offers with the usual criterion. Entry $(a,b)$ is the weight of the criteria on which $a$ is strictly better than $b$; the leaving flow is the mean of a row, the entering flow the mean of a column, and the net flow their difference, drawn as a bar.}\label{fig:decisions:prom}
+\end{figure}
+
+With the usual criterion the preference of $a$ over $b$ is simply the weight of the criteria on which $a$ is strictly better. A is cheaper than B and worse on the other three criteria, so $\pi(A,B) = \cx{ch11_pi_AB}$ and $\pi(B,A) = 0.28+0.16+0.09 = \cx{ch11_pi_BA}$. \Cref{fig:decisions:prom} fills the whole matrix and computes the flows. The leaving flow of C is $(0.56+0.56+0.56)/3 = \cx{ch11_phip_C}$, its entering flow \cx{ch11_phim_C}, its net flow \cx{ch11_phi_C}; the ranking by net flow is \cx{ch11_prom_order}. Compared with the weighted sum, A and B have changed places. The usual criterion counts only who is better on a criterion, not by how much, so B's lead of 15 parts per hour over A counts no more than a lead of one part per hour would. In code, the matrix and the flows are one call each:
+
+\begin{lstlisting}
+pi = mcdm.preference_matrix(X, w, maximise=mx)
+print(pd.DataFrame(pi, index=X.index, columns=X.index).round(2))
+print(mcdm.promethee_flows(X, w, maximise=mx).round(3))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+      A     B     C     D
+A  0.00  0.47  0.44  0.56
+B  0.53  0.00  0.44  0.37
+C  0.56  0.56  0.00  0.56
+D  0.44  0.63  0.44  0.00
+   phi_plus  phi_minus    phi  rank
+A     0.490      0.510 -0.020     3
+B     0.447      0.553 -0.107     4
+C     0.560      0.440  0.120     1
+D     0.503      0.497  0.007     2
+\end{lstlisting}
+
+Graded preference functions take the size of the differences into account. With V-shaped functions and preference thresholds of 30\,k\texteuro{}, 15 parts per hour and 2 points on the two scales, the call \code{promethee\_flows(X, w, preference="v-shape", p=[30, 15, 2, 2], maximise=mx)} gives the net flows \cx{ch11_phiv_C}, \cx{ch11_phiv_D}, \cx{ch11_phiv_A} and \cx{ch11_phiv_B} for C, D, A and B, the same order \cx{ch11_promv_order} with larger gaps between C and the rest. A list of types sets one preference function per criterion, and $q$, $p$ and $s$ accept one value per criterion.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.9\textwidth]{ch11_prom_types}
+\caption{Ranks of twelve offers under the six preference functions, with thresholds proportional to the spread of each criterion. Each column is a PROMETHEE II ranking (1 = best); the coloured lines are the offers whose ranks change most.}\label{fig:decisions:promtypes}
+\end{figure}
+
+How much does the choice of preference function matter? \Cref{fig:decisions:promtypes} ranks twelve offers of a larger purchase problem (eight criteria, introduced in \cref{sec:decisions:conflicts}) with each of the six types, the thresholds set to a quarter of the standard deviation of each criterion for $q$ and one standard deviation for $p$. Most offers keep their ranks; the changes are local swaps of neighbours, the largest Kendall distance between any two of the six rankings is \cx{ch11_promtypes_maxdist} of the \cx{ch11_promtypes_pairs} pairs, and the first place goes to one of \cx{ch11_promtypes_top}, depending on the function. The choice of function matters less than the weights, but it decides close calls, and the close calls are often what the decision maker cares about. Mareschal and Brans \cite{mareschal:1988} complement the flows with the GAIA plane, a projection of the alternatives and criteria that shows which criteria pull in which direction; the conflict maps of \cref{sec:decisions:conflicts} give a related picture through crossings.
+
+\begin{apibox}{mcdm.promethee\_flows(performance, weights=None, preference="usual", q=None, p=None, maximise=None, s=None)}
+\code{performance}: alternatives $\times$ criteria. \code{weights}: rescaled to sum one; equal by default. \code{preference}: one of \code{mcdm.PREFERENCE\_FUNCTIONS} (\code{"usual"}, \code{"u-shape"}, \code{"v-shape"}, \code{"level"}, \code{"linear"}, \code{"gaussian"}) or one per criterion. \code{q}, \code{p}, \code{s}: indifference threshold (default 0), preference threshold (default 1) and Gaussian spread (default $(q+p)/2$), in criterion units, scalars or one per criterion; set them, because the defaults rarely fit. Returns \code{phi\_plus}, \code{phi\_minus}, \code{phi} and \code{rank} (1 = best) per alternative. Related: \code{mcdm.preference\_matrix(...)} with the same parameters returns the matrix $\pi$.
+\end{apibox}
+
+\section{Distance to the ideal: TOPSIS}\label{sec:decisions:topsis}
+
+TOPSIS \cite{hwang:1981} ranks alternatives by their distance to an ideal and an anti-ideal alternative. It normalises every column by its Euclidean length, multiplies it by its weight, $v_k(a) = w_k\,g_k(a)/\lVert g_k\rVert$, and forms the ideal $\vv^+$ from the best value of every column (the largest for a benefit, the smallest for a cost) and the anti-ideal $\vv^-$ from the worst. With the Euclidean distances $d^+(a)$ and $d^-(a)$ of an alternative to the two, the closeness
+\begin{equation}\label{eq:decisions:topsis}
+  C(a) = \frac{d^-(a)}{d^+(a) + d^-(a)}
+\end{equation}
+is 1 for an alternative that coincides with the ideal and 0 for one that coincides with the anti-ideal. For the four offers, the length of the price column is $(120^2+150^2+90^2+135^2)^{1/2} = \cx{ch11_top_norm0}$, so the weighted normalised price of C is $0.47\cdot 90/\cx{ch11_top_norm0} = \cx{ch11_top_vC0}$, the smallest of the column and the ideal price.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.62\textwidth]{ch11_topsis_geometry}
+\caption{TOPSIS with two criteria, price (weight 0.6) and throughput (weight 0.4). The offers in the weighted normalised space, the ideal (star) and anti-ideal (cross), and the distances to them (dashed and dotted). The number next to an offer is its closeness.}\label{fig:decisions:topsisgeometry}
+\end{figure}
+
+The geometry is easiest to see with two criteria. \Cref{fig:decisions:topsisgeometry} keeps only price and throughput, with weights 0.6 and 0.4. The ideal combines the price of C with the throughput of B, a machine that does not exist; the anti-ideal combines the price of B with the throughput of C. Offer C lies directly below the ideal and directly left of the anti-ideal, so it is close to the first and far from the second, and its closeness is the largest; the order is \cx{ch11_topgeo_order}. With all four criteria and the chapter's weights the calculation is one call:
+
+\begin{lstlisting}
+print(mcdm.topsis(X, w, maximise=mx).round(3))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+   d_plus  d_minus  closeness  rank
+A   0.077    0.068      0.468     3
+B   0.113    0.086      0.432     4
+C   0.089    0.114      0.561     1
+D   0.088    0.081      0.479     2
+\end{lstlisting}
+
+TOPSIS gives the order \cx{ch11_top_order}, the same as PROMETHEE II with the usual criterion. Like the weighted sum it is compensatory, and like min--max normalisation its ideal depends on the set of alternatives, so adding or removing an offer can change the order of the others. Its distances are Euclidean, which penalises a large deficit on one criterion more than several small ones: an offer that is mediocre everywhere can beat one that is excellent on three criteria and poor on the fourth.
+
+\begin{apibox}{mcdm.topsis(performance, weights=None, maximise=None)}
+\code{performance}: alternatives $\times$ criteria, raw values (costs are not negated). \code{weights}: rescaled to sum one; equal by default. \code{maximise}: one flag per criterion; a cost takes its minimum as the ideal. Returns \code{d\_plus}, \code{d\_minus}, \code{closeness} and \code{rank} (1 = best) per alternative.
+\end{apibox}
+
+\section{The house of quality: QFD}\label{sec:decisions:qfd}
+
+Quality function deployment translates what customers want into what engineers design \cite{akao:1990,chan:2002}. Its central table, the house of quality, lists the customer needs in rows with their importance, the engineering characteristics in columns, and in every entry how strongly a characteristic serves a need, conventionally on the scale 9 (strong), 3 (medium), 1 (weak) and 0 (none). A triangular roof above the columns records how the characteristics interact: a positive entry where improving one helps the other, a negative entry where it hurts. The buyer of the machine tool, now in the role of the manufacturer's customer, has three needs: high output (importance 5), accurate parts (4) and low running cost (3). The manufacturer has four characteristics to work with: spindle speed, frame rigidity, tool-change time and energy use. \Cref{fig:decisions:house} draws the house.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1.15cm, y=0.62cm]
+  % roof: diamond grid over 4 columns at x=0..3
+  \def\h{0.62}
+  \draw[fcbrand, thick, fill=fcbrand!5] (-0.5,0.5) -- (1.5,4.5) -- (3.5,0.5) -- cycle;
+  \foreach \i in {0,1,2} { \foreach \j in {1,2,3} {
+    \ifnum\j>\i
+      \pgfmathsetmacro{\hx}{(\i+\j)/2}
+      \pgfmathsetmacro{\hy}{0.5+(\j-\i)}
+      \draw[fcbrand!40, line width=0.3pt] (\hx-0.5,\hy) -- (\hx,\hy+1) -- (\hx+0.5,\hy) -- (\hx,\hy-1) -- cycle;
+    \fi
+  }}
+  \node[font=\small\sffamily\bfseries, text=fcgreen!70!black] at (0.5,1.5) {$+$};
+  \node[font=\small\sffamily\bfseries, text=fcverm] at (1.5,3.5) {$-$};
+  % column heads
+  \foreach \c [count=\k from 0] in {spindle speed, rigidity, tool change, energy use} {
+    \node[font=\scriptsize\sffamily, rotate=90, anchor=east] at (\k,-0.05) {};
+  }
+  \foreach \c [count=\k from 0] in {spindle, rigidity, tool, energy} {
+    \node[font=\scriptsize\sffamily] at (\k,0.05) {\c};
+  }
+  \foreach \c [count=\k from 0] in {speed, , change, use} {
+    \node[font=\scriptsize\sffamily] at (\k,-0.5) {\c};
+  }
+  % needs and matrix
+  \foreach \n/\imp/\vals [count=\i from 0] in {high output/5/{9,1,9,0}, accurate parts/4/{1,9,0,0}, low running cost/3/{3,0,1,9}} {
+    \node[font=\scriptsize\sffamily, anchor=east] at (-1.25,-1.5-\i) {\n};
+    \node[font=\scriptsize\sffamily, text=fcbrand] at (-0.9,-1.5-\i) {\imp};
+    \foreach \v [count=\k from 0] in \vals {
+      \pgfmathsetmacro{\s}{\v*7}
+      \node[rectangle, minimum width=1.1cm, minimum height=0.58cm, fill=fcbrand!\s, draw=white] at (\k,-1.5-\i) {};
+      \ifnum\v>5 \node[font=\scriptsize\sffamily, text=white] at (\k,-1.5-\i) {\v};
+      \else\ifnum\v>0 \node[font=\scriptsize\sffamily] at (\k,-1.5-\i) {\v};\fi\fi
+    }
+  }
+  \node[posl] at (-0.9,-0.95) {imp.};
+  % technical importance
+  \draw[fcgray, line width=0.4pt] (-0.55,-4.05) -- (3.55,-4.05);
+  \node[font=\scriptsize\sffamily, anchor=east] at (-1.25,-4.55) {technical importance};
+  \node[font=\scriptsize\sffamily, anchor=east] at (-1.25,-5.35) {normalised};
+  \foreach \k in {0,1,2,3} {
+    \node[font=\scriptsize\sffamily] at (\k,-4.55) {\cx{ch11_qfd_raw\k}};
+    \pgfmathsetmacro{\v}{\cx{ch11_qfd_c\k}}
+    \fill[fcverm!80] (\k-0.12,-6.75) rectangle ++(0.24,1.6*\v);
+    \node[font=\scriptsize\sffamily] at (\k,-5.35) {\cx{ch11_qfd_c\k}};
+  }
+\end{tikzpicture}
+\caption{A house of quality for the machine tool. Rows: the customer needs with their importance; columns: the engineering characteristics; cells: the strength of every relationship (9, 3, 1). The roof marks a synergy (spindle speed and rigidity, $+$) and a conflict (spindle speed and energy use, $-$). The technical importance of a characteristic is the importance-weighted column sum, normalised below it.}\label{fig:decisions:house}
+\end{figure}
+
+The technical importance of a characteristic is the importance-weighted sum of its column, $t_j = \sum_i v_i\, m_{ij}$. Spindle speed serves high output strongly, accurate parts weakly and low running cost moderately, so $t = 5\cdot9 + 4\cdot1 + 3\cdot3 = \cx{ch11_qfd_raw0}$; rigidity gets \cx{ch11_qfd_raw1}, tool change \cx{ch11_qfd_raw2} and energy use \cx{ch11_qfd_raw3}. Divided by their sum \cx{ch11_qfd_rawsum}, they say where the engineering effort should go: spindle speed first (\cx{ch11_qfd_c0}), tool change second (\cx{ch11_qfd_c2}). The roof warns that the most important characteristic conflicts with energy use, which serves the third need: a faster spindle draws more power, and the design has to find a balance.
+
+QFD does not stop at one house. The characteristics become the rows of a second house whose columns are the parts (spindle unit, frame, tool changer, drive), the parts the rows of a third with the processes, and the processes the rows of a fourth with the production operations. The importance travels down the chain, $\vv_{l+1} \propto \vv_l \mathbf{M}_l$, house after house:
+
+\begin{lstlisting}
+house = pd.DataFrame(
+    [[9, 1, 9, 0], [1, 9, 0, 0], [3, 0, 1, 9]],
+    index=["high output", "accurate parts", "low running cost"],
+    columns=["spindle speed", "rigidity", "tool change", "energy use"])
+house2 = np.array([[9, 1, 0, 3], [1, 9, 0, 0], [0, 1, 9, 1], [3, 0, 1, 9]])
+roof = np.array([[0, 1, 0, -1], [1, 0, 0, 0],
+                 [0, 0, 0, 0], [-1, 0, 0, 0]])
+levels = mcdm.qfd_propagate([5, 4, 3], [house, house2])
+for name, v in zip(["needs", "characteristics", "parts"], levels):
+    print(f"{name:16s}", v.round(3))
+print(mcdm.qfd_houses([house, house2], roof=roof))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+needs            [0.417 0.333 0.25 ]
+characteristics  [0.333 0.236 0.276 0.155]
+parts            [0.315 0.233 0.225 0.228]
+Schema(sets=[need(3), characteristic(4), part(4)], relations=[house1[core], house2[core], roof[context]], kind='star')
+\end{lstlisting}
+
+The spindle unit receives the largest share of the importance (\cx{ch11_qfd_p0}); the other three parts are almost equal. \code{qfd\_houses} turns the chain into a schema: the houses are the core relations of a chain of sets, and the roof is a signed one-mode relation on the characteristics with the context role. \Cref{sec:decisions:qfdchain} co-orders such a chain, and \cref{ch:cases} follows a requirement--function--component--test chain with a house of quality at its head.
+
+\begin{apibox}{mcdm.qfd\_houses(matrices, roof=None, names=None, roof\_set=None, roof\_coupling=0.5)}
+\code{matrices}: the relationship matrices of the houses (needs $\times$ characteristics, characteristics $\times$ parts, \dots), arrays or data frames. \code{roof}: signed, symmetric correlation matrix of a set (positive = synergy, negative = conflict). \code{names}: set names; default \code{need}, \code{characteristic}, \code{part}, \code{process}, \code{operation}. \code{roof\_set}: the set of the roof, default the second. \code{roof\_coupling}: strength of the roof as a context relation. Returns a \code{Schema} with the relations \code{house1}, \code{house2}, \dots{} and \code{roof}. Related: \code{mcdm.qfd\_propagate(importance, matrices)} returns the normalised importance of every level, usable as anchors.
+\end{apibox}
+
+\section{Decision models as schemas}\label{sec:decisions:schemas}
+
+Every method of the previous sections works with tables that link sets, and \cref{tab:decisions:methods} collects them. The decision matrix is a single relation between alternatives and criteria; with several stakeholders it grows into a chain. The AHP hierarchy is a chain of local priority tables, the ANP supermatrix a set of blocks between clusters with feedback, the houses of quality a chain with a signed roof. DEMATEL and PROMETHEE work with one-mode tables, factors against factors and alternatives against alternatives. Once a decision model is a schema, everything in the earlier chapters applies to it: it can be drawn, co-ordered, segmented into cells and anchored.
+
+\begin{table}[tbp]\centering
+\caption{Decision methods as schemas, and what the crossing reading adds to them.}\label{tab:decisions:methods}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{0.17\textwidth}>{\raggedright}p{0.27\textwidth}>{\raggedright}p{0.15\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Method & Tables & Schema & What crossings add\\
+\midrule
+Decision matrix & alternative $\times$ criterion & pair & crossings between criterion axes are trade-offs; conflict map and index; axis order\\
+Decision chain & stakeholder $\times$ criterion, criterion $\times$ alternative & chain & which stakeholders each group of alternatives serves\\
+AHP & local priorities, goal to alternatives & chain (tree) & groups in the hierarchy\\
+ANP & blocks of the supermatrix & pair, cycle or general & orders within the clusters\\
+PROMETHEE & preference matrix & one-mode & net flow as the row-sum heuristic of a linear ordering problem\\
+QFD & houses of quality, signed roof & chain with a signed loop & joint modules of all houses; importance as an anchor\\
+DEMATEL & total relation & one-mode, signed net influence & groups of mutually reinforcing factors; causal order as a linear ordering problem\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+What does a crossing mean in a decision table? It depends on the table, and the remaining sections take the cases in turn. Between two criterion axes, a crossing is a pair of alternatives in a trade-off (\cref{sec:decisions:conflicts}). In a chain of stakeholders, criteria and alternatives, crossings in the weights table are stakeholders who pull in different directions (\cref{sec:decisions:chain}). Between a ranking and the criteria, a crossing is a criterion that disagrees with the ranking about a pair, which turns ranking into a linear ordering problem (\cref{sec:decisions:lop}). In a chain of houses, few crossings mean that needs, characteristics and parts fall into modules (\cref{sec:decisions:qfdchain}); in a causal table, influences that point backwards are the analogue of crossings (\cref{sec:decisions:dematelorder}).
+
+\section{Crossings between criteria are trade-offs}\label{sec:decisions:conflicts}
+
+Draw every criterion as a vertical axis, place the alternatives on each axis by their normalised performance with the best at the top, and join the places of every alternative by a line: the decision matrix becomes a parallel-coordinates drawing. Between two neighbouring axes, the lines of two alternatives cross exactly when the two criteria order them in opposite directions. A crossing is a trade-off: to have the advantage of one alternative on the first criterion, the decision maker must accept its disadvantage on the second. \Cref{fig:decisions:parallel} draws the four offers. Between price and throughput all six pairs cross, because every cheaper offer is also slower; between throughput and precision only one pair crosses, because the two criteria largely agree.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \input{figures/ch11_parallel_tikz}
+  \begin{scope}[xshift=8.55cm, yshift=2.6cm, x=0.62cm, y=0.5cm]
+    \foreach \c [count=\k from 0] in {pr, th, pc, sv} {
+      \node[matlbl] at (\k,0.85) {\c};
+      \node[matlbl, anchor=east] at (-0.55,-\k) {\c};
+    }
+    \foreach \k in {0,1,2,3} { \foreach \l in {0,1,2,3} {
+      \ifnum\k=\l
+        \node[rectangle, minimum width=0.6cm, minimum height=0.48cm, fill=fcpaper, draw=white] at (\l,-\k) {};
+      \else
+        \pgfmathsetmacro{\s}{12*\cx{ch11_cm_\k\l}}
+        \node[rectangle, minimum width=0.6cm, minimum height=0.48cm, fill=fcverm!\s, draw=white] at (\l,-\k) {};
+        \node[font=\scriptsize\sffamily] at (\l,-\k) {\cx{ch11_cm_\k\l}};
+      \fi
+    }}
+    \node[font=\scriptsize\sffamily, align=center] at (1.5,-4.4) {conflict matrix\\(of 6 pairs)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The four offers as parallel coordinates. Each axis is a criterion with the best value at the top (the price axis reversed), each coloured line an offer, each vermilion dot a crossing: a pair of offers that the two neighbouring criteria order in opposite directions. Right: the conflict matrix counts these crossings for every pair of criteria, neighbours or not (pr, th, pc, sv: price, throughput, precision, service).}\label{fig:decisions:parallel}
+\end{figure}
+
+The count of crossings does not depend on where the axes stand or how they are scaled; it depends only on the two orders that the criteria induce. For criteria $k$ and $l$ it is
+\begin{equation}\label{eq:decisions:conflict}
+  K_{kl} = \#\bigl\{\{a,b\} : \bigl(g_k(a)-g_k(b)\bigr)\bigl(g_l(a)-g_l(b)\bigr) < 0\bigr\} ,
+\end{equation}
+the number of discordant pairs of alternatives, which is the Kendall distance between the two rankings (\cref{ch:rankings}); ties on either criterion are not conflicts. The matrix $\mathbf{K}$ is the conflict matrix of the decision problem. For the four offers it is the matrix on the right of \cref{fig:decisions:parallel}: price conflicts with throughput on all \cx{ch11_cm_01} pairs and with precision on \cx{ch11_cm_02}, throughput and precision conflict on \cx{ch11_cm_12} pair only, and service conflicts with precision on \cx{ch11_cm_23}. Because a crossing count is invariant to any increasing transformation of a criterion, the conflict matrix needs no normalisation, and no choice of scale can change it.
+
+Parallel coordinates compare only neighbouring axes, so the order of the axes decides which conflicts the drawing shows. The best order puts criteria that agree next to each other and shows every trade-off between neighbours only once: it is the order with the smallest sum of conflicts between neighbours, a shortest Hamiltonian path through the conflict matrix, which \code{axis\_order} finds exactly by dynamic programming for up to twelve criteria. For the four offers the recorded order has $\cx{ch11_cm_01}+\cx{ch11_cm_12}+\cx{ch11_cm_23} = \cx{ch11_axis_rec_cost}$ crossings between neighbours, the best order \cx{ch11_axis_small} only \cx{ch11_axis_small_cost}:
+
+\begin{lstlisting}
+K = mcdm.conflict_matrix(X, maximise=mx)
+print(K)
+print("conflict index:", round(mcdm.conflict_index(X, w, maximise=mx), 3))
+order, cost = mcdm.axis_order(K)
+print("axis order:", list(X.columns[order]), "crossings:", cost)
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+            price  throughput  precision  service
+price         0.0         6.0        5.0      2.0
+throughput    6.0         0.0        1.0      4.0
+precision     5.0         1.0        0.0      5.0
+service       2.0         4.0        5.0      0.0
+conflict index: 1.467
+axis order: ['precision', 'throughput', 'service', 'price'] crossings: 7.0
+\end{lstlisting}
+
+The conflict index summarises the matrix in one number. If the criteria ranked the alternatives independently at random, every pair of criteria would cross on half of the untied pairs of alternatives. The conflict index divides the weighted sum of the observed crossings by the weighted sum of these expectations,
+\begin{equation}\label{eq:decisions:ci}
+  \mathrm{CI}_{\text{conf}} = \frac{\sum_{k<l} w_k w_l K_{kl}}{\sum_{k<l} w_k w_l\, \E[K_{kl}]},
+  \qquad \E[K_{kl}] = \tfrac12\, \frac{u_k\, u_l}{\binom{n}{2}} ,
+\end{equation}
+where $u_k$ is the number of pairs that criterion $k$ does not tie. The index is 0 when all criteria agree, about 1 when they are unrelated and above 1 when they are systematically opposed; it makes decision problems of different sizes comparable. The four offers have an index of \cx{ch11_ci_small}: their criteria are opposed, which is why every method found the decision close.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.82\textwidth]{ch11_conflict_map}
+\caption{Conflict map of a purchase decision with \cx{ch11_big_n} offers and \cx{ch11_big_m} criteria: the share of the \cx{ch11_big_pairs} pairs of offers that each pair of criteria orders in opposite directions, with the criteria in the order of fewest conflicts between neighbours. Dark cells are strong trade-offs.}\label{fig:decisions:conflictmap}
+\end{figure}
+
+A conflict map is the conflict matrix with its criteria ordered so that criteria that agree sit together, which makes the blocks of mutual conflict visible (\cref{ch:views}). \Cref{fig:decisions:conflictmap} shows it for a larger purchase decision: \cx{ch11_big_n} offers judged on \cx{ch11_big_m} criteria, generated so that better machines are also dearer to buy and to run, while delivery time, service and warranty vary independently. The cost-like criteria, price and running cost, form one block, the performance criteria throughput, reliability and precision another; inside each block the conflict is low (price and running cost disagree on only \cx{ch11_big_price_run} of the \cx{ch11_big_pairs} pairs), between them it is high (price and precision disagree on \cx{ch11_big_price_prec}). Delivery time, service and warranty conflict with everything about half of the time, which is what unrelated criteria do; service and warranty, for instance, disagree on \cx{ch11_big_serv_war} pairs. The real trade-off of this decision is the dark rectangle between the two blocks.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch11_axes}
+\caption{The purchase decision of \cref{fig:decisions:conflictmap} as parallel coordinates, in the recorded order of the criteria (top) and in the order with the fewest crossings between neighbouring axes (bottom). Every grey line is an offer, every vermilion dot a crossing; the best value of every criterion is at the top.}\label{fig:decisions:axes}
+\end{figure}
+
+\Cref{fig:decisions:axes} shows what the axis order does to the drawing. In the recorded order (top) the cost criteria stand at the left, the delivery time between them and the performance criteria, and service and warranty at the right; \cx{ch11_axes_rec} crossings fill all gaps more or less evenly. In the order of \code{axis\_order} (bottom), \cx{ch11_axes_opt} crossings remain, and they are concentrated: the performance criteria stand side by side with few crossings between them, and the gap where the drawing passes from the performance block to the cost block, through the unrelated criteria, carries the trade-off. The total number of crossings is fixed by the conflict matrix; the order decides where the reader meets them.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.62\textwidth]{ch11_conflict_rho}
+\caption{The conflict index of random decision problems with 15 alternatives and six criteria. Right of zero, all criteria share a common factor of the given strength; left of zero, the factor splits the criteria into two groups of three that it pulls in opposite directions. The line is the mean of 20 problems, the band their 10th to 90th percentiles.}\label{fig:decisions:conflictrho}
+\end{figure}
+
+The conflict index behaves as \cref{fig:decisions:conflictrho} shows. With independent criteria it is close to 1 (\cx{ch11_rho_ci_0} at zero factor strength). When all criteria share a common factor, so that good alternatives tend to be good on everything, the index falls, to \cx{ch11_rho_ci_hi} for a factor of strength 0.95: the decision is easy. When the factor splits the criteria into two opposed groups, the index exceeds 1 (\cx{ch11_rho_ci_neg} for strength 0.95) but not by much, because the pairs of criteria within a group still agree. The index is an average, and an average can hide structure: the purchase decision of \cref{fig:decisions:conflictmap} has an index of \cx{ch11_big_ci}, the value of unrelated criteria, although its map shows two strongly opposed blocks. The index says how hard a decision is overall; the map says why.
+
+The conflict matrix counts trade-offs per pair of criteria; \code{trade\_off\_pairs} turns the view around and lists the pairs of alternatives in the strongest trade-off. For a pair $(a,b)$ it sums the weights of the criteria favouring $a$ and of those favouring $b$, and the smaller of the two sums is the strength of the trade-off, zero when one alternative dominates the other:
+
+\begin{lstlisting}
+t = mcdm.trade_off_pairs(X, w, maximise=mx, top=3)
+print(t[["a", "b", "a_better", "b_better", "strength", "crossings"]])
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+   a  b  a_better  b_better  strength  crossings
+0  A  B      0.47      0.53      0.47          3
+1  A  C      0.44      0.56      0.44          4
+2  A  D      0.56      0.44      0.44          4
+\end{lstlisting}
+
+The strongest trade-off of the four offers is between A and B: A is better on price alone, B on the other three criteria, and the two sides weigh almost the same, which is why the methods disagreed about their order. The column \code{crossings} counts the pairs of criteria between which the two lines cross. In the larger purchase decision the strongest trade-off is between \cx{ch11_big_tp}, the first better on \cx{ch11_big_tp_a}, the second on \cx{ch11_big_tp_b}.
+
+\begin{apibox}{mcdm.conflict\_matrix(performance, maximise=None, normalized=False)}
+\code{performance}: alternatives $\times$ criteria. \code{maximise}: one flag per criterion; costs are reversed first. \code{normalized}: divide by the number of pairs of alternatives. Returns the criteria $\times$ criteria data frame of crossings (discordant pairs). Related: \code{mcdm.conflict\_index(performance, weights=None, maximise=None)}, the weighted conflict over its random expectation; \code{mcdm.axis\_order(conflict, exact\_max\_n=12)}, the axis order with the fewest crossings between neighbours and that number (exact up to \code{exact\_max\_n} criteria, nearest neighbour with 2-opt above); \code{mcdm.trade\_off\_pairs(performance, weights=None, maximise=None, top=10)}, the pairs of alternatives in the strongest trade-off; \code{viz.conflict\_map} draws the map.
+\end{apibox}
+
+\section{Stakeholders, criteria and alternatives as a decision chain}\label{sec:decisions:chain}
+
+Real decisions have several decision makers, and they rarely agree on the weights. In the purchase, the production manager cares about throughput and delivery time, the finance department about price, running cost and warranty, maintenance about reliability and service, and quality assurance about precision and reliability. The stakeholders' weights form a table of stakeholders against criteria, the normalised performance a table of criteria against alternatives, and together they make a chain of three sets, built by \code{decision\_chain}. Co-ordering the chain places every stakeholder next to the criteria it weighs heavily and every criterion next to the alternatives that are strong on it, so that groups appear that run through all three sets: a group of stakeholders, the criteria they care about, and the alternatives that serve them.
+
+\begin{lstlisting}
+from cocross import CoCross
+weights = np.array([[0.4, 0.3, 0.2, 0.1],     # production
+                    [0.7, 0.1, 0.1, 0.1],     # finance
+                    [0.1, 0.2, 0.2, 0.5]])    # maintenance
+chain = mcdm.decision_chain(
+    weights, X, maximise=mx,
+    stakeholders=["production", "finance", "maintenance"])
+model = CoCross(random_state=0).fit(chain)
+for s in ("stakeholder", "criterion", "alternative"):
+    print(f"{s:12s}", model.labels(s))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+stakeholder  ['finance', 'production', 'maintenance']
+criterion    ['price', 'service', 'throughput', 'precision']
+alternative  ['C', 'A', 'B', 'D']
+\end{lstlisting}
+
+Even the four offers show the pattern: finance sits next to price and price next to C, the cheap offer; maintenance, which weighs service heavily, sits at the other end with throughput and precision and the offers B and D that are strong on them. The orders are not rankings. The order of the offers says which offers are alike in the eyes of the criteria and stakeholders next to them, not which is best; a ranking needs weights, and a ranking of the offers for a particular stakeholder can be imposed with an anchor (\cref{ch:context}).
+
+\begin{figure}[tbp]\centering
+\cxfig{ch11_chain}
+\caption{A decision chain of four stakeholders, eight criteria and twelve offers, co-ordered. Left links: the weights of at least 0.1 that the stakeholders give the criteria. Right links: the offers whose normalised performance on a criterion is at least 0.7. Dots mark crossings; the number of crossings of each table is written above it.}\label{fig:decisions:chain}
+\end{figure}
+
+\Cref{fig:decisions:chain} co-orders a chain with four stakeholders and twelve offers of the larger purchase problem. To keep the drawing readable, only the weights of at least 0.1 and the performances in the top 30 per cent of each criterion's range are drawn as links. The stakeholders end in the order \cx{ch11_chain_stake} and the criteria in the order \cx{ch11_chain_crit}: quality at one end next to precision and throughput, finance at the other next to running cost and price, production and maintenance in between next to the criteria they weigh. The weights table has a crossing ratio of \cx{ch11_chain_ratio_weights}, so the stakeholders' priorities are far from random but not separable; the crossings that remain are the criteria that two stakeholders share, reliability above all, which both maintenance and quality weigh. On the right, the offers that are strong on the cost criteria and those strong on the performance criteria fall to opposite ends, with a crossing ratio of \cx{ch11_chain_ratio_performance}, the trade-off of \cref{fig:decisions:conflictmap} seen from the alternatives. The stakeholders' own weighted sums name three different winners: \cx{ch11_chain_best_0} for production, \cx{ch11_chain_best_1} for finance, \cx{ch11_chain_best_2} for maintenance and \cx{ch11_chain_best_3} for quality. The drawing explains why: each winner is linked to the criteria that its stakeholders weigh.
+
+The AHP hierarchy of \cref{sec:decisions:hierarchy} is the special case of a decision chain with one stakeholder, the goal, and local priorities in place of normalised performance; \code{ahp\_tree} returns it as the same kind of schema. With sub-criteria the chain becomes longer, and with several decision makers comparing the criteria the goal becomes a set of stakeholders.
+
+\section{PROMETHEE ranks by a row-sum heuristic of a linear ordering problem}\label{sec:decisions:lop}
+
+A ranking of the alternatives can be drawn as one more axis next to the criterion axes, the consensus axis. Between the consensus axis and a criterion axis, the lines of two alternatives cross when the ranking puts $a$ before $b$ but the criterion prefers $b$. Weighting every criterion, the crossings that the pair $(a,b)$ causes when $a$ is placed before $b$ cost
+\begin{equation}\label{eq:decisions:cost}
+  c_{ab} = \sum_k w_k\, \bigl[g_k(b) > g_k(a)\bigr] = \pi(b,a) ,
+\end{equation}
+the preference of $b$ over $a$ with the usual criterion of PROMETHEE. The ranking with the fewest weighted crossings minimises the total cost $\sum_{a \text{ before } b} c_{ab}$ over all orders: a linear ordering problem, the same problem as the one-sided crossing minimisation of \cref{ch:crossings} and the weighted Kemeny ranking of \cref{ch:rankings} with the criteria as judges. Its optimum is the ranking that contradicts the weighted criteria least.
+
+PROMETHEE II does not solve this problem; it applies a heuristic to it. Write $a_{ab} = c_{ab} - c_{ba} = \pi(b,a) - \pi(a,b)$ for the net cost of placing $a$ before $b$ rather than after it. By \cref{eq:decisions:flows},
+\begin{equation}\label{eq:decisions:rowsum}
+  \phi(a) = \frac{1}{n-1}\sum_{b\ne a}\bigl(\pi(a,b) - \pi(b,a)\bigr) = -\frac{1}{n-1}\sum_{b\ne a} a_{ab} ,
+\end{equation}
+so ranking by decreasing net flow is ranking by increasing row sums of the net cost matrix: an alternative goes early when placing it early is cheap on average against all others. This is the row-sum heuristic of the linear ordering problem, the analogue of the Borda count among rank aggregation methods (\cref{ch:rankings}). The identity does not depend on the preference function: with graded preferences the costs become $c_{ab} = \pi(b,a)$ with the graded $\pi$, and the net flow is still the normalised negative row sum. The row-sum order is optimal when the net preferences are additive, $\pi(a,b) - \pi(b,a) = s_a - s_b$ for some scores $s$, and it can miss the optimum otherwise, above all when the weighted majorities contain cycles (\cref{app:proofs}).
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=0.84cm, y=0.58cm]
+  \newcommand{\costmat}[3]{%
+    \begin{scope}[xshift=#1]
+    \node[font=\scriptsize\sffamily\bfseries, anchor=west] at (-1.0,1.9) {#3};
+    \foreach \b [count=\j from 0] in {#2} { \node[coln, minimum size=4.4mm, font=\tiny\sffamily\bfseries] at (\j,1.0) {\b}; }
+    \foreach \a [count=\i from 0] in {#2} {
+      \node[rown, minimum size=4.6mm, font=\tiny\sffamily\bfseries] at (-0.95,-\i) {\a};
+      \foreach \b [count=\j from 0] in {#2} {
+        \ifnum\i=\j
+          \node[rectangle, minimum width=0.8cm, minimum height=0.54cm, fill=fcpaper, draw=white] at (\j,-\i) {};
+        \else\ifnum\j>\i
+          \node[rectangle, minimum width=0.8cm, minimum height=0.54cm, fill=fcverm!28, draw=white] at (\j,-\i) {};
+          \node[font=\scriptsize\sffamily] at (\j,-\i) {\cx{ch11_c_\a\b}};
+        \else
+          \node[rectangle, minimum width=0.8cm, minimum height=0.54cm, fill=white, draw=fcpaper] at (\j,-\i) {};
+          \node[font=\scriptsize\sffamily, text=fcgray] at (\j,-\i) {\cx{ch11_c_\a\b}};
+        \fi\fi
+      }
+    }
+    \end{scope}}
+  \costmat{0cm}{C,D,A,B}{(a) net flow order: cost \cx{ch11_lop_nfcost}}
+  \costmat{4.45cm}{C,A,D,B}{(b) fewest crossings: cost \cx{ch11_lop_optcost}}
+  % majority cycle
+  \begin{scope}[xshift=9.75cm, yshift=-1.75cm, x=0.8cm, y=0.85cm]
+    \node[coln, minimum size=6mm] (A) at (0,1.3) {A};
+    \node[coln, minimum size=6mm] (D) at (1.6,-0.9) {D};
+    \node[coln, minimum size=6mm] (B) at (-1.6,-0.9) {B};
+    \draw[wed=1.4pt] (A) -- node[rellbl, font=\scriptsize\sffamily, text=fcink] {\cx{ch11_c_DA}} (D);
+    \draw[wed=1.4pt] (D) -- node[rellbl, font=\scriptsize\sffamily, text=fcink] {\cx{ch11_c_BD}} (B);
+    \draw[wed=1.4pt] (B) -- node[rellbl, font=\scriptsize\sffamily, text=fcink] {\cx{ch11_c_AB}} (A);
+    \node[font=\scriptsize\sffamily\bfseries] at (0,2.55) {(c) a majority cycle};
+  \end{scope}
+\end{tikzpicture}
+\caption{The four offers as a linear ordering problem. Entry $(a,b)$ is the cost $c_{ab}$ of placing $a$ before $b$, the weight of the criteria that prefer $b$. (a) In the net-flow order the shaded upper triangle sums to the cost of the order. (b) The order with the fewest weighted crossings swaps A and D. (c) The weighted majorities of A over D, D over B and B over A form a cycle; an arrow from $x$ to $y$ carries the weight of the criteria preferring $x$.}\label{fig:decisions:lop}
+\end{figure}
+
+The four offers already show the difference. \Cref{fig:decisions:lop} arranges the cost matrix in two orders. The net-flow order \cx{ch11_lop_nf} costs \cx{ch11_lop_nfcost}, the sum of its upper triangle; the order \cx{ch11_lop_opt} costs \cx{ch11_lop_optcost}, and the exact dynamic programme over subsets confirms that no order of the four offers costs less. The reason is a cycle in the weighted majorities (panel c): the criteria preferring A to D weigh \cx{ch11_c_DA}, those preferring D to B \cx{ch11_c_BD}, and those preferring B to A \cx{ch11_c_AB}. No order can respect all three majorities. The optimum breaks the weakest one, B over A, and pays its weight; the net flow breaks A over D, a stronger majority, because the row sums average each alternative's position against all others, and D's large advantage over B lifts its row sum above A's. Every order costs at least the sum of the smaller cost of every pair, \cx{ch11_lop_lb}; the optimum pays \cx{ch11_lop_optcost} because of the cycle. In code:
+
+\begin{lstlisting}
+cmp = mcdm.promethee_vs_crossing(X, w, maximise=mx)
+print(cmp)
+print(cmp.table().T)
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+PrometheeComparison(n=4, kendall_distance=1, net_flow_cost=2.7800, crossing_cost=2.6600, exact=True)
+               A  B  C  D
+net_flow_rank  3  4  1  2
+crossing_rank  2  4  1  3
+\end{lstlisting}
+
+How often does the row-sum heuristic miss the optimum, and by how much? \Cref{tab:decisions:lopstudy} compares the two rankings on random problems with eight alternatives and six criteria with random weights, 40 problems at each strength of a common factor shared by the criteria. With unrelated criteria the net-flow ranking is optimal in only \cx{ch11_lop_same_0} of the problems, differs from the optimum in about three of the 28 pairs, and leaves \cx{ch11_lop_gap_0} per cent more weighted disagreement than necessary. With strongly agreeing criteria it is optimal in \cx{ch11_lop_same_9} of the problems and the gap falls to \cx{ch11_lop_gap_9} per cent. The heuristic is good but rarely exact.
+
+\begin{table}[tbp]\centering
+\caption{PROMETHEE II net flow against the crossing-optimal ranking on random decision problems (eight alternatives, six criteria with random weights, 40 problems per row). Columns: the strength of the common factor, the mean conflict index, the share of problems in which the two rankings coincide, the mean and the largest Kendall distance (of 28 pairs), and the mean excess cost of the net-flow ranking.}\label{tab:decisions:lopstudy}
+{\small\cxtable{ch11_lop_study}}
+\end{table}
+
+\begin{figure}[tbp]\centering
+\cxfig{ch11_lop_big}
+\caption{Net flow against the fewest weighted disagreements for the purchase decision with twenty offers. Left: the two rankings, joined by a line per offer; vermilion lines are the offers whose position changes. Right: the net preference of every offer over every other, in the order with the fewest disagreements; blue cells above the diagonal agree with the order, vermilion cells above it are the disagreements that no order can avoid.}\label{fig:decisions:lopbig}
+\end{figure}
+
+\Cref{fig:decisions:lopbig} compares the two rankings for the twenty offers of the larger purchase problem with equal weights. Twenty offers are too many for the exact dynamic programme, so \code{promethee\_vs\_crossing} refines the net-flow order by insertion local search. The two rankings agree at the top and at the bottom and differ in the middle: \cx{ch11_lopbig_moved} offers change position, the Kendall distance is \cx{ch11_lopbig_kendall} of 190 pairs, and the net-flow ranking costs \cx{ch11_lopbig_gap} per cent more than the refined one. In the net preference matrix on the right, ordered by the refined ranking, the upper triangle is mostly blue; the vermilion cells left above the diagonal are the cycles of the problem.
+
+Which ranking should be reported? The net flow is transparent, can be computed by hand and changes smoothly with the weights; the crossing-optimal ranking is the one that contradicts the weighted criteria least about pairs, but it can jump when a weight changes slightly. Reporting both is cheap. Where they agree, the decision is robust to the choice between the two aggregation principles; where they differ, the differing pairs point to the cycles and other non-additive preferences of the problem, and they are the pairs to discuss.
+
+\begin{apibox}{mcdm.promethee\_vs\_crossing(performance, weights=None, maximise=None, exact\_max\_n=10)}
+\code{performance}: alternatives $\times$ criteria. \code{weights}: criterion weights, equal by default. \code{maximise}: one flag per criterion. \code{exact\_max\_n}: the largest number of alternatives solved exactly (dynamic programming over subsets); larger problems use insertion local search from the net-flow order. Returns a \code{PrometheeComparison} with \code{net\_flow\_order}, \code{crossing\_order}, \code{kendall\_distance}, \code{net\_flow\_cost}, \code{crossing\_cost}, the matrices \code{cost} ($c_{ab}$) and \code{net\_preference} ($c_{ab}-c_{ba}$), \code{exact} and \code{labels}; its method \code{table()} gives both ranks per alternative.
+\end{apibox}
+
+\section{A chain of houses of quality, co-ordered}\label{sec:decisions:qfdchain}
+
+A real QFD study has many needs, characteristics, parts and processes, and its houses are large tables whose structure is hard to see in the order in which the items were listed. \code{qfd\_houses} turns the chain into a schema, and co-ordering it orders all four sets at once so that every house becomes as close to block diagonal as the data allow: needs, the characteristics that serve them, the parts that realise those characteristics and the processes that make the parts end up in corresponding positions. The roof enters as a signed one-mode relation with the context role. Its positive entries pull characteristics with synergies together, its negative entries push conflicting characteristics apart by the mirror rule of \cref{ch:weights}, and the context coupling (0.5 by default) keeps it from overriding the houses.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch11_qfd_chain}
+\caption{A chain of three houses of quality (needs to characteristics, characteristics to parts, parts to processes) with a signed roof on the characteristics, co-ordered. Each block is one table in the co-ordered orders of its two sets; the shade is the relationship strength (9, 3, 1), and in the roof blue marks synergies and vermilion conflicts.}\label{fig:decisions:qfdchain}
+\end{figure}
+
+\Cref{fig:decisions:qfdchain} co-orders a generated chain of ten needs, twelve characteristics, fourteen parts and nine processes with \cx{ch11_qfdc_planted} planted modules, relationship strengths drawn from 9, 3 and 1, and a roof with \cx{ch11_qfdc_pos} synergies inside the modules and \cx{ch11_qfdc_neg} conflicts between two of them. The first house becomes almost block diagonal (crossing ratio \cx{ch11_qfdc_ratio_house1}), the second and third follow with ratios of \cx{ch11_qfdc_ratio_house2} and \cx{ch11_qfdc_ratio_house3}, and the planted modules are recovered with a mean contiguity of \cx{ch11_qfdc_contig}. In the roof, the synergies lie in blocks along the diagonal and the conflicts in the off-diagonal corners: the characteristics of the two conflicting modules stand at opposite ends of their order. A reader can now follow a need along the chain to the processes that matter for it, and see which characteristics two modules would fight over.
+
+Co-ordering arranges the houses by their structure, not by importance. To put the most important needs and characteristics first, the importance propagated by \code{qfd\_propagate} can be used as an anchor of every set, \code{schema.anchor("characteristic", target=-importance[1], strength=0.5)}, which pulls the order towards decreasing importance while the houses keep their blocks as far as the anchor strength allows (\cref{ch:context}). \Cref{ch:cases} applies both to a traceability chain from requirements to tests.
+
+\section{DEMATEL as a signed one-mode table}\label{sec:decisions:dematelorder}
+
+The total relation matrix $\mathbf{T}$ of DEMATEL is a one-mode table: factors against the same factors. It can be read in two ways, and both are crossing problems. Its symmetric part says which factors influence each other strongly in either direction; co-ordering the table as a one-mode relation (\cref{ch:coorder}), after the usual threshold that keeps only the total relations above their mean, places such factors next to each other and reveals groups of mutually reinforcing barriers. Its antisymmetric part, the net influence $\mathbf{N} = \mathbf{T} - \mathbf{T}\T$, is a signed table: $n_{ij} > 0$ when $i$ drives $j$ more than $j$ drives $i$. An order of the factors from causes to effects should make the net influences point forward, positive above the diagonal; the influences that point backward play the role of crossings.
+
+Placing factor $i$ before $j$ leaves the influence $t_{ji}$ pointing backward, so the causal order with the least backward influence solves the linear ordering problem with cost $c_{ij} = t_{ji}$, the classical triangulation of an input--output table. Ranking by $D-R$ is its row-sum heuristic, exactly as for PROMETHEE: the relation of factor $i$ is
+\begin{equation}\label{eq:decisions:dmr}
+  D_i - R_i = \sum_j t_{ij} - \sum_j t_{ji} = \sum_j n_{ij} = -\sum_j (c_{ij} - c_{ji}) ,
+\end{equation}
+the negative row sum of the net cost matrix, so sorting by decreasing $D-R$ sorts by increasing row sums (\cref{app:proofs}). For the four barriers the two orders differ already. The relation orders them skills, maintenance, scrap, downtime ($D-R$ of \cx{ch11_dem_DmR_3} for scrap against \cx{ch11_dem_DmR_2} for downtime); the triangulation puts downtime before scrap, because the total influence of downtime on scrap (\cx{ch11_dem_t23}) is larger than that of scrap on downtime (\cx{ch11_dem_t32}):
+
+\begin{lstlisting}
+from cocross import rank
+x = direct / max(direct.sum(1).max(), direct.sum(0).max())
+T = x @ np.linalg.inv(np.eye(4) - x)          # total relation
+cost = T.T.copy()                             # i before j costs T[j, i]
+np.fill_diagonal(cost, 0)
+order = rank.kemeny_exact(cost)
+print("causal order:", [barriers[i] for i in order])
+print("backward share:", round(rank.linear_ordering_cost(order, cost)
+                               / cost.sum(), 3))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+causal order: ['skills', 'maintenance', 'downtime', 'scrap']
+backward share: 0.184
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\cxfig{ch11_dematel_tables}
+\caption{DEMATEL for twelve barriers in three groups. Left and middle: the total relations above their mean in the recorded order and co-ordered as a one-mode table. Right: the net influence (blue, row drives column; vermilion, column drives row) in the causal order that minimises the backward influence.}\label{fig:decisions:demateltables}
+\end{figure}
+
+\Cref{fig:decisions:demateltables} shows both readings for a larger study of \cx{ch11_dembig_n} barriers, generated in three groups of four with strong mutual influence inside a group and one-way influence from one group to the next, as from organisational to technical to operational barriers. In the recorded order (left) the total relation shows no pattern. Co-ordered as a one-mode table (middle), it falls into the three groups, recovered with contiguity \cx{ch11_dembig_contig}, and the influences between groups lie off the diagonal blocks. The causal order (right) makes the net influence point forward: \cx{ch11_dembig_fwd_lop} of the total influence lies above the diagonal, against \cx{ch11_dembig_fwd_rec} in the recorded order and \cx{ch11_dembig_fwd_dr} when the barriers are ranked by $D-R$. The ranking by $D-R$ differs from the optimum in \cx{ch11_dembig_kendall} of the 66 pairs, mostly inside the groups, where mutual influence makes the direction ambiguous. The two readings complement each other: co-ordering finds the groups, the triangulation finds the direction between them.
+
+\section{What the crossing reading adds, and where it stops}\label{sec:decisions:limits}
+
+The crossing reading does not replace any decision method; it adds three things to them. First, a picture of disagreement: a conflict map, a parallel-coordinates drawing in a good axis order or a co-ordered decision chain shows where the criteria, the stakeholders or the houses pull apart, which a single score per alternative cannot show. Second, a measure: the conflict index says how hard a decision is, on a scale that does not depend on the number of alternatives or on the units of the criteria, and the crossing ratios of a co-ordered chain say how separable the stakeholders' interests are. Third, an alternative aggregation: the ranking with the fewest weighted crossings is the one that contradicts the criteria least about pairs, and comparing it with the PROMETHEE or $D-R$ ranking locates the cycles of a problem.
+
+The reading has limits that follow from what a crossing is. A crossing counts a pair as discordant whatever the size of the differences, so with many alternatives the conflict matrix is dominated by small differences that may be noise; thresholds in the spirit of the PROMETHEE preference functions, or a coarser scale, help. The conflict index is an average and can be near 1 for a problem with two strongly opposed blocks of criteria (\cref{fig:decisions:conflictrho}), so it should be read with the map. Co-ordering a decision chain finds groups, not winners: the orders say what is alike, and rankings need weights or anchors. The exact linear ordering solutions are limited to about a dozen alternatives; beyond that, local search gives good orders without a proof of optimality. Finally, none of this helps with the hardest part of a decision, choosing the criteria and the weights; what it can do is show the consequences of a choice clearly enough to discuss them.
+
+\input{worked/ch11a}
+
+\input{worked/ch11b}
+
+\begin{summarybox}{Crossings as conflicts in decisions}
+\begin{itemize}
+\item A decision matrix is normalised (min--max, vector or sum) and the directions fixed before columns are combined; the weighted sum is compensatory and depends on both choices.
+\item AHP derives priorities from pairwise comparisons by the principal eigenvector or row geometric means; the consistency ratio flags contradictory judgements, and a hierarchy multiplies local priorities into global ones.
+\item ANP adds feedback between clusters; the limit priorities are the Ces\`aro mean of the powers of the supermatrix.
+\item DEMATEL turns direct influences into total relations and separates causes ($D-R>0$) from effects; PROMETHEE ranks by net flows from preference functions; TOPSIS by closeness to the ideal; QFD carries importance through a chain of houses of quality.
+\item Drawn as parallel axes, crossings between criteria are trade-offs; the conflict matrix, conflict map, conflict index and axis order measure and show them.
+\item Decision chains, AHP trees, ANP networks and QFD chains are schemas and can be co-ordered; PROMETHEE net flow and DEMATEL $D-R$ are row-sum heuristics of linear ordering problems whose optimum is the least contradictory order.
+\end{itemize}
+\end{summarybox}

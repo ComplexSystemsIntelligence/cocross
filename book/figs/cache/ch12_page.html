@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="cocross">
+<title>Machines, parts and operators</title>
+<style>
+:root{--ink:#1F2A36;--muted:#6B7785;--brand:#285780;--accent:#009E73;--paper:#F4F6F8;
+--grid:#E3E7EB;--neg:#D55E00;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+body{margin:0;background:#fff}
+header{padding:14px 20px 6px;border-bottom:3px solid var(--brand)}
+h1{font-size:19px;margin:0 0 4px;color:var(--brand)}
+h3{font-size:14px;margin:4px 0 6px;color:var(--brand)}
+.sub{color:var(--muted);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:8px 20px;border-bottom:1px solid var(--grid);
+font-size:13px;background:var(--paper)}
+.bar label{cursor:pointer;white-space:nowrap}
+.bar input[type=search]{padding:3px 6px;border:1px solid #c9d0d6;border-radius:4px;font-size:13px}
+.bar button{padding:3px 10px;border:1px solid var(--brand);border-radius:4px;background:#fff;color:var(--brand);
+cursor:pointer}
+.bar button:disabled{opacity:.4;cursor:default}
+main{display:flex;flex-wrap:wrap;gap:22px;padding:14px 20px;align-items:flex-start}
+.panel{max-width:100%}
+.scroll{overflow:auto;max-width:100%;border:1px solid var(--grid);border-radius:6px}
+#info{flex:1 1 100%;font-size:13px}
+table{border-collapse:collapse;width:100%;max-width:980px;font-size:12.5px}
+th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid #c9d0d6;padding:4px 6px}
+td{padding:4px 6px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+td.num{text-align:right;white-space:nowrap}
+td.better{color:#007a52;font-weight:600} td.worse{color:var(--neg);font-weight:600}
+.rbar{height:8px;border-radius:2px;background:var(--brand);display:inline-block;vertical-align:middle}
+#tip{position:fixed;pointer-events:none;background:#fff;border:1px solid #c9d0d6;border-radius:5px;
+padding:6px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;max-width:320px;z-index:9}
+#tip b{color:var(--brand)}
+svg text{font-size:10px;fill:var(--ink)}
+svg .lab{cursor:pointer}
+svg .lab:hover{fill:var(--accent)}
+svg .setname{font-weight:700;fill:var(--brand);font-size:12px}
+svg rect.lk,svg line.ln,svg path.ln{cursor:pointer}
+svg line.deco,svg .deco{pointer-events:none}
+svg.focus rect.lk{opacity:.12}
+svg.focus rect.lk.hl{opacity:1;stroke:var(--ink);stroke-width:.6}
+svg.focus .ln{stroke-opacity:.07}
+svg.focus .ln.hl{stroke-opacity:1;stroke-width:2.2}
+svg.focus .lab{opacity:.35}
+svg.focus .lab.hl{opacity:1;fill:var(--accent);font-weight:700}
+svg.focus .lab.self{opacity:1;fill:var(--brand);font-weight:700}
+svg .lab.pin{fill:var(--brand);font-weight:700;text-decoration:underline}
+svg .node.pin{stroke:var(--brand);stroke-width:2}
+svg.focus .node{opacity:.35} svg.focus .node.hl,svg.focus .node.self{opacity:1}
+.legend{display:flex;gap:6px;align-items:center;margin:8px 0;color:var(--muted);font-size:12px}
+.sw{width:90px;height:10px;border-radius:2px}
+.note{color:var(--muted);font-size:12px;margin:6px 0}
+#status{min-height:1.3em;color:var(--ink)}
+footer{padding:8px 20px 18px;color:var(--muted);font-size:11.5px}
+</style>
+</head>
+<body>
+<header><h1>Machines, parts and operators</h1><div class="sub">Schema shape: star. Tables: every set on both axes in its order, each relation in its block (pale blocks repeat a relation transposed). Layers: every set as a list, links between neighbours.</div></header>
+<div class="bar">
+<span><b>Sets:</b> <span id="sets"></span></span>
+<label><input type="checkbox" id="mirror" checked> transposed copies</label>
+<label id="reorderlab"><input type="checkbox" id="reorder" checked> click pins to the front and re-orders</label>
+<button id="reset" type="button">reset orders</button>
+<label>zoom <input type="range" id="zoom" min="0.5" max="3" step="0.1" value="1"></label>
+<input type="search" id="find" placeholder="find a label, press Enter">
+<button id="clear" type="button">clear highlight</button>
+</div>
+<main>
+<div class="panel"><h3>Tables</h3><div id="wrap" class="scroll"></div></div>
+<div class="panel"><h3>Layers</h3><div id="layers" class="scroll"></div></div>
+<div id="info">
+<div id="status" class="note">Hover over an element for its links in both views; click an element to pin it to the
+front of its set (the other elements follow), or a link to keep its row element highlighted.</div>
+<div class="legend" id="legend"></div>
+<h3>Crossings per relation</h3>
+<table id="xt"><thead><tr><th>relation</th><th>rows × columns</th><th>role</th><th>links</th>
+<th>crossings (model)</th><th>crossings (now)</th><th>ratio (now)</th></tr></thead><tbody></tbody></table>
+<p class="note">The crossing ratio is the number of crossings over its expected value for random orders:
+near 0 means clean blocks, near 1 no more structure than chance.</p>
+
+</div>
+</main>
+<footer>Made with cocross. Self-contained page: no data leaves this file.</footer>
+<div id="tip"></div>
+<script type="application/json" id="cocross-data">{"sets":[{"name":"machine","n":12,"m":12,"labels":["M11","M4","M3","M5","M6","M9","M7","M12","M2","M10","M1","M8"],"cells":[0,0,0,0,1,1,1,1,2,2,2,2],"weights":null},{"name":"part","n":18,"m":18,"labels":["P3","P18","P10","P9","P6","P8","P4","P12","P11","P5","P15","P1","P7","P16","P2","P17","P13","P14"],"cells":[0,0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,2],"weights":null},{"name":"operator","n":6,"m":6,"labels":["O4","O5","O2","O3","O1","O6"],"cells":null,"weights":null}],"relations":[{"name":"routing","source":"machine","target":"part","role":"core","signed":false,"oneMode":false,"ratio":0.20491803278688525,"crossings":200.0,"nnz":67,"expected":976.0,"strength":1.0,"complete":true,"binary":true,"shape":[12,18],"wmax":1.0,"links":[[10,14,1.0],[10,16,1.0],[10,17,1.0],[10,13,1.0],[10,15,1.0],[8,11,1.0],[8,14,1.0],[8,12,1.0],[8,16,1.0],[8,13,1.0],[8,15,1.0],[2,4,1.0],[2,5,1.0],[2,3,1.0],[2,2,1.0],[2,1,1.0],[1,0,1.0],[1,6,1.0],[1,3,1.0],[1,2,1.0],[1,1,1.0],[3,0,1.0],[3,6,1.0],[3,4,1.0],[3,5,1.0],[3,3,1.0],[3,2,1.0],[3,1,1.0],[4,6,1.0],[4,9,1.0],[4,8,1.0],[4,7,1.0],[4,10,1.0],[6,11,1.0],[6,6,1.0],[6,9,1.0],[6,8,1.0],[6,10,1.0],[11,14,1.0],[11,16,1.0],[11,17,1.0],[11,15,1.0],[5,11,1.0],[5,6,1.0],[5,9,1.0],[5,8,1.0],[5,7,1.0],[5,10,1.0],[9,14,1.0],[9,9,1.0],[9,16,1.0],[9,17,1.0],[9,10,1.0],[9,13,1.0],[9,15,1.0],[0,0,1.0],[0,4,1.0],[0,5,1.0],[0,3,1.0],[0,2,1.0],[0,1,1.0],[7,11,1.0],[7,6,1.0],[7,9,1.0],[7,8,1.0],[7,7,1.0],[7,10,1.0]]},{"name":"qualification","source":"machine","target":"operator","role":"core","signed":false,"oneMode":false,"ratio":0.24731182795698925,"crossings":23.0,"nnz":22,"expected":93.0,"strength":1.0,"complete":true,"binary":true,"shape":[12,6],"wmax":1.0,"links":[[10,3,1.0],[10,5,1.0],[8,3,1.0],[2,3,1.0],[2,0,1.0],[2,1,1.0],[1,2,1.0],[1,0,1.0],[1,1,1.0],[3,3,1.0],[3,1,1.0],[4,2,1.0],[6,2,1.0],[11,3,1.0],[11,5,1.0],[5,2,1.0],[9,4,1.0],[9,5,1.0],[0,0,1.0],[0,1,1.0],[7,4,1.0],[7,2,1.0]]}],"binned":false,"dropped":0,"kind":"star","objective":0.4522298607438745,"layers":["operator","machine","part"],"canPin":true,"theme":{"seq":["#FFFFFF","#C6DBEF","#6BAED6","#2171B5","#14304A"],"pos":"#0072B2","neg":"#D55E00","mid":"#F2F2F2","paper":"#F4F6F8","ink":"#1F2A36","muted":"#6B7785","brand":"#285780","accent":"#009E73","grid":"#E3E7EB","cat":["#0072B2","#D55E00","#009E73","#CC79A7","#E69F00","#56B4E9","#6B7785"]}}</script>
+<script>
+const D = JSON.parse(document.getElementById('cocross-data').textContent);
+const T = D.theme;
+const hex = h => [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mixc = (a, b, t) => { const x = hex(a), y = hex(b);
+  return 'rgb(' + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(',') + ')'; };
+function ramp(stops, t) { t = Math.max(0, Math.min(1, t)); const k = (stops.length - 1) * t;
+  const i = Math.min(Math.floor(k), stops.length - 2); return mixc(stops[i], stops[i + 1], k - i); }
+function colour(w, wmax, signed, shade = 1) { const t = shade * (0.18 + 0.82 * Math.min(1, Math.abs(w) / (wmax || 1)));
+  if (signed) return w < 0 ? mixc(T.mid, T.neg, t) : mixc(T.mid, T.pos, t); return ramp(T.seq, t); }
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+const tip = document.getElementById('tip');
+function showTip(ev, html) { tip.innerHTML = html; tip.style.display = 'block';
+  tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - 330) + 'px'; tip.style.top = (ev.clientY + 12) + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const fmt = x => (x === null || x === undefined || !isFinite(x)) ? 'n/a' : (Math.abs(x) >= 1000 ? Math.round(x).toLocaleString('en-GB')
+  : (+(+x).toPrecision(3)).toString());
+const short = (s, n) => { s = String(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+// ------------------------------------------------------------------ state
+const SI = {}; D.sets.forEach((s, i) => SI[s.name] = i);
+const active = new Set(D.sets.map(s => s.name));
+const ident = () => D.sets.map(s => Array.from({length: s.m}, (_, i) => i));
+let order = ident(), pos = ident();
+const pins = D.sets.map(() => []);
+let hoverKey = null, sticky = null, zoom = 1;
+const key = (si, e) => si + ':' + e;
+const unkey = k => k.split(':').map(Number);
+function setPos(si) { const p = new Array(order[si].length); order[si].forEach((e, i) => p[e] = i); pos[si] = p; }
+const isModel = () => order.every(o => o.every((e, i) => e === i));
+const degree = D.sets.map(s => new Float64Array(s.m)), nlinks = D.sets.map(s => new Int32Array(s.m));
+for (const r of D.relations) { const a = SI[r.source], b = SI[r.target];
+  for (const [i, j, w] of r.links) { degree[a][i] += Math.abs(w); nlinks[a][i]++; if (!(r.oneMode && i === j)) { degree[b][j] += Math.abs(w); nlinks[b][j]++; } } }
+// ---------------------------------------------------- crossings in the browser
+function relCrossings(r) {
+  const ps = pos[SI[r.source]], pt = pos[SI[r.target]], nt = pt.length;
+  const L = r.links.map(([i, j, w]) => { let c = pt[j]; if (r.signed && w < 0) c = nt - 1 - c; return [ps[i], c, Math.abs(w)]; });
+  L.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const tree = new Float64Array(nt + 1); let tot = 0, totalW = 0;
+  const add = (c, w) => { for (let k = c + 1; k <= nt; k += k & -k) tree[k] += w; };
+  const upto = c => { let s = 0; for (let k = c + 1; k > 0; k -= k & -k) s += tree[k]; return s; };
+  for (let g = 0; g < L.length;) { let h = g; while (h < L.length && L[h][0] === L[g][0]) h++;
+    for (let q = g; q < h; q++) tot += L[q][2] * (totalW - upto(L[q][1]));
+    for (let q = g; q < h; q++) { add(L[q][1], L[q][2]); totalW += L[q][2]; }
+    g = h; }
+  return tot;
+}
+const nowCrossings = () => D.relations.map(r => (r.complete ? relCrossings(r) : r.crossings));
+// ------------------------------------------------- barycentre sweep with pins
+function sweep(maxIt = 40) {
+  const x = D.sets.map((s, si) => pos[si].map(p => s.m > 1 ? p / (s.m - 1) : 0.5));
+  for (let it = 0; it < maxIt; it++) {
+    let moved = false;
+    D.sets.forEach((s, si) => {
+      const n = s.m, num = new Float64Array(n), den = new Float64Array(n);
+      for (const r of D.relations) { const st = r.strength; if (!(st > 0)) continue;
+        const a = SI[r.source], b = SI[r.target];
+        if (a === si) for (const [i, j, w] of r.links) { const xp = x[b][j]; const v = (r.signed && w < 0) ? 1 - xp : xp;
+          const q = Math.abs(w) * st; num[i] += q * v; den[i] += q; }
+        if (b === si) for (const [i, j, w] of r.links) { const xp = x[a][i]; const v = (r.signed && w < 0) ? 1 - xp : xp;
+          const q = Math.abs(w) * st; num[j] += q * v; den[j] += q; } }
+      const cur = order[si], p = pos[si], pin = new Set(pins[si]);
+      const k = e => den[e] > 0 ? num[e] / den[e] : x[si][e];
+      const rest = cur.filter(e => !pin.has(e)).sort((u, v) => (k(u) - k(v)) || (p[u] - p[v]));
+      const next = pins[si].concat(rest);
+      if (next.some((e, i) => e !== cur[i])) moved = true;
+      order[si] = next; setPos(si);
+      x[si] = pos[si].map(q => n > 1 ? q / (n - 1) : 0.5);
+    });
+    if (!moved) break;
+  }
+}
+// ------------------------------------------------------------ registry
+let reg = new Map(), partners = new Map(), labs = new Map();
+const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
+function addPartner(a, b) { if (!partners.has(a)) partners.set(a, new Set()); partners.get(a).add(b); }
+function elementTip(k) { const [si, e] = unkey(k); const s = D.sets[si];
+  const w = s.weights ? `<br>element weight ${fmt(s.weights[e])}` : '';
+  const pinned = pins[si].includes(e) ? '<br><b>pinned to the front</b>' : '';
+  const act = D.canPin && document.getElementById('reorder').checked ? (pins[si].includes(e) ? 'click to unpin' : 'click to pin it to the front and re-order')
+    : 'click to keep its links highlighted';
+  return `<b>${esc(s.labels[e])}</b><br>${esc(s.name)}, position ${pos[si][e] + 1} of ${s.m}` +
+    `<br>${nlinks[si][e]} link${nlinks[si][e] === 1 ? '' : 's'}, total weight ${fmt(degree[si][e])}${w}${pinned}<br><i>${act}</i>`; }
+function linkTip(r, i, j, w) { const a = D.sets[SI[r.source]], b = D.sets[SI[r.target]];
+  return `<b>${esc(r.name)}</b><br>${esc(a.labels[i])} (${esc(a.name)})<br>→ ${esc(b.labels[j])} (${esc(b.name)})<br>weight ${fmt(w)}`; }
+function bindElement(node, k) {
+  node.addEventListener('mouseenter', ev => { hoverKey = k; highlight(); showTip(ev, elementTip(k)); });
+  node.addEventListener('mousemove', ev => showTip(ev, elementTip(k)));
+  node.addEventListener('mouseleave', () => { hoverKey = null; highlight(); hideTip(); });
+  node.addEventListener('click', () => clickElement(k)); }
+function bindLink(node, r, i, j, w) {
+  const ka = key(SI[r.source], i);
+  node.addEventListener('mousemove', ev => showTip(ev, linkTip(r, i, j, w)));
+  node.addEventListener('mouseleave', hideTip);
+  node.addEventListener('click', () => { sticky = sticky === ka ? null : ka; highlight(); }); }
+function highlight() {
+  const k = hoverKey || sticky;
+  for (const e of document.querySelectorAll('.hl, .self')) e.classList.remove('hl', 'self');
+  const views = document.querySelectorAll('svg.view');
+  if (!k) { views.forEach(v => v.classList.remove('focus')); return; }
+  views.forEach(v => v.classList.add('focus'));
+  for (const e of reg.get(k) || []) e.classList.add('hl');
+  for (const q of partners.get(k) || []) for (const e of labs.get(q) || []) e.classList.add('hl');
+  for (const e of labs.get(k) || []) e.classList.add('self');
+}
+// ------------------------------------------------------------- the tables
+const mirror = document.getElementById('mirror');
+function renderTables() {
+  const holder = document.getElementById('wrap'); holder.innerHTML = '';
+  const S = D.sets.filter(s => active.has(s.name));
+  const off = {}; let N = 0; for (const s of S) { off[s.name] = N; N += s.m; }
+  if (!N) { holder.textContent = 'Select at least one set.'; return; }
+  const cs = Math.max(1, Math.min(18, N > 250 ? 640 / N : Math.floor(640 / N)));
+  const showLab = cs >= 8; const fs = Math.min(11, cs - 1.5);
+  const maxLen = Math.max(...S.flatMap(s => s.labels.map(l => Math.min(String(l).length, 22))));
+  const mL = showLab ? Math.min(170, 12 + maxLen * fs * 0.58) : 12, mT = mL;
+  const W = mL + N * cs + 40, H = mT + N * cs + 40;
+  const svg = el('svg', {width: W * zoom, height: H * zoom, viewBox: `0 0 ${W} ${H}`, role: 'img', class: 'view', id: 'tables'}, holder);
+  el('title', {}, svg).textContent = 'Every relation in its block, every set in its current order';
+  const g = el('g', {transform: `translate(${mL},${mT})`}, svg);
+  const owned = new Set(); for (const r of D.relations) { owned.add(r.source + '|' + r.target);
+    if (r.oneMode) owned.add(r.target + '|' + r.source); }
+  for (const a of S) for (const b of S) {
+    const has = owned.has(a.name + '|' + b.name) || (mirror.checked && owned.has(b.name + '|' + a.name));
+    el('rect', {x: off[b.name] * cs, y: off[a.name] * cs, width: b.m * cs, height: a.m * cs, fill: has ? '#fff' : T.paper, class: 'deco'}, g); }
+  for (const r of D.relations) {
+    if (!active.has(r.source) || !active.has(r.target)) continue;
+    const sa = SI[r.source], sb = SI[r.target];
+    const views = [[r.source, r.target, false]];
+    if (!r.oneMode && mirror.checked && !owned.has(r.target + '|' + r.source)) views.push([r.target, r.source, true]);
+    for (const [a, b, light] of views) {
+      const lg = el('g', {}, g);
+      for (const [i, j, w] of r.links) {
+        const ia = light ? j : i, jb = light ? i : j, A = light ? sb : sa, B = light ? sa : sb;
+        const rc = el('rect', {x: (off[b] + pos[B][jb]) * cs, y: (off[a] + pos[A][ia]) * cs, width: cs, height: cs,
+          fill: colour(w, r.wmax, r.signed, (light ? 0.4 : 1) * (r.binary && !r.signed ? 0.72 : 1)), class: 'lk'}, lg);
+        push(reg, key(sa, i), rc); push(reg, key(sb, j), rc); addPartner(key(sa, i), key(sb, j)); addPartner(key(sb, j), key(sa, i));
+        bindLink(rc, r, i, j, w);
+      }
+    }
+  }
+  if (isModel()) for (const a of S) for (const b of S) {   // cell outlines only for the model orders
+    if (!(owned.has(a.name + '|' + b.name) || owned.has(b.name + '|' + a.name))) continue;
+    const ca = a.cells, cb = b.cells; if (!ca && !cb) continue;
+    if (ca) for (let k = 1; k < a.m; k++) if (ca[k] !== ca[k - 1]) el('line', {x1: off[b.name] * cs,
+      x2: (off[b.name] + b.m) * cs, y1: (off[a.name] + k) * cs, y2: (off[a.name] + k) * cs, stroke: T.accent,
+      'stroke-width': 0.8, opacity: 0.7, class: 'deco'}, g);
+    if (cb) for (let k = 1; k < b.m; k++) if (cb[k] !== cb[k - 1]) el('line', {y1: off[a.name] * cs,
+      y2: (off[a.name] + a.m) * cs, x1: (off[b.name] + k) * cs, x2: (off[b.name] + k) * cs, stroke: T.accent,
+      'stroke-width': 0.8, opacity: 0.7, class: 'deco'}, g);
+    if (ca && cb) { const runs = c => { const o = []; let s = 0; for (let k = 1; k <= c.length; k++)
+        if (k === c.length || c[k] !== c[s]) { o.push([s, k, c[s]]); s = k; } return o; };
+      const rb = runs(cb); for (const [s0, s1, id] of runs(ca)) { if (id < 0) continue;
+        for (const [t0, t1, id2] of rb) if (id2 === id) el('rect', {x: (off[b.name] + t0) * cs,
+          y: (off[a.name] + s0) * cs, width: (t1 - t0) * cs, height: (s1 - s0) * cs, fill: 'none',
+          stroke: T.accent, 'stroke-width': 1.8, class: 'deco'}, g); } }
+  }
+  for (const s of S.slice(1)) { el('line', {x1: off[s.name] * cs, x2: off[s.name] * cs, y1: 0, y2: N * cs,
+    stroke: T.ink, 'stroke-width': 1.2, class: 'deco'}, g); el('line', {y1: off[s.name] * cs, y2: off[s.name] * cs, x1: 0,
+    x2: N * cs, stroke: T.ink, 'stroke-width': 1.2, class: 'deco'}, g); }
+  el('rect', {x: 0, y: 0, width: N * cs, height: N * cs, fill: 'none', stroke: T.ink, 'stroke-width': 1.2, class: 'deco'}, g);
+  for (const r of D.relations) { if (r.role === 'core' || !active.has(r.source) || !active.has(r.target)) continue;
+    for (const [a, b] of [[r.source, r.target], [r.target, r.source]]) el('rect', {x: off[b] * cs, y: off[a] * cs,
+      width: D.sets[SI[b]].m * cs, height: D.sets[SI[a]].m * cs, fill: 'none', stroke: T.brand, 'stroke-width': 1.5,
+      'stroke-dasharray': r.role === 'context' ? '6 3' : '1.5 3', class: 'deco'}, g); }
+  for (const s of S) {
+    const si = SI[s.name];
+    for (let e = 0; e < s.m; e++) {
+      const k = key(si, e), p = pos[si][e], pinned = pins[si].includes(e);
+      const items = [];
+      if (showLab) {
+        const t1 = el('text', {x: -4, y: (off[s.name] + p + 0.5) * cs, 'text-anchor': 'end', 'dominant-baseline': 'middle',
+          class: 'lab' + (pinned ? ' pin' : ''), 'font-size': fs}, g); t1.textContent = short(s.labels[e], 22);
+        const t2 = el('text', {transform: `translate(${(off[s.name] + p + 0.5) * cs},-4) rotate(-90)`, 'dominant-baseline': 'middle',
+          class: 'lab' + (pinned ? ' pin' : ''), 'font-size': fs}, g); t2.textContent = short(s.labels[e], 22);
+        items.push(t1, t2);
+      } else {
+        items.push(el('rect', {x: -10, y: (off[s.name] + p) * cs, width: 9, height: cs, fill: pinned ? T.brand : T.grid, class: 'lab'}, g));
+        items.push(el('rect', {y: -10, x: (off[s.name] + p) * cs, height: 9, width: cs, fill: pinned ? T.brand : T.grid, class: 'lab'}, g));
+      }
+      for (const it of items) { bindElement(it, k); push(labs, k, it); }
+    }
+    const c = (off[s.name] + s.m / 2) * cs;
+    el('text', {x: c, y: N * cs + 16, 'text-anchor': 'middle', class: 'setname'}, g).textContent = `${s.name} (${s.n})`;
+    el('text', {transform: `translate(${N * cs + 16},${c}) rotate(90)`, 'text-anchor': 'middle', class: 'setname'}, g).textContent = `${s.name} (${s.n})`;
+  }
+}
+// ------------------------------------------------------------- the layers
+function renderLayers() {
+  const holder = document.getElementById('layers'); holder.innerHTML = '';
+  const L = D.layers.filter(s => active.has(s));
+  if (!L.length) { holder.textContent = 'No linked set selected.'; return; }
+  const sizes = L.map(s => D.sets[SI[s]].m), maxN = Math.max(...sizes);
+  const rowH = Math.max(2, Math.min(16, 620 / maxN)); const showLab = rowH >= 8; const fs = Math.min(11, rowH - 1.5);
+  const lens = L.map(s => Math.max(...D.sets[SI[s]].labels.map(l => Math.min(String(l).length, 18))));
+  const head = s => (String(s).length + 6) * 12 * 0.62 / 2 + 4;
+  const labL = Math.max(showLab ? 10 + lens[0] * fs * 0.58 : 10, head(L[0])),
+    labR = Math.max(showLab ? 10 + lens[L.length - 1] * fs * 0.58 : 10, head(L[L.length - 1]), 70);
+  const nl = D.relations.reduce((a, r) => a + r.links.length, 0), fade = Math.min(1, Math.sqrt(800 / Math.max(nl, 1)));
+  const gap = L.length > 1 ? Math.max(130, Math.min(230, 760 / (L.length - 1))) : 120;
+  const top = 64, span = maxN * rowH;
+  const W = labL + labR + gap * Math.max(L.length - 1, 0) + 30 + (L.length === 1 ? 80 : 0), H = top + span + 24;
+  const svg = el('svg', {width: W * zoom, height: H * zoom, viewBox: `0 0 ${W} ${H}`, role: 'img', class: 'view', id: 'layerview'}, holder);
+  el('title', {}, svg).textContent = 'Every set as a layer in its current order';
+  const X = li => labL + 10 + li * gap;
+  const Y = (si, e) => top + (pos[si][e] + 0.5) * span / D.sets[si].m;
+  const g = el('g', {}, svg);
+  const crossTxt = [];
+  for (let li = 0; li + 1 < L.length; li++) {
+    const a = L[li], b = L[li + 1];
+    const rels = D.relations.filter(r => !r.oneMode && ((r.source === a && r.target === b) || (r.source === b && r.target === a)));
+    rels.forEach((r, ri) => {
+      const flip = r.source !== a; const sa = SI[r.source], sb = SI[r.target];
+      const base = rels.length > 1 ? T.cat[ri % T.cat.length] : T.pos;
+      const lg = el('g', {}, g);
+      for (const [i, j, w] of r.links) {
+        const t = Math.min(1, Math.abs(w) / (r.wmax || 1));
+        const x1 = X(flip ? li + 1 : li), x2 = X(flip ? li : li + 1);
+        const ln = el('line', {x1, x2, y1: Y(sa, i), y2: Y(sb, j), stroke: w < 0 ? T.neg : base,
+          'stroke-opacity': (fade * (0.25 + 0.6 * t)).toFixed(3), 'stroke-width': (0.6 + 1.6 * t).toFixed(2), class: 'ln',
+          'stroke-dasharray': w < 0 ? '4 3' : 'none'}, lg);
+        push(reg, key(sa, i), ln); push(reg, key(sb, j), ln); addPartner(key(sa, i), key(sb, j)); addPartner(key(sb, j), key(sa, i));
+        bindLink(ln, r, i, j, w);
+      }
+      crossTxt.push([li, ri, r]);
+    });
+  }
+  L.forEach((s, li) => {   // one-mode relations as arcs beside the layer
+    for (const r of D.relations.filter(r => r.oneMode && r.source === s)) {
+      const si = SI[s], side = (li === L.length - 1 && L.length > 1) ? -1 : 1, lg = el('g', {}, g);
+      const seen = new Set(r.links.map(([i, j]) => i + ',' + j));
+      for (const [i, j, w] of r.links) { if (i === j || (i > j && seen.has(j + ',' + i))) continue;
+        const y1 = Y(si, i), y2 = Y(si, j), d = side * Math.min(gap * 0.42, 6 + Math.abs(y2 - y1) * 0.5), x = X(li);
+        const t = Math.min(1, Math.abs(w) / (r.wmax || 1));
+        const pth = el('path', {d: `M${x},${y1} C${x + d},${y1} ${x + d},${y2} ${x},${y2}`, fill: 'none',
+          stroke: w < 0 ? T.neg : T.cat[2], 'stroke-opacity': (0.3 + 0.6 * t).toFixed(2), 'stroke-width': (0.6 + 1.2 * t).toFixed(2),
+          class: 'ln', 'stroke-dasharray': w < 0 ? '4 3' : 'none'}, lg);
+        push(reg, key(si, i), pth); push(reg, key(si, j), pth); addPartner(key(si, i), key(si, j)); addPartner(key(si, j), key(si, i));
+        bindLink(pth, r, i, j, w);
+      }
+      crossTxt.push([li, -1, r]);
+    }
+  });
+  L.forEach((s, li) => {
+    const si = SI[s], set = D.sets[si], x = X(li);
+    el('line', {x1: x, x2: x, y1: top - 4, y2: top + span + 4, stroke: T.grid, 'stroke-width': 1, class: 'deco'}, g);
+    const wmax = set.weights ? Math.max(...set.weights.map(Math.abs)) || 1 : 0;
+    for (let e = 0; e < set.m; e++) {
+      const k = key(si, e), y = Y(si, e), pinned = pins[si].includes(e);
+      const rad = Math.max(1.5, Math.min(5.5, rowH * 0.32)) * (set.weights ? 0.6 + 0.8 * Math.sqrt(Math.abs(set.weights[e]) / wmax) : 1);
+      const nd = el('circle', {cx: x, cy: y, r: rad.toFixed(2), fill: set.cells && isModel() && set.cells[e] >= 0 ? T.cat[set.cells[e] % T.cat.length] : T.ink,
+        class: 'node lab' + (pinned ? ' pin' : '')}, g);
+      bindElement(nd, k); push(labs, k, nd);
+      if (showLab) {
+        const first = li === 0, last = li === L.length - 1 && L.length > 1;
+        const tx = first ? x - rad - 4 : (last ? x + rad + 4 : x);
+        const t = el('text', {x: tx, y, 'text-anchor': first ? 'end' : (last ? 'start' : 'middle'), 'dominant-baseline': 'middle',
+          class: 'lab' + (pinned ? ' pin' : ''), 'font-size': fs,
+          style: (!first && !last) ? 'paint-order:stroke;stroke:#fff;stroke-width:3px' : ''}, g);
+        t.textContent = short(set.labels[e], 18); bindElement(t, k); push(labs, k, t);
+      }
+    }
+    el('text', {x, y: top - 12, 'text-anchor': 'middle', class: 'setname'}, g).textContent = `${s} (${set.n})`;
+  });
+  const now = nowCrossings();
+  const byGap = {};
+  for (const [li, ri, r] of crossTxt) { const idx = D.relations.indexOf(r);
+    const txt = `${short(r.name, 20)}: ${fmt(now[idx])}`; (byGap[li + (ri < 0 ? 0 : 0.5)] = byGap[li + (ri < 0 ? 0 : 0.5)] || []).push(txt); }
+  for (const p in byGap) { const xx = L.length === 1 ? X(0) : labL + 10 + (+p) * gap, onLayer = Number.isInteger(+p);
+    const anchor = onLayer && +p === L.length - 1 && L.length > 1 ? 'end' : (onLayer && +p === 0 ? 'start' : 'middle');
+    byGap[p].forEach((txt, q) => el('text', {x: anchor === 'end' ? xx + labR - 6 : (anchor === 'start' ? xx - labL : xx),
+      y: (onLayer ? 28 : 14) + q * 12, 'text-anchor': anchor, fill: onLayer ? T.cat[2] : T.muted, 'font-size': 10.5}, g).textContent = txt + ' crossings'); }
+}
+// ------------------------------------------------------------- interaction
+function renderAll() { reg = new Map(); partners = new Map(); labs = new Map(); renderTables(); renderLayers(); table(); highlight();
+  document.getElementById('reset').disabled = !pins.some(p => p.length) && isModel(); }
+function status(h) { document.getElementById('status').innerHTML = h; }
+const total = arr => arr.reduce((a, b) => a + (isFinite(b) ? b : 0), 0);
+function clickElement(k) {
+  const [si, e] = unkey(k);
+  if (D.canPin && document.getElementById('reorder').checked) {
+    const before = total(nowCrossings());
+    const p = pins[si], at = p.indexOf(e);
+    if (at >= 0) p.splice(at, 1); else p.push(e);
+    sweep(); hoverKey = null; renderAll();
+    const after = total(nowCrossings());
+    const names = pins.flatMap((q, s) => q.map(x => `<b>${esc(D.sets[s].labels[x])}</b>`));
+    status(names.length ? `Pinned to the front: ${names.join(', ')}. The other elements followed by a barycentre sweep; ` +
+      `crossings ${fmt(before)} → ${fmt(after)} (model orders: ${fmt(total(D.relations.map(r => r.crossings)))}).`
+      : `No pins left; crossings now ${fmt(after)}. Press “reset orders” to return to the model orders.`);
+  } else {
+    sticky = sticky === k ? null : k; highlight();
+    status(sticky ? `Highlighted: <b>${esc(D.sets[si].labels[e])}</b> (${esc(D.sets[si].name)}) with ${nlinks[si][e]} links. Click again or press Esc to clear.` : '');
+  }
+}
+function table() {
+  const tb = document.querySelector('#xt tbody'); tb.innerHTML = '';
+  const now = nowCrossings();
+  D.relations.forEach((r, i) => {
+    const tr = document.createElement('tr'); const q = r.expected > 0 ? now[i] / r.expected : 0;
+    const w = isFinite(q) ? Math.round(70 * Math.min(q, 1.4) / 1.4) : 0;
+    const cls = now[i] < r.crossings - 1e-9 ? 'better' : (now[i] > r.crossings + 1e-9 ? 'worse' : '');
+    tr.innerHTML = `<td>${esc(r.name)}</td><td>${esc(r.source)} × ${esc(r.target)}</td><td>${esc(r.role)}</td>` +
+      `<td class="num">${r.nnz.toLocaleString('en-GB')}</td><td class="num">${fmt(r.crossings)}</td>` +
+      `<td class="num ${cls}">${r.complete ? fmt(now[i]) : 'n/a'}</td>` +
+      `<td class="num">${fmt(q)} <span class="rbar" style="width:${w}px;background:${ramp([T.pos, '#A9B1BA', T.neg], Math.min(1, q))}"></span></td>`;
+    tb.appendChild(tr);
+  });
+}
+function selector() {
+  const box = document.getElementById('sets');
+  for (const s of D.sets) { const l = document.createElement('label'); const c = document.createElement('input');
+    c.type = 'checkbox'; c.checked = true; c.addEventListener('change', () => { c.checked ? active.add(s.name)
+      : active.delete(s.name); renderAll(); }); l.appendChild(c); l.append(' ' + s.name + ' (' + s.n + ')'); box.appendChild(l); }
+}
+document.getElementById('zoom').addEventListener('input', ev => { zoom = +ev.target.value; renderAll(); });
+mirror.addEventListener('change', renderAll);
+document.getElementById('clear').addEventListener('click', () => { sticky = null; hoverKey = null; highlight(); status(''); });
+document.getElementById('reset').addEventListener('click', () => { order = ident(); pos = ident(); pins.forEach(p => p.length = 0);
+  sticky = null; renderAll(); status('Back to the model orders.'); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { sticky = null; hoverKey = null; highlight(); status(''); } });
+document.getElementById('find').addEventListener('change', ev => { const q = ev.target.value.trim().toLowerCase();
+  if (!q) return; for (const s of D.sets) { if (!active.has(s.name)) continue; const k = s.labels.findIndex(l =>
+    String(l).toLowerCase().includes(q)); if (k >= 0) { sticky = key(SI[s.name], k); highlight();
+      status(`Found <b>${esc(s.labels[k])}</b> (${esc(s.name)}).`); return; } }
+  status('No label contains “' + esc(q) + '”.'); });
+if (!D.canPin) { const rb = document.getElementById('reorder'); rb.checked = false; rb.disabled = true;
+  document.getElementById('reorderlab').title = 'Re-ordering in the page needs unbinned data with at most 2000 elements.'; }
+const lg = document.getElementById('legend');
+lg.innerHTML = `<span>weight</span><span class="sw" style="background:linear-gradient(90deg,${T.seq.join(',')})"></span>` +
+  (D.relations.some(r => r.signed) ? `<span>signed</span><span class="sw" style="background:linear-gradient(90deg,` +
+  `${T.neg},${T.mid},${T.pos})"></span><span>negative – positive</span>` : '');
+window.cocross = {D, sweep, relCrossings, nowCrossings, clickElement, order: () => order, pins};
+selector(); renderAll();
+</script>
+</body>
+</html>

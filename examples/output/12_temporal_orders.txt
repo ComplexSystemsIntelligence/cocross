@@ -1,0 +1,21 @@
+6 periods, rows that moved: [5, 5, 5, 5, 5]
+
+coupling  mean drift  max drift  mean contiguity  mean crossing ratio
+    0.00       0.433      0.468             0.29                0.331
+    0.05       0.228      0.279             0.32                0.347
+    0.10       0.202      0.227             0.34                0.353
+    0.20       0.177      0.198             0.36                0.360
+    0.50       0.066      0.174             0.20                0.479
+    1.00       0.000      0.000             0.21                0.578
+
+step  shift of moved rows  shift of the others
+0->1                 15.8                  3.6
+1->2                 24.0                  4.8
+2->3                 22.8                  3.6
+3->4                 21.0                  5.4
+4->5                 20.8                  4.3
+
+three new rows, copies of the first three rows of the last period
+  copy of unit_0: position 43, original at 49
+  copy of unit_1: position 38, original at 47
+  copy of unit_2: position 11, original at  8

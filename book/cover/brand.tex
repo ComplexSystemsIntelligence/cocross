@@ -1,0 +1,57 @@
+% ---------------------------------------------------------------------------
+% cocross visual identity (the house style of the group's toolboxes): colors,
+% display font and the logo mark. Shared by the book (preamble.tex), the cover,
+% the banner and the software documentation. Colors: Pannon blue for structure,
+% the Okabe--Ito colors of the logo and of every data figure.
+% Works with pdfLaTeX (raleway package) and with LuaLaTeX/XeLaTeX (fontspec,
+% Raleway OpenType files).
+% ---------------------------------------------------------------------------
+\definecolor{fcnavy}{HTML}{14304A}   % cover and dark backgrounds
+\definecolor{fcbrand}{HTML}{285780}  % headings, rules, links
+\definecolor{fcink}{HTML}{1F2A36}    % running text in headings
+\definecolor{fcblue}{HTML}{0072B2}
+\definecolor{fcverm}{HTML}{D55E00}
+\definecolor{fcgreen}{HTML}{009E73}
+\definecolor{fcpurple}{HTML}{CC79A7}
+\definecolor{fcorange}{HTML}{E69F00}
+\definecolor{fcsky}{HTML}{56B4E9}
+\definecolor{fcgray}{HTML}{6B7785}
+\definecolor{fcpaper}{HTML}{F4F6F8}
+\definecolor{fclight}{HTML}{9CC3E6}  % light accent on dark backgrounds
+
+% display face: Raleway
+\ifdefined\fcfontspec
+  \newfontfamily\fcdisplay{Raleway-Regular.otf}[Numbers=Lining]
+  \newfontfamily\fcblack{Raleway-Black.otf}[Numbers=Lining]
+  \newfontfamily\fcbold{Raleway-Bold.otf}[Numbers=Lining]
+  \newfontfamily\fcsemi{Raleway-SemiBold.otf}[Numbers=Lining]
+  \newfontfamily\fcmedium{Raleway-Medium.otf}[Numbers=Lining]
+  \newfontfamily\fclightface{Raleway-Light.otf}[Numbers=Lining]
+  \providecommand{\plexmono}{\ttfamily}
+\else
+  \providecommand{\fcdisplay}{\fontfamily{Raleway-TLF}\selectfont}
+  \providecommand{\fcblack}{\fontfamily{Raleway-TLF}\fontseries{k}\selectfont}
+  \providecommand{\fcbold}{\fontfamily{Raleway-TLF}\fontseries{b}\selectfont}
+  \providecommand{\fcsemi}{\fontfamily{Raleway-TLF}\fontseries{sb}\selectfont}
+  \providecommand{\fcmedium}{\fontfamily{Raleway-TLF}\fontseries{mb}\selectfont}
+  \providecommand{\fclightface}{\fontfamily{Raleway-TLF}\fontseries{l}\selectfont}
+\fi
+
+% logo mark of cocross: two layers of a crossing drawing. The links of two
+% blocks run without crossings (blue and vermilion), a single exceptional link
+% (orange) crosses them: co-ordering keeps such links few.
+% \fclogo[<scale>]; unit = 1cm at scale 1.
+\newcommand{\fclogo}[1][1]{\fclogoink[#1]{fcgray}}
+\newcommand{\fclogoinv}[1][1]{\fclogoink[#1]{fclight}}
+\newcommand{\fclogoink}[2][1]{%
+  \begin{tikzpicture}[scale=#1, every node/.style={transform shape}]
+    \draw[#2, line width=1.1pt, line cap=round] (-1.25,-2.0) -- (-1.25,2.0);
+    \draw[#2, line width=1.1pt, line cap=round] (1.25,-2.0) -- (1.25,2.0);
+    \foreach \a/\b in {1.5/1.5, 1.5/0.5, 0.5/1.5, 0.5/0.5}{
+      \draw[fcblue, line width=2.4pt, line cap=round] (-1.25,\a) -- (1.25,\b);}
+    \foreach \a/\b in {-0.5/-0.5, -0.5/-1.5, -1.5/-0.5, -1.5/-1.5}{
+      \draw[fcverm, line width=2.4pt, line cap=round] (-1.25,\a) -- (1.25,\b);}
+    \draw[fcorange, line width=1.6pt, line cap=round] (-1.25,-1.5) -- (1.25,1.5);
+    \foreach \y in {1.5,0.5}{\fill[fcblue] (-1.25,\y) circle (0.2); \fill[fcblue] (1.25,\y) circle (0.2);}
+    \foreach \y in {-0.5,-1.5}{\fill[fcverm] (-1.25,\y) circle (0.2); \fill[fcverm] (1.25,\y) circle (0.2);}
+  \end{tikzpicture}}

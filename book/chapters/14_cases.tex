@@ -1,0 +1,614 @@
+\chapter{Case studies}\label{ch:cases}
+
+\begin{roadmap}
+Seven case studies bring the methods of the book together, each on data of the kind met in practice: tools assigned to the magazines of a flexible manufacturing cell, requirements traced to tests through a house of quality, a university ranking read through the conflicts of its indicators, a product knowledge graph read from RDF, the co-appearance network of Les Misérables, a signed table of interactions between goals, and supplier--part tables that change over time. Every case is told in the same order, as running prose: the task, the data, the algorithm and its settings, the implementation, the results with their figures and tables, an evaluation with metrics and a sensitivity study, and the lessons. After the chapter you will be able to set up such an analysis for your own linked tables, choose the settings that matter, and say how far the result can be trusted. Three of the cases are repeated as worked examples at the end of the chapter.
+\end{roadmap}
+
+\section{How the cases are told}\label{sec:cases:intro}
+
+The cases differ in their field but share a pattern. Each starts from a question that somebody outside the method would ask (which products share a magazine, which requirement is not tested, which indicators disagree), turns the data into a schema of linked tables, co-orders it, and reads the result through one or two of the analyses of Parts~II and~III: cells under a capacity, defects of a chain, rankings and conflicts, families of a graph, communities and bridges, signed blocks, drift over time. \Cref{fig:cases:schemas} draws the seven schemas side by side. They cover every shape of \cref{ch:schemas}: two stars (tools, ranking), a chain with two one-mode relations (traceability), a tree with a one-mode relation (the knowledge graph), a single one-mode table (Les Misérables), a signed one-mode table (the interaction table), and a sequence of pairs over time (suppliers).
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[every node/.style={font=\scriptsize}, setn/.style={draw=fcbrand, fill=fcbrand!8, rounded corners=2pt, thick, minimum height=5mm, minimum width=11mm, inner sep=2pt, font=\scriptsize\sffamily}]
+  % 1 tools
+  \begin{scope}
+    \node[setn] (p) at (0,0) {product};
+    \node[setn] (t) at (0,-1.1) {tool};
+    \node[setn] (m) at (0,-2.2) {machine};
+    \draw[rel] (p) -- node[rellbl, right]{uses} (t);
+    \draw[ctxrel] (t) -- node[rellbl, right]{fits} (m);
+    \node[layerlbl] at (0,0.8) {1 tools};
+  \end{scope}
+  % 2 traceability
+  \begin{scope}[xshift=21mm]
+    \node[setn] (c) at (0,0) {charact.};
+    \node[setn] (r) at (0,-1.1) {requirem.};
+    \node[setn] (f) at (1.75,-1.1) {function};
+    \node[setn] (k) at (1.75,-2.2) {component};
+    \node[setn] (te) at (0,-2.2) {test};
+    \draw[rel] (r) -- (c); \draw[rel] (r) -- (f); \draw[rel] (f) -- (k); \draw[rel] (k) -- (te);
+    \draw[selfrel, draw=fcverm] (c) to[out=60, in=120, looseness=5] (c);
+    \draw[selfrel] (k) to[out=-60, in=-120, looseness=5] (k);
+    \node[layerlbl] at (0.95,0.8) {2 traceability};
+  \end{scope}
+  % 3 ranking
+  \begin{scope}[xshift=57mm]
+    \node[setn] (u) at (0,-1.1) {university};
+    \node[setn] (i) at (0,0) {indicator};
+    \node[setn] (fi) at (0,-2.2) {field};
+    \node[setn] (st) at (1.55,-2.2) {stakeholder};
+    \draw[rel] (u) -- (i); \draw[ctxrel] (u) -- (fi); \draw[suprel] (st) |- (i);
+    \node[layerlbl] at (0.9,0.8) {3 ranking};
+  \end{scope}
+  % 4 knowledge graph
+  \begin{scope}[xshift=96mm]
+    \node[setn] (pr) at (0,-1.1) {Product};
+    \node[setn] (co) at (0,-2.2) {Component};
+    \node[setn] (ma) at (-0.9,-3.2) {Material};
+    \node[setn] (su) at (0.9,-3.2) {Supplier};
+    \node[setn] (sd) at (-0.9,0) {Standard};
+    \node[setn] (mk) at (0.9,0) {Market};
+    \draw[rel] (pr) -- (co); \draw[rel] (co) -- (ma); \draw[rel] (co) -- (su);
+    \draw[rel] (pr) -- (sd); \draw[rel] (pr) -- (mk);
+    \draw[selfrel] (co) to[out=-20, in=20, looseness=4] (co);
+    \node[layerlbl] at (0,0.8) {4 knowledge graph};
+  \end{scope}
+  % 5 les mis
+  \begin{scope}[yshift=-45mm]
+    \node[setn] (ch) at (0,-1.1) {character};
+    \draw[selfrel] (ch) to[out=60, in=120, looseness=5] (ch);
+    \node[layerlbl] at (0,0.3) {5 Les Misérables};
+  \end{scope}
+  % 6 signed
+  \begin{scope}[yshift=-45mm, xshift=32mm]
+    \node[setn] (g) at (0,-1.1) {goal};
+    \draw[selfrel, draw=fcverm, dashed] (g) to[out=60, in=120, looseness=5] (g);
+    \node[layerlbl] at (0,0.3) {6 signed interactions};
+  \end{scope}
+  % 7 suppliers
+  \begin{scope}[yshift=-45mm, xshift=68mm]
+    \foreach \x/\t in {0/1,1.5/2,3.0/3} {
+      \node[setn] (s\t) at (\x,-0.7) {supplier};
+      \node[setn] (q\t) at (\x,-1.7) {part};
+      \draw[rel] (s\t) -- (q\t);
+      \node[font=\scriptsize\itshape, text=fcgray] at (\x,-2.3) {period \t};
+    }
+    \node[font=\scriptsize] at (3.9,-1.2) {\dots};
+    \node[layerlbl] at (1.5,0.3) {7 suppliers over time};
+  \end{scope}
+\end{tikzpicture}
+\caption{The schemas of the seven case studies. Solid edges are core relations, dashed edges context relations, the dotted edge a supplementary relation; loops are one-mode relations, vermilion loops signed ones.}\label{fig:cases:schemas}
+\end{figure}
+
+\Cref{tab:cases:overview} summarises what each case uses. The data come from the generators and data sets of \code{cocross.datasets}: synthetic instances built to have the shape of real data (the tools, the traceability model, the ranking, the knowledge graph, the interaction table and the suppliers) and two classical real data sets (Les Misérables, used here, and Davis' Southern Women, used in \cref{ch:seeing}). Synthetic data have one advantage for a book: the truth is known, so every result can be checked against it, and the evaluation can say not only that a picture looks good but how much of the planted structure it recovers. Every number in the chapter is computed by the chapter script with the package, and the code shown is the code that produced it.
+
+\begin{table}[tbp]\centering
+\caption{The seven case studies: schema, data, the analyses they use and what a remaining crossing means in each.}\label{tab:cases:overview}
+{\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{0.17\textwidth}>{\raggedright}p{0.17\textwidth}>{\raggedright}X>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+Case & Schema & Analyses & A crossing is\\
+\midrule
+Tools & star, context & capacity cells, Pareto front, tool switches & a tool change\\
+Traceability & chain, two loops & joint cells, defects, QFD, cell-preserving DSM & a cross-effect\\
+Ranking & star, context, supplementary & conflict map, rank aggregation, intervals, leagues & a trade-off\\
+Knowledge graph & tree, one loop & RDF input, families & a cross-family link\\
+Les Misérables & one-mode & seriation methods, communities, bridges & a bridging scene\\
+Signed table & signed one-mode & mirror rule, signed cells & a conflict kept close\\
+Suppliers & pairs over time & temporal coupling, drift & a change of partner\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{Assigning tools to magazines in a flexible manufacturing cell}\label{sec:cases:tools}
+
+A flexible manufacturing cell has a few machines, each with a tool magazine of fixed size, and a portfolio of products, each needing a set of cutting tools. The task is to group the products so that the tools of a group fit into one magazine, and to sequence them so that few tools are exchanged between consecutive products. A good grouping keeps the number of groups small and duplicates few tools across magazines; a good sequence keeps the tools of consecutive products alike. Darányi and co-authors approached the grouping with a multi-objective hierarchical clustering \cite{daranyi:2023}; the sequencing is the tool switching problem, whose cost for a fixed sequence is computed exactly by the Keep Tool Needed Soonest policy of Tang and Denardo \cite{tang:1988}. Co-ordering offers one picture for both: the order of the products is a sequence, its cells are the groups, and the crossings of the product--tool table are tool changes waiting to happen.
+
+The instance \code{datasets.tool\_assignment} reproduces the structure of such a cell synthetically. It has \cx{ch14_tools_np} products, \cx{ch14_tools_nt} tools and \cx{ch14_tools_nm} machines with magazines of \cx{ch14_tools_magazine} tools. The products come in \cx{ch14_tools_families} families that share a tool kit; a few common tools are used by about half of all products (\cx{ch14_tools_common} of them by at least half), special tools by one or two products, and products sometimes borrow a tool from a neighbouring family. The usage table has \cx{ch14_tools_links} links, and the annual volumes of the products are element weights. A second table links every tool to the machines whose spindle interface it fits.
+
+The schema is a star around the tools, and the settings follow from the question. The product--tool table is the core relation, because the product families should decide the order of the tools. The tool--machine table is a context relation with a weak coupling (\cx{ch14_tools_coupling}), because the holder type of a tool cuts across the families and should not pull the tool order away from them. Co-ordering runs with the defaults of \cref{ch:coorder} (barycentre sweeps, spectral start, eight starts). The groups are cut with the exact segmentation of \cref{ch:cells}, with the magazine as capacity on the number of distinct tools per group (\code{capacity=40}, \code{capacity\_relation="uses"}). The implementation is short:
+\begin{lstlisting}[language=Python]
+s, truth = datasets.tool_assignment(random_state=0)
+model = CoCross(random_state=0).fit(s)
+groups = cells.segment(model, on="product", capacity=40,
+                       capacity_relation="uses")
+print(groups.n_cells, "groups")
+print(cells.tool_switches(model, on="product", relation="uses",
+                          capacity=40))
+\end{lstlisting}
+\begin{lstlisting}[language={}]
+11 groups
+{'switches': 80, 'initial': 40, 'breaks': 316, 'capacity': 40}
+\end{lstlisting}
+
+\Cref{fig:cases:tools-mosaic} shows the co-ordered schema as a compact mosaic: products by tools above, tools by machines (transposed) below, the tools in one order in both. The usage table has a crossing ratio of \cx{ch14_tools_ratio_uses}: the families appear as dense blocks along the diagonal, the common tools as a band of columns that every block touches, and the borrowed tools as short runs next to the blocks. The fit table has a ratio of \cx{ch14_tools_ratio_fits}, close to random, as it should be: with its weak coupling it follows the tool order chosen by the products, and its own structure (tools of one holder type) is not visible in that order. This is the context role working as intended.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_tools_mosaic}
+\caption{The tool assignment schema co-ordered: products by tools (top) and machines by tools (bottom), with the tools in one order.}\label{fig:cases:tools-mosaic}
+\end{figure}
+
+The capacity cut gives \cx{ch14_tools_cells} groups whose loads lie between \cx{ch14_tools_minload} and \cx{ch14_tools_maxload} distinct tools, all within the magazine. \Cref{fig:cases:tools-cells} draws the usage table alone with the groups, and shows where the cost of the grouping lies: the common tools in the middle of the tool order are exceptional links of almost every group (outlined), and they are the tools that must be loaded into every magazine. The \cx{ch14_tools_cells} groups load \cx{ch14_tools_totalload} tools in total, more than twice the \cx{ch14_tools_nt} distinct tools.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_tools_cells}
+\caption{The usage table with the capacity groups of the products; exceptional links, mostly of the common tools, are outlined.}\label{fig:cases:tools-cells}
+\end{figure}
+
+The \cx{ch14_tools_cells} groups are what the efficacy-optimal segmentation chooses under the capacity, but fewer groups are feasible, and the Pareto front of \code{cells.pareto\_front} shows the trade-off between the number of groups and the magazine they need. \Cref{fig:cases:tools-pareto} plots, for every number of groups, the smallest magazine that a contiguous cut of the product order can achieve (left) and the number of tools loaded more than once (right); \cref{tab:cases:tools-pareto} lists the first ten points. Two groups already need a magazine of \cx{ch14_tools_cap1}; the magazine of \cx{ch14_tools_magazine} is first reached with \cx{ch14_tools_pareto_k} groups, at the price of \cx{ch14_tools_pareto_extra} duplicated tools. Every further group lowers the magazine by one to three tools and duplicates about ten more. A planner who can buy larger magazines reads the left panel; a planner who pays for duplicated tools reads the right one.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_tools_pareto}
+\caption{The Pareto front of the product groups: the smallest magazine that a cut of the product order into a given number of groups needs (left) and the tools loaded into more than one magazine (right). The dashed line is the magazine of the cell.}\label{fig:cases:tools-pareto}
+\end{figure}
+
+\begin{table}[tbp]\centering
+\caption{The first ten points of the Pareto front: number of groups, the smallest magazine that suffices, the tools loaded in total and more than once, and whether the point is Pareto optimal.}\label{tab:cases:tools-pareto}
+{\small\cxtable{ch14_tools_pareto_table}}
+\end{table}
+
+The evaluation asks whether the co-ordered sequence of products is a good production sequence, and the tool switching count answers it. \Cref{fig:cases:tools-switches} compares five sequences at four magazine sizes: the recorded order, random orders (mean of twenty), the planted families, the co-ordered order and the cell-preserving order of \code{cohesive\_order} (\cref{ch:coorder}). With the magazine of \cx{ch14_tools_magazine}, the recorded sequence needs \cx{ch14_sw40_rec} switches and random sequences \cx{ch14_sw40_rand}; the planted, co-ordered and cell-preserving sequences all need \cx{ch14_sw40_co}, which is the lower bound: every one of the \cx{ch14_tools_nt} tools must enter the magazine once, and \cx{ch14_tools_magazine} of them are loaded at the start. With a magazine of 30 the bound is no longer reached, and the sequences separate: \cx{ch14_sw30_co} switches for the co-ordered order, \cx{ch14_sw30_coh} for the cell-preserving one, the same as the planted families. \Cref{tab:cases:tools-switches} adds the number of broken tool runs, the switches of a magazine that keeps only the tools of the current product; it separates the sequences most clearly, with the cell-preserving order best of all.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.88\textwidth]{ch14_tools_switches}
+\caption{Tool switches of five product sequences under the Keep Tool Needed Soonest policy, for magazines of 30 to 60 tools.}\label{fig:cases:tools-switches}
+\end{figure}
+
+\begin{table}[tbp]\centering
+\caption{Tool switches of five product sequences for magazines of 30 and 40 tools, and the number of broken tool runs (a tool used by two products that are not consecutive).}\label{tab:cases:tools-switches}
+{\small\cxtable{ch14_tools_switch_table}}
+\end{table}
+
+A single instance proves little, so the sensitivity study repeats the analysis on five instances of the generator (\cref{tab:cases:tools-seeds}). The capacity cut gives \cx{ch14_tools_seed_gmin} to \cx{ch14_tools_seed_gmax} groups; co-ordering saves on average \cx{ch14_tools_seed_saving}\% of the switches of the recorded order and reaches the lower bound in \cx{ch14_tools_seed_atbound} of the five instances. The contiguity of the planted families along the co-ordered product order, however, is only \cx{ch14_tools_seed_cont} on average: co-ordering minimises crossings, and to do so it splits some families and interleaves them with neighbours that share tools. The cell-preserving order repairs this completely (contiguity \cx{ch14_tools_seed_cont_coh} on every instance) at the same crossing ratio, which is the behaviour \cref{ch:coorder} promised for modular data. For a production planner the difference matters: a family split in two is two set-ups of the fixture, even when the tool count does not see it.
+
+\begin{table}[tbp]\centering
+\caption{Sensitivity over five instances: capacity groups, switches of the recorded and the co-ordered sequence (magazine 40), contiguity of the planted families along the co-ordered and the cell-preserving order, and the crossing ratios of the two orders.}\label{tab:cases:tools-seeds}
+{\small\setlength{\tabcolsep}{4pt}\cxtable{ch14_tools_seeds}}
+\end{table}
+
+The case teaches three lessons. A crossing of the product--tool table is literally a tool change waiting to happen, so a co-ordered product list is a good production sequence; the magazine-limited switch count confirms it. The capacity segmentation and the Pareto front turn the picture into a decision with an explicit price, the duplicated tools. And when the families matter as wholes, the cell-preserving order should be used: it keeps the families together without giving up crossings. The worked example of \cref{sec:worked:ch14a} repeats the analysis with a parameter study over the magazine size.
+
+\section{Tracing requirements to tests through a house of quality}\label{sec:cases:trace}
+
+Systems engineering keeps track of why every part of a design exists. Requirements are allocated to functions, functions are realised by components, components are verified by tests, and the components interact through interfaces recorded in a design structure matrix \cite{steward:1981,pimmler:1994,eppinger:2012,browning:2016}. On the customer side, a house of quality links the requirements to engineering characteristics, and its roof records which characteristics support or conflict with each other \cite{chan:2002}. The task of this case is a traceability review: show the subsystems from requirements to tests, find requirements that no test covers and tests that verify nothing, and explain the crossings that remain, because each of them is a cross-effect, a requirement of one subsystem realised or verified in another.
+
+The data set \code{datasets.traceability\_qfd} is a small, hand-built model of an electric bicycle drive with \cx{ch14_trace_n_requirement} requirements, \cx{ch14_trace_n_characteristic} engineering characteristics, \cx{ch14_trace_n_function} functions, \cx{ch14_trace_n_component} components and \cx{ch14_trace_n_test} tests, grouped into four subsystems (energy, drive, control and display, structure and safety). Requirements carry the customer importance as element weights. \Cref{fig:cases:trace-schema} draws its schema: a chain from requirements to tests, the house of quality as a second relation of the requirements, a signed roof as a context relation among the characteristics, and the interface matrix as a one-mode relation of the components. Two defects are planted in the model, as they occur in real traceability data: a component that no test verifies, which leaves the requirement it realises without a path to any test, and a test of a part that is no longer in the design. The interface matrix also contains a planted bus, the wiring harness.
+
+
+The algorithm is the co-ordering of \cref{ch:coorder} with weighted median sweeps instead of barycentres (\code{method="median"}), which are robust to the few long links of a sparse chain (the worked example of \cref{sec:worked:ch14b} compares the two and finds slightly lower ratios with barycentres on this small model), followed by a joint segmentation of the components over all their relations into four cells, the number of subsystems. The roof is signed, so its negative links follow the mirror rule of \cref{ch:weights}: two conflicting characteristics are pulled to opposite ends of the characteristic order. The implementation and the crossing ratio of every relation:
+\begin{lstlisting}[language=Python]
+s, truth = datasets.traceability_qfd(random_state=0)
+model = CoCross(method="median", random_state=0).fit(s)
+comp = cells.joint_segment(model, on="component", n_cells=4)
+for name, ratio in model.crossing_ratios_.items():
+    print(f"{name:13s} {ratio:.3f}")
+\end{lstlisting}
+\begin{lstlisting}[language={}]
+qfd           0.174
+roof          0.809
+allocation    0.244
+realisation   0.080
+interfaces    0.472
+verification  0.144
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[setn/.append style={minimum width=14mm, font=\scriptsize\sffamily}]
+  \node[setn] (R) at (0,0) {requirement};
+  \node[setn] (F) at (3.3,0) {function};
+  \node[setn] (K) at (6.6,0) {component};
+  \node[setn] (T) at (9.9,0) {test};
+  \node[setn] (C) at (0,1.7) {characteristic};
+  \draw[rel] (R) -- node[rellbl, right]{qfd} (C);
+  \draw[rel] (R) -- node[rellbl, above=1pt]{allocation} (F);
+  \draw[rel] (F) -- node[rellbl, above=1pt]{realisation} (K);
+  \draw[rel] (K) -- node[rellbl, above=1pt]{verification} (T);
+  \draw[ctxrel] (C.north east) .. controls +(1.4,0.6) and +(1.4,-0.6) .. (C.south east);
+  \node[rellbl, anchor=west] at (2.15,1.7) {roof (signed, context)};
+  \draw[rel] (K.north west) .. controls +(-0.4,1.2) and +(0.4,1.2) .. (K.north east);
+  \node[rellbl] at (6.6,1.25) {interfaces};
+\end{tikzpicture}
+\caption{The schema of the traceability model: a chain from requirements to tests, the house of quality and its signed roof on the customer side, and the interface matrix of the components.}\label{fig:cases:trace-schema}
+\end{figure}
+
+\Cref{fig:cases:trace-block} shows the whole model as a block matrix, every set on both axes in its co-ordered order, the labels shortened to codes. The realisation and verification blocks are nearly diagonal (ratios \cx{ch14_trace_ratio_realisation} and \cx{ch14_trace_ratio_verification}): every function is realised by a few components and every component verified by a few tests, in one consistent order. The allocation block (\cx{ch14_trace_ratio_allocation}) and the house of quality (\cx{ch14_trace_ratio_qfd}) are less clean, because some requirements involve two subsystems at once. The roof (\cx{ch14_trace_ratio_roof}) and the interface matrix (\cx{ch14_trace_ratio_interfaces}) are the least block-like: synergies, conflicts and interfaces cut across subsystems by nature. Their high ratios are not a failure of the method; they are the cross-effects that a design review exists to discuss.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_trace_block}
+\caption{The traceability model as a block matrix: every set on both axes in its co-ordered order; the signed roof (characteristics) and the interfaces (components) on the diagonal.}\label{fig:cases:trace-block}
+\end{figure}
+
+The layered drawing of \cref{fig:cases:trace-layers} is the picture for following one requirement. Each set is a column in its order, characteristics on the left with the roof as arcs (conflicts dashed), then requirements, functions, components with the interface arcs, and tests. The four component cells of the joint segmentation are \cx{ch14_trace_cell_list}: the frame, brakes, gear, chain and lock (structure and drive mechanics); the battery cells, battery management, hub motor and motor controller (the power path); the charger, charging port and seals; and the sensors, the wiring harness and the display. They follow the interfaces and the power flow more than the nominal subsystems, which is a finding in itself: the battery management belongs with the motor controller in the realisation of the design, whatever the organisation chart says.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_trace_layers}
+\caption{The traceability model as five layers: characteristics with the signed roof as arcs, requirements, functions, components with the interface arcs, and tests, with the crossings of every relation in the margin.}\label{fig:cases:trace-layers}
+\end{figure}
+
+The defects are found by following blocks from table to table. \Cref{fig:cases:trace-gaps} shows the allocation and the verification tables as heat maps in their co-ordered orders. Requirement \cx{ch14_trace_found_untested} (\cx{ch14_trace_untested}) is allocated to function \cx{ch14_trace_r11_functions}, which is realised only by component \cx{ch14_trace_untested_comp}, and that component has \cx{ch14_trace_k15_tests} tests: its row in the verification table is empty. Test \cx{ch14_trace_found_orphan} (\cx{ch14_trace_orphan}) is linked to no component at all, because the kickstand is no longer part of the design: its column is empty. Both are found mechanically by the product of the three tables, which says for every requirement whether some path leads to a test; the co-ordered tables put the gaps at the edges of the blocks, where a reviewer sees them without computing anything.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_trace_gaps}
+\caption{The allocation table (requirements by functions) and the verification table (components by tests) in their co-ordered orders; the untested requirement and the unverified component sit at the edges of the blocks.}\label{fig:cases:trace-gaps}
+\end{figure}
+
+The house of quality adds a weighting. Propagating the customer importance of the requirements through the house (\code{mcdm.qfd\_propagate}, \cref{ch:decisions}) gives the technical importance of every characteristic, drawn in \cref{fig:cases:trace-qfd} in the co-ordered characteristic order. The most important characteristic is \cx{ch14_trace_qfd_top} (\cx{ch14_trace_qfd_top_name}), followed by \cx{ch14_trace_qfd_2} (\cx{ch14_trace_qfd_2_name}, \cx{ch14_trace_qfd_2_val} of the largest) and \cx{ch14_trace_qfd_3} (\cx{ch14_trace_qfd_3_name}); all three stand in the middle of the co-ordered order, among the characteristics of the energy and drive subsystems, so the bars read as a profile of importance along the subsystems rather than as a list.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.92\textwidth]{ch14_trace_qfd}
+\caption{Technical importance of the engineering characteristics, propagated from the customer importance of the requirements through the house of quality, in the co-ordered order of the characteristics.}\label{fig:cases:trace-qfd}
+\end{figure}
+
+The interface matrix deserves a second look, because a design structure matrix is the classic case in which crossing minimisation breaks modules (\cref{ch:coorder}). \Cref{fig:cases:trace-dsm} compares the interface matrix in the co-ordered order (ratio \cx{ch14_trace_dsm_ratio_co}) with the cell-preserving order of \code{cohesive\_order} with the modularity objective (ratio \cx{ch14_trace_dsm_ratio_coh}, \cx{ch14_trace_dsm_cells} cells). The cell-preserving order costs some crossings and in exchange shows the modules as square blocks on the diagonal with their few interfaces outside; no component qualified as a bus (\cx{ch14_trace_bus}). For an architect deciding on module boundaries the right panel is the useful one.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_trace_dsm}
+\caption{The interface matrix of the components in the co-ordered order (a) and in the cell-preserving order with its cells (b); links between cells are outlined.}\label{fig:cases:trace-dsm}
+\end{figure}
+
+The evaluation compares the result with what was planted. Both defects are found, together with the untested requirement that the first one causes, and the crossing ratios separate the relations that follow the subsystems (realisation and verification, below 0.15) from those that cut across them (roof and interfaces, above 0.45), which is the information a review needs to plan its time. The cells deserve a closer look, because the model also records the nominal subsystem of every component. \Cref{tab:cases:trace-ari} compares five cuts of the components with these subsystems by the adjusted Rand index, which is 1 for identical groupings and near 0 for groupings that agree only by chance. The joint cells reach \cx{ch14_trace_ari_joint}, the same as a cut of the realisation table alone, and cuts of the verification or the interface table alone reach less (\cx{ch14_trace_ari_verification} and \cx{ch14_trace_ari_interfaces}). The cells of the chain are therefore not the organisation chart, as the layered drawing already suggested: they follow the power path from the battery to the motor, which runs through three of the four subsystems.
+
+\begin{table}[tbp]\centering
+\caption{Agreement of five cuts of the components with their planted subsystems, measured by the adjusted Rand index.}\label{tab:cases:trace-ari}
+{\small\cxtable{ch14_trace_ari}}
+\end{table}
+
+The nominal subsystems are closest to the modules of the interface matrix kept whole. The cell-preserving order cuts it into \cx{ch14_trace_coh_cells} cells with an index of \cx{ch14_trace_ari_coh}: the structure, the drive mechanics, the battery, the motor with its controller, the charging parts with the seals, and the sensors with the display. The planted bus is not separated. The wiring harness has \cx{ch14_trace_harness_deg} interfaces, the second largest number among the components, but they reach only \cx{ch14_trace_harness_subsystems} of the four subsystems, the energy and the control parts, so in the interface data of this model the harness is a well-connected member of the control cell rather than a component that serves every module. A bus that the documentation declares but the interfaces do not show is itself a finding for the architect. Finally, the result does not depend on the order in which the data happen to be listed: over five presentation orders of the model the crossing ratio of the realisation table lies between \cx{ch14_trace_seed_real_min} and \cx{ch14_trace_seed_real_max}, and the index of the joint cells stays at \cx{ch14_trace_seed_ari_min}.
+
+The shared orders have a price, and \cref{tab:cases:trace-alone} measures it by ordering every relation alone with the same estimator. Alone, the three tables of the chain are almost free of crossings, with ratios of \cx{ch14_trace_alone_allocation} for the allocation, \cx{ch14_trace_alone_realisation} for the realisation and \cx{ch14_trace_alone_verification} for the verification, far below their ratios in the co-ordering. The price buys consistency. The three tables that contain the components order them, each alone, in three ways that are \cx{ch14_trace_alone_comp_dmin} to \cx{ch14_trace_alone_comp_dmax} apart in normalised Kendall distance with the direction ignored, close to the \cx{ch14_trace_alone_rand_d} of two random orders, and the two tables of the requirements disagree as much (\cx{ch14_trace_alone_req_d}). Ordered one by one, the tables are clean but cannot be read together, because a component stands in a different place in every table; co-ordered, a requirement can be followed through the whole chain, at the cost of more crossings in every table. The two answer different questions: the individual orders show what each table looks like, the co-ordering how the tables fit together.
+
+\begin{table}[tbp]\centering
+\caption{Crossing ratio of every relation of the traceability model ordered alone and in the co-ordering of the whole schema.}\label{tab:cases:trace-alone}
+{\small\cxtable{ch14_trace_alone}}
+\end{table}
+
+The lessons are two. A traceability chain is read best as a chain or a layered drawing, in which a requirement can be followed to its tests; a crossing in it is a cross-effect to be explained, not noise. And the one-mode relations of a chain (the roof, the interfaces) are better shown in a cell-preserving order than in the crossing-minimal one. The worked example of \cref{sec:worked:ch14b} repeats the analysis and studies the effect of the roof coupling: up to a coupling of 0.5 the house of quality stays clean and the roof near random, while at full coupling the two compete for one order of the characteristics.
+
+\section{Reading a university ranking through its conflicts}\label{sec:cases:ranking}
+
+Bibliometric rankings score universities on indicators of size, impact, collaboration and openness, field by field and period by period, in the style of the Leiden Ranking. The task of this case is not to produce another ranking but to read one: which universities have similar profiles, which indicators disagree, how much a place depends on the weighting chosen by a stakeholder, and how places move over time. The instance \code{datasets.university\_ranking} imitates the shape of such a ranking with \cx{ch14_rank_n} synthetic universities, \cx{ch14_rank_k} indicators and \cx{ch14_rank_periods} periods; no value comes from a real ranking. Every university has a profile (\cx{ch14_rank_profiles}), a size and a latent impact that drifts slowly, so the indicators agree only in part. Size-dependent indicators (the number of publications P and of top publications P\_top1, P\_top10) and size-independent ones (their shares PP\_top1, PP\_top10, and the collaboration and open-access shares PP\_collab, PP\_int\_collab, PP\_industry, PP\_OA) are built to conflict.
+
+The schema is a star around the universities. The performance table (universities by indicators, rescaled to $[0,1]$) is the core relation; the publication shares by field are a context relation, so that the profiles nudge the order of the universities without dominating it; the indicator weights of four stakeholders (prospective student, research funder, industry partner, policy maker) are a supplementary relation, which is drawn in the same orders but does not influence them. Co-ordering runs with the defaults. The conflict analysis of \cref{ch:decisions} uses the performance table alone, and the leagues of \cref{ch:rankings} are cells cut on the university order. The implementation shows a choice that matters, the objective of the segmentation:
+\begin{lstlisting}[language=Python]
+s, truth = datasets.university_ranking(random_state=0)
+model = CoCross(random_state=0).fit(s)
+perf = s.relations[0].matrix.toarray()
+print(f"conflict index {mcdm.conflict_index(perf):.3f}")
+for obj in ("efficacy", "msr"):
+    c = cells.segment(model, on="university", relation="performance",
+                      n_cells=5, objective=obj)
+    print(obj, [len(c.members(k)) for k in range(c.n_cells)])
+\end{lstlisting}
+\begin{lstlisting}[language={}]
+conflict index 0.823
+efficacy [1, 1, 1, 1, 56]
+msr [5, 11, 3, 21, 20]
+\end{lstlisting}
+
+\Cref{fig:cases:rank-heat} shows the co-ordered performance and profile tables. The performance table has a crossing ratio of \cx{ch14_rank_ratio}, which is high, and should be: rescaled indicator values form a dense table without blocks, and what the order shows is gradients. The order follows the size-independent impact: the rank correlation between a university's position and its share of top publications (PP\_top10) is \cx{ch14_rank_rho_top10}, while the correlation with the number of publications (P) is only \cx{ch14_rank_rho_P}, and the industry and open-access shares run weakly the other way (\cx{ch14_rank_rho_ind} and \cx{ch14_rank_rho_OA}). The profile table on the right has a ratio of \cx{ch14_rank_ratio_profile}; as a context relation it nudges universities of one profile together without overriding the performance. A dense table is the case where the crossing ratio says little about quality, and the picture must be read for gradients and runs, not blocks.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_rank_heat}
+\caption{The university ranking co-ordered: performance on nine indicators (a) and publication profile by field (b), with the universities in one order.}\label{fig:cases:rank-heat}
+\end{figure}
+
+The conflict map is the more informative picture (\cref{fig:cases:rank-conflict}). It is the share of pairs of universities that two indicators order differently, seriated so that compatible indicators are neighbours. The size-dependent indicators P, P\_top10 and P\_top1 form one light block (the smallest conflict is between \cx{ch14_rank_min_pair}, \cx{ch14_rank_min_conflict}\%), the shares of top publications a second one, and the collaboration and openness shares stand apart from both. The largest conflict is between \cx{ch14_rank_max_pair}, which order \cx{ch14_rank_max_conflict}\% of the pairs of universities differently: as much as two unrelated rankings. Size and size-independent impact are different questions, and a single ranking that mixes them answers neither. The conflict index of the whole table is \cx{ch14_rank_cindex} (\cref{ch:decisions}), and the axis order that minimises the conflict between neighbouring indicators is \cx{ch14_rank_axis_order}.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.88\textwidth]{ch14_rank_conflict}
+\caption{The conflict map of the nine indicators: the share of pairs of universities that two indicators order differently, with the indicators seriated so that compatible ones are neighbours.}\label{fig:cases:rank-conflict}
+\end{figure}
+
+Each stakeholder weights the indicators differently, and \cref{fig:cases:rank-bump} draws the four resulting rankings as a bump chart. The \cx{ch14_rank_most_disagree} disagrees most with the others (mean normalised Kendall distance \cx{ch14_rank_most_disagree_d}, against \cx{ch14_rank_least_disagree_d} for the most typical stakeholder); \cx{ch14_rank_movers30} universities move by thirty places or more between two rankings, the largest move being \cx{ch14_rank_max_move} places. A consensus can be computed with the rank aggregation methods of \cref{ch:rankings}, and \cref{tab:cases:rank-aggregation} compares six of them by their Kemeny cost, the number of pairwise disagreements with the four stakeholder rankings, out of \cx{ch14_rank_pairs} pairs per ranking. The Kemeny search (an insertion search from Borda for 60 items, since the exact method stops at 12) has the lowest cost, \cx{ch14_rank_kemeny_cost}; Copeland and MC4 come close; the median rank is worst (\cx{ch14_rank_median_cost}). All six agree on the first place, \cx{ch14_rank_top}, so the consensus is robust at the top and uncertain in the middle.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_rank_bump}
+\caption{Rankings of the universities under the indicator weights of four stakeholders; the universities that move most are highlighted.}\label{fig:cases:rank-bump}
+\end{figure}
+
+\begin{table}[tbp]\centering
+\caption{Six aggregations of the four stakeholder rankings: total Kemeny cost (pairwise disagreements), mean and largest Kendall distance to a stakeholder ranking, the first university, and the Kendall distance to the Kemeny consensus.}\label{tab:cases:rank-aggregation}
+{\small\cxtable{ch14_rank_aggregation}}
+\end{table}
+
+How sure is a place? The rank intervals of \cref{fig:cases:rank-intervals} come from 40 bootstrap perturbations of the performance values (\code{rank.rank\_intervals}); the bars are coloured by league. The median interval spans \cx{ch14_rank_iv_median} places over all universities and \cx{ch14_rank_iv_top10_median} over the top ten, so places in the middle of the ranking are hardly supported by the data. The leagues are the \cx{ch14_rank_leagues} cells of the university order, and here the objective of the segmentation decides everything, as the listing above showed. Grouping efficacy, the right objective for sparse binary tables, cuts the dense table into four single universities and one league of 56 (sizes \cx{ch14_rank_eff_sizes}); the mean squared residue, which rewards cells of similar values, gives leagues of \cx{ch14_rank_msr_sizes} universities, which the figure uses. Leagues of comparable universities are more honest than places, and the figure shows how far they are separated: the intervals of neighbouring leagues overlap at their borders, so a league is a statement about a group, not about every member.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_rank_intervals}
+\caption{Rank intervals of the top 30 universities under perturbed performance values, coloured by league; the leagues are cells of the university order cut by the mean squared residue.}\label{fig:cases:rank-intervals}
+\end{figure}
+
+The periods of the data set show which universities move. \Cref{fig:cases:rank-alluvial} follows the top fifteen of the oriented co-ordered order over the five periods, each period co-ordered on its own and oriented by the mean of the indicators (\code{rank.oriented}). Universities enter and leave the top fifteen and are labelled where they do; the swaps between periods are counted below the columns, and the mean drift of the full order is \cx{ch14_rank_drift_mean} of all pairs per period, a slow drift, as the generator intends. A temporal coupling (\cref{ch:context}) would smooth the flows further, at the risk discussed in the supplier case below.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_rank_alluvial}
+\caption{The top fifteen universities over five periods, each period co-ordered and oriented by the mean indicator value; universities are labelled where they enter or leave the top fifteen.}\label{fig:cases:rank-alluvial}
+\end{figure}
+
+Because the data are generated, the readings can be checked against what was planted. The generator gives every university a latent impact, and \cref{tab:cases:rank-truth} measures every ranking by its Kendall correlation with that impact. A single size-independent indicator recovers it almost perfectly: ranking by PP\_top10 reaches $\tau=\cx{ch14_rank_tau_PPtop10}$, as the left panel of \cref{fig:cases:rank-truth} shows, while the number of publications P is unrelated to it ($\cx{ch14_rank_tau_P}$). The stakeholder rankings reach from \cx{ch14_rank_tau_st_min} (\cx{ch14_rank_tau_st_worst}) to \cx{ch14_rank_tau_st_max} (\cx{ch14_rank_tau_st_best}), every consensus of them lies in between, with \cx{ch14_rank_tau_kemeny} for the Kemeny consensus of the right panel, and the co-ordered order, oriented by the mean indicator, reaches \cx{ch14_rank_tau_co}. This is what the conflict map announced. A consensus of stakeholders who ask different questions is a compromise between the questions and measures none of the hidden qualities well; when the question is impact, the indicator made for impact answers it, and the conflict map is the tool that tells which indicators belong to which question.
+
+\begin{table}[tbp]\centering
+\caption{Kendall correlation of every ranking of the universities with the latent impact planted by the generator: four single indicators, the four stakeholders, three consensus rankings and the oriented co-ordered order.}\label{tab:cases:rank-truth}
+{\small\cxtable{ch14_rank_truth}}
+\end{table}
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_rank_truth}
+\caption{The latent impact of the universities against their place when ranked by the share of top publications alone (a) and in the Kemeny consensus of the four stakeholders (b).}\label{fig:cases:rank-truth}
+\end{figure}
+
+The lessons of the case are about reading rather than computing. A co-ordered dense table shows gradients and profiles, and its high crossing ratio is no defect. The conflict map shows which indicators a single ranking cannot reconcile; the bump chart and the aggregation table show how much the stakeholders' choices matter; rank intervals and leagues say which places are supported; and the planted impact shows that a consensus of different questions answers none of them as well as the indicator made for one. For dense value tables, the segmentation objective must be the mean squared residue rather than an efficacy made for binary blocks. The worked example of \cref{sec:worked:ch14c} varies the stakeholder weights and the number of leagues.
+
+\section{Ordering a product knowledge graph read from RDF}\label{sec:cases:kg}
+
+Knowledge graphs store linked data as triples of subject, predicate and object, and many enterprise data sets (product catalogues, bills of materials, supplier networks) are published in RDF \cite{cyganiak:2014}. The task of this case is to see the structure of such a graph without writing a query: which products, components and suppliers belong together, and which links cross between families. \Cref{ch:schemas} showed how a typed graph becomes a schema; this case runs the whole pipeline on the product knowledge graph shipped with the package, a synthetic graph of \cx{ch14_kg_triples} triples. A manufacturer makes four families of products (bicycles, electric scooters, kitchen appliances and garden tools); products have components, components are made of materials and bought from suppliers, products comply with standards and are sold in markets, and interchangeable components are linked by a symmetric \code{substitutes} predicate. The Turtle file begins like this:
+\begin{lstlisting}[language={}]
+ex:CityBike a ex:Product ;
+    ex:annualVolume 12000 ;
+    ex:hasComponent ex:BikeFrame, ex:ChainSet, ex:DiscBrake,
+                    ex:ComfortSaddle ;
+    ex:compliesWith ex:CycleSafety ;
+    ex:soldIn ex:Netherlands, ex:Denmark .
+\end{lstlisting}
+
+The algorithm is the RDF reader of \cref{ch:schemas} followed by co-ordering with the defaults. Every class reached by \code{rdf:type} becomes a set, every (class, predicate, class) combination a relation, and numeric literals of \code{ex:annualVolume} become element weights; the reverse function \code{io.to\_triples} writes the fitted positions back as triples, so the result can be stored in the same triple store:
+\begin{lstlisting}[language=Python]
+triples = datasets.product_knowledge_graph(as_triples=True)
+s = io.from_triples(triples, literal_weights=["ex:annualVolume"],
+                    label="rdfs:label")
+print(s.kind(), {k: v.n for k, v in s.sets.items()})
+model = CoCross(random_state=0).fit(s)
+back = io.to_triples(model, prefix="ex:")
+print(len(triples), "triples in,", len(back), "triples out")
+\end{lstlisting}
+\begin{lstlisting}[language={}]
+tree {'Product': 14, 'Component': 20, 'Material': 8, 'Supplier': 10,
+      'Standard': 5, 'Market': 6}
+250 triples in, 293 triples out
+\end{lstlisting}
+
+The schema is a \cx{ch14_kg_kind} of six classes with one one-mode relation, and \cref{fig:cases:kg-schema} shows its schema graph with the crossing ratio of every relation. Four relations are almost perfectly clean: \code{madeOf} (\cx{ch14_kg_ratio_madeOf}), \code{soldIn} (\cx{ch14_kg_ratio_soldIn}), \code{suppliedBy} (\cx{ch14_kg_ratio_suppliedBy}) and \code{compliesWith} (\cx{ch14_kg_ratio_compliesWith}). The product--component relation (\cx{ch14_kg_ratio_hasComponent}) and the substitutes among components (\cx{ch14_kg_ratio_substitutes}) carry the cross-family links, because the e-cargo bike uses the scooter's hub motor and battery, the commuter scooter the bicycle's disc brake, and the leaf blower the power cord of the kitchen appliances.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_kg_schema}
+\caption{The schema graph of the product knowledge graph: six classes, five two-mode relations named after their predicates and the substitutes among components as a loop, coloured by crossing ratio.}\label{fig:cases:kg-schema}
+\end{figure}
+
+\Cref{fig:cases:kg-mosaic} shows the co-ordered graph as a compact mosaic. The products run along the rows of the top band with their components, standards and markets; below, the components appear as rows of their substitutes, and the materials and suppliers as rows against the components. The four families are four blocks that continue across all blocks of the mosaic, and the few links outside the blocks are the cross-family links named above, each at the border between two neighbouring families. The layered drawing of \cref{fig:cases:kg-layers} (markets, products and components) shows the same as four bundles of lines; the relations of the standards, the materials and the suppliers, which a row of three layers cannot hold, are seen in the mosaic.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_kg_mosaic}
+\caption{The product knowledge graph co-ordered, as a compact mosaic: every relation in the orders of its two classes, the substitutes as a one-mode block.}\label{fig:cases:kg-mosaic}
+\end{figure}
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_kg_layers}
+\caption{The product knowledge graph as three layers: markets, products and components in their co-ordered orders, with the substitutes as arcs beside the components.}\label{fig:cases:kg-layers}
+\end{figure}
+
+The evaluation uses the planted families stored in the graph's metadata. \Cref{tab:cases:kg} gives, for every class, the contiguity of the families along three orders: the order of the file, random orders (mean of 50) and the co-ordered order; elements shared by two families are left out. The file order is already grouped for most classes because the Turtle file was written family by family, but the materials are listed in an order that mixes the families. Co-ordering reaches 1.00 for every class, so every family is one run in every set, from markets to suppliers.
+
+\begin{table}[tbp]\centering
+\caption{Contiguity of the planted product families along the order of the Turtle file, random orders and the co-ordered order, for every class; shared elements (linked to two families) are left out.}\label{tab:cases:kg}
+{\small\cxtable{ch14_kg_families}}
+\end{table}
+
+One fit proves little, and \cref{fig:cases:kg-seeds} repeats it with ten seeds of the estimator and with ten runs from a single random start each. Of the \cx{ch14_kg_seed_n} default fits, \cx{ch14_kg_seed_whole} end at the same objective, \cx{ch14_kg_seed_obj_whole}, with every family whole. The remaining fit reaches a slightly lower objective, \cx{ch14_kg_seed_obj_broken}, and splits the families of the components (contiguity \cx{ch14_kg_seed_broken_comp}): fewer crossings do not guarantee whole families, the effect that \cref{ch:limits} studies on design structure matrices. Runs from a single random start end between \cx{ch14_kg_single_obj_min} and \cx{ch14_kg_single_obj_max}, with a mean contiguity between \cx{ch14_kg_single_cont_min} and \cx{ch14_kg_single_cont_max}; the spectral start and the restarts of the default are what make the result repeatable.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.88\textwidth]{ch14_kg_seeds}
+\caption{Objective and mean contiguity of the product families for ten default fits of the knowledge graph (squares, nine of them on one point) and for ten runs from a single random start (circles).}\label{fig:cases:kg-seeds}
+\end{figure}
+
+The low crossing ratios of the schema graph need the caution of \cref{ch:anomalies}, and \cref{tab:cases:kg-tests} applies the structure test to every relation fitted alone. Only the product--component relation is clearly structured ($p=\cx{ch14_kg_test_hasComponent_p}$, effect \cx{ch14_kg_test_hasComponent_effect}). The relations \code{madeOf} and \code{suppliedBy} reach a ratio of zero alone and in every shuffle, because every component has one material and one supplier, and a relation whose rows have a single link each can always be drawn without crossings; the test then has nothing to tell apart and returns $p=1$. Their low ratios in the schema carry information of a different kind: there the order of the components is set by the products, and a ratio near zero says that the components of one material or of one supplier stand together in that order. The standards and the markets are not significant on their own ($p=\cx{ch14_kg_test_compliesWith_p}$ and $\cx{ch14_kg_test_soldIn_p}$), and the test says nothing about the substitutes, eight entries in symmetric pairs whose mirror crossings no order removes and which the row shuffle destroys. The low ratios of the many-to-one relations are therefore statements about the shared orders, not evidence of structure in those tables.
+
+\begin{table}[tbp]\centering
+\caption{The structure test applied to every relation of the knowledge graph fitted alone, with 99 row shuffles: number of links, crossing ratio in the co-ordered schema and alone, $p$-value, and effect (the observed ratio as a share of the mean ratio of the shuffled tables).}\label{tab:cases:kg-tests}
+{\small\cxtable{ch14_kg_tests}}
+\end{table}
+
+The cross-family links are the facts that a data steward wants to see, and the crossing scores of \cref{ch:anomalies} offer one way to list them. Of the \cx{ch14_kg_links_total} links of the graph, \cx{ch14_kg_cross_links} join two different families, and only \cx{ch14_kg_cross_topk} of them are among the \cx{ch14_kg_cross_links} links with the largest crossing ratio: \cx{ch14_kg_cross_top1} (ratio \cx{ch14_kg_cross_top1_ratio}) and \cx{ch14_kg_cross_top2} (\cx{ch14_kg_cross_top2_ratio}). The others have been accommodated by the order, which puts the families they join next to each other, and \cx{ch14_kg_cross_zero} of them have ratios below 0.05. The lesson of \cref{ch:anomalies} holds here as well: a crossing score finds the links that the order could not make short, while a complete list of cross-family links comes from comparing the families or the cells of the two ends of every link.
+
+The lessons of the case concern the data pipeline. RDF data need no reshaping to be co-ordered: the classes are the sets, the predicates the relations, the numeric literals the element weights, and the result goes back as triples. The schema graph is the first view of an unknown graph, because it shows at once which predicates follow the structure of the graph and which cross it. And a crossing in a knowledge graph is a link between families, which is often exactly the fact a data steward wants to see: a shared component, a common supplier, a substitute across product lines.
+
+\section{Finding communities and bridges in Les Misérables}\label{sec:cases:lesmis}
+
+The co-appearance network of the characters of Victor Hugo's \emph{Les Misérables}, compiled by Knuth \cite{knuth:1993}, is a classical test of community detection and of matrix reordering. It is a single one-mode table, and the task is the one of every one-mode table: find the groups of characters who appear together, and find the characters who bridge the groups. The data set \code{datasets.les\_miserables} has \cx{ch14_lm_n} characters and \cx{ch14_lm_pairs} weighted pairs (the number of chapters in which two characters appear together); the recorded order is the order of first appearance in the novel. The algorithm is co-ordering of a one-mode relation (one order for rows and columns, \cref{ch:coorder}), compared with the classical seriation methods of \cref{ch:single}, followed by the cell-preserving order with the modularity objective for the communities and the per-element crossings of \cref{ch:anomalies} for the bridges.
+\begin{lstlisting}[language=Python]
+s = datasets.les_miserables()
+model = CoCross(random_state=0).fit(s)
+coh = cells.cohesive_order(model, objective="modularity",
+                           random_state=0)
+print(coh.cells_["character"].n_cells, "cells,",
+      f"ratio {model.objective_:.3f} -> {coh.objective_:.3f}")
+ec = refine.element_crossings(s, model.orders_)["character"]
+lab = s.sets["character"].labels
+print([lab[i] for i in ec.argsort()[::-1][:3]])
+\end{lstlisting}
+\begin{lstlisting}[language={}]
+6 cells, ratio 0.260 -> 0.259
+['Valjean', 'Marius', 'Enjolras']
+\end{lstlisting}
+
+\Cref{fig:cases:lesmis-heat} compares the order of first appearance with the co-ordered order. The order of the novel already shows some blocks, because characters of one episode are introduced together, but the episodes are scattered and the crossing ratio is \cx{ch14_lm_ratio_rec}. Co-ordering halves it to \cx{ch14_lm_ratio} (\cx{ch14_lm_co} weighted crossings against \cx{ch14_lm_rec}) and gathers the episodes into blocks along the diagonal, with the main characters as long rows and columns that link them.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_lesmis_heat}
+\caption{The co-appearance table of Les Misérables in the order of first appearance (a) and co-ordered (b); darker cells are pairs that appear together in more chapters.}\label{fig:cases:lesmis-heat}
+\end{figure}
+
+\Cref{tab:cases:lesmis-methods} compares eight orders of the table with \code{seriate.compare}: the order of first appearance, sorting by degree, spectral seriation, reciprocal averaging, the bond energy algorithm, optimal leaf ordering, the barycentre co-ordering and sifting from it. Sifting has the fewest crossings (ratio \cx{ch14_lm_best_ratio}), the barycentre and reciprocal averaging follow closely; spectral seriation is at \cx{ch14_lm_spectral_ratio}, and optimal leaf ordering, which optimises the similarity of neighbours along a dendrogram, at \cx{ch14_lm_olo_ratio}, no better than the novel. The bond energy algorithm has the highest bond energy (\cx{ch14_lm_bea_be} against \cx{ch14_lm_bary_be} for the barycentre) and the highest Moran's I, as it should: it maximises the similarity of adjacent rows, which is a different goal from few crossings. The table is the reminder of \cref{ch:single} in one line: there is no best order, only orders that are best for a criterion.
+
+\begin{table}[tbp]\centering
+\caption{Eight orders of the Les Misérables table compared: weighted crossings, crossing ratio, bond energy, Moran's I and time.}\label{tab:cases:lesmis-methods}
+{\small\cxtable{ch14_lesmis_methods}}
+\end{table}
+
+The communities come from the cell-preserving order (\cref{fig:cases:lesmis-cells}). With the modularity objective it finds \cx{ch14_lm_cells} cells with a modularity of \cx{ch14_lm_modularity}, at a crossing ratio of \cx{ch14_lm_coh_ratio}, the same as the plain co-ordering. The cells are the episodes of the novel: the bishop Myriel and his household; Fantine with Tholomyès and his friends; the trial of Champmathieu; the students of the barricade with Gavroche and the street children; the largest cell of \cx{ch14_lm_largest_cell} characters, Marius with the Gillenormand family, the Thénardiers and their gang; and a cell of \cx{ch14_lm_valjean_cell_size}, Valjean and Javert, which the method marks as a bus, because their links reach more than half of all cells. This is a faithful summary of the novel's structure: the hero and his pursuer are the threads that tie the episodes together.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_lesmis_cells}
+\caption{Les Misérables in the cell-preserving order with its six cells (green frames); links between cells are outlined, and Valjean and Javert form a bus cell whose links reach most of the others.}\label{fig:cases:lesmis-cells}
+\end{figure}
+
+The bridges are measured directly by the crossings of every character's links in the co-ordered order (\code{refine.element\_crossings}), drawn in \cref{fig:cases:lesmis-bridges}. \cx{ch14_lm_top_bridge}, \cx{ch14_lm_top_bridge2} and \cx{ch14_lm_top_bridge3} have the most crossings: their links span several blocks, and no position can make them short. The right panel plots the crossings against the number of co-appearing characters; the correlation is \cx{ch14_lm_corr}, so crossings largely follow degree, and the characters furthest above the trend, \cx{ch14_lm_above1} and \cx{ch14_lm_above2}, are the ones whose partners are spread over more episodes than their degree suggests. Per-element crossings are thus a bridging score that comes free with the order, a cousin of betweenness centrality \cite{newman:2010}.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_lesmis_bridges}
+\caption{Bridges in Les Misérables: the characters whose links cross most in the co-ordered order (left), and crossings against the number of co-appearing characters (right).}\label{fig:cases:lesmis-bridges}
+\end{figure}
+
+Community detection has methods of its own, and \cref{tab:cases:lesmis-eval} compares the cells with two of them, the greedy agglomeration of modularity \cite{clauset:2004} and the Louvain method \cite{blondel:2008}, both run with NetworkX on the weighted co-appearance graph \cite{newman:2006,hagberg:2008}. The greedy method finds \cx{ch14_lm_eval_greedy_groups} communities with a modularity of \cx{ch14_lm_eval_greedy_q}, and they are the cells exactly, except that Valjean and Javert stay inside the community of \cx{ch14_lm_eval_valjean_greedy} characters from which the cell-preserving order separates them as a bus (adjusted Rand index \cx{ch14_lm_eval_greedy_ari}). Separating the two hubs costs modularity, \cx{ch14_lm_eval_coh_q} against \cx{ch14_lm_eval_greedy_q}, and it is the better reading of the novel all the same, because their links reach every episode. The Louvain method reaches the highest modularity, \cx{ch14_lm_eval_louvain_q}, with \cx{ch14_lm_eval_louvain_groups} communities, but along the cell-preserving order they are not runs (contiguity \cx{ch14_lm_eval_louvain_cont}): an unconstrained partition need not fit on a line, and a little modularity is the price of drawing the communities as blocks on the diagonal.
+
+\begin{table}[tbp]\centering
+\caption{The cells of Les Misérables against two community detection methods without an order: number of groups, weighted modularity, adjusted Rand index with the cells, and contiguity of the groups along the cell-preserving order.}\label{tab:cases:lesmis-eval}
+{\small\cxtable{ch14_lesmis_eval}}
+\end{table}
+
+The order itself can be measured in a second way. The block-diagonality measure of Pigler and co-authors, \code{metrics.q\_measure}, combines the concentration of the links near the diagonal with the similarity of neighbouring rows and columns; it is 0 for a random order and 1 for a perfect block diagonal \cite{pigler:2016}. It rises from \cx{ch14_lm_q_rec} in the order of the novel to \cx{ch14_lm_q_co} after co-ordering and \cx{ch14_lm_q_coh} in the cell-preserving order, in step with the crossing ratio. The result is also stable and significant. Ten seeds of the estimator give crossing ratios between \cx{ch14_lm_seed_ratio_min} and \cx{ch14_lm_seed_ratio_max} and the same six cells in \cx{ch14_lm_seed_same} of the ten runs, and the structure test of \cref{ch:anomalies} gives $p=\cx{ch14_lm_test_p}$ with 99 shuffles, the smallest value they allow: the observed ratio of \cx{ch14_lm_ratio} lies far below the \cx{ch14_lm_test_nullmin} that the best shuffled table reaches.
+
+The lessons are short. On a one-mode table, co-ordering is competitive with the best classical seriation methods by crossings, and different methods optimise different things, so the comparison table should be part of a report. The communities are best read from the cell-preserving order with modularity, which keeps them as square blocks and separates the hubs as a bus, and a community detection method without an order is a useful second opinion on them. And the remaining crossings are not noise: they are the bridges, and the per-element counts rank them.
+
+\section{Synergies and trade-offs in a signed interaction table}\label{sec:cases:signed}
+
+Nilsson and co-authors proposed a seven-point scale for the interactions between the Sustainable Development Goals, from $-3$ (cancelling) to $+3$ (indivisible) \cite{nilsson:2016}. A table of such scores is signed and one-mode, and the task of reading it is to find the groups of goals that reinforce each other and the pairs of groups in conflict. The data of this case are generated, not taken from an assessment: \code{datasets.make\_signed} with \code{one\_mode=True} plants three groups of goals with positive interactions inside the groups and negative interactions between the first and the last group, and the chapter script maps the strengths to the integer scale (1 to 3 by tertiles, with the sign). The table has 17 goals, labelled G01 to G17 without reference to any real goal, \cx{ch14_sdg_pos} positive and \cx{ch14_sdg_neg} negative pairs. The algorithm is co-ordering with the mirror rule of \cref{ch:weights}: a negative link pulls its two elements to mirrored positions, so conflicting goals end up at opposite ends of the order and synergetic goals together.
+
+\Cref{fig:cases:sdg-heat} shows the table in three orders. In the order of the goal numbers (a) nothing can be read. Co-ordering the absolute values (b), which treats a conflict like a synergy, gathers the groups but places conflicting goals next to each other, so the negative cells (vermilion) sit inside and beside the blocks. With the mirror rule (c) the three groups form blue blocks on the diagonal and the conflicts move to the corners, between the first and the last group, which is the picture a policy analyst wants: synergies close, trade-offs far.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_sdg_heat}
+\caption{A signed interaction table of 17 goals in the order of the goal numbers (a), co-ordered with signs ignored (b) and co-ordered with the mirror rule (c); positive interactions blue, negative vermilion, darker for stronger.}\label{fig:cases:sdg-heat}
+\end{figure}
+
+The difference can be measured. In the mirror-rule order the mean distance between two goals with a positive interaction is \cx{ch14_sdg_signed_dpos} positions and between two goals with a negative interaction \cx{ch14_sdg_signed_dneg}; when signs are ignored the two distances are \cx{ch14_sdg_abs_dpos} and \cx{ch14_sdg_abs_dneg}, so the conflicts are kept almost as close as the synergies. Both orders recover the planted groups as runs (contiguity \cx{ch14_sdg_signed_cont} and \cx{ch14_sdg_abs_cont}); only the mirror rule also arranges the groups so that the conflicting ones are apart. The signed crossing count, in which a negative link crossing a positive one counts as a gain, falls from \cx{ch14_sdg_abs_cross} to \cx{ch14_sdg_signed_cross}. \Cref{fig:cases:sdg-bipartite} draws the mirror-rule order as two layers, the goals against their own copy: positive links run almost horizontally inside the groups, and negative links (dashed) cross the drawing from the top group to the bottom one, the visible form of the mirror rule.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.72\textwidth]{ch14_sdg_bipartite}
+\caption{The signed table drawn as the goals against their own copy in the mirror-rule order: positive links blue, negative links dashed vermilion; dots mark the crossings of positive links.}\label{fig:cases:sdg-bipartite}
+\end{figure}
+
+The cells of a signed table are cut on the positive links only (negative links are ignored when forming cells, \cref{ch:cells}), and \cref{tab:cases:sdg-cells} compares cuts into two to five cells. Three cells, the planted number, raise the density from \cx{ch14_sdg_k2_density} to \cx{ch14_sdg_k3_density} and the grouping efficacy from \cx{ch14_sdg_k2_efficacy} to \cx{ch14_sdg_k3_efficacy}, the largest gain of the series, and give the highest modularity (\cx{ch14_sdg_k3_modularity}); more cells add little efficacy and lower the modularity, and the automatic choice settles on \cx{ch14_sdg_auto_cells}. The modularity is the criterion to trust here, because efficacy keeps growing as cells shrink.
+
+\begin{table}[tbp]\centering
+\caption{Cells of the signed table for two to five cells: positive links inside the cells, exceptional links, density, grouping efficacy (unweighted, and weighted in the column ``weighted) and modularity.}\label{tab:cases:sdg-cells}
+{\small\cxtable{ch14_sdg_cells}}
+\end{table}
+
+A single generated table can be a lucky one, and \cref{fig:cases:sdg-sensitivity} repeats the comparison on eight tables for each of four noise levels of the generator, with the distances measured as a share of the length of the order. With the mirror rule the goals of a negative pair stand \cx{ch14_sdg_sens_signed_dneg_min} to \cx{ch14_sdg_sens_signed_dneg_max} of the order apart on average and those of a positive pair at most \cx{ch14_sdg_sens_signed_dpos_max}; with the signs ignored the negative pairs come as close as \cx{ch14_sdg_sens_abs_dneg_min} to \cx{ch14_sdg_sens_abs_dneg_max}, hardly further apart than the positive ones. The right panel shows a second difference that the instance of \cref{fig:cases:sdg-heat} hid. There both orders kept the planted groups as runs, but on average the order that ignores the signs reaches a contiguity of only \cx{ch14_sdg_sens_abs_cont_min} to \cx{ch14_sdg_sens_abs_cont_max}, against \cx{ch14_sdg_sens_signed_cont_min} to \cx{ch14_sdg_sens_signed_cont_max} with the mirror rule. When the signs are ignored, the conflicts between the first and the last group act as attractions and pull the two groups into one another, so the mirror rule decides whether the groups can be seen at all.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_sdg_sensitivity}
+\caption{The mirror rule against ignoring the signs, on eight generated signed tables per noise level: (a) mean distance of the goals of a negative pair (solid lines) and of a positive pair (dotted lines) as a share of the length of the order, (b) contiguity of the planted groups. The bars show one standard error.}\label{fig:cases:sdg-sensitivity}
+\end{figure}
+
+The lesson of the case is the mirror rule: a signed table must be co-ordered with its signs, or conflicts will be drawn as closeness. A crossing in the signed table is then a trade-off kept close, which the order avoids where it can. The same reading applies to the roof of a house of quality (\cref{sec:cases:trace}) and to DEMATEL influence tables (\cref{ch:decisions}).
+
+\section{Following suppliers and parts over time}\label{sec:cases:suppliers}
+
+A purchasing department records every period which supplier delivered which parts and how much. Suppliers specialise in families of parts, parts slowly drift between families as designs change, and now and then a supplier changes its business. The task is to show the supplier--part structure period by period in stable orders, so that changes stand out, and to find the supplier that changed. The generator \code{datasets.supplier\_timeline} produces \cx{ch14_sup_periods} periods of a table of \cx{ch14_sup_ns} suppliers and \cx{ch14_sup_np} parts in four families arranged on a line (most links outside a family go to the neighbouring family), with delivery counts as link values, slow drift of parts and volumes, and one supplier (\cx{ch14_sup_switched}) that jumps two families at period \cx{ch14_sup_break}.
+
+The algorithm is the co-ordering of a sequence of schemas of \cref{ch:context}: \code{fit\_sequence} co-orders every period with a soft anchor to the orders of the previous one, whose strength is the temporal coupling. Without coupling every period is ordered on its own, and the orders may change, or simply flip direction, from one period to the next; with a strong coupling the orders cannot follow real change. The implementation compares independent fits with a coupling of 0.2 by the drift, the share of pairs of suppliers whose order changed between consecutive periods:
+\begin{lstlisting}[language=Python]
+schemas, truth = datasets.supplier_timeline(random_state=1)
+ind = [CoCross(random_state=0, n_init=2).fit(x) for x in schemas]
+cpl = fit_sequence(schemas, temporal_coupling=0.2, random_state=0,
+                   n_init=2)
+for name, ms in (("independent", ind), ("coupled", cpl)):
+    d = temporal_drift([m.orders_ for m in ms], set_name="supplier")
+    print(f"{name:12s} drift per period {d.round(2)}")
+\end{lstlisting}
+\begin{lstlisting}[language={}]
+independent  drift per period [0.04 0.98 0.2  0.13 0.99]
+coupled      drift per period [0.   0.   0.05 0.01 0.01]
+\end{lstlisting}
+
+The independent orders flip direction twice (drifts near 1 mean a reversed order), which a reader of small multiples would take for a revolution in the data. \Cref{fig:cases:sup-independent} shows the six periods in their independent orders and \cref{fig:cases:sup-coupled} in the coupled ones. Both show four blocks along the diagonal in every period, with crossing ratios of about \cx{ch14_sup_ratio_ind} and \cx{ch14_sup_ratio_cpl} on average, so the coupling costs little; but only the coupled panels keep the suppliers in place, and the mean drift falls from \cx{ch14_sup_drift_ind} to \cx{ch14_sup_drift_cpl}. Ignoring the direction, the independent drift is still \cx{ch14_sup_udrift_ind}, five times the coupled one.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_sup_independent}
+\caption{The supplier--part tables of six periods, each co-ordered on its own; the orders change and flip between periods.}\label{fig:cases:sup-independent}
+\end{figure}
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_sup_coupled}
+\caption{The same six periods co-ordered as a sequence with a temporal coupling of 0.2; the suppliers keep their places unless the data move them.}\label{fig:cases:sup-coupled}
+\end{figure}
+
+The switching supplier is found in the alluvial view of the coupled orders (\cref{fig:cases:sup-alluvial}). It holds place \cx{ch14_sup_pos_list} in the six periods (in this order): it stays with its family for three periods and jumps at the break, taking the place of its new family, while no other supplier moves by more than \cx{ch14_sup_other_max_jump} places between two periods. The swaps between consecutive periods, counted below the columns, are \cx{ch14_sup_swaps}: the step into period \cx{ch14_sup_swaps_max_period}, the period of the break, has by far the most. This is the reading the task asked for, and it needed no knowledge of where the break was.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch14_sup_alluvial}
+\caption{Places of the 24 suppliers over six periods in the coupled orders; the supplier that changes its business at the fourth period is highlighted.}\label{fig:cases:sup-alluvial}
+\end{figure}
+
+New suppliers appear between refits, and \code{dynamic.insert\_elements} places them at their barycentres in the current orders without refitting, the incremental insertion of \cref{ch:context}. A newcomer that delivers the parts of two existing suppliers lands between them:
+\begin{lstlisting}[language=Python]
+last = cpl[-1]
+W = last.schema_.relations[0].matrix.toarray()
+new = W[[3, 5]].sum(0)          # covers two existing suppliers
+order = insert_elements(last, "supplier", {"supplies": new},
+                        labels=["newcomer"])
+lab = list(last.schema_.sets["supplier"].labels) + ["newcomer"]
+k = int(np.flatnonzero(order == len(lab) - 1)[0])
+print("partners at", sorted(int(np.flatnonzero(order == i)[0])
+                            for i in (3, 5)), "newcomer at", k)
+\end{lstlisting}
+\begin{lstlisting}[language={}]
+partners at [3, 9] newcomer at 6
+\end{lstlisting}
+The swaps of the alluvial view are counted by \code{dynamic.temporal\_crossings}, the number of pairs of elements that two orders place differently, and the drift is the same count divided by the number of pairs (\code{dynamic.temporal\_drift}).
+
+The sensitivity study varies the coupling (\cref{fig:cases:sup-coupling}). The drift falls steeply from \cx{ch14_sup_tc000_drift} without coupling to \cx{ch14_sup_tc005_drift} with a coupling of 0.05, which already removes the flips, and then slowly to \cx{ch14_sup_tc080_drift} at 0.8. The mean crossing ratio rises from \cx{ch14_sup_tc000_ratio} to \cx{ch14_sup_tc080_ratio} over the same range, so a strong coupling buys stability with a worse fit to every period. Between 0.05 and 0.2 both curves are flat: this is the range to use, stable enough to read and loose enough to show the break at once. With a coupling of 0.5 and more, the switching supplier lagged behind its new family for a period in some runs, the effect \cref{ch:views} showed for small multiples, where a strong coupling froze the orders altogether.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.88\textwidth]{ch14_sup_coupling}
+\caption{Mean drift between consecutive periods (left axis, with and without regard to the direction) and mean crossing ratio (right axis) of the supplier tables as functions of the temporal coupling.}\label{fig:cases:sup-coupling}
+\end{figure}
+
+The reading of the alluvial view was made on one timeline, and \cref{tab:cases:sup-detection} turns it into a rule and tests the rule on six timelines of the generator. The supplier with the largest jump between two consecutive coupled orders is named the switching supplier, and the step with the most swaps the break. The rule finds the right supplier on \cx{ch14_sup_det_supplier_hits} and the right period on \cx{ch14_sup_det_period_hits} of the \cx{ch14_sup_det_n} timelines. The switching supplier jumps by \cx{ch14_sup_det_jump_min} to \cx{ch14_sup_det_jump_max} places and no other supplier by more than \cx{ch14_sup_det_other_max}, so with a weak coupling the break is a sharp signal against a quiet background, which is what the coupling was chosen to achieve.
+
+\begin{table}[tbp]\centering
+\caption{The switching supplier and the break found on six timelines of the supplier generator with a coupling of 0.2: the planted switching supplier, the supplier with the largest jump between consecutive periods (top mover) and that jump, the largest jump of any other supplier (next), the planted period of the break, the period reached by the step with the most swaps (found), and that number of swaps.}\label{tab:cases:sup-detection}
+{\small\cxtable{ch14_sup_detection}}
+\end{table}
+
+The lessons are two. Orders over time must be coupled, or the direction alone can make small multiples meaningless; a weak coupling of 0.05 to 0.2 suffices. And a crossing between two periods is a change of partner, so the swaps of the alluvial view locate the periods and the elements that changed.
+
+\section{Lessons across the cases}\label{sec:cases:lessons}
+
+The seven cases used the same estimator and the same views, and still each needed one or two decisions that the defaults do not make. \Cref{tab:cases:lessons} collects them. Most of them concern the meaning of the data: which relation leads and which follows (the role and coupling of a context relation), whether links repel (the mirror rule), whether the data are sparse blocks or dense values (efficacy or the mean squared residue), whether modules must stay whole (the cell-preserving order), and how strongly time should hold the orders (the temporal coupling). None of them is a tuning parameter in the usual sense; each follows from the question.
+
+\begin{table}[tbp]\centering
+\caption{What each case needed beyond the defaults, and why.}\label{tab:cases:lessons}
+{\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{0.2\textwidth}>{\raggedright}p{0.33\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Case & Decision & Reason\\
+\midrule
+Tools & tool--machine as context, coupling 0.1; capacity cut; cell-preserving order & the products decide the tool order; the magazine is a hard limit; families are set-ups\\
+Traceability & median sweeps; joint cells on components; cell-preserving order for the DSM & sparse chain with long links; cells must hold across tables; modules must stay whole\\
+Ranking & profile as context, stakeholder weights supplementary; MSR leagues & profiles nudge, weights only follow; the table is dense\\
+Knowledge graph & literal weights from RDF; layer order of the drawing & volumes matter; a tree cannot be one path\\
+Les Misérables & modularity cells; bus detection & communities as blocks; hubs tie the episodes\\
+Signed table & mirror rule; cells on positive links & conflicts must be drawn apart\\
+Suppliers & temporal coupling 0.05 to 0.2 & stable orders without freezing them\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+The cases also share a way of evaluating. When the truth is known, the planted structure is the yardstick: contiguity of families, recovery of defects, the period of a break. When it is not, a second criterion from the field is: tool switches for a production sequence, the Kemeny cost for a consensus, modularity for communities, the drift for time. Two checks were useful in every case: the structure test, which says whether a low ratio is evidence or an artefact of the shape of a table, and a repetition with other seeds or other instances, which says whether one result is typical. The crossing ratio alone was a good guide in the sparse cases and a poor one in the dense ranking table, which is the general rule: crossings measure the order of a sparse table well and of a dense table only weakly. Finally, in every case the crossings that remained were the substance of the analysis rather than a defect of the picture: tool changes, cross-effects, trade-offs, cross-family links, bridges, conflicts kept close and changes of partner.
+
+\input{worked/ch14a}
+\input{worked/ch14b}
+\input{worked/ch14c}
+
+\begin{summarybox}{Case studies}
+\begin{itemize}
+\item Tool assignment: the co-ordered product list is a production sequence at the lower bound of tool switches; capacity cells and the Pareto front price the grouping; the cell-preserving order keeps the families whole.
+\item Traceability: one order per set from requirements to tests shows the subsystems as continuing blocks; the planted defects appear at the edges of the blocks; the interface matrix is best read in a cell-preserving order.
+\item University ranking: co-ordering shows gradients and profiles; the conflict map shows which indicators a single ranking cannot reconcile; MSR leagues and rank intervals show which places the data support.
+\item Knowledge graph and Les Misérables: RDF and one-mode data need no reshaping; families and communities appear as blocks, and per-element crossings rank the bridges.
+\item Signed tables need the mirror rule; tables over time need a weak temporal coupling. In every case the remaining crossings carry the meaning of the field.
+\item Every result was checked beyond its picture: against the planted truth, by the structure test of every relation, over other seeds and instances, and against a method from the field such as community detection or the latent impact of a ranking.
+\end{itemize}
+\end{summarybox}

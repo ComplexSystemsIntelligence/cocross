@@ -1,0 +1,10 @@
+Schema(sets=[row(40), col(30)], relations=[row-col[core]], kind='pair')
+negative share of the links: 0.31
+
+treatment      recovery  signed crossings  first row block -> position of its partners
+signed             0.75              4949  positive partners at 0.16, negative at 0.84
+absolute           0.15             13306  positive partners at 0.17, negative at 0.47
+positive only      1.00              8702  positive partners at 0.16, negative at 0.54
+
+goal blocks along the order: 222222221111111100000000
+contiguity 1.00, ratio 0.298

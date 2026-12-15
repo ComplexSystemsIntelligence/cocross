@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Preface · Seeing Structure in Linked Tables</title>
+<meta name="description" content="Open-access book on co-ordering linked tables with the cocross Python package: schemas of linked matrices, crossing minimisation, barycentre and spectral algorithms, weights and signs, context and anchors, cells, rankings, conflicts in decisions, views, anomalies and case studies." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/cocross/book/preface.html" />
+<meta property="og:title" content="Preface · Seeing Structure in Linked Tables" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/cocross/book/preface.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/cocross/book/cover.png" />
+<meta property="og:description" content="Open-access book on co-ordering linked tables with the cocross Python package: schemas of linked matrices, crossing minimisation, barycentre and spectral algorithms, weights and signs, context and anchors, cells, rankings, conflicts in decisions, views, anomalies and case studies." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='25' height='34' /><span><b>Seeing Structure in Linked Tables</b><small>Co-Ordering Many Matrices by Crossing Minimisation</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../cocross-book.pdf'>PDF</a><a href='../cocross-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/cocross' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li class='current'><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-seeing-structure-by-ordering.html'><span class='num'>1</span>Seeing structure by ordering</a></li><li><a href='02-linked-tables-labelled-graphs-and.html'><span class='num'>2</span>Linked tables, labelled graphs and schemas</a></li><li><a href='03-bipartite-and-multipartite-graphs.html'><span class='num'>3</span>Bipartite and multipartite graphs</a></li><li><a href='04-crossings-and-barycentric-coordinates.html'><span class='num'>4</span>Crossings and barycentric coordinates</a></li><li><a href='05-ordering-a-single-table.html'><span class='num'>5</span>Ordering a single table</a></li><li><a href='06-co-ordering-many-tables.html'><span class='num'>6</span>Co-ordering many tables</a></li><li><a href='07-weights-signs-and-uncertainty-in.html'><span class='num'>7</span>Weights, signs and uncertainty in multipartite networks</a></li><li><a href='08-context-anchors-and-time.html'><span class='num'>8</span>Context, anchors and time</a></li><li><a href='09-from-orders-to-cells.html'><span class='num'>9</span>From orders to cells</a></li><li><a href='10-orders-as-rankings.html'><span class='num'>10</span>Orders as rankings</a></li><li><a href='11-crossings-as-conflicts-in-decisions.html'><span class='num'>11</span>Crossings as conflicts in decisions</a></li><li><a href='12-a-catalogue-of-views.html'><span class='num'>12</span>A catalogue of views</a></li><li><a href='13-anomalies-and-statistical-tests.html'><span class='num'>13</span>Anomalies and statistical tests</a></li><li><a href='14-case-studies.html'><span class='num'>14</span>Case studies</a></li><li><a href='15-evaluation-limits-and-software-design.html'><span class='num'>15</span>Evaluation, limits and software design</a></li><li><a href='a-software-overview.html'><span class='num'>A</span>Software overview</a></li><li><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-and-generators.html'><span class='num'>C</span>Data and generators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='e-proofs.html'><span class='num'>E</span>Proofs</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="likechapterHead"><a id="x2-1000"></a>Preface</h2>
+<p><a id="x2-1000doc"></a>
+<a id="Q1-2-2"></a>
+</p><!-- l. 5 --><p class="noindent">Most data that matter in engineering and management do not come as one table.
+A factory keeps a list of which products need which tools, a second list of which
+tools sit in which machine magazines, and a third of which operators are trained
+on which machines. A systems engineer links requirements to functions,
+functions to components, components to tests, and the components to one
+another. A ranking agency scores universities on indicators, groups the
+indicators into areas, and repeats the exercise every year. A knowledge
+graph links products, components, materials, suppliers and markets in
+one web of typed relations. Each table on its own is easy to read once
+                                                                     
+
+                                                                     
+its rows and columns are put in a sensible order. The tables together
+are not, because a good order for one of them is rarely a good order
+for its neighbours, and the sets they share must be shown in one order
+everywhere.
+</p><!-- l. 7 --><p class="indent">   This book is about finding those orders. It treats a collection of linked tables
+as a drawing in which every set is a line of points and every non-zero
+entry a link between two points, and it looks for the orders in which
+the links cross as little as possible. A drawing with few crossings shows
+the blocks, bands and exceptions of every table at once, and the same
+orders can be cut into cells, read as rankings, or used to reveal where
+the data contradict themselves. The method grew out of a co-clustering
+algorithm for production flow analysis that the author published with
+Csaba Pigler and Ágnes Fogarassy-Vathy in 2016 [<a id="x2-1001"></a><a href="bibliography.html#cite.0@pigler:2016">1</a>]. That algorithm
+handled a star: one central set and a few attribute tables around it. The
+<span class="ec-lmtt-10x-x-109">cocross</span> package generalises it to any schema of linked tables, with chains,
+cycles, one-mode tables such as design structure matrices, signed and
+uncertain link values, element weights, context tables that only nudge the
+order, anchors that point it towards a goal, and sequences of tables over
+time.
+</p>
+<h3 class="likesectionHead"><a id="x2-2000"></a>How the book is organised</h3>
+<!-- l. 11 --><p class="noindent">The fifteen chapters are grouped into four parts, which follow the workflow of an
+analysis. Part I, Foundations, builds the vocabulary: tables as drawings with
+crossings, link values and element weights, schemas of linked tables and
+knowledge graphs, the kinds of bipartite and multipartite structure, and the
+precise theory of crossings and barycentric coordinates. Part II, Algorithms,
+orders a single table and then co-orders any schema of tables. Part III,
+Extensions, deals with weights, signs and uncertainty, context tables, anchors and
+time, the cutting of orders into cells, rankings, multi-criteria decisions,
+the catalogue of views, and anomalies and tests. Part IV, Applications
+and evaluation, presents case studies and evaluates the method and its
+software. Section <a href="01-seeing-structure-by-ordering.html#x3-280001.11">1.11</a> draws this map chapter by chapter. Five appendices
+give an overview of the software (chapter <a href="a-software-overview.html#x18-500000A">A</a>), every function at a glance
+(chapter <a href="b-every-function-at-a-glance.html#x19-506000B">B</a>), the data and generators (chapter <a href="c-data-and-generators.html#x20-507000C">C</a>), the parameters of every
+function (chapter <a href="d-parameter-reference.html#x21-514000D">D</a>) and the proofs of the results that the chapters use
+(chapter <a href="e-proofs.html#x22-707000E">E</a>).
+                                                                     
+
+                                                                     
+</p><!-- l. 13 --><p class="noindent">
+</p>
+<h3 class="likesectionHead"><a id="x2-3000"></a>How to read the book</h3>
+<!-- l. 15 --><p class="noindent">The chapters are written to be read in order, but several shorter paths lead
+through them. A reader who wants to use the package on data of their own can
+read chapters <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a> and <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a>, skim chapters <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> and <a href="05-ordering-a-single-table.html#x7-1110005">5</a>, read chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>, and then go
+straight to the chapter of Part III that fits the question at hand, to the views of
+chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a> and to the case study closest to the data; chapter <a href="15-evaluation-limits-and-software-design.html#x17-47500015">15</a> tells
+when to distrust the result. A reader interested in the theory will find
+the definitions in chapters <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> and <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>, the algorithms in chapters <a href="05-ordering-a-single-table.html#x7-1110005">5</a> and <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>
+and the derivations in chapter <a href="e-proofs.html#x22-707000E">E</a>. Readers from ranking and decision
+analysis can follow chapters <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a>, <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>, <a href="10-orders-as-rankings.html#x12-33000010">10</a> and <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011">11</a>, and engineers who work
+with design structure and multiple-domain matrices chapters 1 to 3, <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>
+and <a href="09-from-orders-to-cells.html#x11-2890009">9</a>.
+</p><!-- l. 17 --><p class="indent">   Every chapter follows the same plan. It opens with a short roadmap of what
+the reader will be able to do after it. The method chapters then start from a
+small example that can be checked by hand, drawn with the numbers written on
+the figure, show the code that produces the same result with its real output, and
+only then introduce the little formalism that is needed, followed by variants,
+applications and the cases in which the method fails. Each chapter ends with one
+or two worked examples, complete scripts that take one analysis from the data
+to an interpretation with a small study of its parameters, and with a
+summary.
+</p><!-- l. 19 --><p class="noindent">
+</p>
+<h3 class="likesectionHead"><a id="x2-4000"></a>Conventions</h3>
+<!-- l. 21 --><p class="noindent">Entity sets are written <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math>,
+<!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>,
+<!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math> with
+<!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>n</mi></mrow><mrow><mi>A</mi></mrow></msub></math>
+elements, a relation between two sets is a matrix
+<!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>W</mi></mstyle></math> with link
+values <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></math>,
+and the element weights of the row and column sets are
+<!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>v</mi></mstyle></math> and
+                                                                     
+
+                                                                     
+<!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>u</mi></mstyle></math>. An order of a
+set is written <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>π</mi></math> or
+<!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>σ</mi></math> and the position
+of element <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+is <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi>π</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>; positions
+start at <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> in
+code and at <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>
+in the hand-worked examples, and the text says which. Vectors are set in bold
+lower case and matrices in bold upper case. Small results are stated as equations
+in the text; longer derivations are collected in chapter <a href="e-proofs.html#x22-707000E">E</a>.
+</p><!-- l. 23 --><p class="indent">   Algorithms are given in numbered boxes and the calls and parameters of the
+main functions in boxes of their own, so that a reader who only wants to
+use the package can skip the derivations. Hints for practice appear in
+orange boxes. Code is set in a typewriter font; listings are short, have
+been run, and are followed by their real output. In the drawings, the
+elements of the first set are dark circles and those of the second set rounded
+squares, crossings are marked by small vermilion dots, and the layer
+that has just been re-sorted is green, as in the views of the package.
+Most chapters of Parts I and II return to the same running example,
+a table of six machines and seven parts with two planted groups, an
+exceptional entry and a void, so that the reader meets familiar numbers in new
+settings.
+</p><!-- l. 25 --><p class="indent">   Every number that is quoted from a computation, every computed
+figure and every worked example is produced by scripts in the repository
+that call the package (chapter <a href="a-software-overview.html#x18-500000A">A</a>); the book cannot disagree with the
+software it describes. Several statements connect co-ordering to older
+methods: the barycentre update as an exact step of coordinate descent on a
+quadratic energy, reciprocal averaging and correspondence analysis, the
+linear ordering problem and Kemeny’s consensus ranking, and the net
+flow of PROMETHEE. They are stated with their derivations so that
+the reader can check them; they explain why a heuristic from graph
+drawing works as well as it does on tables, and they suggest when it will
+not.
+</p><!-- l. 27 --><p class="noindent">
+</p>
+<h3 class="likesectionHead"><a id="x2-5000"></a>Acknowledgements</h3>
+<!-- l. 29 --><p class="noindent">The co-ordering method started from the joint work with Csaba Pigler and
+Ágnes Fogarassy-Vathy, and several chapters build on papers written with
+colleagues: the multi-block clustering with Zsolt T. Kosztyán and András Telcs
+[<a id="x2-5001"></a><a href="bibliography.html#cite.0@kosztyan:2022">2</a>], the tool assignment problem with András Darányi, Tímea Czvetkó,
+Alex Kummer and Tamás Ruppert [<a id="x2-5002"></a><a href="bibliography.html#cite.0@daranyi:2023">3</a>], and the visualisation of rankings with
+Ádám Ipkovich and Károly Héberger [<a id="x2-5003"></a><a href="bibliography.html#cite.0@ipkovich:2021">4</a>]. The author thanks them, and the
+students and colleagues at the University of Pannonia whose questions shaped
+the presentation.
+</p><!-- l. 31 --><p class="indent">   The research was supported by the National Research, Development and
+Innovation Office (NKFIH), project ADVANCED_26 – 157695.
+</p><!-- l. 34 --><p class="noindent">Veszprém, December 2026                                                     János
+Abonyi
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webli1.html"></a> </p>
+<nav class='pager'><a class='prev' href='index.html'><small>Previous</small>Title page</a><a class='next' href='01-seeing-structure-by-ordering.html'><small>Next</small>Seeing structure by ordering</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x2-2000'>How the book is organised</a></li><li><a href='#x2-3000'>How to read the book</a></li><li><a href='#x2-4000'>Conventions</a></li><li><a href='#x2-5000'>Acknowledgements</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../cocross-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/cocross' target="_blank" rel="noopener">cocross</a> (MIT) · <code>pip install cocross</code></footer>
+</body>
+</html>

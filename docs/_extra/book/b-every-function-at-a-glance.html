@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B Every function at a glance · Seeing Structure in Linked Tables</title>
+<meta name="description" content="Open-access book on co-ordering linked tables with the cocross Python package: schemas of linked matrices, crossing minimisation, barycentre and spectral algorithms, weights and signs, context and anchors, cells, rankings, conflicts in decisions, views, anomalies and case studies." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/cocross/book/b-every-function-at-a-glance.html" />
+<meta property="og:title" content="B Every function at a glance · Seeing Structure in Linked Tables" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/cocross/book/b-every-function-at-a-glance.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/cocross/book/cover.png" />
+<meta property="og:description" content="Open-access book on co-ordering linked tables with the cocross Python package: schemas of linked matrices, crossing minimisation, barycentre and spectral algorithms, weights and signs, context and anchors, cells, rankings, conflicts in decisions, views, anomalies and case studies." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='25' height='34' /><span><b>Seeing Structure in Linked Tables</b><small>Co-Ordering Many Matrices by Crossing Minimisation</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../cocross-book.pdf'>PDF</a><a href='../cocross-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/cocross' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-seeing-structure-by-ordering.html'><span class='num'>1</span>Seeing structure by ordering</a></li><li><a href='02-linked-tables-labelled-graphs-and.html'><span class='num'>2</span>Linked tables, labelled graphs and schemas</a></li><li><a href='03-bipartite-and-multipartite-graphs.html'><span class='num'>3</span>Bipartite and multipartite graphs</a></li><li><a href='04-crossings-and-barycentric-coordinates.html'><span class='num'>4</span>Crossings and barycentric coordinates</a></li><li><a href='05-ordering-a-single-table.html'><span class='num'>5</span>Ordering a single table</a></li><li><a href='06-co-ordering-many-tables.html'><span class='num'>6</span>Co-ordering many tables</a></li><li><a href='07-weights-signs-and-uncertainty-in.html'><span class='num'>7</span>Weights, signs and uncertainty in multipartite networks</a></li><li><a href='08-context-anchors-and-time.html'><span class='num'>8</span>Context, anchors and time</a></li><li><a href='09-from-orders-to-cells.html'><span class='num'>9</span>From orders to cells</a></li><li><a href='10-orders-as-rankings.html'><span class='num'>10</span>Orders as rankings</a></li><li><a href='11-crossings-as-conflicts-in-decisions.html'><span class='num'>11</span>Crossings as conflicts in decisions</a></li><li><a href='12-a-catalogue-of-views.html'><span class='num'>12</span>A catalogue of views</a></li><li><a href='13-anomalies-and-statistical-tests.html'><span class='num'>13</span>Anomalies and statistical tests</a></li><li><a href='14-case-studies.html'><span class='num'>14</span>Case studies</a></li><li><a href='15-evaluation-limits-and-software-design.html'><span class='num'>15</span>Evaluation, limits and software design</a></li><li><a href='a-software-overview.html'><span class='num'>A</span>Software overview</a></li><li class='current'><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-and-generators.html'><span class='num'>C</span>Data and generators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='e-proofs.html'><span class='num'>E</span>Proofs</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead"><span class="titlemark">Appendix B</span><br/><a id="x19-506000B"></a>Every function at a glance</h2>
+<!-- l. 3 --><p class="noindent">The table lists every public class and function of the package by module, with
+the first sentence of its documentation and the chapter or appendix that explains
+it. It is generated from the source by <span class="ec-lmtt-10x-x-109">book/build_numbers.py</span>, so it is complete
+for the version on the title page. Each name links to its entry in chapter <a href="d-parameter-reference.html#x21-514000D">D</a>,
+which gives the call, the parameters and the worked examples that use
+it.
+<a id="x19-506001r1"></a></p> <!-- l. 4 --><div class="longtable"> <table class="longtable" id="TBL-76"><colgroup id="TBL-76-1g"><col id="TBL-76-1"/><col id="TBL-76-2"/><col id="TBL-76-3"/></colgroup>
+<tr id="TBL-76-1-"><td class="td01" colspan="3" id="TBL-76-1-1" style="text-align:left;"></td></tr><tr id="TBL-76-2-"><td class="td01" id="TBL-76-2-1" style="text-align:left;">
+<!-- l. 4 --><p class="noindent"><span class="ec-lmr-10">Name</span> </p></td><td class="td11" id="TBL-76-2-2" style="text-align:left;">
+<!-- l. 4 --><p class="noindent"><span class="ec-lmr-10">What it does</span> </p></td><td class="td10" id="TBL-76-2-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Ch.</span></td>
+</tr><tr id="TBL-76-3-"><td class="td01" colspan="3" id="TBL-76-3-1" style="text-align:left;"></td></tr><tr id="TBL-76-4-"><td class="td01" id="TBL-76-4-1" style="text-align:left;">
+<!-- l. 6 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-76-5-"><td class="td01" id="TBL-76-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-76-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-76-5-3" style="text-align:center; white-space:nowrap;">
+</td></tr>
+<tr id="TBL-76-6-"><td class="td01" colspan="3" id="TBL-76-6-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.schema</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-7-"><td class="td01" id="TBL-76-7-1" style="text-align:left;">
+<!-- l. 9 --><p class="noindent"> <a href="d-parameter-reference.html#x21-516000doc"><span class="ec-lmtt-10">EntitySet</span></a> </p></td><td class="td11" id="TBL-76-7-2" style="text-align:left;">
+<!-- l. 9 --><p class="noindent"><span class="ec-lmr-10">A named set of elements.</span> </p></td><td class="td10" id="TBL-76-7-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-8-"><td class="td01" id="TBL-76-8-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"> <a href="d-parameter-reference.html#x21-517000doc"><span class="ec-lmtt-10">Relation</span></a> </p></td><td class="td11" id="TBL-76-8-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A weighted relation between two entity sets.</span> </p></td><td class="td10" id="TBL-76-8-3" style="text-align:center; white-space:nowrap;"> <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </td>
+</tr><tr id="TBL-76-9-"><td class="td01" id="TBL-76-9-1" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"> <a href="d-parameter-reference.html#x21-518000doc"><span class="ec-lmtt-10">Anchor</span></a> </p></td><td class="td11" id="TBL-76-9-2" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">A target order for one set.</span> </p></td><td class="td10" id="TBL-76-9-3" style="text-align:center; white-space:nowrap;"> <a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </td>
+</tr><tr id="TBL-76-10-"><td class="td01" id="TBL-76-10-1" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"> <a href="d-parameter-reference.html#x21-519000doc"><span class="ec-lmtt-10">Schema</span></a> </p></td><td class="td11" id="TBL-76-10-2" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmr-10">A  set  of  entity  sets  and  the  weighted
+ relations between them.</span> </p></td><td class="td10" id="TBL-76-10-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-11-"><td class="td01" colspan="3" id="TBL-76-11-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.estimator</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-12-"><td class="td01" id="TBL-76-12-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"> <a href="d-parameter-reference.html#x21-521000doc"><span class="ec-lmtt-10">CoCross</span></a> </p></td><td class="td11" id="TBL-76-12-2" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">Order every entity set of a schema so that
+ all relations show blocks.</span> </p></td><td class="td10" id="TBL-76-12-3" style="text-align:center; white-space:nowrap;"> <a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </td>
+</tr><tr id="TBL-76-13-"><td class="td01" colspan="3" id="TBL-76-13-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.order</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-14-"><td class="td01" id="TBL-76-14-1" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"> <a href="d-parameter-reference.html#x21-523000doc"><span class="ec-lmtt-10">relation_scale</span></a> </p></td><td class="td11" id="TBL-76-14-2" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmr-10">Multiplier    that    balances    relations    of
+ different size.</span> </p></td><td class="td10" id="TBL-76-14-3" style="text-align:center; white-space:nowrap;"> <a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </td>
+</tr><tr id="TBL-76-15-"><td class="td01" id="TBL-76-15-1" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"> <a href="d-parameter-reference.html#x21-524000doc"><span class="ec-lmtt-10">set_pull</span></a> </p></td><td class="td11" id="TBL-76-15-2" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmr-10">Weighted pull on every element of a set from
+ its neighbours.</span> </p></td><td class="td10" id="TBL-76-15-3" style="text-align:center; white-space:nowrap;"> <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </td>
+</tr><tr id="TBL-76-16-"><td class="td01" id="TBL-76-16-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"> <a href="d-parameter-reference.html#x21-525000doc"><span class="ec-lmtt-10">barycenter_update</span></a> </p></td><td class="td11" id="TBL-76-16-2" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmr-10">New  order  of  one  set  from  the  weighted
+ barycentres of its neighbours.</span> </p></td><td class="td10" id="TBL-76-16-3" style="text-align:center; white-space:nowrap;"> <a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </td>
+</tr><tr id="TBL-76-17-"><td class="td01" id="TBL-76-17-1" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"> <a href="d-parameter-reference.html#x21-526000doc"><span class="ec-lmtt-10">median_update</span></a> </p></td><td class="td11" id="TBL-76-17-2" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmr-10">New  order  of  one  set  from  the  weighted
+ medians of neighbour positions.</span> </p></td><td class="td10" id="TBL-76-17-3" style="text-align:center; white-space:nowrap;"> <a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </td>
+</tr><tr id="TBL-76-18-"><td class="td01" id="TBL-76-18-1" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"> <a href="d-parameter-reference.html#x21-527000doc"><span class="ec-lmtt-10">spectral_orders</span></a> </p></td><td class="td11" id="TBL-76-18-2" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmr-10">Joint spectral start: the Fiedler vector of the
+ whole schema graph.</span> </p></td><td class="td10" id="TBL-76-18-3" style="text-align:center; white-space:nowrap;"> <a href="15-evaluation-limits-and-software-design.html#x17-47500015"><span class="ec-lmr-10">15</span><!-- tex4ht:ref: ch:limits  --></a></td>
+</tr><tr id="TBL-76-19-"><td class="td01" id="TBL-76-19-1" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"> <a href="d-parameter-reference.html#x21-528000doc"><span class="ec-lmtt-10">spectral_coordinates</span></a> </p></td><td class="td11" id="TBL-76-19-2" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmr-10">Spectral  coordinate  of  every  element:  the
+ joint Fiedler vector, set by set.</span> </p></td><td class="td10" id="TBL-76-19-3" style="text-align:center; white-space:nowrap;"> <a href="15-evaluation-limits-and-software-design.html#x17-47500015"><span class="ec-lmr-10">15</span><!-- tex4ht:ref: ch:limits  --></a></td>
+</tr><tr id="TBL-76-20-"><td class="td01" id="TBL-76-20-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"> <a href="d-parameter-reference.html#x21-529000doc"><span class="ec-lmtt-10">random_orders</span></a> </p></td><td class="td11" id="TBL-76-20-2" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-10">A random permutation of every set.</span> </p></td><td class="td10" id="TBL-76-20-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-21-"><td class="td01" id="TBL-76-21-1" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"> <a href="d-parameter-reference.html#x21-530000doc"><span class="ec-lmtt-10">sweep_schedule</span></a> </p></td><td class="td11" id="TBL-76-21-2" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">Order in which sets are updated within one
+ sweep.</span> </p></td><td class="td10" id="TBL-76-21-3" style="text-align:center; white-space:nowrap;"> <a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </td>
+</tr><tr id="TBL-76-22-"><td class="td01" id="TBL-76-22-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"> <a href="d-parameter-reference.html#x21-531000doc"><span class="ec-lmtt-10">coarsen</span></a> </p></td><td class="td11" id="TBL-76-22-2" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmr-10">Merge consecutive elements of big sets into
+ groups (one multilevel step).</span> </p></td><td class="td10" id="TBL-76-22-3" style="text-align:center; white-space:nowrap;"> <a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </td>
+</tr><tr id="TBL-76-23-"><td class="td01" id="TBL-76-23-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"> <a href="d-parameter-reference.html#x21-532000doc"><span class="ec-lmtt-10">expand_orders</span></a> </p></td><td class="td11" id="TBL-76-23-2" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-10">Fine  orders  from  coarse  ones:  groups  in
+ coarse order, members in fine order.</span> </p></td><td class="td10" id="TBL-76-23-3" style="text-align:center; white-space:nowrap;"> <a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </td>
+</tr><tr id="TBL-76-24-"><td class="td01" colspan="3" id="TBL-76-24-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.metrics</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-25-"><td class="td01" id="TBL-76-25-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"> <a href="d-parameter-reference.html#x21-534000doc"><span class="ec-lmtt-10">crossings</span></a> </p></td><td class="td11" id="TBL-76-25-2" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmr-10">Number   (or   weight)   of   crossings   of   a
+ two-layer drawing.</span> </p></td><td class="td10" id="TBL-76-25-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-26-"><td class="td01" id="TBL-76-26-1" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"> <a href="d-parameter-reference.html#x21-535000doc"><span class="ec-lmtt-10">crossings_bruteforce</span></a> </p></td><td class="td11" id="TBL-76-26-2" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmr-10">Crossings  by  checking  every  pair  of  links
+ (O(E^2), for tests).</span> </p></td><td class="td10" id="TBL-76-26-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-27-"><td class="td01" id="TBL-76-27-1" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"> <a href="d-parameter-reference.html#x21-536000doc"><span class="ec-lmtt-10">weighted_inversions</span></a> </p></td><td class="td11" id="TBL-76-27-2" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-10">Weighted   number   of   inversions   of   a
+ sequence.</span> </p></td><td class="td10" id="TBL-76-27-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-28-"><td class="td01" id="TBL-76-28-1" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"> <a href="d-parameter-reference.html#x21-537000doc"><span class="ec-lmtt-10">expected_crossings</span></a> </p></td><td class="td11" id="TBL-76-28-2" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmr-10">Expected crossing weight when both layers
+ are ordered at random.</span> </p></td><td class="td10" id="TBL-76-28-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-29-"><td class="td01" id="TBL-76-29-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"> <a href="d-parameter-reference.html#x21-538000doc"><span class="ec-lmtt-10">crossing_ratio</span></a> </p></td><td class="td11" id="TBL-76-29-2" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmr-10">Crossings  divided  by  their  random-order
+ expectation.</span> </p></td><td class="td10" id="TBL-76-29-3" style="text-align:center; white-space:nowrap;"> <a href="03-bipartite-and-multipartite-graphs.html#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </td>
+</tr><tr id="TBL-76-30-"><td class="td01" id="TBL-76-30-1" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"> <a href="d-parameter-reference.html#x21-539000doc"><span class="ec-lmtt-10">per_element_crossings</span></a> </p></td><td class="td11" id="TBL-76-30-2" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmr-10">Crossings that the links of every row and
+ every column take part in.</span> </p></td><td class="td10" id="TBL-76-30-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-31-"><td class="td01" id="TBL-76-31-1" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"> <a href="d-parameter-reference.html#x21-540000doc"><span class="ec-lmtt-10">bond_energy</span></a> </p></td><td class="td11" id="TBL-76-31-2" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmr-10">Measure of effectiveness (bond energy) of an
+ ordered matrix.</span> </p></td><td class="td10" id="TBL-76-31-3" style="text-align:center; white-space:nowrap;"> <a href="05-ordering-a-single-table.html#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </td>
+</tr><tr id="TBL-76-32-"><td class="td01" id="TBL-76-32-1" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"> <a href="d-parameter-reference.html#x21-541000doc"><span class="ec-lmtt-10">relation_crossings</span></a> </p></td><td class="td11" id="TBL-76-32-2" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">Crossings  of  one  relation  under  a  dict  of
+ orders.</span> </p></td><td class="td10" id="TBL-76-32-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-33-"><td class="td01" id="TBL-76-33-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"> <a href="d-parameter-reference.html#x21-542000doc"><span class="ec-lmtt-10">total_objective</span></a> </p></td><td class="td11" id="TBL-76-33-2" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-10">Weighted  sum  of  relation  crossings,  the
+ quantity CoCross minimises.</span> </p></td><td class="td10" id="TBL-76-33-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-34-"><td class="td01" id="TBL-76-34-1" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"> <a href="d-parameter-reference.html#x21-543000doc"><span class="ec-lmtt-10">anchor_cost</span></a> </p></td><td class="td11" id="TBL-76-34-2" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">Penalty  of  the  soft  anchors:  how  far  each
+ anchored set is from its target.</span> </p></td><td class="td10" id="TBL-76-34-3" style="text-align:center; white-space:nowrap;"> <a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </td>
+</tr><tr id="TBL-76-35-"><td class="td01" id="TBL-76-35-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent">
+<a href="d-parameter-reference.html#x21-544000doc"><span class="ec-lmtt-10">probabilistic_crossings</span></a> </p></td><td class="td11" id="TBL-76-35-2" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-10">Expected  crossings  when  every  link  exists
+ only with a probability.</span> </p></td><td class="td10" id="TBL-76-35-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-36-"><td class="td01" id="TBL-76-36-1" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"> <a href="d-parameter-reference.html#x21-545000doc"><span class="ec-lmtt-10">hyperedge_crossings</span></a> </p></td><td class="td11" id="TBL-76-36-2" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmr-10">Crossings   of   n-ary   records   drawn   as
+ polylines across ordered axes.</span> </p></td><td class="td10" id="TBL-76-36-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-37-"><td class="td01" id="TBL-76-37-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"> <a href="d-parameter-reference.html#x21-546000doc"><span class="ec-lmtt-10">path_crossings</span></a> </p></td><td class="td11" id="TBL-76-37-2" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmr-10">Crossings of the paths that run through a
+ chain of sets (storyline view).</span> </p></td><td class="td10" id="TBL-76-37-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-38-"><td class="td01" id="TBL-76-38-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"> <a href="d-parameter-reference.html#x21-547000doc"><span class="ec-lmtt-10">q_measure</span></a> </p></td><td class="td11" id="TBL-76-38-2" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmr-10">Block-diagonality                                of
+ an ordered matrix (after Pigler et al. 2016,
+ doi:10.12700/aph.13.2.2016.2.12).</span> </p></td><td class="td10" id="TBL-76-38-3" style="text-align:center; white-space:nowrap;"> <a href="14-case-studies.html#x16-44200014"><span class="ec-lmr-10">14</span><!-- tex4ht:ref: ch:cases  --></a></td>
+</tr><tr id="TBL-76-39-"><td class="td01" id="TBL-76-39-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"> <a href="d-parameter-reference.html#x21-548000doc"><span class="ec-lmtt-10">grouping_efficacy</span></a> </p></td><td class="td11" id="TBL-76-39-2" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmr-10">Grouping   efficacy   of   a   cell   assignment
+ (Kumar and Chandrasekharan 1990).</span> </p></td><td class="td10" id="TBL-76-39-3" style="text-align:center; white-space:nowrap;"> <a href="09-from-orders-to-cells.html#x11-2890009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:cells  --></a> </td>
+</tr><tr id="TBL-76-40-"><td class="td01" id="TBL-76-40-1" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"> <a href="d-parameter-reference.html#x21-549000doc"><span class="ec-lmtt-10">morans_i</span></a> </p></td><td class="td11" id="TBL-76-40-2" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmr-10">Moran’s I of the ordered matrix on its grid
+ (rook neighbours).</span> </p></td><td class="td10" id="TBL-76-40-3" style="text-align:center; white-space:nowrap;"> <a href="05-ordering-a-single-table.html#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </td>
+</tr><tr id="TBL-76-41-"><td class="td01" id="TBL-76-41-1" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"> <a href="d-parameter-reference.html#x21-550000doc"><span class="ec-lmtt-10">bandwidth</span></a> </p></td><td class="td11" id="TBL-76-41-2" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmr-10">Bandwidth (or mean band) of a one-mode
+ matrix in an order.</span> </p></td><td class="td10" id="TBL-76-41-3" style="text-align:center; white-space:nowrap;"> <a href="03-bipartite-and-multipartite-graphs.html#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </td>
+</tr><tr id="TBL-76-42-"><td class="td01" id="TBL-76-42-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"> <a href="d-parameter-reference.html#x21-551000doc"><span class="ec-lmtt-10">anti_robinson_events</span></a> </p></td><td class="td11" id="TBL-76-42-2" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmr-10">Number   of   anti-Robinson   events   of   a
+ symmetric matrix in an order.</span> </p></td><td class="td10" id="TBL-76-42-3" style="text-align:center; white-space:nowrap;"> <a href="05-ordering-a-single-table.html#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </td>
+</tr><tr id="TBL-76-43-"><td class="td01" id="TBL-76-43-1" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"> <a href="d-parameter-reference.html#x21-552000doc"><span class="ec-lmtt-10">msr</span></a> </p></td><td class="td11" id="TBL-76-43-2" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmr-10">Mean  squared  residue  of  a  (sub)matrix
+ (Cheng  and  Church  2000,  ISMB,  PMID
+ 10977070).</span> </p></td><td class="td10" id="TBL-76-43-3" style="text-align:center; white-space:nowrap;"> <a href="09-from-orders-to-cells.html#x11-2890009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:cells  --></a> </td>
+</tr><tr id="TBL-76-44-"><td class="td01" id="TBL-76-44-1" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"> <a href="d-parameter-reference.html#x21-553000doc"><span class="ec-lmtt-10">kendall_distance</span></a> </p></td><td class="td11" id="TBL-76-44-2" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-10">Normalised Kendall distance of two orders
+ of the same elements.</span> </p></td><td class="td10" id="TBL-76-44-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-45-"><td class="td01" id="TBL-76-45-1" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"> <a href="d-parameter-reference.html#x21-554000doc"><span class="ec-lmtt-10">stability</span></a> </p></td><td class="td11" id="TBL-76-45-2" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-10">Agreement of several orders: one minus their
+ mean pairwise Kendall distance.</span> </p></td><td class="td10" id="TBL-76-45-3" style="text-align:center; white-space:nowrap;"> <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </td>
+</tr><tr id="TBL-76-46-"><td class="td01" colspan="3" id="TBL-76-46-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.refine</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-47-"><td class="td01" id="TBL-76-47-1" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"> <a href="d-parameter-reference.html#x21-556000doc"><span class="ec-lmtt-10">refine_orders</span></a> </p></td><td class="td11" id="TBL-76-47-2" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmr-10">Polish   orders   by   local   search   on   the
+ crossings.</span> </p></td><td class="td10" id="TBL-76-47-3" style="text-align:center; white-space:nowrap;"> <a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </td>
+</tr><tr id="TBL-76-48-"><td class="td01" id="TBL-76-48-1" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"> <a href="d-parameter-reference.html#x21-557000doc"><span class="ec-lmtt-10">pairwise_cost</span></a> </p></td><td class="td11" id="TBL-76-48-2" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmr-10">Pairwise  crossing  matrix  of  the  rows  of
+ matrix against fixed columns.</span> </p></td><td class="td10" id="TBL-76-48-3" style="text-align:center; white-space:nowrap;"> <a href="05-ordering-a-single-table.html#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </td>
+</tr><tr id="TBL-76-49-"><td class="td01" id="TBL-76-49-1" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"> <a href="d-parameter-reference.html#x21-558000doc"><span class="ec-lmtt-10">sift_order</span></a> </p></td><td class="td11" id="TBL-76-49-2" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmr-10">Sifting on a pairwise cost matrix: move each
+ element to its best slot.</span> </p></td><td class="td10" id="TBL-76-49-3" style="text-align:center; white-space:nowrap;"> <a href="05-ordering-a-single-table.html#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </td>
+</tr><tr id="TBL-76-50-"><td class="td01" id="TBL-76-50-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"> <a href="d-parameter-reference.html#x21-559000doc"><span class="ec-lmtt-10">adjacent_exchange</span></a> </p></td><td class="td11" id="TBL-76-50-2" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmr-10">Odd-even adjacent exchange on a pairwise
+ cost matrix.</span> </p></td><td class="td10" id="TBL-76-50-3" style="text-align:center; white-space:nowrap;"> <a href="05-ordering-a-single-table.html#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </td>
+</tr><tr id="TBL-76-51-"><td class="td01" id="TBL-76-51-1" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"> <a href="d-parameter-reference.html#x21-560000doc"><span class="ec-lmtt-10">element_crossings</span></a> </p></td><td class="td11" id="TBL-76-51-2" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmr-10">Crossings  carried  by  every  element:  the
+ weighted crossings of its links.</span> </p></td><td class="td10" id="TBL-76-51-3" style="text-align:center; white-space:nowrap;"> <a href="14-case-studies.html#x16-44200014"><span class="ec-lmr-10">14</span><!-- tex4ht:ref: ch:cases  --></a></td>
+</tr><tr id="TBL-76-52-"><td class="td01" colspan="3" id="TBL-76-52-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.exact</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-53-"><td class="td01" id="TBL-76-53-1" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"> <a href="d-parameter-reference.html#x21-562000doc"><span class="ec-lmtt-10">crossing_matrix</span></a> </p></td><td class="td11" id="TBL-76-53-2" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">Pairwise crossing matrix of the free layer.</span> </p></td><td class="td10" id="TBL-76-53-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-54-"><td class="td01" id="TBL-76-54-1" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"> <a href="d-parameter-reference.html#x21-563000doc"><span class="ec-lmtt-10">solve_lop</span></a> </p></td><td class="td11" id="TBL-76-54-2" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmr-10">Solve a linear ordering problem exactly with
+ scipy.optimize.milp.</span> </p></td><td class="td10" id="TBL-76-54-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-55-"><td class="td01" id="TBL-76-55-1" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"> <a href="d-parameter-reference.html#x21-564000doc"><span class="ec-lmtt-10">one_sided_exact</span></a> </p></td><td class="td11" id="TBL-76-55-2" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmr-10">Optimal order of the free layer for a fixed
+ order of the other layer.</span> </p></td><td class="td10" id="TBL-76-55-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-56-"><td class="td01" id="TBL-76-56-1" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"> <a href="d-parameter-reference.html#x21-565000doc"><span class="ec-lmtt-10">one_sided_bruteforce</span></a> </p></td><td class="td11" id="TBL-76-56-2" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Optimal  free-layer  order  by  trying  every
+ permutation (n &lt;= 9; for tests).</span> </p></td><td class="td10" id="TBL-76-56-3" style="text-align:center; white-space:nowrap;"> <a href="05-ordering-a-single-table.html#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </td>
+</tr><tr id="TBL-76-57-"><td class="td01" id="TBL-76-57-1" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"> <a href="d-parameter-reference.html#x21-566000doc"><span class="ec-lmtt-10">order_cost</span></a> </p></td><td class="td11" id="TBL-76-57-2" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmr-10">sum_u before v cost[u, v] for an order.</span> </p></td><td class="td10" id="TBL-76-57-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-58-"><td class="td01" colspan="3" id="TBL-76-58-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.weights</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-59-"><td class="td01" id="TBL-76-59-1" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"> <a href="d-parameter-reference.html#x21-568000doc"><span class="ec-lmtt-10">transform_matrix</span></a> </p></td><td class="td11" id="TBL-76-59-2" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmr-10">Rescale the weights of one matrix, keeping
+ signs.</span> </p></td><td class="td10" id="TBL-76-59-3" style="text-align:center; white-space:nowrap;"> <a href="05-ordering-a-single-table.html#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </td>
+</tr><tr id="TBL-76-60-"><td class="td01" id="TBL-76-60-1" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"> <a href="d-parameter-reference.html#x21-569000doc"><span class="ec-lmtt-10">apply_transform</span></a> </p></td><td class="td11" id="TBL-76-60-2" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">A  copy  of  a  schema  with  transformed
+ relation weights.</span> </p></td><td class="td10" id="TBL-76-60-3" style="text-align:center; white-space:nowrap;"> <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </td>
+</tr><tr id="TBL-76-61-"><td class="td01" id="TBL-76-61-1" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"> <a href="d-parameter-reference.html#x21-570000doc"><span class="ec-lmtt-10">apply_element_weights</span></a> </p></td><td class="td11" id="TBL-76-61-2" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmr-10">A copy of a schema whose link weights carry
+ the element weights.</span> </p></td><td class="td10" id="TBL-76-61-3" style="text-align:center; white-space:nowrap;"> <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </td>
+</tr><tr id="TBL-76-62-"><td class="td01" id="TBL-76-62-1" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"> <a href="d-parameter-reference.html#x21-571000doc"><span class="ec-lmtt-10">split_signed</span></a> </p></td><td class="td11" id="TBL-76-62-2" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmr-10">Split a signed matrix into its attractive and
+ repulsive parts.</span> </p></td><td class="td10" id="TBL-76-62-3" style="text-align:center; white-space:nowrap;"> <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </td>
+</tr><tr id="TBL-76-63-"><td class="td01" id="TBL-76-63-1" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"> <a href="d-parameter-reference.html#x21-572000doc"><span class="ec-lmtt-10">to_signed</span></a> </p></td><td class="td11" id="TBL-76-63-2" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmr-10">Turn  a  non-negative  matrix  into  a  signed
+ one by centring.</span> </p></td><td class="td10" id="TBL-76-63-3" style="text-align:center; white-space:nowrap;"> <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </td>
+</tr><tr id="TBL-76-64-"><td class="td01" id="TBL-76-64-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"> <a href="d-parameter-reference.html#x21-573000doc"><span class="ec-lmtt-10">negative_share</span></a> </p></td><td class="td11" id="TBL-76-64-2" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">Share  of  the  absolute  weight  carried  by
+ negative links.</span> </p></td><td class="td10" id="TBL-76-64-3" style="text-align:center; white-space:nowrap;"> <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </td>
+</tr><tr id="TBL-76-65-"><td class="td01" id="TBL-76-65-1" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"> <a href="d-parameter-reference.html#x21-574000doc"><span class="ec-lmtt-10">alpha_cut</span></a> </p></td><td class="td11" id="TBL-76-65-2" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmr-10">Alpha-cut of triangular fuzzy numbers (low,
+ mode, high).</span> </p></td><td class="td10" id="TBL-76-65-3" style="text-align:center; white-space:nowrap;"> <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </td>
+</tr><tr id="TBL-76-66-"><td class="td01" id="TBL-76-66-1" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"> <a href="d-parameter-reference.html#x21-575000doc"><span class="ec-lmtt-10">sample_weights</span></a> </p></td><td class="td11" id="TBL-76-66-2" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">Perturbed copies of a schema for uncertainty
+ analysis.</span> </p></td><td class="td10" id="TBL-76-66-3" style="text-align:center; white-space:nowrap;"> <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </td>
+</tr><tr id="TBL-76-67-"><td class="td01" colspan="3" id="TBL-76-67-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.context</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-68-"><td class="td01" id="TBL-76-68-1" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"> <a href="d-parameter-reference.html#x21-577000doc"><span class="ec-lmtt-10">ContextualOrders</span></a> </p></td><td class="td11" id="TBL-76-68-2" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-10">Result of contextual_orders.</span> </p></td><td class="td10" id="TBL-76-68-3" style="text-align:center; white-space:nowrap;"> <a href="15-evaluation-limits-and-software-design.html#x17-47500015"><span class="ec-lmr-10">15</span><!-- tex4ht:ref: ch:limits  --></a></td>
+</tr><tr id="TBL-76-69-"><td class="td01" id="TBL-76-69-1" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"> <a href="d-parameter-reference.html#x21-578000doc"><span class="ec-lmtt-10">contextual_orders</span></a> </p></td><td class="td11" id="TBL-76-69-2" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmr-10">Per-relation local orders tied to a consensus
+ order.</span> </p></td><td class="td10" id="TBL-76-69-3" style="text-align:center; white-space:nowrap;"> <a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </td>
+</tr><tr id="TBL-76-70-"><td class="td01" id="TBL-76-70-1" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"> <a href="d-parameter-reference.html#x21-579000doc"><span class="ec-lmtt-10">tension</span></a> </p></td><td class="td11" id="TBL-76-70-2" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmr-10">Each relation’s share of the crossings relative
+ to its share of weight.</span> </p></td><td class="td10" id="TBL-76-70-3" style="text-align:center; white-space:nowrap;"> <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </td>
+</tr><tr id="TBL-76-71-"><td class="td01" id="TBL-76-71-1" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"> <a href="d-parameter-reference.html#x21-580000doc"><span class="ec-lmtt-10">derived_relation</span></a> </p></td><td class="td11" id="TBL-76-71-2" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">Compose a chain A-B-C into an A-C matrix:
+ W_AC = W_AB @ W_BC.</span> </p></td><td class="td10" id="TBL-76-71-3" style="text-align:center; white-space:nowrap;"> <a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </td>
+</tr><tr id="TBL-76-72-"><td class="td01" id="TBL-76-72-1" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"> <a href="d-parameter-reference.html#x21-581000doc"><span class="ec-lmtt-10">add_derived</span></a> </p></td><td class="td11" id="TBL-76-72-2" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmr-10">Add  the  derived  A-C  relation  of  a  chain
+ A-B-C to the schema.</span> </p></td><td class="td10" id="TBL-76-72-3" style="text-align:center; white-space:nowrap;"> <a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </td>
+</tr><tr id="TBL-76-73-"><td class="td01" id="TBL-76-73-1" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"> <a href="d-parameter-reference.html#x21-582000doc"><span class="ec-lmtt-10">balance_weights</span></a> </p></td><td class="td11" id="TBL-76-73-2" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-10">Tune  relation  weights  until  every  relation
+ carries a similar tension.</span> </p></td><td class="td10" id="TBL-76-73-3" style="text-align:center; white-space:nowrap;"> <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </td>
+</tr><tr id="TBL-76-74-"><td class="td01" id="TBL-76-74-1" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"> <a href="d-parameter-reference.html#x21-583000doc"><span class="ec-lmtt-10">records_schema</span></a> </p></td><td class="td11" id="TBL-76-74-2" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmr-10">A   chain   schema   from   n-ary   records
+ (categorical parallel coordinates).</span> </p></td><td class="td10" id="TBL-76-74-3" style="text-align:center; white-space:nowrap;"> <a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </td>
+</tr><tr id="TBL-76-75-"><td class="td01" colspan="3" id="TBL-76-75-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.dynamic</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-76-"><td class="td01" id="TBL-76-76-1" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"> <a href="d-parameter-reference.html#x21-585000doc"><span class="ec-lmtt-10">fit_sequence</span></a> </p></td><td class="td11" id="TBL-76-76-2" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmr-10">Fit a sequence of schemas with orders that
+ stay stable over time.</span> </p></td><td class="td10" id="TBL-76-76-3" style="text-align:center; white-space:nowrap;"> <a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </td>
+</tr><tr id="TBL-76-77-"><td class="td01" id="TBL-76-77-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"> <a href="d-parameter-reference.html#x21-586000doc"><span class="ec-lmtt-10">temporal_drift</span></a> </p></td><td class="td11" id="TBL-76-77-2" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">Normalised    Kendall    distance    between
+ consecutive orders.</span> </p></td><td class="td10" id="TBL-76-77-3" style="text-align:center; white-space:nowrap;"> <a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </td>
+</tr><tr id="TBL-76-78-"><td class="td01" id="TBL-76-78-1" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"> <a href="d-parameter-reference.html#x21-587000doc"><span class="ec-lmtt-10">temporal_crossings</span></a> </p></td><td class="td11" id="TBL-76-78-2" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Number of element pairs that swap between
+ two orders (unnormalised Kendall).</span> </p></td><td class="td10" id="TBL-76-78-3" style="text-align:center; white-space:nowrap;"> <a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </td>
+</tr><tr id="TBL-76-79-"><td class="td01" id="TBL-76-79-1" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"> <a href="d-parameter-reference.html#x21-588000doc"><span class="ec-lmtt-10">insert_elements</span></a> </p></td><td class="td11" id="TBL-76-79-2" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-10">Place  new  elements  of  a  set  at  their
+ barycentres without refitting.</span> </p></td><td class="td10" id="TBL-76-79-3" style="text-align:center; white-space:nowrap;"> <a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </td>
+</tr><tr id="TBL-76-80-"><td class="td01" colspan="3" id="TBL-76-80-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.cells</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-81-"><td class="td01" id="TBL-76-81-1" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"> <a href="d-parameter-reference.html#x21-590000doc"><span class="ec-lmtt-10">Cells</span></a> </p></td><td class="td11" id="TBL-76-81-2" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Cells cut along the order of one set.</span> </p></td><td class="td10" id="TBL-76-81-3" style="text-align:center; white-space:nowrap;"> <a href="09-from-orders-to-cells.html#x11-2890009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:cells  --></a> </td>
+</tr><tr id="TBL-76-82-"><td class="td01" id="TBL-76-82-1" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"> <a href="d-parameter-reference.html#x21-591000doc"><span class="ec-lmtt-10">segment</span></a> </p></td><td class="td11" id="TBL-76-82-2" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmr-10">Cut  the  order  of  one  set  into  cells  by
+ dynamic programming.</span> </p></td><td class="td10" id="TBL-76-82-3" style="text-align:center; white-space:nowrap;"> <a href="09-from-orders-to-cells.html#x11-2890009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:cells  --></a> </td>
+</tr><tr id="TBL-76-83-"><td class="td01" id="TBL-76-83-1" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"> <a href="d-parameter-reference.html#x21-592000doc"><span class="ec-lmtt-10">joint_segment</span></a> </p></td><td class="td11" id="TBL-76-83-2" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmr-10">Cut the order of one set into cells valid for
+ all its relations.</span> </p></td><td class="td10" id="TBL-76-83-3" style="text-align:center; white-space:nowrap;"> <a href="09-from-orders-to-cells.html#x11-2890009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:cells  --></a> </td>
+</tr><tr id="TBL-76-84-"><td class="td01" id="TBL-76-84-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"> <a href="d-parameter-reference.html#x21-593000doc"><span class="ec-lmtt-10">pareto_front</span></a> </p></td><td class="td11" id="TBL-76-84-2" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">Trade-off  between  the  number  of  cells,
+ magazine size and extra load.</span> </p></td><td class="td10" id="TBL-76-84-3" style="text-align:center; white-space:nowrap;"> <a href="09-from-orders-to-cells.html#x11-2890009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:cells  --></a> </td>
+</tr><tr id="TBL-76-85-"><td class="td01" id="TBL-76-85-1" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"> <a href="d-parameter-reference.html#x21-594000doc"><span class="ec-lmtt-10">tool_switches</span></a> </p></td><td class="td11" id="TBL-76-85-2" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Tool  switches  of  a  job  sequence  with  a
+ limited magazine (KTNS policy).</span> </p></td><td class="td10" id="TBL-76-85-3" style="text-align:center; white-space:nowrap;"> <a href="09-from-orders-to-cells.html#x11-2890009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:cells  --></a> </td>
+</tr><tr id="TBL-76-86-"><td class="td01" id="TBL-76-86-1" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"> <a href="d-parameter-reference.html#x21-595000doc"><span class="ec-lmtt-10">cell_metrics</span></a> </p></td><td class="td11" id="TBL-76-86-2" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmr-10">Catalogue    of    cell    (block)    measures,
+ unweighted and weighted.</span> </p></td><td class="td10" id="TBL-76-86-3" style="text-align:center; white-space:nowrap;"> <a href="09-from-orders-to-cells.html#x11-2890009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:cells  --></a> </td>
+</tr><tr id="TBL-76-87-"><td class="td01" id="TBL-76-87-1" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"> <a href="d-parameter-reference.html#x21-596000doc"><span class="ec-lmtt-10">cohesive_order</span></a> </p></td><td class="td11" id="TBL-76-87-2" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">Cell-preserving co-ordering: orders in which
+ every cell stays whole.</span> </p></td><td class="td10" id="TBL-76-87-3" style="text-align:center; white-space:nowrap;"> <a href="15-evaluation-limits-and-software-design.html#x17-47500015"><span class="ec-lmr-10">15</span><!-- tex4ht:ref: ch:limits  --></a></td>
+</tr><tr id="TBL-76-88-"><td class="td01" id="TBL-76-88-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"> <a href="d-parameter-reference.html#x21-597000doc"><span class="ec-lmtt-10">CohesiveOrder</span></a> </p></td><td class="td11" id="TBL-76-88-2" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">Result  of  cohesive_order:  orders  in  which
+ every cell is a run.</span> </p></td><td class="td10" id="TBL-76-88-3" style="text-align:center; white-space:nowrap;"> <a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </td>
+</tr><tr id="TBL-76-89-"><td class="td01" colspan="3" id="TBL-76-89-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.rank</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-90-"><td class="td01" id="TBL-76-90-1" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"> <a href="d-parameter-reference.html#x21-599000doc"><span class="ec-lmtt-10">oriented</span></a> </p></td><td class="td11" id="TBL-76-90-2" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmr-10">Give a direction-free order the direction of a
+ reference.</span> </p></td><td class="td10" id="TBL-76-90-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-91-"><td class="td01" id="TBL-76-91-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"> <a href="d-parameter-reference.html#x21-600000doc"><span class="ec-lmtt-10">linear_ordering_cost</span></a> </p></td><td class="td11" id="TBL-76-91-2" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">Sum of cost[i, j] over the pairs with i before
+ j.</span> </p></td><td class="td10" id="TBL-76-91-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-92-"><td class="td01" id="TBL-76-92-1" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"> <a href="d-parameter-reference.html#x21-601000doc"><span class="ec-lmtt-10">kemeny_refine</span></a> </p></td><td class="td11" id="TBL-76-92-2" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmr-10">Insertion local search for the linear ordering
+ problem.</span> </p></td><td class="td10" id="TBL-76-92-3" style="text-align:center; white-space:nowrap;"> <a href="10-orders-as-rankings.html#x12-33000010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:rankings  --></a></td>
+</tr><tr id="TBL-76-93-"><td class="td01" id="TBL-76-93-1" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"> <a href="d-parameter-reference.html#x21-602000doc"><span class="ec-lmtt-10">kemeny_exact</span></a> </p></td><td class="td11" id="TBL-76-93-2" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmr-10">Exact    linear    ordering    by    dynamic
+ programming over subsets.</span> </p></td><td class="td10" id="TBL-76-93-3" style="text-align:center; white-space:nowrap;"> <a href="10-orders-as-rankings.html#x12-33000010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:rankings  --></a></td>
+</tr><tr id="TBL-76-94-"><td class="td01" id="TBL-76-94-1" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"> <a href="d-parameter-reference.html#x21-603000doc"><span class="ec-lmtt-10">consensus</span></a> </p></td><td class="td11" id="TBL-76-94-2" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">Consensus  of  several  orders  of  the  same
+ elements.</span> </p></td><td class="td10" id="TBL-76-94-3" style="text-align:center; white-space:nowrap;"> <a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </td>
+</tr><tr id="TBL-76-95-"><td class="td01" id="TBL-76-95-1" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"> <a href="d-parameter-reference.html#x21-604000doc"><span class="ec-lmtt-10">rank_intervals</span></a> </p></td><td class="td11" id="TBL-76-95-2" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmr-10">Rank  intervals  of  the  elements  of  one  set
+ under resampled weights.</span> </p></td><td class="td10" id="TBL-76-95-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-96-"><td class="td01" id="TBL-76-96-1" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"> <a href="d-parameter-reference.html#x21-605000doc"><span class="ec-lmtt-10">leagues</span></a> </p></td><td class="td11" id="TBL-76-96-2" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-10">Read the cells of an order as leagues and the
+ order within as rank.</span> </p></td><td class="td10" id="TBL-76-96-3" style="text-align:center; white-space:nowrap;"> <a href="10-orders-as-rankings.html#x12-33000010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:rankings  --></a></td>
+</tr><tr id="TBL-76-97-"><td class="td01" id="TBL-76-97-1" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"> <a href="d-parameter-reference.html#x21-606000doc"><span class="ec-lmtt-10">serialrank</span></a> </p></td><td class="td11" id="TBL-76-97-2" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmr-10">Ranking   from   pairwise   comparisons   by
+ spectral seriation (SerialRank).</span> </p></td><td class="td10" id="TBL-76-97-3" style="text-align:center; white-space:nowrap;"> <a href="10-orders-as-rankings.html#x12-33000010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:rankings  --></a></td>
+</tr><tr id="TBL-76-98-"><td class="td01" id="TBL-76-98-1" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"> <a href="d-parameter-reference.html#x21-607000doc"><span class="ec-lmtt-10">srd</span></a> </p></td><td class="td11" id="TBL-76-98-2" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmr-10">Sum of ranking differences (Héberger 2010,
+ doi:10.1016/j.trac.2009.09.009).</span> </p></td><td class="td10" id="TBL-76-98-3" style="text-align:center; white-space:nowrap;"> <a href="10-orders-as-rankings.html#x12-33000010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:rankings  --></a></td>
+</tr><tr id="TBL-76-99-"><td class="td01" id="TBL-76-99-1" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"> <a href="d-parameter-reference.html#x21-608000doc"><span class="ec-lmtt-10">srd_random</span></a> </p></td><td class="td11" id="TBL-76-99-2" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmr-10">Normalised SRD values (0-100) of random
+ rankings of n objects.</span> </p></td><td class="td10" id="TBL-76-99-3" style="text-align:center; white-space:nowrap;"> <a href="10-orders-as-rankings.html#x12-33000010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:rankings  --></a></td>
+</tr><tr id="TBL-76-100-"><td class="td01" id="TBL-76-100-1" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"> <a href="d-parameter-reference.html#x21-609000doc"><span class="ec-lmtt-10">kendall_tau_distance</span></a> </p></td><td class="td11" id="TBL-76-100-2" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"><span class="ec-lmr-10">Number of element pairs that two orders put
+ in opposite sequence.</span> </p></td><td class="td10" id="TBL-76-100-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-101-"><td class="td01" id="TBL-76-101-1" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"> <a href="d-parameter-reference.html#x21-610000doc"><span class="ec-lmtt-10">aggregate</span></a> </p></td><td class="td11" id="TBL-76-101-2" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmr-10">Aggregate the rankings of several judges into
+ one ranking.</span> </p></td><td class="td10" id="TBL-76-101-3" style="text-align:center; white-space:nowrap;"> <a href="10-orders-as-rankings.html#x12-33000010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:rankings  --></a></td>
+</tr><tr id="TBL-76-102-"><td class="td01" id="TBL-76-102-1" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"> <a href="d-parameter-reference.html#x21-611000doc"><span class="ec-lmtt-10">compare_aggregations</span></a> </p></td><td class="td11" id="TBL-76-102-2" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmr-10">Compare rank aggregation methods on the
+ same judges.</span> </p></td><td class="td10" id="TBL-76-102-3" style="text-align:center; white-space:nowrap;"> <a href="10-orders-as-rankings.html#x12-33000010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:rankings  --></a></td>
+</tr><tr id="TBL-76-103-"><td class="td01" id="TBL-76-103-1" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"> <a href="d-parameter-reference.html#x21-612000doc"><span class="ec-lmtt-10">Aggregation</span></a> </p></td><td class="td11" id="TBL-76-103-2" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmr-10">Result of aggregate.</span> </p></td><td class="td10" id="TBL-76-103-3" style="text-align:center; white-space:nowrap;"> <a href="10-orders-as-rankings.html#x12-33000010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:rankings  --></a></td>
+</tr><tr id="TBL-76-104-"><td class="td01" colspan="3" id="TBL-76-104-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.mcdm</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-105-"><td class="td01" id="TBL-76-105-1" style="text-align:left;">
+<!-- l. 118 --><p class="noindent"> <a href="d-parameter-reference.html#x21-614000doc"><span class="ec-lmtt-10">decision_chain</span></a> </p></td><td class="td11" id="TBL-76-105-2" style="text-align:left;">
+<!-- l. 118 --><p class="noindent"><span class="ec-lmr-10">A stakeholder - criterion - alternative chain.</span> </p></td><td class="td10" id="TBL-76-105-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-106-"><td class="td01" id="TBL-76-106-1" style="text-align:left;">
+<!-- l. 119 --><p class="noindent"> <a href="d-parameter-reference.html#x21-615000doc"><span class="ec-lmtt-10">ahp_priorities</span></a> </p></td><td class="td11" id="TBL-76-106-2" style="text-align:left;">
+<!-- l. 119 --><p class="noindent"><span class="ec-lmr-10">Priorities and consistency ratio of an AHP
+ pairwise comparison matrix.</span> </p></td><td class="td10" id="TBL-76-106-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-107-"><td class="td01" id="TBL-76-107-1" style="text-align:left;">
+<!-- l. 120 --><p class="noindent"> <a href="d-parameter-reference.html#x21-616000doc"><span class="ec-lmtt-10">consistency_ratio</span></a> </p></td><td class="td11" id="TBL-76-107-2" style="text-align:left;">
+<!-- l. 120 --><p class="noindent"><span class="ec-lmr-10">Saaty’s  consistency  ratio  of  a  pairwise
+ comparison matrix.</span> </p></td><td class="td10" id="TBL-76-107-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-108-"><td class="td01" id="TBL-76-108-1" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"> <a href="d-parameter-reference.html#x21-617000doc"><span class="ec-lmtt-10">ahp_tree</span></a> </p></td><td class="td11" id="TBL-76-108-2" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">An  AHP  hierarchy  as  a  chain  of  local
+ priority matrices.</span> </p></td><td class="td10" id="TBL-76-108-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-109-"><td class="td01" id="TBL-76-109-1" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"> <a href="d-parameter-reference.html#x21-618000doc"><span class="ec-lmtt-10">ahp_global_priorities</span></a> </p></td><td class="td11" id="TBL-76-109-2" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmr-10">Global  priorities  of  the  last  level:  the
+ product of the local levels.</span> </p></td><td class="td10" id="TBL-76-109-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-110-"><td class="td01" id="TBL-76-110-1" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"> <a href="d-parameter-reference.html#x21-619000doc"><span class="ec-lmtt-10">anp_supermatrix</span></a> </p></td><td class="td11" id="TBL-76-110-2" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmr-10">An ANP network: one set per cluster, one
+ relation per supermatrix block.</span> </p></td><td class="td10" id="TBL-76-110-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-111-"><td class="td01" id="TBL-76-111-1" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"> <a href="d-parameter-reference.html#x21-620000doc"><span class="ec-lmtt-10">anp_limit_priorities</span></a> </p></td><td class="td11" id="TBL-76-111-2" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmr-10">Limit  priorities  of  an  ANP  supermatrix
+ (Cesaro mean of its powers).</span> </p></td><td class="td10" id="TBL-76-111-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-112-"><td class="td01" id="TBL-76-112-1" style="text-align:left;">
+<!-- l. 125 --><p class="noindent"> <a href="d-parameter-reference.html#x21-621000doc"><span class="ec-lmtt-10">qfd_houses</span></a> </p></td><td class="td11" id="TBL-76-112-2" style="text-align:left;">
+<!-- l. 125 --><p class="noindent"><span class="ec-lmr-10">The houses of quality of QFD as a chain with
+ a signed roof.</span> </p></td><td class="td10" id="TBL-76-112-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-113-"><td class="td01" id="TBL-76-113-1" style="text-align:left;">
+<!-- l. 126 --><p class="noindent"> <a href="d-parameter-reference.html#x21-622000doc"><span class="ec-lmtt-10">qfd_propagate</span></a> </p></td><td class="td11" id="TBL-76-113-2" style="text-align:left;">
+<!-- l. 126 --><p class="noindent"><span class="ec-lmr-10">Carry the importance of the needs through
+ the houses.</span> </p></td><td class="td10" id="TBL-76-113-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-114-"><td class="td01" id="TBL-76-114-1" style="text-align:left;">
+<!-- l. 127 --><p class="noindent"> <a href="d-parameter-reference.html#x21-623000doc"><span class="ec-lmtt-10">dematel</span></a> </p></td><td class="td11" id="TBL-76-114-2" style="text-align:left;">
+<!-- l. 127 --><p class="noindent"><span class="ec-lmr-10">DEMATEL  total  relations  as  a  one-mode
+ schema.</span> </p></td><td class="td10" id="TBL-76-114-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-115-"><td class="td01" id="TBL-76-115-1" style="text-align:left;">
+<!-- l. 128 --><p class="noindent"> <a href="d-parameter-reference.html#x21-624000doc"><span class="ec-lmtt-10">preference_matrix</span></a> </p></td><td class="td11" id="TBL-76-115-2" style="text-align:left;">
+<!-- l. 128 --><p class="noindent"><span class="ec-lmr-10">Aggregated PROMETHEE preference pi[i,
+ j] of alternative i over j.</span> </p></td><td class="td10" id="TBL-76-115-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-116-"><td class="td01" id="TBL-76-116-1" style="text-align:left;">
+<!-- l. 129 --><p class="noindent"> <a href="d-parameter-reference.html#x21-625000doc"><span class="ec-lmtt-10">promethee_flows</span></a> </p></td><td class="td11" id="TBL-76-116-2" style="text-align:left;">
+<!-- l. 129 --><p class="noindent"><span class="ec-lmr-10">PROMETHEE II leaving, entering and net
+ flows     (Brans     and     Vincke     1985,
+ doi:10.1287/mnsc.31.6.647).</span> </p></td><td class="td10" id="TBL-76-116-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-117-"><td class="td01" id="TBL-76-117-1" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"> <a href="d-parameter-reference.html#x21-626000doc"><span class="ec-lmtt-10">topsis</span></a> </p></td><td class="td11" id="TBL-76-117-2" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"><span class="ec-lmr-10">TOPSIS:  closeness  of  every  alternative  to
+ the ideal (Hwang and Yoon 1981).</span> </p></td><td class="td10" id="TBL-76-117-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-118-"><td class="td01" id="TBL-76-118-1" style="text-align:left;">
+<!-- l. 131 --><p class="noindent"> <a href="d-parameter-reference.html#x21-627000doc"><span class="ec-lmtt-10">PrometheeComparison</span></a> </p></td><td class="td11" id="TBL-76-118-2" style="text-align:left;">
+<!-- l. 131 --><p class="noindent"><span class="ec-lmr-10">PROMETHEE II net-flow ranking against
+ the crossing-optimal ranking.</span> </p></td><td class="td10" id="TBL-76-118-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-119-"><td class="td01" id="TBL-76-119-1" style="text-align:left;">
+<!-- l. 132 --><p class="noindent"> <a href="d-parameter-reference.html#x21-628000doc"><span class="ec-lmtt-10">promethee_vs_crossing</span></a> </p></td><td class="td11" id="TBL-76-119-2" style="text-align:left;">
+<!-- l. 132 --><p class="noindent"><span class="ec-lmr-10">Compare the PROMETHEE II ranking with
+ the crossing-optimal ranking.</span> </p></td><td class="td10" id="TBL-76-119-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-120-"><td class="td01" id="TBL-76-120-1" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"> <a href="d-parameter-reference.html#x21-629000doc"><span class="ec-lmtt-10">conflict_matrix</span></a> </p></td><td class="td11" id="TBL-76-120-2" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"><span class="ec-lmr-10">Crossings  between  every  pair  of  criterion
+ axes.</span> </p></td><td class="td10" id="TBL-76-120-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-121-"><td class="td01" id="TBL-76-121-1" style="text-align:left;">
+<!-- l. 134 --><p class="noindent"> <a href="d-parameter-reference.html#x21-630000doc"><span class="ec-lmtt-10">conflict_index</span></a> </p></td><td class="td11" id="TBL-76-121-2" style="text-align:left;">
+<!-- l. 134 --><p class="noindent"><span class="ec-lmr-10">Normalised conflict of a decision problem.</span> </p></td><td class="td10" id="TBL-76-121-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-122-"><td class="td01" id="TBL-76-122-1" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"> <a href="d-parameter-reference.html#x21-631000doc"><span class="ec-lmtt-10">axis_order</span></a> </p></td><td class="td11" id="TBL-76-122-2" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">Order of the criterion axes with the fewest
+ crossings between neighbours.</span> </p></td><td class="td10" id="TBL-76-122-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-123-"><td class="td01" id="TBL-76-123-1" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"> <a href="d-parameter-reference.html#x21-632000doc"><span class="ec-lmtt-10">trade_off_pairs</span></a> </p></td><td class="td11" id="TBL-76-123-2" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"><span class="ec-lmr-10">Alternative pairs in the strongest trade-off.</span> </p></td><td class="td10" id="TBL-76-123-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-124-"><td class="td01" colspan="3" id="TBL-76-124-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.anomaly</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-125-"><td class="td01" id="TBL-76-125-1" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"> <a href="d-parameter-reference.html#x21-634000doc"><span class="ec-lmtt-10">link_crossings</span></a> </p></td><td class="td11" id="TBL-76-125-2" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">Crossing weight of every link of a two-layer
+ drawing.</span> </p></td><td class="td10" id="TBL-76-125-3" style="text-align:center; white-space:nowrap;"> <a href="13-anomalies-and-statistical-tests.html#x15-42600013"><span class="ec-lmr-10">13</span><!-- tex4ht:ref: ch:anomalies  --></a></td>
+</tr><tr id="TBL-76-126-"><td class="td01" id="TBL-76-126-1" style="text-align:left;">
+<!-- l. 140 --><p class="noindent"> <a href="d-parameter-reference.html#x21-635000doc"><span class="ec-lmtt-10">link_scores</span></a> </p></td><td class="td11" id="TBL-76-126-2" style="text-align:left;">
+<!-- l. 140 --><p class="noindent"><span class="ec-lmr-10">Crossing  contribution  of  every  link  of  the
+ relations of a schema.</span> </p></td><td class="td10" id="TBL-76-126-3" style="text-align:center; white-space:nowrap;"> <a href="13-anomalies-and-statistical-tests.html#x15-42600013"><span class="ec-lmr-10">13</span><!-- tex4ht:ref: ch:anomalies  --></a></td>
+</tr><tr id="TBL-76-127-"><td class="td01" id="TBL-76-127-1" style="text-align:left;">
+<!-- l. 141 --><p class="noindent"> <a href="d-parameter-reference.html#x21-636000doc"><span class="ec-lmtt-10">element_scores</span></a> </p></td><td class="td11" id="TBL-76-127-2" style="text-align:left;">
+<!-- l. 141 --><p class="noindent"><span class="ec-lmr-10">Crossing  load  of  every  element  of  one  set
+ (how tangled it is).</span> </p></td><td class="td10" id="TBL-76-127-3" style="text-align:center; white-space:nowrap;"> <a href="13-anomalies-and-statistical-tests.html#x15-42600013"><span class="ec-lmr-10">13</span><!-- tex4ht:ref: ch:anomalies  --></a></td>
+</tr><tr id="TBL-76-128-"><td class="td01" id="TBL-76-128-1" style="text-align:left;">
+<!-- l. 142 --><p class="noindent"> <a href="d-parameter-reference.html#x21-637000doc"><span class="ec-lmtt-10">StructureTest</span></a> </p></td><td class="td11" id="TBL-76-128-2" style="text-align:left;">
+<!-- l. 142 --><p class="noindent"><span class="ec-lmr-10">Result of structure_test.</span> </p></td><td class="td10" id="TBL-76-128-3" style="text-align:center; white-space:nowrap;"> <a href="13-anomalies-and-statistical-tests.html#x15-42600013"><span class="ec-lmr-10">13</span><!-- tex4ht:ref: ch:anomalies  --></a></td>
+</tr><tr id="TBL-76-129-"><td class="td01" id="TBL-76-129-1" style="text-align:left;">
+<!-- l. 143 --><p class="noindent"> <a href="d-parameter-reference.html#x21-638000doc"><span class="ec-lmtt-10">structure_test</span></a> </p></td><td class="td11" id="TBL-76-129-2" style="text-align:left;">
+<!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">Permutation test of block structure through
+ the crossing ratio.</span> </p></td><td class="td10" id="TBL-76-129-3" style="text-align:center; white-space:nowrap;"> <a href="13-anomalies-and-statistical-tests.html#x15-42600013"><span class="ec-lmr-10">13</span><!-- tex4ht:ref: ch:anomalies  --></a></td>
+</tr><tr id="TBL-76-130-"><td class="td01" colspan="3" id="TBL-76-130-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.viz</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-131-"><td class="td01" id="TBL-76-131-1" style="text-align:left;">
+<!-- l. 146 --><p class="noindent"> <a href="d-parameter-reference.html#x21-640000doc"><span class="ec-lmtt-10">bipartite</span></a> </p></td><td class="td11" id="TBL-76-131-2" style="text-align:left;">
+<!-- l. 146 --><p class="noindent"><span class="ec-lmr-10">Two-layer drawing of one relation with every
+ crossing marked.</span> </p></td><td class="td10" id="TBL-76-131-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-132-"><td class="td01" id="TBL-76-132-1" style="text-align:left;">
+<!-- l. 147 --><p class="noindent"> <a href="d-parameter-reference.html#x21-641000doc"><span class="ec-lmtt-10">bipartite_compare</span></a> </p></td><td class="td11" id="TBL-76-132-2" style="text-align:left;">
+<!-- l. 147 --><p class="noindent"><span class="ec-lmr-10">Small multiples: one table drawn in several
+ orders, crossings counted per panel.</span> </p></td><td class="td10" id="TBL-76-132-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-133-"><td class="td01" id="TBL-76-133-1" style="text-align:left;">
+<!-- l. 148 --><p class="noindent"> <a href="d-parameter-reference.html#x21-642000doc"><span class="ec-lmtt-10">sweep_steps</span></a> </p></td><td class="td11" id="TBL-76-133-2" style="text-align:left;">
+<!-- l. 148 --><p class="noindent"><span class="ec-lmr-10">The barycentre heuristic step by step: a row
+ of two-layer drawings.</span> </p></td><td class="td10" id="TBL-76-133-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-134-"><td class="td01" id="TBL-76-134-1" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"> <a href="d-parameter-reference.html#x21-643000doc"><span class="ec-lmtt-10">heatmap</span></a> </p></td><td class="td11" id="TBL-76-134-2" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"><span class="ec-lmr-10">One relation as a heat map in its co-ordered
+ orders.</span> </p></td><td class="td10" id="TBL-76-134-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-135-"><td class="td01" id="TBL-76-135-1" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"> <a href="d-parameter-reference.html#x21-644000doc"><span class="ec-lmtt-10">block_matrix</span></a> </p></td><td class="td11" id="TBL-76-135-2" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"><span class="ec-lmr-10">The        structured        block        matrix
+ (supra-adjacency) of a multipartite graph.</span> </p></td><td class="td10" id="TBL-76-135-3" style="text-align:center; white-space:nowrap;"> <a href="03-bipartite-and-multipartite-graphs.html#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </td>
+</tr><tr id="TBL-76-136-"><td class="td01" id="TBL-76-136-1" style="text-align:left;">
+<!-- l. 151 --><p class="noindent"> <a href="d-parameter-reference.html#x21-645000doc"><span class="ec-lmtt-10">multipartite</span></a> </p></td><td class="td11" id="TBL-76-136-2" style="text-align:left;">
+<!-- l. 151 --><p class="noindent"><span class="ec-lmr-10">k-layer drawing of a multipartite graph: one
+ layer per set, in co-ordered orders.</span> </p></td><td class="td10" id="TBL-76-136-3" style="text-align:center; white-space:nowrap;"> <a href="03-bipartite-and-multipartite-graphs.html#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </td>
+</tr><tr id="TBL-76-137-"><td class="td01" id="TBL-76-137-1" style="text-align:left;">
+<!-- l. 152 --><p class="noindent"> <a href="d-parameter-reference.html#x21-646000doc"><span class="ec-lmtt-10">alluvial</span></a> </p></td><td class="td11" id="TBL-76-137-2" style="text-align:left;">
+<!-- l. 152 --><p class="noindent"><span class="ec-lmr-10">Rank flows across periods: every element is
+ a band from its rank in one period to the
+ next.</span> </p></td><td class="td10" id="TBL-76-137-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-138-"><td class="td01" id="TBL-76-138-1" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"> <a href="d-parameter-reference.html#x21-647000doc"><span class="ec-lmtt-10">mosaic</span></a> </p></td><td class="td11" id="TBL-76-138-2" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"><span class="ec-lmr-10">Matrix  of  matrices:  every  relation  in  its
+ block, every set in its order.</span> </p></td><td class="td10" id="TBL-76-138-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-139-"><td class="td01" id="TBL-76-139-1" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"> <a href="d-parameter-reference.html#x21-648000doc"><span class="ec-lmtt-10">chain</span></a> </p></td><td class="td11" id="TBL-76-139-2" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmr-10">Staircase  of  the  relations  along  a  path  of
+ sets, shared axes aligned.</span> </p></td><td class="td10" id="TBL-76-139-3" style="text-align:center; white-space:nowrap;"> <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a></td>
+</tr><tr id="TBL-76-140-"><td class="td01" id="TBL-76-140-1" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"> <a href="d-parameter-reference.html#x21-649000doc"><span class="ec-lmtt-10">star</span></a> </p></td><td class="td11" id="TBL-76-140-2" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><span class="ec-lmr-10">The   centre   set   as   shared   rows,   every
+ attribute matrix beside it.</span> </p></td><td class="td10" id="TBL-76-140-3" style="text-align:center; white-space:nowrap;"> <a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </td>
+</tr><tr id="TBL-76-141-"><td class="td01" id="TBL-76-141-1" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"> <a href="d-parameter-reference.html#x21-650000doc"><span class="ec-lmtt-10">parallel_lists</span></a> </p></td><td class="td11" id="TBL-76-141-2" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"><span class="ec-lmr-10">Sets  as  vertical  lists  in  their  orders,  links
+ drawn between neighbours.</span> </p></td><td class="td10" id="TBL-76-141-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-142-"><td class="td01" id="TBL-76-142-1" style="text-align:left;">
+<!-- l. 157 --><p class="noindent"> <a href="d-parameter-reference.html#x21-651000doc"><span class="ec-lmtt-10">radial</span></a> </p></td><td class="td11" id="TBL-76-142-2" style="text-align:left;">
+<!-- l. 157 --><p class="noindent"><span class="ec-lmr-10">Radial (hive) layout: one axis per set around
+ the centre, for cyclic schemas.</span> </p></td><td class="td10" id="TBL-76-142-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-143-"><td class="td01" id="TBL-76-143-1" style="text-align:left;">
+<!-- l. 158 --><p class="noindent"> <a href="d-parameter-reference.html#x21-652000doc"><span class="ec-lmtt-10">schema_graph</span></a> </p></td><td class="td11" id="TBL-76-143-2" style="text-align:left;">
+<!-- l. 158 --><p class="noindent"><span class="ec-lmr-10">The  schema  as  a  graph:  sets  are  nodes,
+ relations are edges.</span> </p></td><td class="td10" id="TBL-76-143-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-144-"><td class="td01" id="TBL-76-144-1" style="text-align:left;">
+<!-- l. 159 --><p class="noindent"> <a href="d-parameter-reference.html#x21-653000doc"><span class="ec-lmtt-10">convergence</span></a> </p></td><td class="td11" id="TBL-76-144-2" style="text-align:left;">
+<!-- l. 159 --><p class="noindent"><span class="ec-lmr-10">Objective after every sweep, for one model
+ or several.</span> </p></td><td class="td10" id="TBL-76-144-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-145-"><td class="td01" id="TBL-76-145-1" style="text-align:left;">
+<!-- l. 160 --><p class="noindent"> <a href="d-parameter-reference.html#x21-654000doc"><span class="ec-lmtt-10">before_after</span></a> </p></td><td class="td11" id="TBL-76-145-2" style="text-align:left;">
+<!-- l. 160 --><p class="noindent"><span class="ec-lmr-10">One relation in its input order and in the
+ co-ordered order, side by side.</span> </p></td><td class="td10" id="TBL-76-145-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-146-"><td class="td01" id="TBL-76-146-1" style="text-align:left;">
+<!-- l. 161 --><p class="noindent"> <a href="d-parameter-reference.html#x21-655000doc"><span class="ec-lmtt-10">rank_bump</span></a> </p></td><td class="td11" id="TBL-76-146-2" style="text-align:left;">
+<!-- l. 161 --><p class="noindent"><span class="ec-lmr-10">Bump  chart:  the  rank  of  every  element
+ across several orders.</span> </p></td><td class="td10" id="TBL-76-146-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-147-"><td class="td01" id="TBL-76-147-1" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"> <a href="d-parameter-reference.html#x21-656000doc"><span class="ec-lmtt-10">conflict_map</span></a> </p></td><td class="td11" id="TBL-76-147-2" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmr-10">Heat    map    of    criterion-pair    conflicts
+ (crossings), seriated.</span> </p></td><td class="td10" id="TBL-76-147-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-148-"><td class="td01" id="TBL-76-148-1" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"> <a href="d-parameter-reference.html#x21-657000doc"><span class="ec-lmtt-10">component_maps</span></a> </p></td><td class="td11" id="TBL-76-148-2" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmr-10">Goal-oriented component maps: one panel
+ per variable, ordered panels.</span> </p></td><td class="td10" id="TBL-76-148-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-149-"><td class="td01" id="TBL-76-149-1" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"> <a href="d-parameter-reference.html#x21-658000doc"><span class="ec-lmtt-10">component_order</span></a> </p></td><td class="td11" id="TBL-76-149-2" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"><span class="ec-lmr-10">Panel order of the goal-oriented component
+ maps.</span> </p></td><td class="td10" id="TBL-76-149-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-150-"><td class="td01" id="TBL-76-150-1" style="text-align:left;">
+<!-- l. 165 --><p class="noindent"> <a href="d-parameter-reference.html#x21-659000doc"><span class="ec-lmtt-10">small_multiples</span></a> </p></td><td class="td11" id="TBL-76-150-2" style="text-align:left;">
+<!-- l. 165 --><p class="noindent"><span class="ec-lmr-10">One relation over time: a panel per period
+ with stable orders.</span> </p></td><td class="td10" id="TBL-76-150-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-151-"><td class="td01" id="TBL-76-151-1" style="text-align:left;">
+<!-- l. 166 --><p class="noindent"> <a href="d-parameter-reference.html#x21-660000doc"><span class="ec-lmtt-10">aggregated</span></a> </p></td><td class="td11" id="TBL-76-151-2" style="text-align:left;">
+<!-- l. 166 --><p class="noindent"><span class="ec-lmr-10">Cell-summed  blocks  for  large  data:  the
+ density of every cell pair.</span> </p></td><td class="td10" id="TBL-76-151-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-152-"><td class="td01" id="TBL-76-152-1" style="text-align:left;">
+<!-- l. 167 --><p class="noindent"> <a href="d-parameter-reference.html#x21-661000doc"><span class="ec-lmtt-10">to_html</span></a> </p></td><td class="td11" id="TBL-76-152-2" style="text-align:left;">
+<!-- l. 167 --><p class="noindent"><span class="ec-lmr-10">Write  a  self-contained  interactive  HTML
+ page of a co-ordered schema.</span> </p></td><td class="td10" id="TBL-76-152-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-153-"><td class="td01" id="TBL-76-153-1" style="text-align:left;">
+<!-- l. 168 --><p class="noindent"> <a href="d-parameter-reference.html#x21-662000doc"><span class="ec-lmtt-10">caption</span></a> </p></td><td class="td11" id="TBL-76-153-2" style="text-align:left;">
+<!-- l. 168 --><p class="noindent"><span class="ec-lmr-10">The explanatory note a view attached to its
+ figure.</span> </p></td><td class="td10" id="TBL-76-153-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-154-"><td class="td01" id="TBL-76-154-1" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"> <a href="d-parameter-reference.html#x21-663000doc"><span class="ec-lmtt-10">show_captions</span></a> </p></td><td class="td11" id="TBL-76-154-2" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"><span class="ec-lmr-10">Switch drawing the explanatory notes under
+ the figures on or off.</span> </p></td><td class="td10" id="TBL-76-154-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-155-"><td class="td01" id="TBL-76-155-1" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"> <a href="d-parameter-reference.html#x21-664000doc"><span class="ec-lmtt-10">Theme</span></a> </p></td><td class="td11" id="TBL-76-155-2" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmr-10">A set of colours used by every view.</span> </p></td><td class="td10" id="TBL-76-155-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-156-"><td class="td01" id="TBL-76-156-1" style="text-align:left;">
+<!-- l. 171 --><p class="noindent"> <a href="d-parameter-reference.html#x21-665000doc"><span class="ec-lmtt-10">get_theme</span></a> </p></td><td class="td11" id="TBL-76-156-2" style="text-align:left;">
+<!-- l. 171 --><p class="noindent"><span class="ec-lmr-10">Resolve  a  theme  name  (None,  "default",
+ "pe") or pass a Theme through.</span> </p></td><td class="td10" id="TBL-76-156-3" style="text-align:center; white-space:nowrap;"> <a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a></td>
+</tr><tr id="TBL-76-157-"><td class="td01" colspan="3" id="TBL-76-157-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.datasets</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-158-"><td class="td01" id="TBL-76-158-1" style="text-align:left;">
+<!-- l. 174 --><p class="noindent"> <a href="d-parameter-reference.html#x21-667000doc"><span class="ec-lmtt-10">make_star</span></a> </p></td><td class="td11" id="TBL-76-158-2" style="text-align:left;">
+<!-- l. 174 --><p class="noindent"><span class="ec-lmr-10">A  star  schema:  one  central  set  linked  to
+ several attribute sets.</span> </p></td><td class="td10" id="TBL-76-158-3" style="text-align:center; white-space:nowrap;"> <a href="03-bipartite-and-multipartite-graphs.html#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </td>
+</tr><tr id="TBL-76-159-"><td class="td01" id="TBL-76-159-1" style="text-align:left;">
+<!-- l. 175 --><p class="noindent"> <a href="d-parameter-reference.html#x21-668000doc"><span class="ec-lmtt-10">make_chain</span></a> </p></td><td class="td11" id="TBL-76-159-2" style="text-align:left;">
+<!-- l. 175 --><p class="noindent"><span class="ec-lmr-10">A chain schema A - B - C - ... with aligned
+ blocks.</span> </p></td><td class="td10" id="TBL-76-159-3" style="text-align:center; white-space:nowrap;"> <a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </td>
+</tr><tr id="TBL-76-160-"><td class="td01" id="TBL-76-160-1" style="text-align:left;">
+<!-- l. 176 --><p class="noindent"> <a href="d-parameter-reference.html#x21-669000doc"><span class="ec-lmtt-10">make_cycle</span></a> </p></td><td class="td11" id="TBL-76-160-2" style="text-align:left;">
+<!-- l. 176 --><p class="noindent"><span class="ec-lmr-10">A  cyclic  schema  whose  last  relation  links
+ back to the first set.</span> </p></td><td class="td10" id="TBL-76-160-3" style="text-align:center; white-space:nowrap;"> <a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </td>
+</tr><tr id="TBL-76-161-"><td class="td01" id="TBL-76-161-1" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"> <a href="d-parameter-reference.html#x21-670000doc"><span class="ec-lmtt-10">make_dsm</span></a> </p></td><td class="td11" id="TBL-76-161-2" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"><span class="ec-lmr-10">A   design   structure   matrix   (one-mode
+ relation) with modules and buses.</span> </p></td><td class="td10" id="TBL-76-161-3" style="text-align:center; white-space:nowrap;"> <a href="03-bipartite-and-multipartite-graphs.html#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </td>
+</tr><tr id="TBL-76-162-"><td class="td01" id="TBL-76-162-1" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"> <a href="d-parameter-reference.html#x21-671000doc"><span class="ec-lmtt-10">make_signed</span></a> </p></td><td class="td11" id="TBL-76-162-2" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"><span class="ec-lmr-10">A  signed  relation:  attraction  inside  the
+ blocks, repulsion between opposite blocks.</span> </p></td><td class="td10" id="TBL-76-162-3" style="text-align:center; white-space:nowrap;"> <a href="03-bipartite-and-multipartite-graphs.html#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </td>
+</tr><tr id="TBL-76-163-"><td class="td01" id="TBL-76-163-1" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"> <a href="d-parameter-reference.html#x21-672000doc"><span class="ec-lmtt-10">make_temporal</span></a> </p></td><td class="td11" id="TBL-76-163-2" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"><span class="ec-lmr-10">A  sequence  of  schemas  whose  row  blocks
+ drift over time.</span> </p></td><td class="td10" id="TBL-76-163-3" style="text-align:center; white-space:nowrap;"> <a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </td>
+</tr><tr id="TBL-76-164-"><td class="td01" id="TBL-76-164-1" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"> <a href="d-parameter-reference.html#x21-673000doc"><span class="ec-lmtt-10">make_overlapping</span></a> </p></td><td class="td11" id="TBL-76-164-2" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">Overlapping  blocks:  neighbouring  blocks
+ share some rows and columns.</span> </p></td><td class="td10" id="TBL-76-164-3" style="text-align:center; white-space:nowrap;"> <a href="03-bipartite-and-multipartite-graphs.html#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </td>
+</tr><tr id="TBL-76-165-"><td class="td01" id="TBL-76-165-1" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"> <a href="d-parameter-reference.html#x21-674000doc"><span class="ec-lmtt-10">make_cell_formation</span></a> </p></td><td class="td11" id="TBL-76-165-2" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"><span class="ec-lmr-10">A  machine-part  incidence  matrix  for  cell
+ formation.</span> </p></td><td class="td10" id="TBL-76-165-3" style="text-align:center; white-space:nowrap;"> <a href="13-anomalies-and-statistical-tests.html#x15-42600013"><span class="ec-lmr-10">13</span><!-- tex4ht:ref: ch:anomalies  --></a></td>
+</tr><tr id="TBL-76-166-"><td class="td01" id="TBL-76-166-1" style="text-align:left;">
+<!-- l. 182 --><p class="noindent"> <a href="d-parameter-reference.html#x21-675000doc"><span class="ec-lmtt-10">tool_assignment</span></a> </p></td><td class="td11" id="TBL-76-166-2" style="text-align:left;">
+<!-- l. 182 --><p class="noindent"><span class="ec-lmr-10">Products, cutting tools and machines of a
+ flexible manufacturing cell.</span> </p></td><td class="td10" id="TBL-76-166-3" style="text-align:center; white-space:nowrap;"> <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </td>
+</tr><tr id="TBL-76-167-"><td class="td01" id="TBL-76-167-1" style="text-align:left;">
+<!-- l. 183 --><p class="noindent"> <a href="d-parameter-reference.html#x21-676000doc"><span class="ec-lmtt-10">traceability_qfd</span></a> </p></td><td class="td11" id="TBL-76-167-2" style="text-align:left;">
+<!-- l. 183 --><p class="noindent"><span class="ec-lmr-10">Systems-engineering   traceability   with   a
+ QFD house of quality.</span> </p></td><td class="td10" id="TBL-76-167-3" style="text-align:center; white-space:nowrap;"> <a href="14-case-studies.html#x16-44200014"><span class="ec-lmr-10">14</span><!-- tex4ht:ref: ch:cases  --></a></td>
+</tr><tr id="TBL-76-168-"><td class="td01" id="TBL-76-168-1" style="text-align:left;">
+<!-- l. 184 --><p class="noindent"> <a href="d-parameter-reference.html#x21-677000doc"><span class="ec-lmtt-10">university_ranking</span></a> </p></td><td class="td11" id="TBL-76-168-2" style="text-align:left;">
+<!-- l. 184 --><p class="noindent"><span class="ec-lmr-10">A synthetic bibliometric university ranking.</span> </p></td><td class="td10" id="TBL-76-168-3" style="text-align:center; white-space:nowrap;"> <a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </td>
+</tr><tr id="TBL-76-169-"><td class="td01" id="TBL-76-169-1" style="text-align:left;">
+<!-- l. 185 --><p class="noindent">
+<a href="d-parameter-reference.html#x21-678000doc"><span class="ec-lmtt-10">flavour_network_synthetic</span></a></p></td><td class="td11" id="TBL-76-169-2" style="text-align:left;">
+<!-- l. 185 --><p class="noindent"><span class="ec-lmr-10">Recipes, ingredients and flavour compounds:
+ a teaching example.</span> </p></td><td class="td10" id="TBL-76-169-3" style="text-align:center; white-space:nowrap;"> <a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </td>
+</tr><tr id="TBL-76-170-"><td class="td01" id="TBL-76-170-1" style="text-align:left;">
+<!-- l. 186 --><p class="noindent"> <a href="d-parameter-reference.html#x21-679000doc"><span class="ec-lmtt-10">make_ocel_log</span></a> </p></td><td class="td11" id="TBL-76-170-2" style="text-align:left;">
+<!-- l. 186 --><p class="noindent"><span class="ec-lmr-10">A small synthetic object-centric event log in
+ OCEL 2.0 JSON form.</span> </p></td><td class="td10" id="TBL-76-170-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-171-"><td class="td01" id="TBL-76-171-1" style="text-align:left;">
+<!-- l. 187 --><p class="noindent"> <a href="d-parameter-reference.html#x21-680000doc"><span class="ec-lmtt-10">order_agreement</span></a> </p></td><td class="td11" id="TBL-76-171-2" style="text-align:left;">
+<!-- l. 187 --><p class="noindent"><span class="ec-lmr-10">Agreement of two orders, direction-free: the
+ absolute  Kendall  rank  correlation  of  the
+ positions.</span> </p></td><td class="td10" id="TBL-76-171-3" style="text-align:center; white-space:nowrap;"> <a href="03-bipartite-and-multipartite-graphs.html#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </td>
+</tr><tr id="TBL-76-172-"><td class="td01" id="TBL-76-172-1" style="text-align:left;">
+<!-- l. 188 --><p class="noindent"> <a href="d-parameter-reference.html#x21-681000doc"><span class="ec-lmtt-10">block_contiguity</span></a> </p></td><td class="td11" id="TBL-76-172-2" style="text-align:left;">
+<!-- l. 188 --><p class="noindent"><span class="ec-lmr-10">How contiguous the planted blocks are along
+ an order.</span> </p></td><td class="td10" id="TBL-76-172-3" style="text-align:center; white-space:nowrap;"> <a href="03-bipartite-and-multipartite-graphs.html#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </td>
+</tr><tr id="TBL-76-173-"><td class="td01" id="TBL-76-173-1" style="text-align:left;">
+<!-- l. 189 --><p class="noindent"> <a href="d-parameter-reference.html#x21-682000doc"><span class="ec-lmtt-10">davis_southern_women</span></a> </p></td><td class="td11" id="TBL-76-173-2" style="text-align:left;">
+<!-- l. 189 --><p class="noindent"><span class="ec-lmr-10">Davis’ Southern Women: 18 women and the
+ 14 social events they attended.</span> </p></td><td class="td10" id="TBL-76-173-3" style="text-align:center; white-space:nowrap;"> <a href="01-seeing-structure-by-ordering.html#x3-60001"><span class="ec-lmr-10">1</span><!-- tex4ht:ref: ch:seeing  --></a> </td>
+</tr><tr id="TBL-76-174-"><td class="td01" id="TBL-76-174-1" style="text-align:left;">
+<!-- l. 190 --><p class="noindent"> <a href="d-parameter-reference.html#x21-683000doc"><span class="ec-lmtt-10">les_miserables</span></a> </p></td><td class="td11" id="TBL-76-174-2" style="text-align:left;">
+<!-- l. 190 --><p class="noindent"><span class="ec-lmr-10">Co-appearance of the 77 characters of Victor
+ Hugo’s *Les Misérables*.</span> </p></td><td class="td10" id="TBL-76-174-3" style="text-align:center; white-space:nowrap;"> <a href="14-case-studies.html#x16-44200014"><span class="ec-lmr-10">14</span><!-- tex4ht:ref: ch:cases  --></a></td>
+</tr><tr id="TBL-76-175-"><td class="td01" id="TBL-76-175-1" style="text-align:left;">
+<!-- l. 191 --><p class="noindent">
+<a href="d-parameter-reference.html#x21-684000doc"><span class="ec-lmtt-10">product_knowledge_graph</span></a> </p></td><td class="td11" id="TBL-76-175-2" style="text-align:left;">
+<!-- l. 191 --><p class="noindent"><span class="ec-lmr-10">A small product knowledge graph shipped
+ as an RDF (Turtle) file.</span> </p></td><td class="td10" id="TBL-76-175-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-176-"><td class="td01" id="TBL-76-176-1" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"> <a href="d-parameter-reference.html#x21-685000doc"><span class="ec-lmtt-10">bipartite_pattern</span></a> </p></td><td class="td11" id="TBL-76-176-2" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"><span class="ec-lmr-10">One  table  drawn  from  a  classical  kind  of
+ bipartite graph.</span> </p></td><td class="td10" id="TBL-76-176-3" style="text-align:center; white-space:nowrap;"> <a href="03-bipartite-and-multipartite-graphs.html#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </td>
+</tr><tr id="TBL-76-177-"><td class="td01" id="TBL-76-177-1" style="text-align:left;">
+<!-- l. 193 --><p class="noindent"> <a href="d-parameter-reference.html#x21-686000doc"><span class="ec-lmtt-10">make_multipartite</span></a> </p></td><td class="td11" id="TBL-76-177-2" style="text-align:left;">
+<!-- l. 193 --><p class="noindent"><span class="ec-lmr-10">Aligned blocks planted on any schema graph
+ (a multipartite graph).</span> </p></td><td class="td10" id="TBL-76-177-3" style="text-align:center; white-space:nowrap;"> <a href="03-bipartite-and-multipartite-graphs.html#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </td>
+</tr><tr id="TBL-76-178-"><td class="td01" id="TBL-76-178-1" style="text-align:left;">
+<!-- l. 194 --><p class="noindent"> <a href="d-parameter-reference.html#x21-687000doc"><span class="ec-lmtt-10">supplier_timeline</span></a> </p></td><td class="td11" id="TBL-76-178-2" style="text-align:left;">
+<!-- l. 194 --><p class="noindent"><span class="ec-lmr-10">Supplier x part tables over time: slow drift
+ and one structural break.</span> </p></td><td class="td10" id="TBL-76-178-3" style="text-align:center; white-space:nowrap;"> <a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </td>
+</tr><tr id="TBL-76-179-"><td class="td01" colspan="3" id="TBL-76-179-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.io</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-180-"><td class="td01" id="TBL-76-180-1" style="text-align:left;">
+<!-- l. 197 --><p class="noindent"> <a href="d-parameter-reference.html#x21-689000doc"><span class="ec-lmtt-10">from_excel_mdm</span></a> </p></td><td class="td11" id="TBL-76-180-2" style="text-align:left;">
+<!-- l. 197 --><p class="noindent"><span class="ec-lmr-10">Read a schema from an Excel workbook.</span> </p></td><td class="td10" id="TBL-76-180-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-181-"><td class="td01" id="TBL-76-181-1" style="text-align:left;">
+<!-- l. 198 --><p class="noindent"> <a href="d-parameter-reference.html#x21-690000doc"><span class="ec-lmtt-10">to_excel_mdm</span></a> </p></td><td class="td11" id="TBL-76-181-2" style="text-align:left;">
+<!-- l. 198 --><p class="noindent"><span class="ec-lmr-10">Write a schema (or a fitted model) to an
+ Excel workbook.</span> </p></td><td class="td10" id="TBL-76-181-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-182-"><td class="td01" id="TBL-76-182-1" style="text-align:left;">
+<!-- l. 199 --><p class="noindent"> <a href="d-parameter-reference.html#x21-691000doc"><span class="ec-lmtt-10">from_networkx</span></a> </p></td><td class="td11" id="TBL-76-182-2" style="text-align:left;">
+<!-- l. 199 --><p class="noindent"><span class="ec-lmr-10">Build a schema from a typed graph.</span> </p></td><td class="td10" id="TBL-76-182-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-183-"><td class="td01" id="TBL-76-183-1" style="text-align:left;">
+<!-- l. 200 --><p class="noindent"> <a href="d-parameter-reference.html#x21-692000doc"><span class="ec-lmtt-10">to_networkx</span></a> </p></td><td class="td11" id="TBL-76-183-2" style="text-align:left;">
+<!-- l. 200 --><p class="noindent"><span class="ec-lmr-10">Convert  a  schema  into  a  typed  networkx
+ graph.</span> </p></td><td class="td10" id="TBL-76-183-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-184-"><td class="td01" id="TBL-76-184-1" style="text-align:left;">
+<!-- l. 201 --><p class="noindent"> <a href="d-parameter-reference.html#x21-693000doc"><span class="ec-lmtt-10">to_graphml</span></a> </p></td><td class="td11" id="TBL-76-184-2" style="text-align:left;">
+<!-- l. 201 --><p class="noindent"><span class="ec-lmr-10">Write  a  schema  (or  a  fitted  model)  as
+ GraphML.</span> </p></td><td class="td10" id="TBL-76-184-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-185-"><td class="td01" id="TBL-76-185-1" style="text-align:left;">
+<!-- l. 202 --><p class="noindent"> <a href="d-parameter-reference.html#x21-694000doc"><span class="ec-lmtt-10">from_ocel</span></a> </p></td><td class="td11" id="TBL-76-185-2" style="text-align:left;">
+<!-- l. 202 --><p class="noindent"><span class="ec-lmr-10">Build a schema from an object-centric event
+ log (OCEL 2.0 JSON).</span> </p></td><td class="td10" id="TBL-76-185-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-186-"><td class="td01" id="TBL-76-186-1" style="text-align:left;">
+<!-- l. 203 --><p class="noindent"> <a href="d-parameter-reference.html#x21-695000doc"><span class="ec-lmtt-10">to_hatvis</span></a> </p></td><td class="td11" id="TBL-76-186-2" style="text-align:left;">
+<!-- l. 203 --><p class="noindent"><span class="ec-lmr-10">The  schema  as  a  hypergraph  incidence
+ dictionary.</span> </p></td><td class="td10" id="TBL-76-186-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-187-"><td class="td01" id="TBL-76-187-1" style="text-align:left;">
+<!-- l. 204 --><p class="noindent"> <a href="d-parameter-reference.html#x21-696000doc"><span class="ec-lmtt-10">from_blockclust</span></a> </p></td><td class="td11" id="TBL-76-187-2" style="text-align:left;">
+<!-- l. 204 --><p class="noindent"><span class="ec-lmr-10">Blocks                      of                      a
+ multi-dimensional block clustering as a hub
+ set.</span> </p></td><td class="td10" id="TBL-76-187-3" style="text-align:center; white-space:nowrap;"> <a href="15-evaluation-limits-and-software-design.html#x17-47500015"><span class="ec-lmr-10">15</span><!-- tex4ht:ref: ch:limits  --></a></td>
+</tr><tr id="TBL-76-188-"><td class="td01" id="TBL-76-188-1" style="text-align:left;">
+<!-- l. 205 --><p class="noindent"> <a href="d-parameter-reference.html#x21-697000doc"><span class="ec-lmtt-10">from_triples</span></a> </p></td><td class="td11" id="TBL-76-188-2" style="text-align:left;">
+<!-- l. 205 --><p class="noindent"><span class="ec-lmr-10">Build  a  schema  from  (subject,  predicate,
+ object) triples.</span> </p></td><td class="td10" id="TBL-76-188-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-189-"><td class="td01" id="TBL-76-189-1" style="text-align:left;">
+<!-- l. 206 --><p class="noindent"> <a href="d-parameter-reference.html#x21-698000doc"><span class="ec-lmtt-10">to_triples</span></a> </p></td><td class="td11" id="TBL-76-189-2" style="text-align:left;">
+<!-- l. 206 --><p class="noindent"><span class="ec-lmr-10">Write  a  schema  (or  a  fitted  model)  as
+ (subject, predicate, object) triples.</span> </p></td><td class="td10" id="TBL-76-189-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-190-"><td class="td01" id="TBL-76-190-1" style="text-align:left;">
+<!-- l. 207 --><p class="noindent"> <a href="d-parameter-reference.html#x21-699000doc"><span class="ec-lmtt-10">from_rdf</span></a> </p></td><td class="td11" id="TBL-76-190-2" style="text-align:left;">
+<!-- l. 207 --><p class="noindent"><span class="ec-lmr-10">Build a schema from an RDF file or an rdflib
+ graph.</span> </p></td><td class="td10" id="TBL-76-190-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-191-"><td class="td01" id="TBL-76-191-1" style="text-align:left;">
+<!-- l. 208 --><p class="noindent"> <a href="d-parameter-reference.html#x21-700000doc"><span class="ec-lmtt-10">read_turtle</span></a> </p></td><td class="td11" id="TBL-76-191-2" style="text-align:left;">
+<!-- l. 208 --><p class="noindent"><span class="ec-lmr-10">Read the triples of a plain Turtle document,
+ without rdflib.</span> </p></td><td class="td10" id="TBL-76-191-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-192-"><td class="td01" id="TBL-76-192-1" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"> <a href="d-parameter-reference.html#x21-701000doc"><span class="ec-lmtt-10">write_turtle</span></a> </p></td><td class="td11" id="TBL-76-192-2" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"><span class="ec-lmr-10">Write triples as a Turtle document.</span> </p></td><td class="td10" id="TBL-76-192-3" style="text-align:center; white-space:nowrap;"> <a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </td>
+</tr><tr id="TBL-76-193-"><td class="td01" colspan="3" id="TBL-76-193-1" style="text-align:left;"> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">cocross.seriate</span></div>
+</td></tr><tr class="vspace" style="font-size:1.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-76-194-"><td class="td01" id="TBL-76-194-1" style="text-align:left;">
+<!-- l. 212 --><p class="noindent"> <a href="d-parameter-reference.html#x21-703000doc"><span class="ec-lmtt-10">SeriationResult</span></a> </p></td><td class="td11" id="TBL-76-194-2" style="text-align:left;">
+<!-- l. 212 --><p class="noindent"><span class="ec-lmr-10">Orders of one table found by seriate.</span> </p></td><td class="td10" id="TBL-76-194-3" style="text-align:center; white-space:nowrap;"> <a href="05-ordering-a-single-table.html#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </td>
+</tr><tr id="TBL-76-195-"><td class="td01" id="TBL-76-195-1" style="text-align:left;">
+<!-- l. 213 --><p class="noindent"> <a href="d-parameter-reference.html#x21-704000doc"><span class="ec-lmtt-10">seriate</span></a> </p></td><td class="td11" id="TBL-76-195-2" style="text-align:left;">
+<!-- l. 213 --><p class="noindent"><span class="ec-lmr-10">Order the rows and columns of one table.</span> </p></td><td class="td10" id="TBL-76-195-3" style="text-align:center; white-space:nowrap;"> <a href="05-ordering-a-single-table.html#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </td>
+</tr><tr id="TBL-76-196-"><td class="td01" id="TBL-76-196-1" style="text-align:left;">
+<!-- l. 214 --><p class="noindent"> <a href="d-parameter-reference.html#x21-705000doc"><span class="ec-lmtt-10">one_sided</span></a> </p></td><td class="td11" id="TBL-76-196-2" style="text-align:left;">
+<!-- l. 214 --><p class="noindent"><span class="ec-lmr-10">Order one side of a table while the other side
+ keeps a fixed order.</span> </p></td><td class="td10" id="TBL-76-196-3" style="text-align:center; white-space:nowrap;"> <a href="05-ordering-a-single-table.html#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </td>
+</tr><tr id="TBL-76-197-"><td class="td01" id="TBL-76-197-1" style="text-align:left;">
+<!-- l. 215 --><p class="noindent"> <a href="d-parameter-reference.html#x21-706000doc"><span class="ec-lmtt-10">compare</span></a> </p></td><td class="td11" id="TBL-76-197-2" style="text-align:left;">
+<!-- l. 215 --><p class="noindent"><span class="ec-lmr-10">Run several seriation methods on one table
+ and tabulate their quality.</span> </p></td><td class="td10" id="TBL-76-197-3" style="text-align:center; white-space:nowrap;"> <a href="05-ordering-a-single-table.html#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </td>
+</tr><tr id="TBL-76-198-"><td class="td01" colspan="3" id="TBL-76-198-1" style="text-align:left;"></td></tr><tr id="TBL-76-201-"><td class="td01" id="TBL-76-201-1" style="text-align:left;">
+<!-- l. 218 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-76-202-"><td class="td01" id="TBL-76-202-1" style="text-align:left;">
+<!-- l. 218 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-76-203-"><td class="td01" id="TBL-76-203-1" style="text-align:left;">
+<!-- l. 218 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap2.html"></a> </p>
+<nav class='pager'><a class='prev' href='a-software-overview.html'><small>Previous</small>Software overview</a><a class='next' href='c-data-and-generators.html'><small>Next</small>Data and generators</a></nav>
+</main>
+<aside class="right"></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../cocross-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/cocross' target="_blank" rel="noopener">cocross</a> (MIT) · <code>pip install cocross</code></footer>
+</body>
+</html>

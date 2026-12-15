@@ -1,0 +1,74 @@
+cff-version: 1.2.0
+title: "cocross: co-ordering many linked matrices by crossing minimisation"
+message: "If you use this software, please cite it as below, together with the publications of the methods you use."
+type: software
+version: "1.0"
+date-released: "2026-12-15"
+# The Zenodo DOIs are filled in after the first release (concept DOI and version DOI).
+doi: 10.5281/zenodo.XXXXXXXX
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.XXXXXXXX
+    description: "All versions (Zenodo concept DOI)"
+  - type: url
+    value: "https://complexsystemsintelligence.github.io/cocross"
+    description: "Documentation and companion book"
+repository-code: "https://github.com/ComplexSystemsIntelligence/cocross"
+url: "https://complexsystemsintelligence.github.io/cocross"
+abstract: >-
+  cocross orders the entity sets of many linked matrices at once so that every
+  relation of a star, chain, cycle or general relational schema shows its block
+  structure with few crossing links. It generalises co-crossing minimisation to
+  weighted, signed, one-mode and context relations with anchors, segments the
+  orders into cells under capacity limits, reads them as rankings and as the
+  conflicts of multi-criteria decisions, tests and scores anomalies, and draws
+  static and interactive linked views.
+keywords:
+  - seriation
+  - matrix reordering
+  - crossing minimisation
+  - co-clustering
+  - multi-relational data
+  - block diagonal form
+  - cell formation
+  - design structure matrix
+  - ranking
+  - multi-criteria decision making
+  - visualisation
+license: MIT
+authors:
+  - family-names: Abonyi
+    given-names: János
+    email: janos@abonyilab.com
+    orcid: "https://orcid.org/0000-0001-8593-1493"
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+references:
+  - type: article
+    title: "Scalable co-clustering using a crossing minimization – Application to production flow analysis"
+    authors:
+      - family-names: Pigler
+      - family-names: Fogarassy-Vathy
+      - family-names: Abonyi
+        given-names: János
+    journal: "Acta Polytechnica Hungarica"
+    volume: 13
+    issue: 2
+    year: 2016
+    doi: 10.12700/aph.13.2.2016.2.12
+  - type: article
+    title: "Simultaneous Matrix Orderings for Graph Collections"
+    authors:
+      - family-names: van Beusekom
+      - family-names: Meulemans
+      - family-names: Speckmann
+    journal: "IEEE Transactions on Visualization and Computer Graphics"
+    year: 2022
+    doi: 10.1109/tvcg.2021.3114773
+  - type: article
+    title: "2-Layer Straightline Crossing Minimization: Performance of Exact and Heuristic Algorithms"
+    authors:
+      - family-names: Jünger
+      - family-names: Mutzel
+    journal: "Journal of Graph Algorithms and Applications"
+    year: 1997
+    doi: 10.7155/jgaa.00001

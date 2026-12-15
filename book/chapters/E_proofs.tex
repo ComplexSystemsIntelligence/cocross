@@ -1,0 +1,281 @@
+\chapter{Proofs}\label{app:proofs}
+
+This appendix collects the derivations behind the statements that the chapters use without proof. Each section states the result in the notation of the chapter that uses it and proves it in a few lines; most arguments need no more than linearity of expectation, the derivative of a quadratic and the rearrangement inequality, and the section on the spectral relaxation adds Lagrange multipliers and the Perron--Frobenius theorem. Throughout, $\mW$ is a relation with link values $w_{ij}\ge 0$ between a row set and a column set (signed values appear only in \cref{sec:proofs:mirror}), $\pi$ and $\sigma$ are orders of the rows and the columns, $p_\pi(i)$ and $p_\sigma(j)$ are positions counted from $0$, and $x_j=p_\sigma(j)/(n-1)$ is the scaled position of column $j$ on a layer of $n$ elements. The weighted degree of a row is $d_a=\sum_j w_{aj}$, its barycentre $b_a=\sum_j w_{aj}x_j/d_a$, and the crossing number $C(\pi,\sigma)$ is defined by \eqref{eq:crossings:def}: a sum over unordered pairs of links of the product of their values, for the pairs whose rows and columns come in opposite orders.
+
+\Cref{tab:proofs:map} lists the results with the chapters that use them.
+
+\begin{table}[tbp]\centering
+\caption{The results of this appendix and the chapters that use them.}\label{tab:proofs:map}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}X>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+Result & Used in\\
+\midrule
+Crossings are weighted inversions; merge counting (\cref{prop:proofs:inversions}) & \cref{ch:crossings}\\
+One-sided problem as linear ordering problem, lower bound, sign--size identity (\cref{prop:proofs:lop,prop:proofs:signsize}) & \cref{ch:crossings,ch:single}\\
+Bond energy as two path problems (\cref{prop:proofs:bond}) & \cref{ch:single}\\
+Barycentre and median as exact coordinate steps; anchors, damping, element weights (\cref{prop:proofs:barymin,prop:proofs:equaldegree}) & \cref{ch:crossings,ch:coorder,ch:weights,ch:context}\\
+Spectral relaxation, reciprocal averaging, affine rescaling (\cref{prop:proofs:fiedler}) & \cref{ch:crossings,ch:single,ch:weights}\\
+Expected crossings, two-mode and one-mode (\cref{prop:proofs:expected,prop:proofs:expected1}) & \cref{ch:crossings,ch:limits}\\
+Mirror crossings of one-mode drawings (\cref{prop:proofs:mplus2k}) & \cref{ch:crossings}\\
+Probabilistic and hyperedge crossings & \cref{ch:crossings}\\
+Block bandwidth of chains, cycles and stars (\cref{prop:proofs:bandwidth}) & \cref{ch:multipartite}\\
+Modularity of perfect cells (\cref{prop:proofs:modularity}) & \cref{ch:cells}\\
+Judge relations, Kemeny cost, Borda and median rank (\cref{prop:proofs:rankings}) & \cref{ch:rankings}\\
+Mirror rule for negative links (\cref{prop:proofs:mirror}) & \cref{ch:crossings,ch:weights}\\
+PROMETHEE and DEMATEL rankings as row-sum heuristics (\cref{prop:proofs:promethee}) & \cref{ch:decisions}\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{Crossings as weighted inversions}\label{sec:proofs:inversions}
+
+\Cref{ch:crossings} counts crossings by reading the links in row order and counting inversions of their column positions. The statement and the correctness of the merge step are as follows.
+
+\begin{proposition}\label{prop:proofs:inversions}
+List the links $e=(i,j)$ in increasing order of $p_\pi(i)$, and within one row in increasing order of $p_\sigma(j)$, and let $q_1,q_2,\dots,q_E$ be the column positions and $w_1,\dots,w_E$ the link values in this sequence. Then
+\[
+C(\pi,\sigma)=\sum_{s<t} w_s w_t\,[\,q_s>q_t\,],
+\]
+the weighted number of inversions of the sequence $q$.
+\end{proposition}
+
+\begin{proof}
+Take two links $s<t$ of the sequence, with rows $i_s,i_t$ and columns $j_s,j_t$. If they share a row, the sequence lists them by column, so $q_s\le q_t$ and they form no inversion; they do not cross either. If they share a column, $q_s=q_t$, again no inversion and no crossing. Otherwise $p_\pi(i_s)<p_\pi(i_t)$, because the sequence is sorted by row, and the product $(p_\pi(i_s)-p_\pi(i_t))(q_s-q_t)$ is negative exactly when $q_s>q_t$. Every crossing pair is therefore counted once, with the cost $w_sw_t$, and no other pair is counted.
+\end{proof}
+
+The weighted inversions are counted by merging. Split the sequence into a left half $L$ and a right half $R$; the inversions are those inside $L$, those inside $R$, and those with $s\in L$ and $t\in R$. The last kind contributes $\sum_{t\in R} w_t \sum_{s\in L,\,q_s>q_t} w_s$. When $L$ has been sorted by $q$ (the merge of the previous level does this), the inner sum is the total weight of $L$ minus the cumulative weight of the elements of $L$ with $q_s\le q_t$, which a binary search finds; ties $q_s=q_t$ are not inversions, which is why the search counts the elements that are smaller or equal. Recursing on both halves gives every inversion exactly once. Each level of a balanced recursion costs $O(E)$ with a linear merge, or $O(E\log E)$ when the counts are found by binary search as in the vectorised code of the package, and there are about $\log_2E$ levels, so the count needs $O(E\log E)$ or $O(E\log^2E)$ operations; accumulator trees give the same bound \cite{barth:2004}.
+
+\section{The one-sided problem as a linear ordering problem}\label{sec:proofs:lop}
+
+Fix the column order and let the rows be free. The crossing matrix of the rows is $c_{ab}=\sum_j\sum_l w_{aj}w_{bl}[p_\sigma(j)>p_\sigma(l)]$, the cost of the crossings between the links of $a$ and $b$ when $a$ is placed before $b$ \eqref{eq:crossings:cab}.
+
+\begin{proposition}\label{prop:proofs:lop}
+For every row order $\pi$,
+\begin{gather*}
+C(\pi)=\sum_{a,b:\;p_\pi(a)<p_\pi(b)} c_{ab},
+\qquad
+c_{ab}+c_{ba}=d_ad_b-\sum_j w_{aj}w_{bj},\\
+C(\pi)\ge\sum_{\{a,b\}}\min(c_{ab},c_{ba}).
+\end{gather*}
+\end{proposition}
+
+\begin{proof}
+Two links of the same row never cross. Two links $(a,j)$ and $(b,l)$ of different rows with $a$ before $b$ cross exactly when $p_\sigma(j)>p_\sigma(l)$, so the crossings between the links of $a$ and $b$ cost $c_{ab}$ when $a$ comes first and $c_{ba}$ when $b$ comes first; summing over the unordered pairs of rows in the order of $\pi$ gives the first equation. Adding the two costs, $c_{ab}+c_{ba}=\sum_j\sum_l w_{aj}w_{bl}\bigl([p_\sigma(j)>p_\sigma(l)]+[p_\sigma(j)<p_\sigma(l)]\bigr)=\sum_{j\ne l}w_{aj}w_{bl}$, which is $d_ad_b$ minus the terms with $j=l$. Each unordered pair contributes one of its two costs to $C(\pi)$, never less than the smaller one, which is the bound.
+\end{proof}
+
+The bound is reached exactly when some order puts every pair the cheaper way round, that is, when the relation ``$a$ before $b$ if $c_{ab}<c_{ba}$'' has no cycles (pairs with $c_{ab}=c_{ba}$ may go either way). The next identity compares this pairwise choice with the barycentres.
+
+\begin{proposition}\label{prop:proofs:signsize}
+For two free rows $a$ and $b$,
+\[
+c_{ab}-c_{ba}=\sum_j\sum_l w_{aj}w_{bl}\operatorname{sign}(x_j-x_l),
+\qquad
+d_ad_b\,(b_a-b_b)=\sum_j\sum_l w_{aj}w_{bl}\,(x_j-x_l).
+\]
+If no neighbour of $a$ lies after a neighbour of $b$, then $b_a\le b_b$ and $c_{ab}=0$, so the barycentre order is optimal for the pair. If $a$ and $b$ have one link each, the barycentre order is optimal for the pair, and if every free row has one link, sorting by barycentres is optimal for the whole layer.
+\end{proposition}
+
+\begin{proof}
+The first identity follows from the definition of $c_{ab}$, because $[x_j>x_l]-[x_j<x_l]=\operatorname{sign}(x_j-x_l)$ and the positions $x$ are increasing in $p_\sigma$. For the second, $d_ad_b\,b_a=d_b\sum_j w_{aj}x_j=\sum_j\sum_l w_{aj}w_{bl}x_j$ and in the same way $d_ad_b\,b_b=\sum_j\sum_l w_{aj}w_{bl}x_l$. If $x_j\le x_l$ for every neighbour $j$ of $a$ and $l$ of $b$, every term of both sums is non-positive, hence $b_a\le b_b$ and $c_{ab}=\sum w_{aj}w_{bl}[x_j>x_l]=0$. With one link each, both sums have a single term, $w_{aj}w_{bl}$ times the sign or the difference of the same two positions, so they have the same sign. If every row has one link, every pair is placed the cheaper way round by the barycentre order, and the bound of \cref{prop:proofs:lop} is reached.
+\end{proof}
+
+\section{Bond energy as two path problems}\label{sec:proofs:bond}
+
+\Cref{ch:single} uses the bond energy of McCormick, Schweitzer and White \cite{mccormick:1972}, written with every adjacent pair counted once as \eqref{eq:single:bond}, and states that it separates into a row part and a column part.
+
+\begin{proposition}\label{prop:proofs:bond}
+Let $s_{uv}=\sum_jw_{uj}w_{vj}$ be the similarity of rows $u$ and $v$ and $t_{jl}=\sum_iw_{ij}w_{il}$ that of columns $j$ and $l$. Then
+\[
+\mathrm{BE}(\pi,\sigma)=\sum_{l=1}^{n_B-1}t_{\sigma_l\sigma_{l+1}}+\sum_{k=1}^{n_A-1}s_{\pi_k\pi_{k+1}},
+\]
+so the bond energy is the weight of a Hamiltonian path through the columns plus the weight of a Hamiltonian path through the rows, and maximising it means solving the two path problems separately.
+\end{proposition}
+
+\begin{proof}
+In the first sum of \eqref{eq:single:bond} exchange the order of summation:
+\[
+\sum_k\sum_l w_{\pi_k\sigma_l}w_{\pi_k\sigma_{l+1}}=\sum_l\sum_i w_{i\sigma_l}w_{i\sigma_{l+1}}=\sum_l t_{\sigma_l\sigma_{l+1}},
+\]
+because $\pi$ runs through all rows. The second sum gives $\sum_k s_{\pi_k\pi_{k+1}}$ in the same way. The first part depends only on $\sigma$ and the second only on $\pi$, and the sequence of consecutive pairs of an order is a Hamiltonian path whose weight is the sum of the similarities along it.
+\end{proof}
+
+The separation is the reason why bond energy, and leaf ordering with it, cannot see whether the sequence of row blocks matches the sequence of column blocks (\cref{ch:single,ch:limits}): the two paths are optimised independently, and every pair of an optimal row path and an optimal column path has the same bond energy.
+
+\section{Barycentre and median as exact coordinate steps}\label{sec:proofs:energy}
+
+\Cref{ch:crossings} treats links as springs and defines the quadratic energy of a placement $\vx$ of all elements of a schema, \eqref{eq:crossings:energy},
+\[
+E(\vx)=\sum_m\lambda_m\sum_{(u,v)\in R_m}w_{uv}\,(x_u-x_v)^2 ,
+\]
+with a weight $\lambda_m\ge0$ for each relation $R_m$. In a two-mode relation $u$ and $v$ belong to different sets; in a one-mode relation to the same set.
+
+\begin{proposition}\label{prop:proofs:barymin}
+Fix the coordinates of all elements except $u$, and let $D_u=\sum_m\lambda_m\sum_v w_{uv}>0$. Then $E$ is a strictly convex parabola in $x_u$, minimised by the barycentre over all relations,
+\[
+x_u^\ast=\frac{1}{D_u}\sum_m\lambda_m\sum_v w_{uv}\,x_v .
+\]
+If no relation links two elements of the set $A$ of $u$ (all relations of $A$ are two-mode), replacing every coordinate of $A$ by its barycentre minimises $E$ exactly over all coordinates of $A$ at once, so a sweep over the sets is block coordinate descent (Gauss--Seidel) and never increases $E$.
+\end{proposition}
+
+\begin{proof}
+The terms of $E$ that contain $x_u$ are $\sum_m\lambda_m\sum_v w_{uv}(x_u-x_v)^2$. Their second derivative is $2D_u>0$, and the first derivative $2\sum_m\lambda_m\sum_v w_{uv}(x_u-x_v)$ vanishes at $x_u^\ast$. If no relation links two elements of $A$, the terms that contain coordinates of $A$ split into one such parabola per element, each depending on a single coordinate of $A$, and minimising the sum is minimising each parabola. A step that minimises $E$ over a block of variables with the others fixed cannot increase $E$.
+\end{proof}
+
+When a one-mode relation links elements of $A$, the terms of $A$ form the quadratic $\vx_A^\top(\mD_A-\mA_{AA})\vx_A-2\vx_A^\top\mathbf{g}+\text{const}$, with $\mA_{AA}$ the one-mode stiffnesses and $\mathbf{g}$ the pull of the other sets. Its minimiser solves a linear system, and moving all elements of $A$ to their barycentres at once, using the old coordinates of their partners in $A$, is one Jacobi iteration for that system rather than its solution; this is the remark at the end of the energy section of \cref{ch:crossings}.
+
+The extensions of the update enter as further quadratic terms. An anchor with strength $\mu_u$ and target coordinate $t_u$ adds $\mu_u(x_u-t_u)^2$, and the minimiser becomes $(D_ux_u^\ast+\mu_ut_u)/(D_u+\mu_u)$, a weighted mean of the barycentre and the target. Damping with weight $\delta\in[0,1)$ on the current coordinate $x_u^{\mathrm{old}}$ is the same construction with the target $x_u^{\mathrm{old}}$ and $\mu_u=\delta D_u/(1-\delta)$: the update $(1-\delta)x_u^\ast+\delta x_u^{\mathrm{old}}$ is a proximal step that minimises the energy plus a penalty on moving. Element weights $v_u$ and $v_v$ multiply the stiffness of a link to $w_{uv}v_uv_v$; the factor $v_u$ appears in every term of the parabola of $u$ and cancels from its minimiser, so a heavy neighbour pulls harder while the weight of $u$ itself does not change where $u$ goes.
+
+The barycentre heuristic does not keep the minimising coordinates: after each step it sorts them and replaces them by scaled ranks. This projection prevents the collapse to equal coordinates, but it is not part of the minimisation, and in general $E$ may rise after it. In one case the projection is exact.
+
+\begin{proposition}\label{prop:proofs:equaldegree}
+Let the coordinates of the set $A$ be restricted to a permutation of fixed values $c_0<c_1<\dots<c_{n-1}$, all other coordinates fixed, all relations of $A$ two-mode, and let all elements of $A$ have the same $D_u$. Then assigning the values in the order of the barycentres (the smallest value to the smallest barycentre) minimises $E$ over all such permutations.
+\end{proposition}
+
+\begin{proof}
+The terms of $A$ are $\sum_u D_u(x_u-x_u^\ast)^2+\text{const}=\sum_u D_ux_u^2-2\sum_u D_u x_u^\ast x_u+\text{const}$. With equal $D_u=D$ and $\{x_u\}=\{c_k\}$, the first sum is the same for every permutation, so minimising $E$ means maximising $\sum_u x_u^\ast x_u$. By the rearrangement inequality this sum is largest when the two sequences are sorted alike.
+\end{proof}
+
+With unequal degrees the problem is a weighted assignment problem and the sorted barycentres are a heuristic for it; this is one reason why the package checks the crossings after every sweep instead of trusting the energy.
+
+The median has the same role for absolute distances. With $u$ the only free coordinate, $F(x_u)=\sum_v w_{uv}|x_u-x_v|$ is convex and piecewise linear, and its slope at a point that is not a neighbour's coordinate is $\sum_{x_v<x_u}w_{uv}-\sum_{x_v>x_u}w_{uv}$. The slope changes from negative to non-negative where the weight of the neighbours on either side first reaches half of $D_u$, which is the definition of the weighted median; where the two halves are exactly equal the slope is zero on a whole segment, and every point of it minimises $F$, as in the right panel of the energy figure of \cref{ch:crossings}.
+
+\section{The spectral relaxation and reciprocal averaging}\label{sec:proofs:spectral}
+
+Write the energy as a quadratic form. Let $\mA$ be the symmetric matrix of the stiffnesses $\lambda_mw_{uv}$ of the whole schema, with every two-mode link in both off-diagonal positions (the structured block matrix of \cref{ch:multipartite}), $\mD$ the diagonal matrix of its row sums and $\mL=\mD-\mA$ its Laplacian. Then $E(\vx)=\vx^\top\mL\vx$, because $\vx^\top\mL\vx=\sum_{u<v}a_{uv}(x_u-x_v)^2$ for any symmetric non-negative $\mA$.
+
+\begin{proposition}\label{prop:proofs:fiedler}
+If the schema graph is connected, the problem $\min\vx^\top\mL\vx$ subject to $\mathbf{1}^\top\mD\vx=0$ and $\vx^\top\mD\vx=1$ is solved by the eigenvector of the second smallest eigenvalue of $\mL\mathbf{f}=\lambda\mD\mathbf{f}$, and its minimum is that eigenvalue.
+\end{proposition}
+
+\begin{proof}
+At a minimiser the gradient of the objective is a combination of the gradients of the constraints: $2\mL\vx=2\lambda\mD\vx+\mu\mD\mathbf{1}$. Multiplying by $\mathbf{1}^\top$ gives $0=2\lambda\,\mathbf{1}^\top\mD\vx+\mu\,\mathbf{1}^\top\mD\mathbf{1}=\mu\,\mathbf{1}^\top\mD\mathbf{1}$, because $\mathbf{1}^\top\mL=\mathbf{0}^\top$ and the first constraint holds; hence $\mu=0$ and $\mL\vx=\lambda\mD\vx$. The objective at such a point is $\vx^\top\mL\vx=\lambda\,\vx^\top\mD\vx=\lambda$. The generalised eigenvalues (here $\lambda$ denotes an eigenvalue, not a relation weight) satisfy $0=\lambda_1<\lambda_2\le\dots$, the first with the constant eigenvector, which the centring constraint excludes, and with connectivity $\lambda_2>0$. The eigenvectors can be chosen $\mD$-orthonormal, so every admissible $\vx$ is a combination of the eigenvectors $2,3,\dots$ and its objective is at least $\lambda_2$, with equality at the second eigenvector.
+\end{proof}
+
+For a single two-mode table the problem is correspondence analysis. Write $\mathbf{P}_A=\mD_A^{-1}\mW$ for the row-to-column averaging and $\mathbf{P}_B=\mD_B^{-1}\mW^\top$ for the column-to-row averaging, so that a half-step of barycentres is $\vx_A\leftarrow\mathbf{P}_A\vy_B$ and $\vy_B\leftarrow\mathbf{P}_B\vx_A$. The composite map on the rows, $\mathbf{M}=\mathbf{P}_A\mathbf{P}_B$, is a row-stochastic matrix with positive diagonal (every row reaches itself through any of its columns). If the table is connected, $\mathbf{M}$ is irreducible and aperiodic, so by the Perron--Frobenius theorem $\mathbf{M}^t\vx\to(\text{constant})\,\mathbf{1}$: plain averaging collapses to a constant, as the left panel of the reciprocal averaging figure of \cref{ch:crossings} shows. The eigenvalues of $\mathbf{M}$ are $1=\rho_1>\rho_2\ge\dots\ge0$, because $\mathbf{M}$ is similar to the symmetric positive semidefinite matrix $\mD_A^{-1/2}\mW\mD_B^{-1}\mW^\top\mD_A^{-1/2}$. Reciprocal averaging applies $\mathbf{M}$ and then removes the $\mD_A$-weighted mean and rescales; removing the mean projects out the eigenvector $\mathbf{1}$ of $\rho_1$, so the iteration is the power method on the remaining spectrum and converges to the eigenvector of $\rho_2$ whenever $\rho_2>\rho_3$ and the start is not $\mD_A$-orthogonal to it. That eigenvector is the first correspondence axis \cite{hill:1973}. It is also the row part of the Fiedler vector of \cref{prop:proofs:fiedler} for the bipartite graph of the table: from $\mL\mathbf{f}=\lambda\mD\mathbf{f}$ with $\mathbf{f}=(\mathbf{f}_A,\mathbf{f}_B)$ one gets $\mathbf{P}_A\mathbf{f}_B=(1-\lambda)\mathbf{f}_A$ and $\mathbf{P}_B\mathbf{f}_A=(1-\lambda)\mathbf{f}_B$, hence $\mathbf{M}\mathbf{f}_A=(1-\lambda)^2\mathbf{f}_A$, and the second smallest $\lambda$ corresponds to $\rho_2=(1-\lambda_2)^2$.
+
+Reciprocal averaging as described in \cref{ch:single} rescales the scores to the interval $[0,1]$ after every half-step instead of centring and normalising them. The rescaling changes nothing essential, because averaging commutes with affine maps up to the constant vector: for a row-stochastic $\mathbf{P}$, $\mathbf{P}(\alpha\vy+\beta\mathbf{1})=\alpha\mathbf{P}\vy+\beta\mathbf{1}$. By induction the scores after $t$ rounds are $\alpha_t\mathbf{M}^t\vx_0+\beta_t\mathbf{1}$ with $\alpha_t>0$, since rescaling to $[0,1]$ divides by the positive range of the scores. Writing $\mathbf{M}^t\vx_0=c\,\mathbf{1}+a_2\rho_2^t\mathbf{f}_2+\sum_{k>2}a_k\rho_k^t\mathbf{f}_k$ in the eigenvectors of $\mathbf{M}$, the constant term is removed by the rescaling and the term of $\rho_2$ dominates the others when $\rho_2>\rho_3$ and $a_2\ne0$. The rescaled scores therefore converge to the first correspondence axis mapped affinely onto $[0,1]$, oriented by the sign of $a_2$, and they sort the rows in the same order as that axis.
+
+\section{Expected crossings}\label{sec:proofs:expected}
+
+The crossing ratio of \cref{ch:crossings} divides the crossings by their expectation under orders that carry no information. Let $S=\sum_{ij}w_{ij}$, $r_i=\sum_jw_{ij}$ and $s_j=\sum_iw_{ij}$.
+
+\begin{proposition}\label{prop:proofs:expected}
+If $\pi$ and $\sigma$ are independent and uniformly random, then
+\[
+\E[C]=\frac12\sum_{\{e,f\}\ \mathrm{disjoint}}w_ew_f=\frac14\Bigl(S^2-\sum_ir_i^2-\sum_js_j^2+\sum_{i,j}w_{ij}^2\Bigr),
+\]
+where the first sum runs over the unordered pairs of links that share neither a row nor a column. For any other cost of a crossing pair, $\phi(w_e,w_f)$ instead of $w_ew_f$, the first form holds with $\phi$ in place of the product.
+\end{proposition}
+
+\begin{proof}
+Links that share a row or a column never cross. For links $(i,j)$ and $(k,l)$ with $i\ne k$ and $j\ne l$, the events $p_\pi(i)<p_\pi(k)$ and $p_\sigma(j)<p_\sigma(l)$ each have probability $\frac12$ and are independent, because the orders are; the links cross when exactly one of them occurs, with probability $\frac12$. Linearity of expectation gives the first form, for any cost $\phi$. For the product cost, the sum over all unordered pairs of distinct links is $\frac12(S^2-\sum w_{ij}^2)$; the pairs that share row $i$ contribute $\frac12(r_i^2-\sum_jw_{ij}^2)$ and those that share column $j$ contribute $\frac12(s_j^2-\sum_iw_{ij}^2)$, and no two distinct links share both. Subtracting gives $\frac12(S^2-\sum_ir_i^2-\sum_js_j^2+\sum w_{ij}^2)$ for the disjoint pairs, and the factor $\frac12$ completes the proof.
+\end{proof}
+
+For a binary table with $E$ links and degrees $d_i$ and $d_j$ the formula reads $\frac14(E^2-\sum_id_i^2-\sum_jd_j^2+E)$. A one-mode table is drawn with one order on both layers, the two orders are no longer independent, and the closed form becomes an approximation. The exact value follows from the same argument once the dependent configurations are counted.
+
+\begin{proposition}\label{prop:proofs:expected1}
+Let $\mW$ be a one-mode table with zero diagonal, drawn with the same uniformly random order $\pi$ on both layers. Two links $(i,j)$ and $(k,l)$ with $i\ne k$ and $j\ne l$ cross with probability $\frac12$ if $i,j,k,l$ are four distinct elements, with probability $1$ if they are mirror images ($k=j$ and $l=i$), and with probability $\frac23$ if exactly three distinct elements are involved. The expected crossing number is the sum of these probabilities times $w_ew_f$ over the pairs.
+\end{proposition}
+
+\begin{proof}
+For four distinct elements, the relative order of $\{i,k\}$ and that of $\{j,l\}$ are independent under a uniform permutation, and the argument of \cref{prop:proofs:expected} applies. For a mirror pair the product $(p_\pi(i)-p_\pi(j))(p_\pi(j)-p_\pi(i))=-(p_\pi(i)-p_\pi(j))^2$ is negative for $i\ne j$, so the pair always crosses. With three elements, say $l=i$, the links are $(i,j)$ and $(k,i)$ and they cross when $(p_\pi(i)-p_\pi(k))(p_\pi(j)-p_\pi(i))<0$, that is, when $i$ comes before both $j$ and $k$ or after both; each of the two events has probability $\frac13$, because each of the three elements is equally likely to come first or last. The case $k=j$ is the same with the roles of the layers exchanged.
+\end{proof}
+
+The mirror pairs and the pairs that share an element make the one-mode expectation larger than the closed form of \cref{prop:proofs:expected}, which counts them with probability $\frac12$; the five-element example of \cref{ch:crossings} shows the size of the difference.
+
+\section{Mirror crossings of one-mode drawings}\label{sec:proofs:onemode}
+
+\begin{proposition}\label{prop:proofs:mplus2k}
+Let $\mW$ be a symmetric binary one-mode table with zero diagonal and $m$ linked pairs, drawn with the same order on both layers. Then its crossing number is $m+2k$ for an integer $k\ge0$. With weights, the crossing number is $\sum_{i<j}w_{ij}^2$ plus twice the cost of a set of crossings.
+\end{proposition}
+
+\begin{proof}
+Each linked pair $\{i,j\}$ gives two links, $(i,j)$ and its mirror $(j,i)$, and the mirror pair always crosses (\cref{prop:proofs:expected1}); this gives $m$ crossings, or $\sum_{i<j}w_{ij}w_{ji}=\sum_{i<j}w_{ij}^2$ with weights. The map $\tau(i,j)=(j,i)$ exchanges the layers and maps links to links because $\mW$ is symmetric, and it preserves crossings: $(p(i)-p(k))(p(j)-p(l))$ is unchanged when both links are mirrored. It therefore maps crossing pairs $\{e,f\}$ to crossing pairs $\{\tau e,\tau f\}$ of the same cost, and applying it twice gives the identity. A pair is mapped to itself only if $\tau e=e$, impossible with a zero diagonal, or $\tau e=f$, a mirror pair. All other crossing pairs come in pairs of equal cost, which gives the even remainder $2k$.
+\end{proof}
+
+\section{Probabilistic and hyperedge crossings}\label{sec:proofs:prob}
+
+If every link $e$ is present with probability $p_e$, independently of the others, and the orders are fixed, the crossing number is $\sum_{\{e,f\}}w_ew_f\,[e,f\text{ cross}]\,Z_eZ_f$ with independent indicators $Z_e$ of presence. For $e\ne f$, $\E[Z_eZ_f]=p_ep_f$, so $\E[C]=\sum_{\{e,f\}}(p_ew_e)(p_fw_f)[e,f\text{ cross}]$, the crossing number of the table with link values $p_ew_e$, which is \eqref{eq:crossings:prob}.
+
+A record that passes through one element of each of several ordered axes is drawn as a polyline. Between two neighbouring axes, the segment of a record runs from its element $a$ on the first axis to its element $b$ on the second. Two segments cross when their elements come in opposite orders on the two axes; if they share an element on either axis they meet there but do not cross. Group the records by their pair $(a,b)$ and let $N_{ab}$ be the total weight of the records of a pair. Two records with the same pair never cross, and two records with pairs $(a,b)$ and $(a',b')$ cross exactly when the links $(a,b)$ and $(a',b')$ of the contingency table $N$ cross. Summing over the records, the crossings in the gap equal the weighted crossing number of $N$ with the product cost, which is how \code{metrics.hyperedge\_crossings} counts them.
+
+\section{Block bandwidth of schema graphs}\label{sec:proofs:bandwidth}
+
+\Cref{ch:multipartite} arranges the sets of a schema along the axes of the structured block matrix and measures the arrangement by its block bandwidth, the largest distance, counted in sets, between two linked sets. Relations of a set with itself lie on the diagonal and do not count, and parallel relations count once.
+
+\begin{proposition}\label{prop:proofs:bandwidth}
+A connected schema graph has block bandwidth $1$ for some sequence of its sets exactly when it is a chain. A cycle of three or more sets has block bandwidth $2$. A star with $m$ leaves has block bandwidth $\lceil m/2\rceil$, reached by placing the centre in the middle of the sequence.
+\end{proposition}
+
+\begin{proof}
+With bandwidth $1$ every set is linked only to its neighbours in the sequence, so the graph is a subgraph of the path through the sequence, and a connected subgraph of a path that contains all its nodes is the path itself, a chain; conversely a chain in its own sequence has bandwidth $1$. A cycle is not a chain, so its bandwidth is at least $2$. For the cycle $v_1,v_2,\dots,v_k$ the zigzag sequence $v_1,v_2,v_k,v_3,v_{k-1},v_4,\dots$, which takes the sets alternately from the two ends of the path $v_2,\dots,v_k$, puts $v_i$ and $v_{i+1}$ at distance at most two for every $i$, and $v_k$ and $v_1$ at distance two, so the bandwidth $2$ is reached; for four sets it is the sequence $A,B,D,C$ of the chapter. In a star, at most $2d$ sets lie within distance $d$ of the centre in any sequence, $d$ on each side, so the $m$ leaves need $2d\ge m$, that is $d\ge\lceil m/2\rceil$; putting $\lceil m/2\rceil$ leaves on one side of the centre and the rest on the other reaches the bound.
+\end{proof}
+
+\section{Modularity of perfect cells}\label{sec:proofs:modularity}
+
+\Cref{ch:cells} notes that the bipartite modularity of Barber \cite{barber:2007},
+\[
+Q=\frac1S\sum_{i,j}\Bigl(w_{ij}-\frac{r_is_j}{S}\Bigr)\,[\,i\text{ and }j\text{ in the same cell}\,],
+\]
+grows with the number of cells even for perfect cells.
+
+\begin{proposition}\label{prop:proofs:modularity}
+If all link weight lies inside $K$ cells and every cell carries the weight $S/K$, then $Q=1-1/K$.
+\end{proposition}
+
+\begin{proof}
+The first part of the sum is the weight inside the cells, $S$. With no weight outside, the row sums of the rows of a cell add up to the weight of the cell, $S/K$, and so do the column sums of its columns; the expected part of the cell is $(S/K)(S/K)/S=S/K^2$, and over the $K$ cells $S/K$. Hence $Q=(S-S/K)/S=1-1/K$.
+\end{proof}
+
+\section{Rankings as relations to a set of places}\label{sec:proofs:rankings}
+
+\Cref{ch:rankings} turns rank aggregation into a co-ordering: the items form one set, the places $0,1,\dots,n-1$ a second set fixed in their natural order, and every judge $k$ a relation $\mW_k$ that links item $i$ to the place $p_k(i)$ the judge gives it.
+
+\begin{proposition}\label{prop:proofs:rankings}
+For an order $\pi$ of the items, the crossings of relation $k$ are the number of item pairs that $\pi$ and judge $k$ order differently (their Kendall distance), and the crossings of all judge relations together are the Kemeny cost $\sum_k d_K(\pi,p_k)$. With equal relation weights, the barycentre of item $i$ is its mean place, $\frac1{K(n-1)}\sum_kp_k(i)$, so one barycentre step from the fixed places ranks the items by their Borda scores; the median of item $i$ is its median place.
+\end{proposition}
+
+\begin{proof}
+Relation $k$ has one link per item, $(i,p_k(i))$, and the places of distinct items are distinct, so no two links share an end. Two links $(i,p_k(i))$ and $(j,p_k(j))$ cross exactly when $(p_\pi(i)-p_\pi(j))(p_k(i)-p_k(j))<0$, that is, when $\pi$ and the judge put $i$ and $j$ in opposite orders; counting these pairs gives the Kendall distance, and summing over the judges the Kemeny cost. Item $i$ has one link of value $1$ in every relation, to the scaled place $p_k(i)/(n-1)$, so with equal relation weights its barycentre is the mean of these places and its median their median. The Borda score of $i$ is $\sum_k\bigl(n-1-p_k(i)\bigr)=K(n-1)-\sum_kp_k(i)$, a decreasing function of the mean place. The places are fixed, so one sorting step already gives the final order of the barycentre heuristic.
+\end{proof}
+
+\section{The mirror rule for negative links}\label{sec:proofs:mirror}
+
+For a signed relation, the package draws a negative link $(i,j)$ to the mirror position $n-1-p_\sigma(j)$ of its column, with the value $|w_{ij}|$, and counts the crossings of the resulting drawing; in scaled positions the mirror of $x_j$ is $1-x_j$ (\cref{ch:weights}). Write $\tilde x_{ij}=x_j$ for a positive and $\tilde x_{ij}=1-x_j$ for a negative link.
+
+\begin{proposition}\label{prop:proofs:mirror}
+\begin{enumerate}
+\item The mirror barycentre $b_i=\sum_j|w_{ij}|\tilde x_{ij}/\sum_j|w_{ij}|$ is the exact coordinate minimiser of the signed energy $E_\pm(\vx)=\sum_{w_{ij}>0}w_{ij}(x_i-x_j)^2+\sum_{w_{ij}<0}|w_{ij}|\,(x_i-(1-x_j))^2$.
+\item Reversing both orders leaves the signed crossing number and the signed energy unchanged.
+\item Reversing the column order alone and changing the sign of every link leaves the signed crossing number unchanged.
+\item A negative link between the first row and the last column crosses no other link.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $E_\pm$ is the energy of \cref{prop:proofs:barymin} with every negative link replaced by a positive link of value $|w_{ij}|$ to a point at the coordinate $1-x_j$, and the proof of that proposition applies. The weights $|w_{ij}|/\sum_j|w_{ij}|$ are non-negative and sum to one and every target $\tilde x_{ij}$ lies in $[0,1]$, so $b_i$ is a convex combination of points of the unit interval and lies in it as well; the mirror rule never moves an element off the line of positions. (2) Reversing both orders maps every row position $p$ to $m-1-p$ and every column position $q$ to $n-1-q$. A positive link is drawn at $n-1-q$ instead of $q$, a negative link at $n-1-(n-1-q)=q$ instead of $n-1-q$; every drawn column position is reflected, as is every row position, and a reflection of both layers maps crossing pairs to crossing pairs. In scaled coordinates every $x$ becomes $1-x$ and every target $\tilde x$ becomes $1-\tilde x$, so every squared distance in $E_\pm$ is unchanged. (3) After reversing the columns, a link that was positive and is now negative is drawn at $n-1-(n-1-q)=q$, and a link that was negative and is now positive at $n-1-q$, its old drawn position; the drawing is the same. (4) The link is drawn from row position $0$ to column position $n-1-(n-1)=0$, and $(0-p)(0-q)\ge0$ for every other link $(p,q)$ of the drawing, so no pair with it crosses.
+\end{proof}
+
+The second statement says that the direction of a signed co-ordering is as arbitrary as that of an unsigned one, and the third that the sign convention and the direction of one layer are interchangeable: a table whose negative links dominate is ordered like its negation with one layer reversed. The fourth gives the rule its meaning: a repulsive link costs nothing when its ends are as far apart as the drawing allows, and it costs most when they face each other.
+
+\section[PROMETHEE net flow as a row-sum heuristic]{PROMETHEE net flow as the row-sum heuristic of the linear ordering problem}\label{sec:proofs:promethee}
+
+Let $\pi(a,b)\in[0,1]$ be the aggregated preference index of PROMETHEE for alternatives $a$ and $b$ (the weighted mean over the criteria of a preference function of the difference of their scores, \cref{ch:decisions}), and let the net flow be $\phi(a)=\frac1{n-1}\sum_b\bigl(\pi(a,b)-\pi(b,a)\bigr)$ \cite{brans:1985}. A ranking $\sigma$ places $a$ before $b$ against the preference $\pi(b,a)$, so its total disagreement is $C(\sigma)=\sum_{a\text{ before }b}\pi(b,a)$, a linear ordering problem with costs $c_{ab}=\pi(b,a)$. With the usual criterion, $\pi(b,a)$ is the total weight of the criteria that rank $b$ above $a$, which is the cost of the crossings between the consensus axis and the criterion axes caused by placing $a$ before $b$ (\cref{ch:decisions}).
+
+\begin{proposition}\label{prop:proofs:promethee}
+Let $N_{ab}=\pi(a,b)-\pi(b,a)$ and $r_a=\sum_bN_{ab}=(n-1)\phi(a)$.
+\begin{enumerate}
+\item $C(\sigma)=K-\frac12\sum_{a\text{ before }b}N_{ab}$ with a constant $K$ that does not depend on $\sigma$, so minimising $C$ means maximising $\sum_{a\text{ before }b}N_{ab}=\frac12\sum_{a\ne b}N_{ab}\operatorname{sign}\bigl(p_\sigma(b)-p_\sigma(a)\bigr)$.
+\item Replacing the sign of the position difference by the difference itself, $\frac12\sum_{a\ne b}N_{ab}\bigl(p_\sigma(b)-p_\sigma(a)\bigr)=-\sum_a r_a\,p_\sigma(a)$, and this surrogate is maximised exactly by sorting the alternatives by decreasing net flow.
+\item If $N_{ab}=s_a-s_b$ for some scores $s$, the net-flow ranking solves the linear ordering problem exactly.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) For a pair with $a$ before $b$, $\pi(b,a)=\frac12\bigl(\pi(a,b)+\pi(b,a)\bigr)-\frac12N_{ab}$; summing over the pairs, the first part is the same for every ranking and is the constant $K$. In the double sum over ordered pairs, the pair $(a,b)$ with $a$ before $b$ contributes $N_{ab}$ and the pair $(b,a)$ contributes $N_{ba}\cdot(-1)=N_{ab}$, which gives the factor $\frac12$. (2) Using $N_{ba}=-N_{ab}$, $\sum_{a,b}N_{ab}p_\sigma(b)=-\sum_b p_\sigma(b)\sum_aN_{ba}=-\sum_b r_bp_\sigma(b)$ and $\sum_{a,b}N_{ab}p_\sigma(a)=\sum_ar_ap_\sigma(a)$, so half their difference is $-\sum_ar_ap_\sigma(a)$. The positions are a permutation of $0,\dots,n-1$, and by the rearrangement inequality $\sum_ar_ap_\sigma(a)$ is smallest when the largest $r_a$ get the smallest positions, that is, in the order of decreasing net flow. (3) If $N_{ab}=s_a-s_b$, then $r_a=n\,s_a-\sum_bs_b$, so the net flow sorts by $s$; in that order every pair with $a$ before $b$ has $N_{ab}=s_a-s_b\ge0$, and $\sum_{a\text{ before }b}N_{ab}$ reaches its upper bound $\sum_{\{a,b\}}|N_{ab}|$.
+\end{proof}
+
+The ranking by net flow is therefore the row-sum heuristic of the linear ordering problem: it orders the alternatives by the row sums of the antisymmetric matrix of net preferences, which solves exactly the relaxation in which every pairwise disagreement is weighted by the distance between the two alternatives instead of counted once. It is optimal when the net preferences are additive, and it can differ from the optimum when they are not, which is what the comparison of PROMETHEE II with the exact crossing-optimal ranking in \cref{ch:decisions} measures. With the usual criterion and no ties, $\sum_b\pi(a,b)$ is the weighted number of alternatives that $a$ beats, criterion by criterion, so $r_a$ is a linear function of the weighted Borda score of $a$ over the criteria, and PROMETHEE II with the usual criterion ranks like the weighted Borda count of \cref{ch:rankings}.
+
+The argument of the second statement uses nothing about PROMETHEE except that the net matrix $N$ is antisymmetric, so it applies to every ranking by the row sums of such a matrix. The ranking of DEMATEL factors by $D_i-R_i=\sum_j(t_{ij}-t_{ji})$ (\cref{ch:decisions}) is the same construction with $N=\mathbf{T}-\mathbf{T}^\top$: it is the row-sum heuristic of the linear ordering problem with costs $c_{ij}=t_{ji}$, which places a factor early when the total influence it receives from the others is small compared with the influence it exerts, and it solves that problem exactly when the net influences are additive.

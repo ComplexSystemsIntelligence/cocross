@@ -1,0 +1,4 @@
+.. admonition:: In the book
+   :class: seealso
+
+   Explained in `Chapter 12, A catalogue of views <../../book/12-a-catalogue-of-views.html>`__; also used in `Chapter 1 <../../book/01-seeing-structure-by-ordering.html>`__, `Chapter 2 <../../book/02-linked-tables-labelled-graphs-and.html>`__, `Chapter 3 <../../book/03-bipartite-and-multipartite-graphs.html>`__, `Chapter 5 <../../book/05-ordering-a-single-table.html>`__, `Chapter 7 <../../book/07-weights-signs-and-uncertainty-in.html>`__, `Chapter 9 <../../book/09-from-orders-to-cells.html>`__, `Chapter 14 <../../book/14-case-studies.html>`__, `Chapter 15 <../../book/15-evaluation-limits-and-software-design.html>`__. Worked examples with parameter studies: :ref:`sphx_glr_auto_examples_book_ch12a_views.py`. All parameters are tabulated in Appendix D, *Parameter reference*, of the `PDF <../../cocross-book.pdf>`__.

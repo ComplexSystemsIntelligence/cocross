@@ -1,0 +1,30 @@
+15 exceptional links among 192
+top k  planted among the top k  precision
+    5                        5       1.00
+   10                        8       0.80
+   15                        8       0.53
+   30                        8       0.27
+
+the five most crossing links:
+source_label target_label  crossings  expected  ratio
+          M8           P9       96.0      88.0   1.09
+         M18          P13       58.0      87.5   0.66
+          M8           P2       54.0      88.0   0.61
+          M4          P25       54.0      89.5   0.60
+         M16          P24       49.0      89.0   0.55
+
+element     ratio  rogue
+object_43    0.59  yes
+object_2     0.59  yes
+object_56    0.59  yes
+object_29    0.55  yes
+object_46    0.54  
+object_38    0.51  
+object_15    0.49  
+object_58    0.49  
+
+density in / out  observed ratio  null mean  effect  p-value
+   0.60 / 0.05           0.327      0.583    0.56    0.025
+   0.30 / 0.10           0.452      0.474    0.95    0.175
+   0.20 / 0.15           0.510      0.486    1.05    0.925
+   0.15 / 0.15           0.444      0.446    1.00    0.475

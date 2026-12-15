@@ -1,0 +1,12 @@
+transform  recovery  recovery with heavy links
+none           1.00                       0.33
+log1p          1.00                       0.78
+sqrt           1.00                       0.38
+rank           1.00                       0.87
+binary         0.31                       0.31
+chi2           1.00                       0.57
+
+weighting      object blocks of words  object blocks of tags  ratio words  ratio tags
+none                             0.43                   0.11        0.387       0.501
+equal_mass                       0.43                   0.11        0.393       0.483
+inverse_size                     0.17                   1.00        0.455       0.406

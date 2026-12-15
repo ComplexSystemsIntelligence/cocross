@@ -1,0 +1,425 @@
+\chapter{A catalogue of views}\label{ch:views}
+
+\begin{roadmap}
+The orders found in the previous chapters are made to be looked at, and this chapter is a catalogue of the pictures that \code{cocross.viz} draws from them. After reading it you will be able to choose a view for a schema and a question, call it with the right parameters, read what it shows, and recognise when it misleads. The views come in families: two-layer drawings of one table (\code{bipartite}, \code{bipartite\_compare}, \code{sweep\_steps}), matrix views of one or many tables (\code{heatmap}, \code{mosaic}, \code{block\_matrix}, \code{chain}, \code{star}), layered drawings of many sets (\code{multipartite}, \code{parallel\_lists}, \code{radial}), diagnostic views (\code{schema\_graph}, \code{convergence}, \code{before\_after}), views of rankings and decisions (\code{rank\_bump}, \code{rank\_intervals}, \code{alluvial}, \code{conflict\_map}), goal-oriented component maps, views for time and size (\code{small\_multiples}, \code{aggregated}), and the self-contained interactive page of \code{to\_html}. A last section covers themes, captions and the pitfalls common to all views.
+\end{roadmap}
+
+\section{One order, many pictures}\label{sec:views:intro}
+
+Every view in this chapter is drawn from the same two things, a schema and the orders of its sets, so the reader can move from one picture to another and find every element in the same place. The views differ in what they put next to what. A matrix view shows the entries of a table as cells and is good at blocks, bands and holes; a node-link view shows the links as lines and is good at following one element through several tables and at seeing crossings; a summary view shows numbers about the tables, such as their crossing ratios, and is good at diagnosis. \Cref{fig:views:anatomy} shows the idea on the smallest possible example: a table of three machines and four parts, drawn once as a matrix and once as two layers of nodes. The machine M2 is the second row of the matrix and the second node of the left layer, and its two links are the two dark cells of its row and the two lines that leave its node. Moving M2 to the top would move a row in one picture and a node in the other; the two pictures are one object.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=6mm,y=6mm]
+  % matrix
+  \foreach \r/\rl in {0/M1,1/M2,2/M3} { \node[matlbl, anchor=east] at (-0.6,-\r) {\rl}; }
+  \foreach \c/\cl in {0/P1,1/P2,2/P3,3/P4} { \node[matlbl] at (\c,0.8) {\cl}; }
+  \foreach \r/\c in {0/0,0/1,1/1,1/2,2/2,2/3} { \node[cell1, minimum size=5.6mm] at (\c,-\r) {}; }
+  \foreach \r/\c in {0/2,0/3,1/0,1/3,2/0,2/1} { \node[cell0, minimum size=5.6mm] at (\c,-\r) {}; }
+  \draw[cellframe] (-0.5,-0.5) rectangle (3.5,-1.5);
+  \node[layerlbl] at (1.5,1.7) {as a matrix};
+  % bipartite
+  \begin{scope}[xshift=55mm]
+    \foreach \r/\rl in {0/M1,1/M2,2/M3} { \node[rown] (m\r) at (0,-1.2*\r+0.3) {\rl}; }
+    \foreach \c/\cl in {0/P1,1/P2,2/P3,3/P4} { \node[coln] (p\c) at (4,-0.9*\c+0.3) {\cl}; }
+    \draw[lnk] (m0) -- (p0); \draw[lnk] (m0) -- (p1);
+    \draw[hilnk] (m1) -- (p1); \draw[hilnk] (m1) -- (p2);
+    \draw[lnk] (m2) -- (p2); \draw[lnk] (m2) -- (p3);
+    \node[layerlbl] at (2,1.7) {as two layers};
+    \node[bary, right=3pt of p1] {};
+  \end{scope}
+  % schema
+  \begin{scope}[xshift=103mm]
+    \node[setn] (A) at (0,0.3) {machines};
+    \node[setn] (B) at (0,-2.3) {parts};
+    \draw[rel] (A) -- node[rellbl]{uses} (B);
+    \node[layerlbl] at (0,1.7) {as a schema};
+  \end{scope}
+\end{tikzpicture}
+\caption{One table in three pictures. The matrix shows the links of machine M2 as two dark cells of its framed row; the two-layer drawing shows the same links as the two highlighted lines from its node; the schema graph shows only that machines and parts are linked by one relation.}\label{fig:views:anatomy}
+\end{figure}
+
+The choice of view follows from the schema and the question, and \cref{fig:views:choose} turns this into a small decision diagram. For one small table that someone must understand from scratch, the two-layer drawing is the best start, because it shows what a crossing is. For one table of any size the heat map is the workhorse. For several tables the mosaic is the general answer, with the chain and the star as special layouts for paths and stars, and the multipartite drawing as the node-link alternative. When the question is about the result rather than the data (did the method converge, which table resists the compromise), the diagnostic views answer it; when the order is read as a ranking, the rank views; when the data change over time or are too large, the small multiples and the aggregated view. The interactive page combines a mosaic and a multipartite drawing with linked highlighting and is the right medium for exploration and teaching.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[every node/.style={font=\scriptsize}]
+  \node[data, text width=13mm, align=center] (q) at (0,0) {schema\\+ orders};
+  \foreach \k/\name/\y in {one/one table/0, many/several tables/-1.15, res/the result itself/-2.3,
+                           rk/orders as rankings/-3.45, big/time or size/-4.6} {
+    \node[block, text width=23mm, minimum width=25mm, align=center] (\k) at (3.1,\y) {\name};
+  }
+  \node[result, text width=50mm, align=left, anchor=west] (v1) at (5.0,0) {\code{bipartite}, \code{sweep\_steps} (small tables)\\ \code{heatmap} (any size)};
+  \node[result, text width=50mm, align=left, anchor=west] (v2) at (5.0,-1.15) {\code{mosaic}, \code{block\_matrix}, \code{chain}, \code{star},\\ \code{multipartite}, \code{parallel\_lists}, \code{radial}};
+  \node[result, text width=50mm, align=left, anchor=west] (v3) at (5.0,-2.3) {\code{schema\_graph}, \code{convergence},\\ \code{before\_after}};
+  \node[result, text width=50mm, align=left, anchor=west] (v4) at (5.0,-3.45) {\code{rank\_bump}, \code{rank\_intervals}, \code{alluvial},\\ \code{conflict\_map}, \code{component\_maps}};
+  \node[result, text width=50mm, align=left, anchor=west] (v5) at (5.0,-4.6) {\code{small\_multiples}, \code{aggregated},\\ \code{to\_html} (exploration)};
+  \draw[arrow] (q) -- (one);
+  \foreach \k in {many, res, rk, big} { \draw[arrow] (q.south) |- (\k.west); }
+  \foreach \a/\b in {one/v1, many/v2, res/v3, rk/v4, big/v5} { \draw[arrow] (\a) -- (\b); }
+\end{tikzpicture}
+\caption{Which view for which question. The left column names what the reader wants to see, the right column the functions of \code{cocross.viz} that show it.}\label{fig:views:choose}
+\end{figure}
+
+All views share a few conventions, which the rest of the chapter takes for granted. Every function accepts a fitted \code{CoCross}, a cell-preserving result of \code{cohesive\_order} (\cref{ch:coorder}), or a pair of a schema and a dictionary of orders, so that the same picture can be drawn for a recorded, a planted or a hand-made order. Every function returns a matplotlib figure, except \code{to\_html}, which writes a page and returns its path. The size of the printed figure is given with \code{figsize}, in inches (only \code{bipartite\_compare} and \code{sweep\_steps} size themselves by their number of panels), and the view lays its content out to fill that size, so that a figure is drawn for its final width instead of being shrunk afterwards; the views that draw a single panel also accept \code{ax}, an existing matplotlib axes, so that several views can share one composite figure. Views that can show cells accept the \code{Cells} object of \cref{ch:cells}, so the same cell frames appear in every picture. Every label size is computed from the space the label gets at that size, at most eight points and at least five; a label that would be smaller is hidden, or written for every second or third element, rather than overlapped, and the reader zooms in the interactive page instead. Colours come from a theme (\cref{sec:views:themes}), safe for colour-blind readers by default. The explanatory sentence that every view composes is not printed inside the figure but kept on it, for the caption of a report (\code{viz.caption}).
+
+\section{Two layers of nodes}\label{sec:views:bipartite}
+
+The two-layer drawing is the picture behind the whole book: the rows of a table as one column of nodes, the columns as another, every link as a straight line, and a crossing wherever two lines cross. It is the view to use when a reader must see what the method minimises, and it is drawn by \code{viz.bipartite}. \Cref{fig:views:bipartite-pair} draws the running example of Part~I, six machines and seven parts, in its recorded order and in the order found by co-ordering. Every crossing is marked with a vermilion dot and the count is in the title: \cx{ch12_rx_recorded} crossings in the recorded order, \cx{ch12_rx_coordered} after co-ordering. The small numbers next to the nodes are the per-element crossing counts (\code{annotate="crossings"}), which add up to four times the total, since each crossing involves two links and each link two nodes. In the recorded order M6 and M4 carry most of the tangle; after co-ordering the two groups of machines sit above each other, and the largest per-element counts belong to M6 and M4, the latter being the machine of the exceptional link to P6.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_bipartite_pair}
+\caption{The running example as two layers of nodes, in the recorded order (left) and co-ordered (right). Every crossing is a vermilion dot; the numbers next to the nodes count the crossings of each element's links.}\label{fig:views:bipartite-pair}
+\end{figure}
+
+The function draws more than plain links, and \cref{fig:views:bipartite-options} shows four of its options on the co-ordered example. With link values (the counts version of the table) the line width and shade follow the value, and with element weights (machine capacity and part volume, stored in the schema) the node size follows the weight; the title then adds the weighted crossing number, \cx{ch12_rx_weighted}, in which every crossing counts with the product of the two link values (panel a). Highlighting an element (\code{highlight=["P6"]}) draws its links in green and dots only their crossings, which answers the question ``what does this part cost the picture'' (panel b). The barycentres of the next half-step of the sweep can be written next to the nodes (panel c), and signed links are drawn dashed in the second colour, with only the positive--positive crossings dotted because negative links follow the mirror rule of \cref{ch:weights} (panel d). A horizontal orientation, rows on top and columns below, suits wide tables and slides (\cref{fig:views:bipartite-horizontal}); there \code{annotate="positions"} writes the 1-based positions, the coordinates used in every barycentre.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_bipartite_options}
+\caption{Options of the two-layer drawing on the co-ordered running example: (a) line width from link values and node size from element weights, (b) one part highlighted with only its crossings dotted, (c) barycentres written next to the nodes, (d) a small signed table, negative links dashed.}\label{fig:views:bipartite-options}
+\end{figure}
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_bipartite_horizontal}
+\caption{The co-ordered running example drawn horizontally, with the positions of the machines (top) and the parts (bottom).}\label{fig:views:bipartite-horizontal}
+\end{figure}
+
+\begin{apibox}{viz.bipartite(obj, row\_order=None, col\_order=None, *, relation=None, orientation="vertical", highlight="crossings", annotate=None, weights="width", element\_weights=None, labels="auto", cells=None, ax=None, signed=None, one\_mode=None, max\_links=4000, ...)}
+\code{obj}: a model, a (schema, orders) pair, a schema, a \code{Relation}, an array, a sparse matrix or a data frame (index and columns give the labels). \code{relation}: which relation of a schema. \code{orientation}: \code{"vertical"} (rows left) or \code{"horizontal"} (rows on top). \code{highlight}: \code{"crossings"} dots every crossing, a list of labels emphasises their links and dots only their crossings, \code{None} draws no dots. \code{annotate}: \code{"positions"}, \code{"barycentres"} or \code{"crossings"}. \code{weights}: \code{"width"}, \code{"shade"}, \code{"both"} or \code{None} for the link values. \code{element\_weights}: node sizes from the schema weights, \code{"degree"}, a dictionary or a pair of arrays. \code{one\_mode}: draws a one-mode relation as the set against its own copy. Dots are drawn up to 2500 crossings and links up to \code{max\_links}; above that only counts are shown. Also \code{row\_labels}, \code{col\_labels}, \code{title}, \code{figsize}, \code{theme}.
+\end{apibox}
+
+Several orders of the same table are best compared side by side with the same layout, and \code{viz.bipartite\_compare} draws them as small multiples with the crossing count in every panel title. \Cref{fig:views:compare} compares four orders of the running example. Sorting by degree, a natural first idea, makes the picture worse than the recorded order (\cx{ch12_rx_degree} crossings), because it puts the busiest machines together regardless of which parts they use; the planted order has \cx{ch12_rx_planted} and co-ordering \cx{ch12_rx_coordered}. The figure makes a point that numbers alone do not: the planted and the co-ordered orders differ only inside the second group, and the two crossings saved are a matter of which of two equally good parts comes first. The function takes a dictionary from names to pairs of row and column orders, so any orders can be compared, including those of the seriation methods of \cref{ch:single}.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_compare}
+\caption{Four orders of the running example in one layout: recorded, by degree, planted and co-ordered, each with its number of crossings.}\label{fig:views:compare}
+\end{figure}
+
+The third two-layer view, \code{viz.sweep\_steps}, is didactic: it draws the barycentre sweep of \cref{ch:single,ch:coorder} one half-step per panel, so that every number can be checked by hand. \Cref{fig:views:sweep} starts from the recorded order. The start panel writes the barycentres of the machines (the mean position of their parts) next to them before anything moves; step~1 sorts the machines by these values (green layer) and keeps the parts fixed (their positions are written); step~2 computes the barycentres of the parts in the new machine order and sorts the parts; step~3 sorts the machines again. The crossings fall from \cx{ch12_sweep_0} to \cx{ch12_sweep_1}, \cx{ch12_sweep_2} and \cx{ch12_sweep_3} in the three half-steps, which is the typical shape of a sweep: a large gain in the first two half-steps, then small corrections. The plain sweep stops at \cx{ch12_sweep_3}, above the \cx{ch12_rx_coordered} that the estimator finds with its spectral start, several starts and refinements; the view is a teaching device and does not replace \code{CoCross}.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.83\textwidth]{ch12_sweep}
+\caption{The barycentre sweep on the running example, one half-step per panel. The green layer has just been sorted by the barycentres written next to it; the black layer is fixed and shows its positions.}\label{fig:views:sweep}
+\end{figure}
+
+\begin{apibox}{viz.bipartite\_compare(matrix, orders, ncols=3, *, annotate=None, labels="auto", weights="width", element\_weights=None, highlight="crossings", ...) \quad viz.sweep\_steps(matrix, *, n\_steps=4, start=None, method="barycenter", first="rows", ncols=None, ...)}
+\code{orders}: a dictionary from panel names to pairs \code{(row\_order, col\_order)}. \code{n\_steps}: number of half-steps after the start panel; \code{start}: a pair of orders, default the recorded one; \code{method}: \code{"barycenter"} or \code{"median"}; \code{first}: which layer moves first, \code{"rows"} or \code{"cols"}. Up to four panels go in one row, otherwise two rows; \code{ncols} overrides. Ties keep their order and isolated elements keep their place, so the view does not match the multi-start estimator exactly.
+\end{apibox}
+
+The two-layer drawing has clear limits. It is unreadable beyond a few dozen elements per layer and a few hundred links, because the dots merge into a grey band; the heat map takes over there. It also hides the size of blocks: a dense block and a sparse block both look like bundles of lines, and only the matrix shows that one is full and the other half empty. For one-mode tables the drawing of a set against its own copy doubles every link, which is correct for counting but confusing for a newcomer, so a one-mode table is better shown as a heat map with one order on both axes.
+
+\section{One relation as a matrix}\label{sec:views:heatmap}
+
+The heat map is the view of one relation as a matrix: rows and columns in their orders, every link a filled cell, its shade the link value. It is the right view for any single table larger than a few dozen elements, and \code{viz.heatmap} is the view the other matrix views delegate to when a schema has only one relation. \Cref{fig:views:heatmap-cells} shows a machine--part table of 16 machines and 30 parts, co-ordered and cut into \cx{ch12_cf_cells} cells by the exact segmentation of \cref{ch:cells}. The cell frames are green; links outside the cells, the exceptional elements, are outlined in vermilion (\cx{ch12_cf_exceptional} of them); with \code{highlight\_exceptions="all"} the voids, empty entries inside a cell, are marked with small circles (\cx{ch12_cf_voids}). The grouping efficacy of the cells is \cx{ch12_cf_efficacy} and the crossing ratio of the order \cx{ch12_cf_ratio}. What the figure shows that the numbers do not is where the defects are: machine M3 has many voids in its cell and two exceptional links into the last cell, which makes it a candidate for a different cell or a duplicated machine.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_heatmap_cells}
+\caption{A co-ordered machine--part table with its cells (green frames), exceptional links (vermilion outlines) and voids (circles).}\label{fig:views:heatmap-cells}
+\end{figure}
+
+The heat map adapts to the data. For a small weighted table the values are written into the cells (\code{annotate="auto"} writes them when the table is small and the values are not all equal), and a colour bar labelled with the link weight is added; for binary data the cells are drawn in a strong middle tone instead of the darkest end of the ramp, which reads better in print (\cref{fig:views:heatmap-small}a). A one-mode relation is drawn with one order on both axes, and a signed relation with two colours, blue for positive and vermilion for negative links, with a two-entry key instead of a colour bar when the values are $\pm1$ (\cref{fig:views:heatmap-small}b). The signed table of panel (b) shows the mirror rule at work: the positive links stay close to the diagonal, and the negative links, which pull their two elements apart, lie further from it; the mean distance between the two elements of a pair is \cx{ch12_signed_dpos} positions for positive and \cx{ch12_signed_dneg} for negative links. \Cref{ch:cases} studies a signed table of this kind in detail.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_heatmap_small}
+\caption{Two heat maps: (a) the running example with link values written into the cells, (b) a signed one-mode table with one order on both axes, positive links blue and negative links vermilion.}\label{fig:views:heatmap-small}
+\end{figure}
+
+\begin{apibox}{viz.heatmap(obj, row\_order=None, col\_order=None, *, relation=None, cells=None, signed=None, labels="auto", highlight\_exceptions=True, colorbar=True, ax=None, one\_mode=None, annotate="auto", max\_elements=1200, ...)}
+\code{obj}: as for \code{bipartite}. \code{cells}: a \code{Cells} object or a dictionary of labels per set. \code{highlight\_exceptions}: outline exceptional links (\code{True}), also mark voids (\code{"all"}), or nothing (\code{False}). \code{labels}: \code{"auto"} writes labels that fit at five points or more, \code{True} or \code{False} forces them. \code{annotate}: write values into the cells. \code{max\_elements}: above this size rows and columns are binned into equal groups of the order. \code{ax}: draw into an existing axes, for composite figures; \code{figsize}: the printed size of a new figure. The title gives the crossings (weighted when the values differ) and the crossing ratio.
+\end{apibox}
+
+The heat map is honest about density but can mislead in two ways. A heavy-tailed weight distribution makes all but the largest links nearly white; a transform such as \code{log1p} (\cref{ch:weights}) applied to the relation before drawing fixes the picture without changing the order. And a binned heat map of a large table shows the average density of every pair of bins, which can hide a single strong link in a weak region; the aggregated view of \cref{sec:views:time} has the same property and the same remedy, a look at the unbinned table of the interesting region.
+
+\section{Many relations as matrices}\label{sec:views:mosaic}
+
+A schema with several relations needs a view that shows all of them in their shared orders, and the \emph{mosaic} is the general one. Every set gets its order once, every relation is drawn in a block, and blocks that share a set share its order along a common axis. The default compact layout (\code{layout="compact"}) draws only the blocks that hold a relation: it decides for every set whether it runs along the rows, along the columns or both, so that a star becomes one row of blocks sharing the centre's order, a chain becomes a staircase, and a schema with a one-mode relation gets it as a square block. The layout is chosen by trying all assignments for up to eight sets and keeping the one with the least empty area and the fewest transposed relations. \Cref{fig:views:mosaic-star} shows a star: machines with parts (the routing table) and with operators (the qualification table), cells cut on the machines. Both blocks are drawn against the same machine order, so a cell of machines can be read across both tables: every cell of machines uses its own run of parts and is run mostly by its own small group of operators, which the operator order places next to each other. The crossing ratios are written under the blocks, \cx{ch12_cfo_ratio_ops} for the qualification table.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_mosaic_star}
+\caption{The compact mosaic of a star: machines by parts and machines by operators in one machine order, with the machine cells framed in both blocks.}\label{fig:views:mosaic-star}
+\end{figure}
+
+\Cref{fig:views:mosaic-trace} is a harder case: a star of machines with parts, operators and tools, and a one-mode relation among the parts, a bill of materials that says which parts are assembled together. No single row of blocks can hold this schema, because the parts must appear once against the machines and once against themselves. The compact layout therefore puts the machines and the parts as row bands and the parts, operators and tools as column bands: the top band holds the three relations of the machines side by side, all in one machine order, and the bill of materials sits below the machine--part block, in the same part order as its columns, so that the eye can drop from a block of parts used by a group of machines to the assemblies of the same parts. The slot below the operators and tools stays empty, the only empty area of the layout. Every block is labelled with its relation and its crossing ratio (\cx{ch12_dsm_ratio_bom} for the bill of materials), and a relation drawn with its two sets swapped is marked ``transposed''. When the relations of a schema have different scales, the shared colour bar is scaled per relation (``link weight / strongest of its relation''), so that all of them can be read in one picture.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_mosaic_trace}
+\caption{The compact mosaic of a star with a one-mode relation: the three relations of the machines in one row band, the bill of materials among the parts below the machine--part block, one empty slot.}\label{fig:views:mosaic-trace}
+\end{figure}
+
+The \emph{block matrix} is the full, symmetric alternative: every set on both axes, every relation in the block of its two sets and its transpose in the mirrored block, one-mode relations on the diagonal. It is the structured supra-adjacency matrix $\mB$ of \cref{ch:multipartite} drawn in the co-ordered orders, and its shape tells the shape of the schema: a star gives an arrowhead, a chain a block tridiagonal matrix, a cycle a block cyclic one. \Cref{fig:views:block} shows both modes of \code{viz.block\_matrix}: the links of a chain of four sets in their co-ordered orders, where the staircase of blocks continues across the diagonal because each middle set has one order in two relations, and the pattern of a star of machines (M) with parts (P), operators (O) and tools (T) and a bill of materials among the parts (\code{mode="blocks"}). The pattern shows only which blocks are filled and by which relation: the arrowhead of the star in the first block row and column, and the one-mode relation as a block on the diagonal. It is the picture to draw when a schema is introduced. \code{mosaic(layout="full")} draws the same full layout with the transposes in a pale tone, so that the original relation and its mirror can be told apart.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.7\textwidth]{ch12_block_links}\\[6pt]
+\cxfig[0.7\textwidth]{ch12_block_pattern}
+\caption{The block matrix: the links of a co-ordered chain of four sets with every set on both axes (top), and the block pattern of a star of machines with parts, operators and tools and a bill of materials among the parts (bottom).}\label{fig:views:block}
+\end{figure}
+
+The difference between the compact and the full layout is a matter of area. \Cref{fig:views:mosaic-chain} draws the chain of \cref{fig:views:block} once more in the compact layout. The three relations now fill three blocks of a staircase and no area is spent on empty blocks or on transposes; the price is that set B appears once as the columns of the first block and once as the rows of the second (drawn transposed, as the label says), so the eye must turn by ninety degrees between them. The full layout keeps every set in one place on each axis and wastes three quarters of its area on a chain; the compact layout is the default because it reads better for the sparse schemas of practice, and the full layout is the one to use for multiple-domain matrices in the sense of Lindemann \cite{lindemann:2009}, whose readers expect it.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.92\textwidth]{ch12_mosaic_chain}
+\caption{The chain of \cref{fig:views:block} in the compact mosaic: three blocks in a staircase, set B as columns of the first block and as rows of the second.}\label{fig:views:mosaic-chain}
+\end{figure}
+
+\begin{apibox}{viz.mosaic(model, cells=None, sets=None, *, mirror=True, labels="auto", max\_elements=1200, layout="compact", figsize=None, ...) \quad viz.block\_matrix(model\_or\_schema, *, orders=None, cells=None, sets=None, mode="links", symmetric=True, labels="auto", figsize=None, ...)}
+\code{sets}: the sets to draw, default all with a relation. \code{layout}: \code{"compact"} (only filled blocks, a single relation delegates to \code{heatmap}) or \code{"full"} (every set on both axes, transposes pale when \code{mirror}). \code{mode}: \code{"links"} draws the links, \code{"blocks"} only the pattern with relation names. \code{symmetric}: draw transposes at full strength. \code{orders}: orders for a schema without a model. \code{figsize}: the cell size is solved from it together with the labels, set names and ratio tags, and the column labels of a narrow block are turned upright or left out when they do not fit. One axes per block; labels only at five points or more; one shared colour bar.
+\end{apibox}
+
+Two special layouts follow the shape of the schema exactly. The \emph{chain} view (\code{viz.chain}) lays out the tables of a path one after the other and turns every second one, so that the shared axes meet: the columns of the first table are the columns of the second, whose rows are the rows of the third, and so on. It is the layout of the houses of quality of quality function deployment, of bills of materials and of traceability, where a reader follows an element from one end of the chain to the other. \Cref{fig:views:chain} draws the traceability model of an electric bicycle drive, a schema of \cx{ch12_trace_sets} sets and \cx{ch12_trace_rels} relations studied in \cref{ch:cases}, along its path from requirements through functions and components to tests, with short codes as labels (R01 for a requirement, F01 for a function, K01 for a component, T01 for a test), with \cx{ch12_trace_comp_cells} cells cut jointly on the components. A requirement is followed to its functions in the top block, down to the components realising them, and right to the tests that verify them; the component cells frame both blocks of the components and show that the cells continue from realisation to verification.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_chain}
+\caption{The staircase of the traceability chain: allocation (requirements by functions), realisation (components by functions) and verification (components by tests), with the component cells framed.}\label{fig:views:chain}
+\end{figure}
+
+The \emph{star} view (\code{viz.star}) is the special layout of a star: the centre set as rows, every leaf table beside it as a block of columns. It is the layout of production flow analysis, where machines are the centre and parts, operators and tools the leaves, and of profiles, where units are the centre and variables of several kinds the leaves. \Cref{fig:views:star} shows the machine star of \cref{fig:views:mosaic-star} in this layout. For a star, the compact mosaic and the star view coincide up to labels and titles; the star view is the explicit choice when the centre must be on the left whatever the sizes of the leaves, and it ignores relations between the leaves.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_star}
+\caption{The star view: the machines as the centre and their routing and qualification tables beside them, machine cells framed.}\label{fig:views:star}
+\end{figure}
+
+\begin{apibox}{viz.chain(model, path, cells=None, *, title=None, figsize=None, theme=None) \quad viz.star(model, centre, cells=None, *, sets=None, title=None, figsize=None, theme=None)}
+\code{path}: the sets of the chain in order; consecutive sets must share a relation. \code{centre}: the centre set of a star; \code{sets}: the leaves to draw, default all neighbours. \code{cells}: frames in every block that contains the segmented set. \code{figsize}: the unit cell, the block titles and the set names are fitted to it.
+\end{apibox}
+
+The matrix views share one weakness: long labels. A label longer than the block it belongs to cannot be drawn at five points, and the views then hide it; the traceability model of \cref{fig:views:chain} is drawn with short codes (R01, F01, K01, T01) for that reason, and the full names belong in a table or in the tooltips of the interactive page. A second weakness is scale: a mosaic with more than a few hundred elements per set has more cells than pixels, which is the moment to switch to the aggregated view.
+
+\section{Many layers of nodes}\label{sec:views:layers}
+
+The node-link counterpart of the mosaic draws every set as a vertical list of nodes in its order and the links between neighbouring lists, the multi-layer drawing of Sugiyama and co-authors \cite{sugiyama:1981} applied to a schema. \code{viz.multipartite} chooses the order of the layers so that as many relations as possible link neighbouring layers, draws parallel relations in different colours, draws one-mode relations as arcs beside their layer, and writes the crossings of every relation in the margin. \Cref{fig:views:multipartite-chain} draws the chain of the running example: materials, parts, machines, operators. The margin gives \cx{ch12_rxchain_madeof} crossings for the materials, \cx{ch12_rxchain_uses} for the machine--part table and \cx{ch12_rxchain_runs} for the operators. The picture shows something that the mosaic does not: polymer, the material used by parts of both groups, sits between steel and aluminium, and its two links go to P2 and P6, which are the parts at the border between the groups.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_multipartite_chain}
+\caption{The multipartite drawing of the running example's chain: materials, parts, machines and operators in their co-ordered orders, with the crossings of each relation above its gap.}\label{fig:views:multipartite-chain}
+\end{figure}
+
+A schema with one-mode relations and with sets that cannot all be neighbours is the general case, and \cref{fig:views:multipartite-arcs} shows one generated with \code{make\_multipartite}: features implemented by modules, modules owned by developers, developers in teams, and two one-mode relations, dependencies between features and calls between modules. The one-mode relations are the green arcs on the left of their layers, with their crossings counted at the bottom (\cx{ch12_mp_depends} and \cx{ch12_mp_calls}); the two-mode relations have \cx{ch12_mp_implements}, \cx{ch12_mp_owns} and \cx{ch12_mp_member} crossings. The three planted blocks of the generator appear as bundles of nearly parallel lines that run from left to right, and most arcs join nodes that are close in their layer, so the dependencies and the calls follow the same blocks as the two-mode relations. A relation whose two sets are not neighbouring layers is not drawn and is named in the caption returned by \code{viz.caption}; a set may be repeated in \code{layers} to bring it next to a second neighbour.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_multipartite_trace}
+\caption{A four-layer drawing with two one-mode relations drawn as arcs (feature dependencies and module calls), generated with three planted blocks.}\label{fig:views:multipartite-arcs}
+\end{figure}
+
+\begin{apibox}{viz.multipartite(model, *, layers=None, one\_mode="arcs", show\_crossings=True, cells=None, labels="auto", weights="width", element\_weights=None, max\_links=3000, orientation="vertical", figsize=None, ...)}
+\code{layers}: the sets from left to right (a set may repeat), default the path that links the most relations. \code{one\_mode}: \code{"arcs"} or \code{"none"}. \code{show\_crossings}: counts per relation in the margin. \code{cells}: colour the nodes of segmented sets by cell. \code{weights}, \code{element\_weights}: as for \code{bipartite}. \code{figsize}: the element spacing follows it, and the crossing counts above the gaps are shrunk, staggered in two rows or reduced to the counts when the names do not fit; \code{viz.caption} always lists them.
+\end{apibox}
+
+\emph{Parallel lists} are the older node-link view of the package, kept for its two special modes. \code{viz.parallel\_lists} draws the sets as columns of labels and the links as lines; with \code{bundles=cells} the lines are coloured by the cell of a chosen set, and with \code{sankey=True} the lines become bands whose width is the link weight, as in Parallel Sets \cite{kosara:2006} and Sankey diagrams \cite{zarate:2018}. \Cref{fig:views:parallel} shows both on a chain of three sets, bundled by the cells of the middle set. The bundles make it easy to see that most lines of a cell stay in one region of the next list, and the few lines that leave their bundle are the links that cross most. Visual analytics systems such as BiSet \cite{sun:2016}, SightBi \cite{sun:2022}, StratomeX \cite{lex:2012} and Domino \cite{gratzl:2014} arrange heterogeneous lists in columns in the same spirit; parallel lists are their static, algorithmically ordered counterpart.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.48\textwidth]{ch12_parallel_bundles}\hfill\cxfig[0.48\textwidth]{ch12_parallel_sankey}
+\caption{Parallel lists of a chain of three sets, links coloured by the cells of the middle set (left) and drawn as Sankey bands (right).}\label{fig:views:parallel}
+\end{figure}
+
+A cyclic schema has no first and last set, and a row of layers would have to cut the cycle somewhere. The \emph{radial} view (\code{viz.radial}) places the sets as axes around a circle and draws the links as arcs between neighbouring axes, so that the cycle closes, as in the cyclic level drawings of Bachmaier and co-authors \cite{bachmaier:2009}. \Cref{fig:views:radial} compares two cycles of four sets, drawn so small that the view writes only every second element label and shortens the labels near the centre, where the neighbouring axis leaves no room. In the left one the blocks agree around the cycle and the arcs form fans in every quadrant; the objective is \cx{ch12_cycle_obj} and no relation has a crossing ratio above \cx{ch12_cycle_plain_worst_ratio}. In the right one the generator has twisted the blocks (\code{twist=True}), so that going once around the cycle reverses the order: no assignment of orders can make all four relations clean, the objective rises to \cx{ch12_cycle_twist_obj}, and the relation \cx{ch12_cycle_twist_worst} carries the conflict with a ratio of \cx{ch12_cycle_twist_worst_ratio}. At this size the two drawings look alike, and the difference is in the denser crossing of the arcs in the C--D quadrant; the radial view shows where a frustrated cycle breaks, but the numbers of the schema graph say how much.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.49\textwidth]{ch12_radial}\hfill\cxfig[0.49\textwidth]{ch12_radial_twist}
+\caption{The radial view of two cycles of four sets: blocks that agree around the cycle (left) and twisted blocks, which no order can untangle in every quadrant (right).}\label{fig:views:radial}
+\end{figure}
+
+\begin{apibox}{viz.parallel\_lists(model, sets, bundles=None, sankey=False, max\_edges=3000, *, labels="auto", ax=None, figsize=None, ...) \quad viz.radial(model, sets=None, cells=None, *, labels="auto", max\_edges=3000, ax=None, figsize=None, ...)}
+\code{sets}: the columns from left to right (parallel lists) or the axes around the circle (radial, default all sets in schema order). \code{bundles}: a \code{Cells} object whose labels colour the lines. \code{sankey}: bands with widths from link weights. \code{max\_edges}: above this number links are sampled. \code{ax}, \code{figsize}: draw into a given axes or a new figure of this size; the label fonts follow the element spacing, and the radial view thins the labels to every second or third element when they would be closer than five points.
+\end{apibox}
+
+Node-link views fail earlier than matrix views. Beyond about thirty nodes per layer the labels overlap, and beyond a few hundred links per gap the lines merge; the multipartite drawing then keeps the margin counts and drops the dots, and the reader should switch to the mosaic. They are also sensitive to the order of the layers: two sets that are linked but not neighbours cannot be drawn, so the layer order is part of the message and should be stated in the caption.
+
+\section{Diagnostic views}\label{sec:views:diagnostic}
+
+Some questions are about the result rather than the data: which relations fit the shared orders well, which fight them, whether the sweeps converged, and how much the picture changed. The \emph{schema graph} (\code{viz.schema\_graph}) answers the first two. It draws the sets as nodes with their sizes and the relations as edges coloured by a metric: the crossing ratio by default (blue for clean, vermilion for random), or with \code{metric="tension"} the tension of \cref{ch:context}, the share of the objective carried by a relation divided by its share of the weight, so that values above one mark relations served worse than average. One-mode relations are drawn as loops, context relations dashed. \Cref{fig:views:schema} shows a star of machines with parts, operators and tools and a bill of materials among the parts, generated with three planted blocks and some noise. The qualification table (\cx{ch12_sg_best}) is the cleanest relation with a ratio of \cx{ch12_sg_best_ratio}, the tool table (\cx{ch12_sg_worst}) the least clean with \cx{ch12_sg_worst_ratio}; in the tension view the same two relations have tensions of \cx{ch12_sg_best_tension} and \cx{ch12_sg_worst_tension}. On the traceability model of \cref{ch:cases} (five sets, six relations, one of them a signed roof among the engineering characteristics) the roof has a ratio of \cx{ch12_trace_roof_ratio} and a tension of \cx{ch12_trace_roof_tension}, which says before any table is drawn that the roof will look untidy. The schema graph is the first picture to draw for a large schema: it tells which tables will look good and which will not.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_schema_ratio}
+\caption{The schema graph of a star with a one-mode relation: sets as boxes with their sizes, relations as edges coloured and labelled by their crossing ratio, the bill of materials among the parts as a loop.}\label{fig:views:schema}
+\end{figure}
+
+The \emph{convergence} view (\code{viz.convergence}) plots the objective after every sweep of the best run of one or several fits, which is how the methods of \cref{ch:coorder} are compared and taught. \Cref{fig:views:convergence} compares three settings on a chain of four sets of 50 to 80 elements. Both spectral starts begin near the final value and gain little (final objectives \cx{ch12_conv_bary} for the barycentre and \cx{ch12_conv_median} for the median); a random start begins at twice the value, falls steeply in the first sweep and settles above them (\cx{ch12_conv_random}). The view makes the role of the start visible, and the small labels give the final values. Its pitfall is the scale: objectives of different schemas are not comparable, and the view should only compare fits of one schema.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.87\textwidth]{ch12_convergence}
+\caption{Convergence of three fits of one chain schema: the objective (sum of weighted crossing ratios) after every sweep of the best run.}\label{fig:views:convergence}
+\end{figure}
+
+The \emph{before-and-after} view (\code{viz.before\_after}) puts one relation in the recorded order next to the same relation co-ordered, which is often the most convincing picture for a reader who has never seen a reordered matrix. \Cref{fig:views:before-after} shows the machine--part table of \cref{fig:views:heatmap-cells}: \cx{ch12_cf_before} crossings in the recorded order, \cx{ch12_cf_after} after co-ordering. The view has no options beyond the relation, on purpose: it is the picture for the first slide of a talk, and anything more belongs to the heat map.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_before_after}
+\caption{The machine--part table before (left) and after (right) co-ordering, with the crossings and crossing ratios in the panel titles.}\label{fig:views:before-after}
+\end{figure}
+
+\begin{apibox}{viz.schema\_graph(schema\_or\_model, values=None, metric="ratio", *, pos=None, legend=None, ax=None, figsize=None, ...) \quad viz.convergence(model\_or\_models, names=None, *, ax=None, figsize=None, ...) \quad viz.before\_after(schema, model, relation=None, *, figsize=None, ...)}
+\code{metric}: \code{"ratio"} (crossing ratio) or \code{"tension"}; \code{values}: any number per relation instead, for example a test statistic of \cref{ch:anomalies}. \code{pos}: positions of some or all sets, the others placed around them (a tree is laid out level by level from its centre by default); \code{legend}: the key of the relation roles, drawn by default only when a context or supplementary relation exists. \code{model\_or\_models}: one or several fitted models; \code{names}: their legend entries. \code{relation}: which relation, default the first core relation. \code{ax}, \code{figsize}: as for the other views; the schema graph fills the figure and shrinks its font until no two set boxes overlap.
+\end{apibox}
+
+\section{Views of rankings and decisions}\label{sec:views:rankings}
+
+When an order is read as a ranking (\cref{ch:rankings}), or when tables are the criteria of a decision (\cref{ch:decisions}), the questions change: how much do two rankings disagree, how sure is a place, how do places move over time, and which criteria conflict. Four views answer them, and they are illustrated here on a synthetic benchmark of \cx{ch12_bump_n} cities scored on eight indicators. The indicators are income, jobs, patents, tourism, green space (green), clean air (air), low rent (rent) and short commutes (commute), each oriented so that a larger value is better. They are driven by two hidden factors, economic strength and quality of life, so they agree in two groups and conflict across the groups; the data are generated in the chapter script and stand for any table of units and criteria.
+
+The \emph{rank bump chart} (\code{viz.rank\_bump}) draws one column per ranking and one line per unit, from its place in one ranking to its place in the next, so that a crossing of two lines is a pair of units that two rankings order differently. \Cref{fig:views:bump} compares four weightings of the indicators: equal weights, an economic weighting, a liveability weighting and a cost-of-living weighting. The highlighted lines are the cities that move most; the largest mover, \cx{ch12_bump_mover}, takes place \cx{ch12_bump_mover_equal} with equal weights, place \cx{ch12_bump_mover_econ} under the economic weighting, \cx{ch12_bump_mover_live} under liveability and \cx{ch12_bump_mover_cost} under cost of living. The largest normalised Kendall distance between the equal-weight ranking and another is \cx{ch12_bump_maxdist}, that is, about a quarter of all pairs of cities change their order. A bump chart is readable up to about forty units; beyond that only the highlighted lines carry information.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.87\textwidth]{ch12_rank_bump}
+\caption{A rank bump chart of 30 cities under four weightings of eight indicators; the cities that move most are highlighted.}\label{fig:views:bump}
+\end{figure}
+
+The \emph{rank interval} view (\code{viz.rank\_intervals}) draws, for every unit, the interval of places it takes when the data are perturbed, from the bootstrap of \code{rank.rank\_intervals} (\cref{ch:rankings}): a bar from the lower to the upper percentile and a dot at the median place. \Cref{fig:views:intervals} shows the cities after 40 multiplicative perturbations of the scores. The median width is \cx{ch12_iv_median_width} places and the widest, \cx{ch12_iv_widest}, spans \cx{ch12_iv_max_width}; overlapping bars are places that the data do not separate. With \code{leagues} the bars are coloured by the league of each unit, the cells of the oriented order, so that the reader sees whether the leagues are separated by more than the uncertainty.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_rank_intervals}
+\caption{Rank intervals of the 30 cities: bars from the 5th to the 95th percentile of the place under perturbed scores, dots at the median place.}\label{fig:views:intervals}
+\end{figure}
+
+The \emph{alluvial} view (\code{viz.alluvial}) follows places over time: one column of boxes per period, smooth bands between them, and the number of swaps (pairs that changed order) between consecutive periods. \Cref{fig:views:alluvial} draws the orders of 14 units over five periods of a drifting table, co-ordered with a weak temporal coupling (\cref{ch:context}); unit 0 is highlighted and takes the places \cx{ch12_alluvial_unit0} in the five periods. The largest drift between two periods is \cx{ch12_alluvial_drift_max} of all pairs. Orders can be given as indices or as label lists, and elements may enter and leave; they are labelled where they do, which is how the university case of \cref{ch:cases} shows the top fifteen of five periods.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_alluvial}
+\caption{Rank flows of 14 units over five periods, with one unit highlighted and the number of swaps between consecutive periods.}\label{fig:views:alluvial}
+\end{figure}
+
+The \emph{conflict map} (\code{viz.conflict\_map}) is the decision view: the conflict matrix of \cref{ch:decisions}, the share of pairs of alternatives that two criteria order differently, drawn as a heat map whose rows and columns are seriated so that compatible criteria are neighbours. \Cref{fig:views:conflict} shows it for the city indicators. The two groups appear as two light blocks on the diagonal, the quality-of-life indicators (rent, commute, air, green) and the economic ones (jobs, income, patents), with tourism between them. The largest conflict is between \cx{ch12_conflict_pair}, which order \cx{ch12_conflict_max}\% of the pairs of cities differently, and the smallest between \cx{ch12_conflict_minpair} (\cx{ch12_conflict_min}\%). A conflict map with one dark off-diagonal block says that a single composite indicator would mix two incompatible questions.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.83\textwidth]{ch12_conflict_map}
+\caption{The conflict map of the eight city indicators: the share of pairs of cities that two indicators order differently, with the indicators seriated so that compatible ones are neighbours.}\label{fig:views:conflict}
+\end{figure}
+
+\begin{apibox}{viz.rank\_bump(orders\_list, labels=None, *, names=None, highlight=6, ax=None, figsize=None, ...) \quad viz.rank\_intervals(intervals, labels=None, *, point=None, leagues=None, percent=None, ax=None, figsize=None, ...) \quad viz.alluvial(orders\_by\_time, labels=None, highlight=None, *, names=None, groups=None, weights=None, ax=None, figsize=None, ...) \quad viz.conflict\_map(conflict\_matrix, labels=None, order=None, *, annotate="auto", ax=None, figsize=None, ...)}
+\code{orders\_list}: orders (first = best) of one set; \code{highlight}: the number of units that move most, or a list of units. \code{intervals}: the data frame of \code{rank.rank\_intervals}, or an array of (lower, upper) rows; \code{point}: the dot positions; \code{leagues}: one league per row. \code{orders\_by\_time}: a dictionary or list of orders, as indices or label lists; \code{groups}: colour the bands by group; \code{weights}: band widths. \code{conflict\_matrix}: from \code{mcdm.conflict\_matrix}; \code{order}: a given criterion order instead of the seriation. \code{ax}, \code{figsize}: all four views fit their label fonts to the row pitch or box height they get; below five points only the highlighted elements are named.
+\end{apibox}
+
+\section{Goal-oriented component maps}\label{sec:views:components}
+
+A table of units and variables is often read one variable at a time. Component planes of self-organising maps put one small map per variable next to each other, and Vesanto showed that ordering the planes so that similar ones are neighbours makes the correlations between variables visible \cite{vesanto:1999,kohonen:1997}. A component map in \code{cocross} replaces the map by the co-ordered list of units: every panel is a bar chart of one variable with the units in the same order, so that variables that move together have panels that look alike. The panels are arranged around a goal. The goal variable, a quality measure or a key performance indicator, is the centre panel and its values decide the order of the units; the other panels are placed on the two sides by their sum of ranking differences (SRD) to the goal \cite{heberger:2010}, the closest ones next to it, following the angle-based placement of the SRD-based parallel coordinates of Ipkovich, Héberger and Abonyi \cite{ipkovich:2021}.
+
+\Cref{fig:views:components} shows the component maps of the \cx{ch12_cm_units} cities around the goal \cx{ch12_cm_goal}. Jobs and patents, the closest variables, stand next to the goal and show a similar decreasing profile; tourism is further away on the same side. The four quality-of-life indicators are on the other side, with rent, the most distant, at the edge, and their panels look like mirror images of the goal, long bars where the goal has short ones. The SRD values under the panels quantify the distances. Neighbouring panels are variables that order the units similarly, which is the same as saying that the lines between their axes in a parallel-coordinate plot would cross little. \code{viz.component\_order} returns the arrangement without drawing it; its keys include \code{order} (the panel order), \code{srd} (the SRD of every variable), \code{discordance} and \code{neighbour\_discordance} (the rank disagreement of all and of neighbouring panels) and \code{xy} (the panel positions).
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_component_maps}
+\caption{Component maps of eight indicators over 30 cities in one order, with the goal (income) in the centre and the other indicators placed by their SRD to it.}\label{fig:views:components}
+\end{figure}
+
+\begin{apibox}{viz.component\_maps(X, labels=None, goal=None, row\_order=None, cells=None, ncols=None, extra=None, *, on=None, second=None, object\_labels=None, balance=True, max\_panels=40, figsize=None, ...) \quad viz.component\_order(X, goal=None, labels=None, *, balance=True) \quad viz.srd(values, reference, normalize=True)}
+\code{X}: units by variables (array or data frame) or a model with \code{on} naming the unit set. \code{goal}: the centre variable (name or index); without a goal the variables are seriated so that neighbouring panels have few crossings. \code{row\_order}: a given unit order, default the model order, else the ranking by the goal. \code{cells}: bands across all panels. \code{extra}: context variables, drawn after the ordered panels. \code{second}: a second axis (time or another set) for each panel. \code{balance}: split the panels evenly around the goal. \code{viz.srd} computes the sums of ranking differences to a reference.
+\end{apibox}
+
+Component maps answer ``which variables go with the goal and which against it'' without a single correlation coefficient. Their pitfall is the single order: a variable that is related to the goal in a non-monotone way (high at both ends) looks unrelated in its panel, and the SRD, a rank measure, cannot detect it either.
+
+\section{Time and size}\label{sec:views:time}
+
+Data over time are shown as \emph{small multiples}, one table per period in stable orders, a design whose virtue is that only the data change from panel to panel. \code{viz.small\_multiples} takes a list of fitted models, one per period, typically from \code{fit\_sequence} of \cref{ch:context}, and draws one heat map per period with its crossing ratio in the title and the share of pairs whose order changed since the previous period below it. \Cref{fig:views:multiples} shows four periods of a drifting unit--feature table co-ordered with a temporal coupling of 0.1: the three blocks stay recognisable, the orders change by about a fifth of the pairs per period, and the ratio of the last period is \cx{ch12_sm_ratio_last_01}. With \code{common="first"} (or \code{"last"}) all panels use the orders of one period, so that the drift of the data, not of the orders, becomes the only change (\cref{fig:views:multiples-first}); the blocks then dissolve as the data drift away from the first period.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_small_multiples}
+\caption{Small multiples of a drifting table over four periods, each period in its own orders, co-ordered with a temporal coupling of 0.1.}\label{fig:views:multiples}
+\end{figure}
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_small_multiples_first}
+\caption{The same four periods, all in the orders of the first period.}\label{fig:views:multiples-first}
+\end{figure}
+
+The coupling deserves care, and the small multiples are where its effect is seen. With a coupling of 0.5 instead of 0.1 the same sequence froze: the orders did not change after the second period (drift \cx{ch12_sm_drift_last_05}) and the ratio of the last period rose to \cx{ch12_sm_ratio_last_05}, because the orders of the first periods were imposed on data that no longer fitted them. A stable picture is then bought with a wrong one. The remedy is to draw the small multiples for two or three couplings and to keep the weakest one that gives readable transitions; \cref{ch:cases} does this for the supplier tables.
+
+With thousands of elements a mosaic has more entries than pixels. The \emph{aggregated} view (\code{viz.aggregated}) sums every relation over equal bins of the orders, or over cells, and draws the link density of every pair of bins as a heat map with a colour bar. \Cref{fig:views:aggregated} shows a chain of three sets with \cx{ch12_big_elements} elements and \cx{ch12_big_links} links in 30 bins per set: five blocks run along the diagonal of both relations, and the bins at the block borders show the overlap of neighbouring blocks. The block structure survives aggregation because the orders put similar elements together; in the recorded order the same view would be uniform grey. The aggregated view is a focus-and-context device: it says where to look, and the interesting region is then drawn unbinned with the heat map.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_aggregated}
+\caption{The aggregated view of a chain with \cx{ch12_big_elements} elements: link density of every pair of 30 bins of the co-ordered orders, for both relations.}\label{fig:views:aggregated}
+\end{figure}
+
+\begin{apibox}{viz.small\_multiples(models, relation=None, names=None, *, common="own", ncols=None, figsize=None, ...) \quad viz.aggregated(model, cells=None, relations=None, n\_bins=30, *, ncols=None, figsize=None, ...)}
+\code{models}: one fitted model per period with the same sets. \code{common}: \code{"own"} (every period in its orders), \code{"first"} or \code{"last"} (all in the orders of one period). \code{cells}: aggregate over cells instead of equal bins. \code{relations}: which relations, default all. \code{n\_bins}: bins per set. \code{figsize}: the panel size follows it, and the notes under the panels are shortened or wrapped to fit.
+\end{apibox}
+
+\section{The interactive page}\label{sec:views:html}
+
+A static figure answers one question; exploration needs a page in which the reader can point at an element and see where it goes. \code{viz.to\_html(model, path)} writes one self-contained HTML file, with no server, no external libraries and nothing loaded from the network, that shows the schema in two linked views. The tables view is the full mosaic, every set on both axes in its order and every relation in its block; the layers view is the multipartite drawing, every set as a vertical list with links between neighbouring layers and one-mode relations as arcs. A bar on top selects the sets to show, switches the transposed copies and the click behaviour, and offers a search field and a zoom slider. \Cref{fig:views:html-load} shows the page of a machine--part--operator star at load, with three machine cells outlined in the tables and coloured on the part nodes; the screenshots in this section were taken in a headless Chromium browser by the chapter script.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_html_load}
+\caption{The interactive page at load: (a) the tables view, every set on both axes with the cells outlined, and (b) the layers view of the same model.}\label{fig:views:html-load}
+\end{figure}
+
+Hovering over an element highlights it and its links in both views at once, as the linked views of MatrixExplorer and NodeTrix highlight a vertex in both of their representations \cite{henry:2006,henry:2007}. A tooltip gives the label, the set, the position, the number of links, the total link weight and the element weight; hovering over a link gives its relation, its two ends and its weight. \Cref{fig:views:html-hover} shows the pointer on part \cx{ch12_html_part}: its row and column light up in the tables view, its \cx{ch12_html_part_links} machines and their links in the layers view, and everything else fades (\cx{ch12_html_highlighted} elements of the page carry the highlight).
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_html_hover}
+\caption{Linked highlighting: the pointer on one part highlights its row, its column and its partners in the tables view (a) and its links in the layers view (b); a tooltip describes the part.}\label{fig:views:html-hover}
+\end{figure}
+
+Clicking an element pins it to the front of its set and re-runs a weighted barycentre sweep over all sets in the browser, with the relation strengths of the model and the mirror rule for negative links. Pinned elements keep the front positions in the order they were clicked; the rest are re-sorted around them. This is the human-in-the-loop use of co-ordering: the reader imposes a goal (this part first) and sees how the rest of the schema follows and what it costs. The crossings table under the views gives, for every relation, the crossings of the model and the current crossings, coloured better or worse, and the current ratio; the counts are computed in the browser and agree with the Python values at load (\cx{ch12_html_js} in the page, \cx{ch12_html_py} in the model). \Cref{fig:views:html-pinned} shows the page after pinning \cx{ch12_html_part}: the part moved to the top, the machines that use it followed, and the total crossings rose to \cx{ch12_html_pinned}, almost all in the routing table, which says that this part does not belong at the top. ``Reset orders'' restores the model. Re-ordering is offered for unbinned schemas with at most 2000 elements; larger pages keep the highlighting only.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.9\textwidth]{ch12_html_pinned}
+\caption{After a click: (a) the part pinned to the front of its set and the other elements re-sorted by a barycentre sweep in the browser, (b) the status line and the crossings of every relation before and after the pin.}\label{fig:views:html-pinned}
+\end{figure}
+
+\begin{apibox}{viz.to\_html(model, path, cells=None, title=None, *, sets=None, max\_elements=600, max\_links=60000, theme=None)}
+\code{model}: a fitted model, a (schema, orders) pair or a schema. \code{path}: the file to write; returns it. \code{cells}: outlined in every block for the model orders. \code{sets}: the sets offered on the page. \code{max\_elements}: sets larger than this are binned. \code{max\_links}: links beyond this are dropped from the drawing (the counts stay exact).
+\end{apibox}
+
+The page is meant for exploration and teaching: a student can follow a product through its tools and machines, a decision maker can see which criteria support an alternative, and an analyst can try a goal before fixing it with a soft anchor (\cref{ch:context}). It is not a publication figure; the static views are. The browser sweep is a plain local barycentre sweep from the current orders, so a pin can raise the crossings of relations not involved in it, and the table shows this honestly rather than hiding it.
+
+\section{Themes, captions and labels}\label{sec:views:themes}
+
+The colours of all views come from a \code{Theme}, a small data class with categorical colours, an ink colour for text, muted and grid colours, a paper colour, a brand colour, a sequential ramp, and the colours of positive, negative and neutral values. \code{viz.get\_theme(name)} returns a theme by name: \code{"default"} uses the Okabe--Ito colours, safe for colour-blind readers, and \code{"pe"} the house colours of the University of Pannonia. A custom theme is made by replacing fields of an existing one with \code{dataclasses.replace} and passed to any view as \code{theme=}. \Cref{fig:views:themes} draws the running example's weighted table in the default theme, the PE theme and a custom theme with a purple ramp; only the colours change, never the layout.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch12_themes}
+\caption{The same heat map in the default theme, the house theme of the University of Pannonia and a custom theme made by replacing the brand colour and the ramp.}\label{fig:views:themes}
+\end{figure}
+
+Every view composes a sentence that explains what it shows (the relation, the crossings, the ratio, what the colours mean). Printing it inside the figure would duplicate the caption of a book or a report, so the views keep it on the figure instead: \code{viz.caption(fig)} returns it, as a draft for the caption (for the weighted heat map it has \cx{ch12_caption_len} words), and \code{viz.show\_captions(True)} switches to printing it under every new figure, which is convenient in notebooks. Labels follow the rule stated at the start of the chapter, from five to eight points depending on the space; long labels should be shortened to codes before drawing (\cref{sec:views:mosaic}), and full names belong in a table or in the tooltips of the interactive page.
+
+\begin{apibox}{viz.get\_theme(theme=None) \quad viz.Theme(name, categorical, ink, muted, grid, paper, surface, brand, accent, seq, pos, neg, mid, font) \quad viz.caption(fig) \quad viz.show\_captions(show=True)}
+\code{get\_theme}: \code{"default"}, \code{"pe"} or a \code{Theme}, returned unchanged. \code{caption}: the explanatory sentence of a figure drawn by \code{cocross.viz}. \code{show\_captions}: print captions under new figures (returns the previous setting).
+\end{apibox}
+
+\section{Choosing a view and avoiding its pitfalls}\label{sec:views:pitfalls}
+
+The views of this chapter are many, but the choice among them follows a few rules. \Cref{tab:views:list} lists every function with what it shows, when to use it and its main pitfall. Three rules cover most situations. First, match the view to the number of elements: two-layer and multipartite drawings up to a few dozen elements per set, heat maps and mosaics up to a few hundred, aggregated views beyond. Second, match the view to the schema: a chain view for a path, a star view for a star, a radial view for a cycle, and the mosaic for everything else. Third, match the view to the reader: a before-and-after view or a two-layer drawing for someone who has never seen a co-ordered table, a mosaic with cells for an analyst, a conflict map or rank intervals for a decision maker.
+
+\begin{table}[htbp]\centering
+\caption{The views of \code{cocross.viz}: what each shows, when to use it, and what to watch for.}\label{tab:views:list}
+{\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{0.2\textwidth}>{\raggedright}X>{\raggedright}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+Function & Shows & Use for & Watch for\\
+\midrule
+\code{bipartite} & two layers, links, crossings & one small table, teaching & unreadable beyond 40 nodes\\
+\code{bipartite\_compare} & several orders, one layout & comparing methods & same table only\\
+\code{sweep\_steps} & barycentre half-steps & teaching & plain sweep, not the estimator\\
+\code{heatmap} & one relation as cells & any single table & heavy tails need a transform\\
+\code{mosaic} & every relation in its block & any schema & long labels, large sets\\
+\code{block\_matrix} & supra-adjacency matrix & schema shape, MDM & empty area\\
+\code{chain}, \code{star} & tables of a path or star & QFD, BOM, cells & ignores other relations\\
+\code{multipartite} & sets as layers, arcs & following elements & layer order matters\\
+\code{parallel\_lists} & lists, bundles, Sankey & explanation & sampled links\\
+\code{radial} & sets around a circle & cycles & crowded labels\\
+\code{schema\_graph} & ratio or tension per relation & diagnosis & no element detail\\
+\code{convergence} & objective per sweep & method comparison & one schema only\\
+\code{before\_after} & recorded vs co-ordered & first slide & one relation\\
+\code{rank\_bump} & places across rankings & weightings & 40 units at most\\
+\code{rank\_intervals} & uncertainty of places & robustness & needs a bootstrap\\
+\code{alluvial} & places over time & drift, entries & many swaps clutter\\
+\code{conflict\_map} & conflicts of criteria & decisions & pairs only\\
+\code{component\_maps} & one panel per variable & goal-oriented reading & monotone relations only\\
+\code{small\_multiples} & one table per period & time & coupling can freeze orders\\
+\code{aggregated} & binned densities & thousands of elements & hides single links\\
+\code{to\_html} & linked views, pinning & exploration, teaching & not for print\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+The pitfalls common to all views are worth stating once. The direction of an order is arbitrary, so a picture and its mirror image are the same result; a view never says that the first element is the best unless the order has been oriented (\cref{ch:rankings}). A clean picture is not a proof of structure: a table with three blocks and a table of random noise can both be made to look tidy at the edges, and the structure test of \cref{ch:anomalies} says whether the crossing ratio is lower than chance. Cells drawn on a view are the cells of one segmentation, with its objective and its number of cells, and should be reported with them. Finally, labels hidden for lack of space are not missing data: the interactive page and the tables of the analysis carry them.
+
+\input{worked/ch12a}
+
+\begin{summarybox}{A catalogue of views}
+\begin{itemize}
+\item All views are drawn from one schema and one set of orders, so every element is in the same place in every picture; they accept fitted models, cell-preserving results and (schema, orders) pairs.
+\item Two-layer drawings (\code{bipartite}, \code{bipartite\_compare}, \code{sweep\_steps}) show what a crossing is and how the sweep removes crossings; they suit small tables and teaching.
+\item Matrix views (\code{heatmap}, the compact \code{mosaic}, \code{block\_matrix}, \code{chain}, \code{star}) show blocks, exceptions and voids; layered views (\code{multipartite}, \code{parallel\_lists}, \code{radial}) show crossings and let the reader follow elements across tables.
+\item Diagnostic views (\code{schema\_graph}, \code{convergence}, \code{before\_after}) describe the result; rank and decision views (\code{rank\_bump}, \code{rank\_intervals}, \code{alluvial}, \code{conflict\_map}, \code{component\_maps}) read the orders as rankings and the crossings as conflicts.
+\item Small multiples and the aggregated view handle time and size; the interactive page links a mosaic and a layered drawing, with tooltips and click-to-pin re-ordering in the browser.
+\end{itemize}
+\end{summarybox}

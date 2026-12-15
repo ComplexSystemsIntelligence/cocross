@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A Software overview · Seeing Structure in Linked Tables</title>
+<meta name="description" content="Open-access book on co-ordering linked tables with the cocross Python package: schemas of linked matrices, crossing minimisation, barycentre and spectral algorithms, weights and signs, context and anchors, cells, rankings, conflicts in decisions, views, anomalies and case studies." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/cocross/book/a-software-overview.html" />
+<meta property="og:title" content="A Software overview · Seeing Structure in Linked Tables" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/cocross/book/a-software-overview.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/cocross/book/cover.png" />
+<meta property="og:description" content="Open-access book on co-ordering linked tables with the cocross Python package: schemas of linked matrices, crossing minimisation, barycentre and spectral algorithms, weights and signs, context and anchors, cells, rankings, conflicts in decisions, views, anomalies and case studies." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='25' height='34' /><span><b>Seeing Structure in Linked Tables</b><small>Co-Ordering Many Matrices by Crossing Minimisation</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../cocross-book.pdf'>PDF</a><a href='../cocross-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/cocross' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-seeing-structure-by-ordering.html'><span class='num'>1</span>Seeing structure by ordering</a></li><li><a href='02-linked-tables-labelled-graphs-and.html'><span class='num'>2</span>Linked tables, labelled graphs and schemas</a></li><li><a href='03-bipartite-and-multipartite-graphs.html'><span class='num'>3</span>Bipartite and multipartite graphs</a></li><li><a href='04-crossings-and-barycentric-coordinates.html'><span class='num'>4</span>Crossings and barycentric coordinates</a></li><li><a href='05-ordering-a-single-table.html'><span class='num'>5</span>Ordering a single table</a></li><li><a href='06-co-ordering-many-tables.html'><span class='num'>6</span>Co-ordering many tables</a></li><li><a href='07-weights-signs-and-uncertainty-in.html'><span class='num'>7</span>Weights, signs and uncertainty in multipartite networks</a></li><li><a href='08-context-anchors-and-time.html'><span class='num'>8</span>Context, anchors and time</a></li><li><a href='09-from-orders-to-cells.html'><span class='num'>9</span>From orders to cells</a></li><li><a href='10-orders-as-rankings.html'><span class='num'>10</span>Orders as rankings</a></li><li><a href='11-crossings-as-conflicts-in-decisions.html'><span class='num'>11</span>Crossings as conflicts in decisions</a></li><li><a href='12-a-catalogue-of-views.html'><span class='num'>12</span>A catalogue of views</a></li><li><a href='13-anomalies-and-statistical-tests.html'><span class='num'>13</span>Anomalies and statistical tests</a></li><li><a href='14-case-studies.html'><span class='num'>14</span>Case studies</a></li><li><a href='15-evaluation-limits-and-software-design.html'><span class='num'>15</span>Evaluation, limits and software design</a></li><li class='current'><a href='a-software-overview.html'><span class='num'>A</span>Software overview</a></li><li><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-and-generators.html'><span class='num'>C</span>Data and generators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='e-proofs.html'><span class='num'>E</span>Proofs</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead"><span class="titlemark">Appendix A</span><br/><a id="x18-500000A"></a>Software overview</h2>
+<!-- l. 3 --><p class="noindent">The package <span class="ec-lmtt-10x-x-109">cocross</span> is written in Python (version 3.10 or later) and depends
+only on NumPy, SciPy, pandas, scikit-learn and NetworkX. It is installed
+with <span class="ec-lmtt-10x-x-109">pip install cocross</span>; the extra <span class="ec-lmtt-10x-x-109">pip install "cocross[plot]"</span>
+adds matplotlib for the static views, and <span class="ec-lmtt-10x-x-109">"cocross[rdf]"</span> adds rdflib for
+reading RDF files in any serialisation (a plain subset of Turtle is read
+without it); reading and writing Excel workbooks needs openpyxl, as it
+does in pandas. The source, the documentation with its example gallery,
+and the scripts that build this book are in the repository named on the
+imprint page; the package is released under the MIT licence. This appendix
+describes how the package is organised, the three objects that hold it
+together (the schema, the estimator and the fitted orders), how the views
+receive their data, and how the book is rebuilt from the repository. The
+calls and parameters of every public function are listed in chapters <a href="b-every-function-at-a-glance.html#x19-506000B">B</a>
+and <a href="d-parameter-reference.html#x21-514000D">D</a>, and the design decisions behind the interface are discussed in
+chapter <a href="15-evaluation-limits-and-software-design.html#x17-47500015">15</a>.
+</p>
+<h3 class="sectionHead"><span class="titlemark">A.1   </span> <a id="x18-501000A.1"></a>Modules and how they fit together</h3>
+<!-- l. 7 --><p class="noindent">The package is organised around one data object, the <a class="api" href="../api/generated/cocross.schema.Schema.html" title="cocross.schema.Schema in the API reference"><span class="ec-lmtt-10x-x-109">Schema</span></a>, and one estimator,
+<a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference"><span class="ec-lmtt-10x-x-109">CoCross</span></a>; every other module produces a schema, works on a schema,
+works on fitted orders, or draws them. Figure <a href="#x18-501001r1">A.1</a> shows the modules in
+five layers. Data enter through the readers of <span class="ec-lmtt-10x-x-109">io</span> or the generators of
+<span class="ec-lmtt-10x-x-109">datasets</span> and become a schema. The algorithms order the sets of the
+schema: <span class="ec-lmtt-10x-x-109">estimator</span> holds the co-ordering of a whole schema, built from the
+update rules, starts and sweep schedules of <span class="ec-lmtt-10x-x-109">order</span>, the local searches of
+<span class="ec-lmtt-10x-x-109">refine</span> and the exact solvers of <span class="ec-lmtt-10x-x-109">exact</span>; <a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference"><span class="ec-lmtt-10x-x-109">seriate</span></a> orders one table by the
+classical methods; <span class="ec-lmtt-10x-x-109">weights</span>, <span class="ec-lmtt-10x-x-109">context</span> and <span class="ec-lmtt-10x-x-109">dynamic</span> change what is ordered,
+by transforming link values, adding context and derived relations, or
+linking schemas over time. <span class="ec-lmtt-10x-x-109">metrics</span> measures orders and is called by every
+other layer. The analysis modules read fitted orders as cells, rankings,
+decision conflicts or anomalies, and the views and exports present the
+results.
+</p>
+<figure class="figure">
+<!-- l. 10 --><p class="noindent"><img alt="Figure A.1" src="main_web110x.svg"/>
+<a id="x18-501001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure A.1.  </span></span><span class="content"><span class="ec-lmr-10">The  modules  of  </span><span class="ec-lmtt-10">cocross</span> <span class="ec-lmr-10">in  five  layers.  Readers  and  generators
+produce a schema; the algorithms order its sets; the analysis modules read the
+orders as cells, rankings, conflicts and anomalies; the views draw everything. The
+measures of </span><span class="ec-lmtt-10">metrics</span> <span class="ec-lmr-10">are used by the algorithms and the analysis alike.</span>
+</span></figcaption><!-- tex4ht:label?: x18-501001r1  -->
+</figure>
+<!-- l. 60 --><p class="indent">   Table <a href="#x18-501002r1">A.1</a> lists the modules with their main contents and the chapters that
+explain them. Every module can be imported on its own, and the most used
+names are also available at the top level (<span class="ec-lmtt-10x-x-109">cocross.<a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference">CoCross</a></span>, <span class="ec-lmtt-10x-x-109">cocross.<a class="api" href="../api/generated/cocross.schema.Schema.html" title="cocross.schema.Schema in the API reference">Schema</a></span>,
+<span class="ec-lmtt-10x-x-109">cocross.<a class="api" href="../api/generated/cocross.metrics.crossings.html" title="cocross.metrics.crossings in the API reference">crossings</a></span>, <span class="ec-lmtt-10x-x-109">cocross.<a class="api" href="../api/generated/cocross.cells.segment.html" title="cocross.cells.segment in the API reference">segment</a></span> and others). The analysis modules, the
+datasets, the readers and the views are imported on first use, so that
+<span class="ec-lmtt-10x-x-109">import cocross</span> stays fast and matplotlib is needed only when a view is
+drawn.
+</p>
+<div class="table">
+<!-- l. 62 --><p class="indent"> </p><figure class="float">
+<a id="x18-501002r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table A.1. </span></span><span class="content"><span class="ec-lmr-10">Modules of </span><span class="ec-lmtt-10">cocross</span> <span class="ec-lmr-10">and the chapters that explain them.</span> </span></figcaption><!-- tex4ht:label?: x18-501002r1  -->
+<table class="tabular" id="TBL-75"><colgroup id="TBL-75-1g"><col id="TBL-75-1"/><col id="TBL-75-2"/><col id="TBL-75-3"/></colgroup><tr id="TBL-75-1-"><td class="td01" id="TBL-75-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Module     </span></td><td class="td11" id="TBL-75-1-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">Contents</span> </p></td><td class="td10" id="TBL-75-1-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">Chapters</span> </p></td>
+</tr><tr id="TBL-75-2-"><td class="td01" id="TBL-75-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">schema   </span> </td><td class="td11" id="TBL-75-2-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">entity
+ sets,
+ relations
+ (two-mode,
+ one-mode,
+ signed,
+ masked),
+ roles,
+ anchors,
+ schema
+ shapes,
+ structured
+ block
+ matrix,
+ multipartite
+ graph</span> </p></td><td class="td10" id="TBL-75-2-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a><span class="ec-lmr-10">,</span>
+<a href="03-bipartite-and-multipartite-graphs.html#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </p></td>
+</tr><tr id="TBL-75-3-"><td class="td01" id="TBL-75-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">estimator</span> </td><td class="td11" id="TBL-75-3-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference"><span class="ec-lmtt-10">CoCross</span></a><span class="ec-lmr-10">:
+ spectral
+ start,
+ sweeps,
+ restarts,
+ damping,
+ refinement,
+ multilevel</span> </p></td><td class="td10" id="TBL-75-3-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </p></td>
+</tr><tr id="TBL-75-4-"><td class="td01" id="TBL-75-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">order    </span> </td><td class="td11" id="TBL-75-4-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">barycentre
+ and
+ median
+ updates,
+ spectral
+ and
+ random
+ starts,
+ sweep
+ schedules,
+ coarsening</span> </p></td><td class="td10" id="TBL-75-4-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a><span class="ec-lmr-10">,</span>
+<a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </p></td>
+</tr><tr id="TBL-75-5-"><td class="td01" id="TBL-75-5-1" style="text-align:left; white-space:nowrap;"><a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference"><span class="ec-lmtt-10">seriate  </span></a> </td><td class="td11" id="TBL-75-5-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">single-table
+ methods:
+ one-sided
+ heuristics,
+ alternation,
+ rank
+ order
+ clustering,
+ bond
+ energy,
+ spectral
+ seriation,
+ reciprocal
+ averaging,
+ leaf
+ ordering,
+ annealing,
+ comparison</span> </p></td><td class="td10" id="TBL-75-5-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="05-ordering-a-single-table.html#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </p></td>
+</tr><tr id="TBL-75-6-"><td class="td01" id="TBL-75-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">refine   </span> </td><td class="td11" id="TBL-75-6-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">adjacent
+ exchange,
+ sifting,
+ min–max
+ refinement,
+ per-element
+ crossings</span> </p></td><td class="td10" id="TBL-75-6-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </p></td>
+</tr><tr id="TBL-75-7-"><td class="td01" id="TBL-75-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">exact    </span> </td><td class="td11" id="TBL-75-7-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">crossing
+ matrix,
+ linear
+ ordering
+ by
+ mixed-integer
+ programming,
+ brute
+ force</span> </p></td><td class="td10" id="TBL-75-7-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </p></td>
+</tr><tr id="TBL-75-8-"><td class="td01" id="TBL-75-8-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">metrics  </span> </td><td class="td11" id="TBL-75-8-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">crossings
+ and
+ their
+ pair
+ rules,
+ expected
+ crossings,
+ ratios,
+ objective,
+ bond
+ energy,
+ Moran’s</span>
+<!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>I</mi></math><span class="ec-lmr-10">,
+ bandwidth,
+ efficacy,
+ MSR,
+ Kendall
+ distance,
+ stability</span> </p></td><td class="td10" id="TBL-75-8-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a><span class="ec-lmr-10">,</span>
+<a href="09-from-orders-to-cells.html#x11-2890009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:cells  --></a> </p></td>
+</tr><tr id="TBL-75-9-"><td class="td01" id="TBL-75-9-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">weights  </span> </td><td class="td11" id="TBL-75-9-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">transforms
+ of
+ link
+ values,
+ element
+ weights,
+ signed
+ helpers,
+ sampling
+ of
+ uncertain
+ weights,</span>
+<!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math><span class="ec-lmr-10">-cuts</span> </p> </td><td class="td10" id="TBL-75-9-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </p></td>
+</tr><tr id="TBL-75-10-"><td class="td01" id="TBL-75-10-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">context  </span> </td><td class="td11" id="TBL-75-10-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">contextual
+ orders,
+ tension,
+ balanced
+ relation
+ weights,
+ derived
+ relations</span> </p></td><td class="td10" id="TBL-75-10-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </p></td>
+</tr><tr id="TBL-75-11-"><td class="td01" id="TBL-75-11-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">dynamic  </span> </td><td class="td11" id="TBL-75-11-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">sequences
+ of
+ schemas,
+ temporal
+ drift
+ and
+ crossings,
+ insertion
+ of
+ new
+ elements</span> </p></td><td class="td10" id="TBL-75-11-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </p></td>
+</tr><tr id="TBL-75-12-"><td class="td01" id="TBL-75-12-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">cells    </span> </td><td class="td11" id="TBL-75-12-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">optimal
+ segmentation,
+ joint
+ segmentation,
+ capacity,
+ Pareto
+ front,
+ tool
+ switches,
+ cell
+ metrics,
+ cell-preserving
+ co-ordering</span> </p></td><td class="td10" id="TBL-75-12-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="09-from-orders-to-cells.html#x11-2890009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:cells  --></a> </p></td>
+</tr><tr id="TBL-75-13-"><td class="td01" id="TBL-75-13-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">rank     </span> </td><td class="td11" id="TBL-75-13-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">orientation,
+ Kemeny
+ solutions,
+ rank
+ aggregation,
+ rank
+ intervals,
+ leagues,
+ SerialRank,
+ SRD</span> </p></td><td class="td10" id="TBL-75-13-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="10-orders-as-rankings.html#x12-33000010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:rankings  --></a> </p></td>
+</tr><tr id="TBL-75-14-"><td class="td01" id="TBL-75-14-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">mcdm     </span> </td><td class="td11" id="TBL-75-14-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">decision
+ chains,
+ AHP,
+ ANP,
+ DEMATEL,
+ PROMETHEE,
+ TOPSIS,
+ QFD,
+ conflict
+ matrices</span> </p></td><td class="td10" id="TBL-75-14-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a> </p></td>
+</tr><tr id="TBL-75-15-"><td class="td01" id="TBL-75-15-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">anomaly  </span> </td><td class="td11" id="TBL-75-15-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">crossing
+ scores
+ of
+ links
+ and
+ elements,
+ permutation
+ test
+ of
+ structure</span> </p></td><td class="td10" id="TBL-75-15-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="13-anomalies-and-statistical-tests.html#x15-42600013"><span class="ec-lmr-10">13</span><!-- tex4ht:ref: ch:anomalies  --></a> </p></td>
+</tr><tr id="TBL-75-16-"><td class="td01" id="TBL-75-16-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">viz      </span> </td><td class="td11" id="TBL-75-16-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">the
+ static
+ views
+ of
+ chapter </span><a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span></a><span class="ec-lmr-10">,
+ themes,
+ captions
+ and
+ the
+ interactive
+ page</span> </p></td><td class="td10" id="TBL-75-16-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a> </p></td>
+</tr><tr id="TBL-75-17-"><td class="td01" id="TBL-75-17-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">datasets </span> </td><td class="td11" id="TBL-75-17-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">generators
+ with
+ planted
+ structure,
+ real
+ and
+ flagship
+ instances,
+ scoring
+ helpers</span> </p></td><td class="td10" id="TBL-75-17-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="c-data-and-generators.html#x20-507000C"><span class="ec-lmr-10">A.5</span><!-- tex4ht:ref: app:data  --></a> </p></td>
+</tr><tr id="TBL-75-18-"><td class="td01" id="TBL-75-18-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">io       </span> </td><td class="td11" id="TBL-75-18-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">spreadsheets,
+ graphs,
+ GraphML,
+ event
+ logs,
+ RDF
+ triples
+ and
+ Turtle,
+ hypergraphs,
+ blocks</span> </p></td><td class="td10" id="TBL-75-18-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </p></td>
+</tr></table>
+</figure>
+</div>
+<h3 class="sectionHead"><span class="titlemark">A.2   </span> <a id="x18-502000A.2"></a>The schema</h3>
+<!-- l. 92 --><p class="noindent">A <a class="api" href="../api/generated/cocross.schema.Schema.html" title="cocross.schema.Schema in the API reference"><span class="ec-lmtt-10x-x-109">Schema</span></a> holds named entity sets and the relations between them. An
+<a class="api" href="../api/generated/cocross.schema.EntitySet.html" title="cocross.schema.EntitySet in the API reference"><span class="ec-lmtt-10x-x-109">EntitySet</span></a> has a name, the labels of its elements and optional element weights,
+such as volumes or capacities. A <a class="api" href="../api/generated/cocross.schema.Relation.html" title="cocross.schema.Relation in the API reference"><span class="ec-lmtt-10x-x-109">Relation</span></a> connects a source set to a target set
+through a sparse matrix of link values; it is one-mode when source and target are
+the same set. Every relation carries a role (<span class="ec-lmtt-10x-x-109">core</span>, <span class="ec-lmtt-10x-x-109">context</span> or <span class="ec-lmtt-10x-x-109">supplementary</span>, see
+chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>), a coupling that scales the pull of a context relation, a weight
+that scales its share of the objective, a flag for signed link values and
+an optional mask of unobserved entries, which are treated as unknown
+rather than as zero. An <a class="api" href="../api/generated/cocross.schema.Anchor.html" title="cocross.schema.Anchor in the API reference"><span class="ec-lmtt-10x-x-109">Anchor</span></a> attached to a set pulls its order towards
+a target order, softly or exactly. The free-form dictionary <span class="ec-lmtt-10x-x-109">meta</span> keeps
+provenance, such as the source of a dataset or the identifiers of an RDF
+graph.
+</p><!-- l. 94 --><p class="indent">   A schema is built with <span class="ec-lmtt-10x-x-109">add_set</span> and <span class="ec-lmtt-10x-x-109">add_relation</span>, from a long table with
+<span class="ec-lmtt-10x-x-109">Schema.from_long</span>, from a dictionary of matrices with <span class="ec-lmtt-10x-x-109">Schema.from_matrices</span>,
+or by one of the readers of <span class="ec-lmtt-10x-x-109">cocross.io</span>. It answers questions about its own
+shape: <span class="ec-lmtt-10x-x-109">kind</span> names the shape of its graph (pair, star, chain, tree, cycle or
+general), <span class="ec-lmtt-10x-x-109">neighbours</span> and <span class="ec-lmtt-10x-x-109">incident</span> walk the graph, <a class="api" href="../api/generated/cocross.viz.block_matrix.html" title="cocross.viz.block_matrix in the API reference"><span class="ec-lmtt-10x-x-109">block_matrix</span></a> returns the
+structured block matrix of chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a>, and <span class="ec-lmtt-10x-x-109">to_multipartite</span> the labelled
+multipartite graph. A fitted estimator keeps the schema it was fitted on as
+<span class="ec-lmtt-10x-x-109">schema_</span>, so that every later step knows which tables the orders belong
+to.
+</p><!-- l. 96 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">A.3   </span> <a id="x18-503000A.3"></a>The estimator and the orders</h3>
+<!-- l. 98 --><p class="noindent"><a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference"><span class="ec-lmtt-10x-x-109">CoCross</span></a> follows the conventions of scikit-learn. Its parameters are set in the
+constructor and returned by <span class="ec-lmtt-10x-x-109">get_params</span>; <span class="ec-lmtt-10x-x-109">fit(schema)</span> returns the estimator,
+and the results are attributes with a trailing underscore: <span class="ec-lmtt-10x-x-109">orders_</span>, <span class="ec-lmtt-10x-x-109">positions_</span>,
+<span class="ec-lmtt-10x-x-109">crossings_</span>, <span class="ec-lmtt-10x-x-109">crossing_ratios_</span>, <span class="ec-lmtt-10x-x-109">objective_</span>, <span class="ec-lmtt-10x-x-109">history_</span> and <span class="ec-lmtt-10x-x-109">n_iter_</span>. A fit is
+deterministic for a given <span class="ec-lmtt-10x-x-109">random_state</span>. The methods <span class="ec-lmtt-10x-x-109">summary</span>, <span class="ec-lmtt-10x-x-109">reordered</span> and
+<span class="ec-lmtt-10x-x-109">labels</span> print the result, return the reordered matrices and list the element labels
+                                                                     
+
+                                                                     
+in the found orders.
+</p><!-- l. 100 --><p class="indent">   Orders are always dictionaries from set names to NumPy arrays of element
+indices, listed from first to last; positions are their inverse, and <span class="ec-lmtt-10x-x-109">order_to_pos</span>
+and <span class="ec-lmtt-10x-x-109">pos_to_order</span> convert between the two. Every function that consumes a fit,
+from <span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.segment.html" title="cocross.cells.segment in the API reference">segment</a></span> to the views, accepts any object with the two attributes
+<span class="ec-lmtt-10x-x-109">orders_</span> and <span class="ec-lmtt-10x-x-109">schema_</span>. The result of <span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference">cohesive_order</a></span> is such an object,
+and so is an order computed elsewhere once it is wrapped together with its
+schema; section <a href="15-evaluation-limits-and-software-design.html#x17-48900015.12">15.12</a> shows how this is used to bring one’s own orders into the
+analysis. Single tables have their own entry point, <span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a></span>, which
+returns a <a class="api" href="../api/generated/cocross.seriate.SeriationResult.html" title="cocross.seriate.SeriationResult in the API reference"><span class="ec-lmtt-10x-x-109">SeriationResult</span></a> with a row order, a column order and their
+crossings.
+</p><!-- l. 102 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">A.4   </span> <a id="x18-504000A.4"></a>Views and exports</h3>
+<!-- l. 104 --><p class="noindent">The static views of <span class="ec-lmtt-10x-x-109">cocross.viz</span> are functions that take a fitted model (or a
+schema with orders, a relation, a matrix or a data frame) and return a matplotlib
+figure. They share a theme (<span class="ec-lmtt-10x-x-109">viz.DEFAULT</span> or a custom <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.Theme.html" title="cocross.viz.Theme in the API reference">Theme</a></span>), label
+elements only where the labels can be printed at five points or more, and keep
+their explanatory caption out of the drawing: <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.caption.html" title="cocross.viz.caption in the API reference">caption</a>(fig)</span> returns it as a
+draft for a caption in a document, and <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.show_captions.html" title="cocross.viz.show_captions in the API reference">show_captions</a>(True)</span> draws it
+inside the figure. <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.to_html.html" title="cocross.viz.to_html in the API reference">to_html</a></span> writes a single self-contained page with linked
+table and layer views, highlighting, and the pinning of elements followed
+by a new sweep in the browser, without any network access. Results
+leave the package as data frames (<span class="ec-lmtt-10x-x-109">Cells.to_frame</span>, <span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.compare.html" title="cocross.seriate.compare in the API reference">compare</a></span>,
+<span class="ec-lmtt-10x-x-109">rank.<a class="api" href="../api/generated/cocross.rank.compare_aggregations.html" title="cocross.rank.compare_aggregations in the API reference">compare_aggregations</a></span>), as spreadsheets (<span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.to_excel_mdm.html" title="cocross.io.to_excel_mdm in the API reference">to_excel_mdm</a></span>), as graphs
+(<span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.to_networkx.html" title="cocross.io.to_networkx in the API reference">to_networkx</a></span>, <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.to_graphml.html" title="cocross.io.to_graphml in the API reference">to_graphml</a></span>) and as RDF triples with the found positions
+(<span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.to_triples.html" title="cocross.io.to_triples in the API reference">to_triples</a></span>).
+</p><!-- l. 106 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">A.5   </span> <a id="x18-505000A.5"></a>Reproducing the book</h3>
+<!-- l. 108 --><p class="noindent">Every number, table and figure of the book is computed from the package by
+scripts in the repository, so the book cannot disagree with the software it
+describes. <span class="ec-lmtt-10x-x-109">python book/build_figures.py</span> runs the figure script of every
+                                                                     
+
+                                                                     
+chapter (<span class="ec-lmtt-10x-x-109">book/figs/chNN.py</span>), writes the figures to <span class="ec-lmtt-10x-x-109">book/figures</span> and the
+quoted numbers to <span class="ec-lmtt-10x-x-109">book/figures/numbers</span>; <span class="ec-lmtt-10x-x-109">python book/build_numbers.py</span>
+turns the numbers into the macros used in the text and generates chapters <a href="b-every-function-at-a-glance.html#x19-506000B">B</a>
+and <a href="d-parameter-reference.html#x21-514000D">D</a> from the documentation strings; <span class="ec-lmtt-10x-x-109">python book/build_worked.py</span> runs the
+worked examples of <span class="ec-lmtt-10x-x-109">examples/book</span> cell by cell and writes their sections with
+code, output and figures; and <span class="ec-lmtt-10x-x-109">latexmk -xelatex main.tex</span> typesets the
+book. The two benchmark reports of chapter <a href="15-evaluation-limits-and-software-design.html#x17-47500015">15</a> are rebuilt with <span class="ec-lmtt-10x-x-109">python
+benchmarks/run.py</span> and <span class="ec-lmtt-10x-x-109">python benchmarks/seriation.py</span>. The same
+worked examples appear, with their outputs, in the example gallery of the
+documentation.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap1.html"></a> </p>
+<nav class='pager'><a class='prev' href='15-evaluation-limits-and-software-design.html'><small>Previous</small>Evaluation, limits and software design</a><a class='next' href='b-every-function-at-a-glance.html'><small>Next</small>Every function at a glance</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x18-501000A.1'>A.1 Modules and how they fit together</a></li><li><a href='#x18-502000A.2'>A.2 The schema</a></li><li><a href='#x18-503000A.3'>A.3 The estimator and the orders</a></li><li><a href='#x18-504000A.4'>A.4 Views and exports</a></li><li><a href='#x18-505000A.5'>A.5 Reproducing the book</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../cocross-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/cocross' target="_blank" rel="noopener">cocross</a> (MIT) · <code>pip install cocross</code></footer>
+</body>
+</html>

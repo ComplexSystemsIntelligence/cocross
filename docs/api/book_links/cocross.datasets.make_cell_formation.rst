@@ -1,0 +1,4 @@
+.. admonition:: In the book
+   :class: seealso
+
+   Explained in `Chapter 13, Anomalies and statistical tests <../../book/13-anomalies-and-statistical-tests.html>`__; also used in `Chapter 9 <../../book/09-from-orders-to-cells.html>`__, `Chapter 12 <../../book/12-a-catalogue-of-views.html>`__. Worked examples with parameter studies: :ref:`sphx_glr_auto_examples_book_ch09a_metrics.py`, :ref:`sphx_glr_auto_examples_book_ch12a_views.py`. All parameters are tabulated in Appendix D, *Parameter reference*, of the `PDF <../../cocross-book.pdf>`__.

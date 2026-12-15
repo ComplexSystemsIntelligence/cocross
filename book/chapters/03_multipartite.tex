@@ -1,0 +1,502 @@
+\chapter{Bipartite and multipartite graphs}\label{ch:multipartite}
+
+\begin{roadmap}
+\Cref{ch:schemas} described linked tables as entity sets, relations and a schema. This chapter looks at the graphs behind them. After reading it you will be able to name the typical structures of a single two-mode table (complete, blocks, bicliques, nested, banded, staircase, checkerboard, random, power law) and of a one-mode table (Robinson, modular), and say how many crossings each leaves in its best order; to see how tables that share sets merge into one multipartite graph; to draw such a graph in three ways, as layers, as a schema graph and as a structured block matrix; to predict the block pattern of the matrix from the shape of the schema; to recognise the multipartite graphs behind bills of materials, traceability chains, quality function deployment, bibliographic data, event logs, knowledge graphs and ecological tables; and to generate test data for all of them.
+\end{roadmap}
+
+A single table can hide many different structures, and a collection of tables can be arranged in many different shapes. Both questions matter before any algorithm is run. The structure of a table decides what a good order can show at all: a table made of separate groups becomes a staircase of blocks, a table whose rows are nested inside each other becomes a triangle, and a random table stays a cloud however it is ordered. The shape of a collection decides how the orders of the sets depend on each other and what a picture of the whole collection looks like. The kinds of two-mode and one-mode tables come first; collections of tables then merge into multipartite graphs, represented by the structured block matrix, and the families of applications and the generators that plant every pattern for testing close the chapter.
+
+\section{Kinds of bipartite graphs}\label{sec:multipartite:kinds}
+
+A two-mode table is a bipartite graph (\cref{sec:schemas:tablegraph}), and bipartite graphs come in a small number of recurring kinds. The kinds are best seen on tiny examples that can be checked by hand. \Cref{fig:multipartite:prototypes} draws six tables of six rows and six columns, each in the order that shows its structure, and writes under each the number of crossings of its two-layer drawing in that order and the smallest number that any order achieves, computed by the exact method of \cref{ch:single}.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm, capt/.style={font=\small\sffamily}, num/.style={font=\scriptsize\sffamily, text=fcgray}]
+  \foreach \name/\rows/\x/\y/\drawn/\best in {
+     complete/{{1,1,1,1,1,1},{1,1,1,1,1,1},{1,1,1,1,1,1},{1,1,1,1,1,1},{1,1,1,1,1,1},{1,1,1,1,1,1}}/0/0/\cx{ch03_proto_complete_drawn}/\cx{ch03_proto_complete_min},
+     blocks/{{1,1,1,0,0,0},{1,1,1,0,0,0},{1,1,1,0,0,0},{0,0,0,1,1,1},{0,0,0,1,1,1},{0,0,0,1,1,1}}/3.4/0/\cx{ch03_proto_blocks_drawn}/\cx{ch03_proto_blocks_min},
+     nested/{{1,0,0,0,0,0},{1,1,0,0,0,0},{1,1,1,0,0,0},{1,1,1,1,0,0},{1,1,1,1,1,0},{1,1,1,1,1,1}}/6.8/0/\cx{ch03_proto_nested_drawn}/\cx{ch03_proto_nested_min},
+     banded/{{1,1,0,0,0,0},{1,1,1,0,0,0},{0,1,1,1,0,0},{0,0,1,1,1,0},{0,0,0,1,1,1},{0,0,0,0,1,1}}/0/-3.6/\cx{ch03_proto_banded_drawn}/\cx{ch03_proto_banded_min},
+     checkerboard/{{1,0,1,0,1,0},{0,1,0,1,0,1},{1,0,1,0,1,0},{0,1,0,1,0,1},{1,0,1,0,1,0},{0,1,0,1,0,1}}/3.4/-3.6/\cx{ch03_proto_checkerboard_drawn}/\cx{ch03_proto_checkerboard_min},
+     random/{{1,1,0,0,0,0},{1,0,1,0,0,0},{0,1,0,1,0,0},{0,0,1,1,0,0},{0,0,1,0,1,1},{0,0,0,1,1,1}}/6.8/-3.6/\cx{ch03_proto_random_drawn}/\cx{ch03_proto_random_min}} {
+    \begin{scope}[shift={(\x,\y)}]
+      \foreach \row [count=\i] in \rows {
+        \foreach \v [count=\j] in \row {
+          \ifnum\v=1 \node[cell1] at (\j*0.4,-\i*0.4) {}; \else \node[cell0] at (\j*0.4,-\i*0.4) {}; \fi
+        }
+      }
+      \node[capt] at (1.4,-2.85) {\name};
+      \node[num] at (1.4,-3.25) {drawn \drawn, best \best};
+    \end{scope}
+  }
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Six kinds of bipartite graph as six-by-six tables, each in the order that shows its structure. Under each table: the crossings of its two-layer drawing in the order shown, and the smallest number of crossings over all orders. Only the checkerboard is drawn in an order that is far from the best; reordering turns it into two blocks.}\label{fig:multipartite:prototypes}
+\end{figure}
+
+The \emph{complete} bipartite graph links every row to every column. It has no structure to reveal, and every order gives the same picture and the same number of crossings: every pair of rows and every pair of columns cross exactly once, so a table of $n_A$ rows and $n_B$ columns has $\binom{n_A}{2}\binom{n_B}{2}$ crossings, \cx{ch03_proto_complete_drawn} for the six-by-six table. A complete table is the worst case of the crossing count and the reason why the crossing ratio of \cref{ch:crossings}, which divides by the expected count, is a better yardstick than the raw number.
+
+A table of \emph{blocks} consists of groups of rows that link only to their own group of columns; within a block, links may be dense or sparse. When every block is complete, the groups are \emph{bicliques}, complete bipartite subgraphs, and the graph falls apart into separate components. In the right order the blocks line up along the diagonal, and the only crossings left are those inside the blocks, \cx{ch03_proto_blocks_min} for the two complete three-by-three blocks. Blocks are what the cell formation problem of the machine shop looks for, and they are the main target of co-ordering.
+
+A \emph{nested} table has rows whose sets of columns are contained in each other: the row with the fewest links uses a subset of the columns of the next row, and so on. Ecologists know the pattern from species that occur on islands, where poor islands hold subsets of the species of rich ones. In a good order the ones form a triangle. The triangle can be drawn with its right angle in any corner, and the crossing count is not indifferent to the choice: the lower-left triangle of \cref{fig:multipartite:prototypes} has \cx{ch03_proto_nested_drawn} crossings, the same table with its rows reversed, an upper-left triangle, \cx{ch03_proto_nested_upper}. Crossing minimisation prefers the orientation in which the links lie close to the main diagonal; a nested order that puts the richest row first is not a crossing-minimal one.
+
+A \emph{banded} table has its ones in a band along the diagonal: each row links to a run of consecutive columns, and the runs move steadily from left to right. The general form, in which every row is one run of ones but the runs may have different lengths, is a table with the \emph{consecutive ones} property, and a \emph{staircase} is a band whose steps are wide. Banded tables arise wherever rows and columns follow one hidden scale: archaeological graves and artefact types ordered by time, or genes and probes ordered along a chromosome \cite{atkins:1998}. In the right order the band has very few crossings, \cx{ch03_proto_banded_min} in the example, all between neighbouring rows.
+
+A \emph{checkerboard} interleaves two groups: odd rows link to odd columns and even rows to even columns. Drawn in that order it has \cx{ch03_proto_checkerboard_drawn} crossings; sorted by group it becomes two complete blocks with \cx{ch03_proto_checkerboard_min}. The checkerboard is the standard example of a table that looks structured to a human eye but hides blocks in disguise.
+
+A \emph{random} table, finally, places its links without any pattern. Even a random table has a best order, and for a small table the best order looks deceptively tidy: the six-by-six table of the figure has \cx{ch03_proto_random_min} crossings in its best order, against \cx{ch03_proto_random_expected} expected in a random order. With many rows and columns the effect fades, and the crossing ratio of a large random table stays well above that of any structured one. A \emph{power-law} table, in which a few rows and columns hold most of the links, is a random table with very unequal degrees; it is common in real data, from customer purchases to citations, and its best order puts the heavy elements in the middle, where their many links cross least.
+
+\subsection{The kinds on realistic tables}\label{sec:multipartite:gallery}
+
+The generator \code{datasets.bipartite\_pattern} draws tables of every kind at any size, with optional noise, and returns the planted structure with them. It hides the structure by shuffling the rows and columns and returns the planted orders in \code{truth}, so that a method can be judged by how well it recovers them.
+\begin{lstlisting}
+from cocross import datasets
+from cocross.metrics import crossing_ratio
+w, truth = datasets.bipartite_pattern("banded", 20, 24, noise=0.05)
+print(w.shape, int(w.sum()), truth["kind"], truth["one_mode"])
+print(sorted(truth))
+print(crossing_ratio(w), crossing_ratio(w, truth["row_order"],
+                                        truth["col_order"]))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+(20, 24) 122 banded False
+['col_labels', 'col_order', 'kind', 'labels', 'one_mode', 'orders', 'params', 'planted_crossings', 'row_labels', 'row_order']
+0.9081542537533117 0.29496614659994114
+\end{lstlisting}
+The shuffled table has a crossing ratio close to one, as a random order should; in the planted order the ratio falls to below a third. The five per cent of flipped entries keep it from falling further.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch03_gallery_blocks}
+\caption{Block-like kinds of bipartite graph, twenty rows by twenty-four columns. Top row: the table shuffled; middle row: in the planted order; bottom row: co-ordered. The number under each panel is the crossing ratio of the order shown (zero for a perfect order, one for a random one).}\label{fig:multipartite:galleryblocks}
+\end{figure}
+
+\Cref{fig:multipartite:galleryblocks} shows the block-like kinds at a realistic size. Read it column by column. The complete table is the same in all three rows and keeps a ratio of one: it has nothing to reveal. Blocks and bicliques are invisible in the shuffled table and clear in the planted order; co-ordering recovers them, and for the blocks it even finds fewer crossings than the planted order, because it also sorts the rows inside each block. With eight per cent noise the blocks are still found, but the scattered noise links keep the ratio at \cx{ch03_pat_noisy_ratio_found}. The checkerboard shows why the planted order is not always the best one: its planted order is the interleaved checkerboard, with a ratio of \cx{ch03_pat_checkerboard_ratio_planted}, while co-ordering sorts it into two blocks with a ratio of \cx{ch03_pat_checkerboard_ratio_found}. The random table has no planted order at all, yet co-ordering pushes its ratio down to \cx{ch03_pat_random_ratio_found}; this is the residual tidiness of the previous paragraph, and a warning that a moderately low ratio alone does not prove structure.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch03_gallery_orders}
+\caption{Order-like kinds of bipartite graph: nested, power law, banded, staircase, a band with eight per cent noise, and a one-mode Robinson table. The rows are as in the previous figure: shuffled, planted order, co-ordered; the numbers are crossing ratios.}\label{fig:multipartite:galleryorders}
+\end{figure}
+
+The order-like kinds of \cref{fig:multipartite:galleryorders} tell a different story. Banded and staircase tables are recovered exactly, with the same crossings as the planted order, and the noisy band nearly so. The nested table is turned from the planted upper triangle, with a ratio of \cx{ch03_pat_nested_ratio_planted}, above one, into a lower triangle with \cx{ch03_pat_nested_ratio_found}; this is the orientation effect of the six-by-six example at full size. The power-law table is planted in the order of decreasing degree, which is no better than random; co-ordering brings the ratio down to \cx{ch03_pat_powerlaw_ratio_found} by gathering the light elements around the heavy ones. The Robinson table, a one-mode kind discussed in \cref{sec:multipartite:onemode}, is recovered with its band of similarities along the diagonal.
+
+\begin{table}[tbp]\centering
+\caption{The kinds of bipartite graph of \cref{fig:multipartite:galleryblocks,fig:multipartite:galleryorders}: number of links, expected crossings in a random order, and crossings and crossing ratio in the planted order and in the co-ordered order.}\label{tab:multipartite:patterns}
+\small\cxtable{ch03_patterns}
+\end{table}
+
+\Cref{tab:multipartite:patterns} lists the numbers behind the two figures. Three groups stand out. For blocks, bicliques, banded and staircase tables the planted order is essentially optimal and co-ordering matches or beats it. For the checkerboard, the nested and the power-law tables the planted order is not a crossing-minimal one, and co-ordering finds a different, better order. For the complete and the random table there is nothing to plant, and the ratio of the best order is a measure of how much structure is \emph{not} there. The tables of this chapter suggest a rule of thumb: a ratio below about 0.2 signals strong structure, a ratio between about 0.3 and 0.5 is what noise, overlap or a random table of moderate size can produce, and a ratio near one means that the table has no order to show. The rule depends on the size of the table, as \cref{sec:crossings:expected} shows, and the permutation tests of \cref{ch:anomalies} replace it with a proper comparison.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch03_pattern_drawings}
+\caption{Small tables of six kinds, seven rows by eight columns, drawn as two-layer graphs in their co-ordered orders. Dots mark the crossings that remain; their number is written above each drawing.}\label{fig:multipartite:drawings}
+\end{figure}
+
+The same kinds look different as drawings. \Cref{fig:multipartite:drawings} shows small tables of seven rows and eight columns in their co-ordered orders. Blocks become separate bundles of links with crossings only inside each bundle, \cx{ch03_draw_blocks} in all; bicliques become dense bundles, whose \cx{ch03_draw_biclique} crossings are unavoidable; the banded table becomes a ladder whose rungs cross only their neighbours. The nested table keeps \cx{ch03_draw_nested} crossings even in its best order, because its heavy rows fan out over all columns, and the random table, \cx{ch03_draw_random} crossings, shows no bundles at all. The drawing makes plain what the ratio summarises: crossings that remain in the best order are a property of the data, not a failure of the method.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch03_noise}
+\caption{Crossing ratio as noise is added to four kinds of table of thirty rows and forty columns, averaged over three random tables per level. Solid lines: the co-ordered order; dashed lines: the planted order. The dotted line at one is the level of a random order.}\label{fig:multipartite:noise}
+\end{figure}
+
+Real tables are never clean, and \cref{fig:multipartite:noise} shows how quickly structure fades under noise. The horizontal axis is the share of entries flipped from zero to one or from one to zero; the vertical axis is the crossing ratio. For blocks and bands the ratio rises from \cx{ch03_noise_blocks_found0} and \cx{ch03_noise_banded_found0} without noise to about \cx{ch03_noise_blocks_found10} at ten per cent noise and \cx{ch03_noise_blocks_found20} at twenty, and the co-ordered order stays at or below the planted one: once noise is present, the planted order is no longer the best order, and a method that minimises crossings will find a slightly different one. The checkerboard behaves like blocks once it is sorted, and its dashed planted line stays near one. The nested table starts high, at \cx{ch03_noise_nested_found0}, because even its best order has many crossings, and its planted line lies above one. The figure gives a sense of scale for real data: a ratio of about \cx{ch03_noise_blocks_found10} can still hide clear blocks if one entry in ten is noise.
+
+\section{One-mode tables}\label{sec:multipartite:onemode}
+
+A one-mode table is ordered by one order on both axes (\cref{sec:schemas:tablegraph}), and its typical structures differ from those of two-mode tables. A \emph{Robinson} matrix is a symmetric table of similarities whose entries decrease, or at least do not increase, when one moves away from the diagonal along a row or a column \cite{robinson:1951}. It is the one-mode counterpart of a band: elements lie on a hidden line, and each is most similar to its neighbours on that line. Robinson matrices were introduced for the chronological ordering of archaeological deposits, and seriation in the narrow sense is the search for an order that makes a similarity table as close to Robinson form as possible. A \emph{modular} one-mode table, such as a design structure matrix of a product with several subsystems, consists of dense blocks on the diagonal, possibly joined by a few \emph{bus} elements that interact with everything \cite{steward:1981,browning:2016,eppinger:2012}. A \emph{co-occurrence} table counts how often two elements appear together, such as characters in the same chapter of a novel, and usually mixes both structures: tight groups, a few central elements, and chains between groups.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch03_onemode}
+\caption{Three one-mode tables in their recorded order (top) and co-ordered (bottom): a Robinson matrix of thirty elements on a hidden line, a design structure matrix of thirty components in four modules with two bus components, and the co-appearance table of the seventy-seven characters of Les Misérables. Numbers are crossing ratios.}\label{fig:multipartite:onemode}
+\end{figure}
+
+\Cref{fig:multipartite:onemode} shows one table of each kind. The Robinson matrix, generated with \code{bipartite\_pattern("robinson")}, is a cloud in the recorded order, with ratio \cx{ch03_om_robinson_rec}, and becomes a clean band with ratio \cx{ch03_om_robinson_fit} after co-ordering. The design structure matrix of \code{datasets.make\_dsm} has four modules and two bus components; co-ordering brings the ratio down from \cx{ch03_om_dsm_rec} to \cx{ch03_om_dsm_fit} and gathers the modules, but the two buses, whose links run through every module, pull some modules apart: the share of modules kept in one piece is only \cx{ch03_om_dsm_contig}. This is the known weakness of pure crossing minimisation on modular tables, which \cref{ch:coorder} repairs with a cell-preserving variant. The co-appearance table of Les Misérables \cite{knuth:1993}, loaded with \code{datasets.les\_miserables}, is already partly ordered in its recorded form, the order in which the characters enter the novel, with ratio \cx{ch03_om_lesmis_rec}; co-ordering halves it to \cx{ch03_om_lesmis_fit} and shows the groups of characters around Valjean, the Thénardiers and the students of the barricade as dense squares along the diagonal.
+
+\section{Collections of bipartite graphs}\label{sec:multipartite:collections}
+
+Most data sets of this book consist of several tables that share their sets. Each table is a bipartite graph between two sets, and the tables are glued together at the sets they share: the elements of a shared set are the same nodes in every table that contains them. The result is a single graph whose nodes fall into $k$ classes, the entity sets, and whose edges join nodes of two classes, or of the same class when a table is one-mode. A graph whose nodes are split into $k$ classes with edges only between different classes is called \emph{$k$-partite} or \emph{multipartite}; with one-mode tables the graph also has edges inside some classes, and we keep the name for this more general case, as the literature on multi-type relational data does \cite{long:2006}.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm, lab/.style={font=\scriptsize\sffamily\itshape, text=fcgray}]
+  % three separate tables
+  \begin{scope}[shift={(0,0)}]
+    \foreach \n/\y in {a1/0, a2/-0.5, a3/-1.0} {\node[rown] (A\n) at (0,\y) {\n};}
+    \foreach \n/\y in {b1/0.15, b2/-0.35, b3/-0.85, b4/-1.35} {\node[coln] (B\n) at (1.6,\y) {\n};}
+    \foreach \a/\b in {a1/b1, a1/b2, a2/b2, a3/b3, a3/b4} {\draw[lnk] (A\a) -- (B\b);}
+    \node[lab] at (0.8,0.6) {table A $\times$ B};
+  \end{scope}
+  \begin{scope}[shift={(0,-2.3)}]
+    \foreach \n/\y in {b1/0, b2/-0.5, b3/-1.0, b4/-1.5} {\node[coln] (C\n) at (0,\y) {\n};}
+    \foreach \n/\y in {c1/-0.25, c2/-0.75, c3/-1.25} {\node[thirdn] (CC\n) at (1.6,\y) {\n};}
+    \foreach \a/\b in {b1/c1, b2/c1, b3/c2, b4/c3} {\draw[lnk] (C\a) -- (CC\b);}
+    \node[lab] at (0.8,0.45) {table B $\times$ C};
+  \end{scope}
+  \begin{scope}[shift={(0,-4.8)}]
+    \foreach \n/\y in {b1/0, b2/-0.5, b3/-1.0, b4/-1.5} {\node[coln] (D\n) at (0,\y) {\n};}
+    \foreach \n/\y in {d1/-0.4, d2/-1.1} {\node[fourthn] (DD\n) at (1.6,\y) {\n};}
+    \foreach \a/\b in {b1/d1, b2/d1, b4/d2} {\draw[lnk] (D\a) -- (DD\b);}
+    \node[lab] at (0.8,0.45) {table B $\times$ D};
+  \end{scope}
+  \draw[arrow] (2.5,-2.9) -- node[above, font=\scriptsize\sffamily]{glue at B} (4.3,-2.9);
+  % merged 4-partite graph
+  \begin{scope}[shift={(5.0,-1.5)}]
+    \foreach \n/\y in {a1/0, a2/-0.9, a3/-1.8} {\node[rown] (M\n) at (0,\y) {\n};}
+    \foreach \n/\y in {b1/0.15, b2/-0.55, b3/-1.25, b4/-1.95} {\node[coln] (M\n) at (2.0,\y) {\n};}
+    \foreach \n/\y in {c1/0.6, c2/0.0, c3/-0.6} {\node[thirdn] (M\n) at (4.0,\y) {\n};}
+    \foreach \n/\y in {d1/-1.6, d2/-2.3} {\node[fourthn] (M\n) at (4.0,\y) {\n};}
+    \foreach \a/\b in {a1/b1, a1/b2, a2/b2, a3/b3, a3/b4, b1/c1, b2/c1, b3/c2, b4/c3, b1/d1, b2/d1, b4/d2} {\draw[lnk] (M\a) -- (M\b);}
+    \node[layerlbl] at (0,0.75) {A}; \node[layerlbl] at (2.0,0.75) {B};
+    \node[layerlbl] at (4.0,1.2) {C}; \node[layerlbl] at (4.0,-3.0) {D};
+    \node[lab] at (2.0,-3.0) {one 4-partite graph};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Three tables that share the set B (left) merge into one 4-partite graph (right). The four elements of B are the same nodes in all three tables; in the merged graph every edge still joins two different sets, and the order of B must serve all three tables at once.}\label{fig:multipartite:merge}
+\end{figure}
+
+\Cref{fig:multipartite:merge} glues three small tables. On the left, the table A~$\times$~B, the table B~$\times$~C and the table B~$\times$~D each have their own copy of the four elements b1 to b4. On the right the copies are merged into one layer, and the twelve edges of the three tables become one graph of twelve nodes in four classes. The merge changes nothing in the tables, but it changes the ordering problem: each table alone would choose its own order of B, and the merged graph allows only one. This is the reason why co-ordering is more than ordering each table separately, and the reason why a multipartite graph, not a list of tables, is the natural object of this book.
+
+Formally, a multipartite graph of $k$ sets $V_1,\dots,V_k$ with $n_p=\lvert V_p\rvert$ elements has one relation matrix $\mW_{pq}\in\R^{n_p\times n_q}$ for every pair of sets that are linked, and possibly a one-mode matrix $\mW_{pp}$ for a set with internal links. Its schema graph $G_S$ (\cref{sec:schemas:shapes}) has an edge between $p$ and $q$ whenever $\mW_{pq}$ exists. The schema graph is the skeleton of the multipartite graph: it says which pairs of sets may be linked, while the matrices say which elements are.
+
+\section{Three ways to draw a multipartite graph}\label{sec:multipartite:draw}
+
+A multipartite graph can be drawn in three complementary ways, and each answers a different question. The \emph{layered drawing} places every set on its own line and draws every link; it shows individual elements and their links, and its crossings measure how well the orders fit. The \emph{schema graph} draws every set as one node and every relation as one edge; it shows which sets are linked and nothing about the elements. The \emph{block matrix} stacks all sets along both axes of one large matrix and fills a block for every relation; it shows all links of all relations at once, with no crossings to worry about, and the pattern of its blocks shows the schema.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % (a) layered drawing
+  \begin{scope}
+    \node[rown] (a1) at (0,-0.4) {a1}; \node[rown] (a2) at (0,-1.4) {a2};
+    \node[coln] (b1) at (1.6,0) {b1}; \node[coln] (b2) at (1.6,-0.9) {b2}; \node[coln] (b3) at (1.6,-1.8) {b3};
+    \node[thirdn] (c1) at (3.2,-0.4) {c1}; \node[thirdn] (c2) at (3.2,-1.4) {c2};
+    \foreach \a/\b in {a1/b1, a1/b2, a2/b2, a2/b3} {\draw[lnk] (\a) -- (\b);}
+    \foreach \a/\b in {b1/c1, b2/c1, b2/c2, b3/c2} {\draw[lnk, draw=fcgreen] (\a) -- (\b);}
+    \node[layerlbl] at (0,0.6) {A}; \node[layerlbl] at (1.6,0.6) {B}; \node[layerlbl] at (3.2,0.6) {C};
+    \node[rellbl] at (0.8,0.35) {R}; \node[rellbl] at (2.4,0.35) {S};
+    \node[font=\small\sffamily] at (1.6,-2.75) {(a) layered drawing};
+  \end{scope}
+  % (b) schema graph
+  \begin{scope}[shift={(4.6,-0.9)}]
+    \node[setn, minimum width=9mm] (A) at (0,0) {A\\[-2pt]\scriptsize 2};
+    \node[setn, minimum width=9mm] (B) at (1.6,0) {B\\[-2pt]\scriptsize 3};
+    \node[setn, minimum width=9mm] (C) at (3.2,0) {C\\[-2pt]\scriptsize 2};
+    \draw[rel] (A) -- node[rellbl, above=2pt]{R} (B); \draw[rel, draw=fcgreen] (B) -- node[rellbl, above=2pt]{S} (C);
+    \node[font=\small\sffamily] at (1.6,-1.85) {(b) schema graph};
+  \end{scope}
+  % (c) block matrix
+  \begin{scope}[shift={(9.4,0.2)}]
+    \foreach \row [count=\i] in {{0,0,1,1,0,0,0},{0,0,0,1,1,0,0},{2,0,0,0,0,3,0},{2,2,0,0,0,3,3},{0,2,0,0,0,0,3},{0,0,4,4,0,0,0},{0,0,0,4,4,0,0}} {
+      \foreach \v [count=\j] in \row {
+        \ifcase\v \node[cell0] at (\j*0.4,-\i*0.4) {};
+        \or \node[cell1] at (\j*0.4,-\i*0.4) {};
+        \or \node[cellw=40] at (\j*0.4,-\i*0.4) {};
+        \or \node[rectangle, fill=fcgreen, minimum size=3.6mm, inner sep=0pt, draw=white, line width=0.3pt] at (\j*0.4,-\i*0.4) {};
+        \or \node[rectangle, fill=fcgreen!40, minimum size=3.6mm, inner sep=0pt, draw=white, line width=0.3pt] at (\j*0.4,-\i*0.4) {};
+        \fi
+      }
+    }
+    \foreach \l [count=\j] in {a1,a2,b1,b2,b3,c1,c2} {\node[matlbl] at (\j*0.4,-0.08) {\l}; \node[matlbl, anchor=east] at (0.2,-\j*0.4) {\l};}
+    \draw[fcink, thin] (1.0,-0.2) -- (1.0,-3.0); \draw[fcink, thin] (2.2,-0.2) -- (2.2,-3.0);
+    \draw[fcink, thin] (0.2,-1.0) -- (3.0,-1.0); \draw[fcink, thin] (0.2,-2.2) -- (3.0,-2.2);
+    \node[font=\small\sffamily] at (1.6,-3.55) {(c) block matrix};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{One small multipartite graph drawn three ways. The layered drawing (a) shows every element and link of the two relations R and S; the schema graph (b) shows only the sets and relations; the block matrix (c) holds both relations twice, as R and S above the diagonal and as their transposes (pale) below it, with thin lines between the sets.}\label{fig:multipartite:threeways}
+\end{figure}
+
+\Cref{fig:multipartite:threeways} draws one tiny graph in the three ways. The graph has two elements in A, three in B and two in C, the relation R between A and B and the relation S between B and C, four links each. The layered drawing (a) needs three lines and shows that the given orders produce no crossings. The schema graph (b) is a chain of three sets. The block matrix (c) is a seven-by-seven matrix with \cx{ch03_tiny_nnz} non-zero entries: R occupies the block of rows a1, a2 and columns b1 to b3, S the block of rows b1 to b3 and columns c1, c2, and their transposes the mirrored blocks. The blocks A~$\times$~C and the diagonal blocks are empty, because there is no relation between A and C and no one-mode relation. In code the block matrix is one method call.
+\begin{lstlisting}
+import numpy as np
+from cocross import Schema
+s = Schema()
+s.add_relation("A", "B", np.array([[1, 1, 0], [0, 1, 1]]), name="R")
+s.add_relation("B", "C", np.array([[1, 0], [1, 1], [0, 1]]), name="S")
+B, offsets = s.block_matrix()
+print(offsets)
+print(B.toarray().astype(int))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+{'A': (0, 2), 'B': (2, 5), 'C': (5, 7)}
+[[0 0 1 1 0 0 0]
+ [0 0 0 1 1 0 0]
+ [1 0 0 0 0 1 0]
+ [1 1 0 0 0 1 1]
+ [0 1 0 0 0 0 1]
+ [0 0 1 1 0 0 0]
+ [0 0 0 1 1 0 0]]
+\end{lstlisting}
+The offsets say where each set starts and stops along the axes, so that every block can be cut out again.
+
+The three views scale differently. A layered drawing of a realistic multipartite graph is readable only when the orders are good and the number of links is moderate. The data set used in the next figures is a generated bill of materials (\code{datasets.make\_multipartite}) with five sets, products, assemblies, parts, materials and suppliers, \cx{ch03_bom_elements} elements in all, and five relations, among them a one-mode table of interfaces between parts; three groups of elements are planted across all sets.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch03_bom_multipartite}
+\caption{A generated bill of materials, co-ordered, drawn in four layers: products, assemblies, parts and suppliers. Numbers above the gaps count the crossings of each relation; the green arcs beside the part layer are the one-mode interface table, whose crossings are counted below.}\label{fig:multipartite:bommulti}
+\end{figure}
+
+The layered drawing of \cref{fig:multipartite:bommulti} shows four of the five sets in their co-ordered orders. The three planted groups appear as three bands running from left to right: assemblies A12 to A1, parts Pt18 to Pt6 and suppliers S2 to S9 form the first band, and the other two follow below. The assemblies, parts and suppliers each fall into exactly one run per group. The products do not quite: their block contiguity is \cx{ch03_bom_contig_product}, because product Pr6 of the first group has a noise link to assembly A6 of the third group; the average position of its two assemblies, A1 and A6, falls among the assemblies of the second group, and the product lands there, next to Pr2. The relations differ in how well the common orders suit them: the product--assembly table has a crossing ratio of \cx{ch03_bom_ratio_consistsof}, the assembly--part table \cx{ch03_bom_ratio_contains} and the part--supplier table \cx{ch03_bom_ratio_boughtfrom}. The interface arcs, drawn beside the parts, stay inside the groups. The material layer is missing because a line of layers can hold only a path through the schema; the package lists the relations it could not draw, and the next two views show everything.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.8\textwidth]{ch03_bom_blocks}
+\caption{The block pattern of the bill of materials: every set on both axes, a filled block for every relation (dark) and its transpose (pale), the one-mode interface table on the diagonal (green), and grey blocks for pairs of sets without a relation.}\label{fig:multipartite:bomblocks}
+\end{figure}
+
+\Cref{fig:multipartite:bomblocks} is the schema graph written as a matrix. Each set takes a band of rows and the same band of columns, as wide as its number of elements; each relation fills its block and the mirrored block; the interface table is the green diagonal block of the parts. The pattern is that of a tree: the product row band touches only the assemblies, the assembly band the products and parts, and the part band everything else. The view is drawn by \code{viz.block\_matrix} with \code{mode="blocks"}, which draws the pattern and the relation names instead of the links.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.93\textwidth]{ch03_bom_block_links}
+\caption{The block matrix of the co-ordered bill of materials with every link drawn. Every set is in its found order along both axes, so the planted groups form staircases in all blocks at once.}\label{fig:multipartite:bomlinks}
+\end{figure}
+
+With the links drawn in, the block matrix of \cref{fig:multipartite:bomlinks} becomes the most complete single picture of the data. All \cx{ch03_bom_nnz} non-zero entries are visible, none hides another, and because each set has one order on both axes, the same element occupies the same row band and column band in every block. The three groups therefore appear as three steps of a staircase in every filled block, and the interface table on the diagonal shows three dense squares. The price of completeness is that every two-mode relation is drawn twice and the empty blocks take space; for schemas with many sets and few relations the compact mosaic of \cref{ch:views} is often the better choice.
+
+\section{Structured block matrices}\label{sec:multipartite:blocks}
+
+The block matrix of a multipartite graph has a name in several fields: it is a supra-adjacency matrix in the sense of multilayer networks \cite{kivela:2014}, whose layers here are the entity sets, engineers who work with multiple-domain matrices call it an MDM \cite{lindemann:2009}, and in data fusion it is the block matrix of all relations that is factorised at once \cite{zitnik:2015}. For $k$ sets in a fixed sequence it is the symmetric matrix
+\begin{equation}
+\mB = \begin{pmatrix}
+\mW_{11} & \mW_{12} & \cdots & \mW_{1k}\\
+\mW_{12}\T & \mW_{22} & \cdots & \mW_{2k}\\
+\vdots & & \ddots & \vdots\\
+\mW_{1k}\T & \mW_{2k}\T & \cdots & \mW_{kk}
+\end{pmatrix}\in\R^{N\times N},\qquad N=\sum_{p=1}^k n_p,
+\label{eq:multipartite:supra}
+\end{equation}
+where $\mW_{pq}$ is the relation between sets $p$ and $q$ (the sum of all parallel relations between them), $\mW_{pp}$ a one-mode relation of set $p$, and every missing relation a block of zeros. The structure of $\mB$ is fixed by the schema graph: block $(p,q)$ is non-zero only if $G_S$ has an edge between $p$ and $q$, and diagonal block $(p,p)$ only if $G_S$ has a loop at $p$. In other words, the pattern of non-zero blocks of $\mB$ is the adjacency matrix of the schema graph, loops included.
+
+Co-ordering acts on $\mB$ in a particular way. An order of set $p$ is a permutation matrix $\mP_p$, and the orders of all sets together form the block-diagonal permutation $\mP=\operatorname{diag}(\mP_1,\dots,\mP_k)$. The reordered block matrix is
+\begin{equation}
+\mP\mB\mP\T, \qquad \text{with blocks } \mP_p\mW_{pq}\mP_q\T.
+\label{eq:multipartite:permute}
+\end{equation}
+Every block is reordered by the orders of its own two sets, and one order acts on all the blocks of its row band and of its column band at once. This is co-ordering stated as a matrix operation: a permutation of the rows and columns of $\mB$ that may move elements within their set but never across sets, and that keeps the rows and columns of one-mode blocks in the same order. An ordinary permutation of $\mB$ that mixed the sets would destroy the block pattern; \cref{fig:multipartite:bycluster} below shows that such a permutation can nevertheless be useful as a second view.
+
+\begin{apibox}{Schema.block\_matrix(orders=None, sets=None, symmetric=True)}
+Returns \code{(B, offsets)}: the block matrix of \cref{eq:multipartite:supra} as a SciPy sparse matrix and a dictionary from set names to \code{(start, stop)} along the axes. \code{orders}: a dictionary of orders per set or a fitted model; default the input orders. \code{sets}: the sets and their sequence along the axes; default the schema order. \code{symmetric}: also fill the transposed block of every two-mode relation (with \code{False} only the block of the relation's own direction is filled). One-mode relations sit on the diagonal and parallel relations add up. The view \code{viz.block\_matrix(model\_or\_schema, *, orders=None, cells=None, sets=None, mode="links", symmetric=True, labels="auto", max\_elements=1200, title=None, figsize=None, theme=None)} draws it, every link with \code{mode="links"} or only the block pattern with the relation names with \code{mode="blocks"}.
+\end{apibox}
+
+\subsection{Which schemas give which matrix}\label{sec:multipartite:patterns}
+
+Because the block pattern of $\mB$ is the adjacency matrix of $G_S$, each shape of schema gives a characteristic matrix, and the sequence of the sets along the axes decides how compact the pattern looks. \Cref{fig:multipartite:shapes} draws the patterns for the shapes of \cref{fig:schemas:shapes}.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm, sn/.style={circle, draw=fcbrand, fill=fcbrand!10, thick, minimum size=5mm, inner sep=0pt, font=\scriptsize\sffamily}, capt/.style={font=\small\sffamily}, sub/.style={font=\scriptsize\sffamily\itshape, text=fcgray}]
+  \def\s{0.42}
+  % helper: draw an n x n grid at the current origin
+  \newcommand{\bgrid}[1]{\draw[fcgray!60, line width=0.3pt] (0,-#1*\s) grid[step=\s] (#1*\s,0);}
+  \newcommand{\bfill}[2]{\fill[fcbrand!70] ({(#2-1)*\s},{-(#1-1)*\s}) rectangle ++(\s,-\s); \fill[fcbrand!30] ({(#1-1)*\s},{-(#2-1)*\s}) rectangle ++(\s,-\s);}
+  \newcommand{\bdiag}[1]{\fill[fcgreen!60] ({(#1-1)*\s},{-(#1-1)*\s}) rectangle ++(\s,-\s);}
+  \newcommand{\blab}[1]{\foreach \l [count=\i] in {#1} {\node[font=\scriptsize\sffamily] at ({(\i-0.5)*\s},0.2) {\l}; \node[font=\scriptsize\sffamily] at (-0.2,{-(\i-0.5)*\s}) {\l};}}
+  % star
+  \begin{scope}[shift={(0,0)}]
+    \node[sn] (c) at (0.85,1.35) {A}; \node[sn] (l1) at (0.25,1.95) {B}; \node[sn] (l2) at (1.45,1.95) {C}; \node[sn] (l3) at (1.45,0.85) {D};
+    \draw[rel] (c) -- (l1); \draw[rel] (c) -- (l2); \draw[rel] (c) -- (l3);
+    \begin{scope}[shift={(0.0,-0.1)}] \bfill{1}{2}\bfill{1}{3}\bfill{1}{4}\bgrid{4}\blab{A,B,C,D} \end{scope}
+    \node[capt] at (0.85,-2.1) {star}; \node[sub] at (0.85,-2.5) {arrowhead};
+  \end{scope}
+  % chain
+  \begin{scope}[shift={(3.0,0)}]
+    \node[sn] (c1) at (0.1,1.0) {A}; \node[sn] (c2) at (0.6,1.7) {B}; \node[sn] (c3) at (1.1,1.0) {C}; \node[sn] (c4) at (1.6,1.7) {D};
+    \draw[rel] (c1) -- (c2) -- (c3) -- (c4);
+    \begin{scope}[shift={(0.0,-0.1)}] \bfill{1}{2}\bfill{2}{3}\bfill{3}{4}\bgrid{4}\blab{A,B,C,D} \end{scope}
+    \node[capt] at (0.85,-2.1) {chain}; \node[sub] at (0.85,-2.5) {block tridiagonal};
+  \end{scope}
+  % tree
+  \begin{scope}[shift={(6.0,0)}]
+    \node[sn] (t1) at (0.2,1.55) {A}; \node[sn] (t2) at (0.9,1.55) {B}; \node[sn] (t3) at (1.6,2.0) {C}; \node[sn] (t4) at (1.6,1.1) {D}; \node[sn] (t5) at (0.2,0.85) {E};
+    \draw[rel] (t1) -- (t2); \draw[rel] (t2) -- (t3); \draw[rel] (t2) -- (t4); \draw[rel] (t1) -- (t5);
+    \begin{scope}[shift={(0.0,-0.25)}] \def\s{0.34} \bfill{1}{2}\bfill{2}{3}\bfill{2}{4}\bfill{1}{5}\bgrid{5}\blab{A,B,C,D,E} \end{scope}
+    \node[capt] at (0.85,-2.1) {tree}; \node[sub] at (0.85,-2.5) {no cycle of blocks};
+  \end{scope}
+  % cycle
+  \begin{scope}[shift={(9.0,0)}]
+    \node[sn] (y1) at (0.3,1.95) {A}; \node[sn] (y2) at (1.4,1.95) {B}; \node[sn] (y3) at (1.4,0.9) {C}; \node[sn] (y4) at (0.3,0.9) {D};
+    \draw[rel] (y1) -- (y2) -- (y3) -- (y4) -- (y1);
+    \begin{scope}[shift={(0.0,-0.1)}] \bfill{1}{2}\bfill{2}{3}\bfill{3}{4}\bfill{1}{4}\bgrid{4}\blab{A,B,C,D} \end{scope}
+    \node[capt] at (0.85,-2.1) {cycle}; \node[sub] at (0.85,-2.5) {block cyclic};
+  \end{scope}
+  % one-mode loops
+  \begin{scope}[shift={(12.0,0)}]
+    \node[sn] (o1) at (0.4,1.1) {A}; \node[sn] (o2) at (1.4,1.1) {B};
+    \draw[rel] (o1) -- (o2); \draw[rel] (o1) to[out=120, in=60, looseness=7] (o1); \draw[rel] (o2) to[out=120, in=60, looseness=7] (o2);
+    \begin{scope}[shift={(0.4,-0.1)}] \bdiag{1}\bdiag{2}\bfill{1}{2}\bgrid{2}\blab{A,B} \end{scope}
+    \node[capt] at (0.85,-2.1) {one-mode loops}; \node[sub] at (0.85,-2.5) {diagonal blocks};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{The block pattern of the supra-adjacency matrix for five shapes of schema. Above: the schema graph; below: one square per pair of sets, dark for a relation, pale for its transpose, green for a one-mode relation on the diagonal, white for no relation. The sets are listed in the sequence that gives the most compact pattern.}\label{fig:multipartite:shapes}
+\end{figure}
+
+The patterns of \cref{fig:multipartite:shapes} can be read off the schema graphs. A \emph{star} with its centre listed first gives an \emph{arrowhead}: a full first block row and block column and nothing else, the shape that sparse-matrix theory calls a bordered block-diagonal matrix with empty diagonal blocks. A \emph{chain} listed along its path gives a \emph{block tridiagonal} matrix: every set is linked only to its neighbours in the sequence, so all blocks lie next to the diagonal. A \emph{tree} gives a pattern without any cycle of blocks; listing the sets in the order of a depth-first walk keeps the blocks of each subtree together. A \emph{cycle} gives a \emph{block cyclic} matrix: the tridiagonal band of the chain plus the two corner blocks that close the loop. One-mode relations sit on the diagonal, so a schema of one-mode tables only would give a block-diagonal matrix, and a multiple-domain matrix in the sense of Lindemann and co-authors \cite{lindemann:2009} has design structure matrices on the diagonal and domain mapping matrices \cite{danilovic:2007} off the diagonal.
+
+The sequence of the sets along the axes is a choice, and it is itself an ordering problem, one level up. The \emph{block bandwidth} of a sequence is the largest distance, counted in sets, between two linked sets; all non-zero blocks lie within that distance of the diagonal. A chain is exactly the connected schema that can reach block bandwidth one. A cycle cannot, but it never needs more than two: for the cycle A--B--C--D--A the sequence A, B, D, C puts every pair of linked sets at distance one or two, which turns the corner blocks of the block-cyclic form into a band of width two. A star with $m$ leaves needs a bandwidth of at least $\lceil m/2\rceil$, reached by placing the centre in the middle; the arrowhead, with the centre first, has bandwidth $m$ but is easier to read. These bandwidths are proved in \cref{app:proofs} (\cref{prop:proofs:bandwidth}). Choosing the sequence of the sets is the bandwidth problem of the small graph $G_S$; choosing the orders within the sets is co-ordering.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch03_block_shapes}
+\caption{The block matrices of six generated schemas with three planted groups and ten elements per set, shuffled (top) and co-ordered (bottom). Dark dots are links; grey lines separate the sets. The kind reported by the package is in brackets.}\label{fig:multipartite:blockshapes}
+\end{figure}
+
+\Cref{fig:multipartite:blockshapes} shows the same patterns on real block matrices, computed with \code{Schema.block\_matrix} from schemas generated by \code{make\_multipartite}. In the top row the elements are shuffled: the blocks are already in place, because the block pattern depends only on the schema, but each block is a cloud. In the bottom row every set is in its co-ordered order, and every filled block becomes a staircase of three steps, the planted groups. The arrowhead of the star, the tridiagonal band of the chain, the corner blocks of the cycle and the diagonal one-mode block of the star with a design structure matrix are all visible. The last column has two parallel relations between A and B, which add up in one block, and a third relation between B and C; the package reports this schema as a star, with B in the centre.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.93\textwidth]{ch03_mdm}
+\caption{A multiple-domain matrix: a design structure matrix of eighteen components and a dependency table of twelve functions on the diagonal, the component--function and component--team tables off the diagonal, all co-ordered. The empty function--team blocks are grey.}\label{fig:multipartite:mdm}
+\end{figure}
+
+A multiple-domain matrix in the engineering sense is shown in \cref{fig:multipartite:mdm}. The diagonal holds two one-mode tables, the interfaces between components and the dependencies between functions; the off-diagonal blocks hold the domain mapping matrices that say which component realises which function and which team designs which component. After co-ordering, the component modules are dense squares on the diagonal, each module realises a contiguous group of functions, and each is designed by a contiguous group of teams: the three planted modules are all in one piece (contiguity \cx{ch03_mdm_contig_component}). The figure is the kind of picture that engineering management reads to align product architecture with organisation \cite{eppinger:2012}.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch03_bom_by_cluster}
+\caption{Two permutations of the same supra-adjacency matrix of the bill of materials. Left: sorted by set, every set in its co-ordered order (a block-diagonal permutation). Right: sorted by planted group across all sets, the sets within a group marked by the colour strips; the vermilion lines separate the groups.}\label{fig:multipartite:bycluster}
+\end{figure}
+
+The block matrix also admits a permutation that ignores the sets. \Cref{fig:multipartite:bycluster} sorts the \cx{ch03_bom_n} rows and columns of the bill of materials first by the planted group and only then by set. On the left, the familiar view sorted by set shows the schema: the tree of blocks, each with a staircase inside. On the right the same matrix, sorted by group, becomes block diagonal: \cx{ch03_bom_k} dense squares, one per group, each containing elements of all five sets, with the few links between groups outside the squares. The two pictures are two readings of one multipartite graph. The left one answers how the sets relate and in what orders; the right one answers which elements of different sets belong together. Co-ordering produces the left one directly, and the cells of \cref{ch:cells} turn it into the right one.
+
+\section{What multipartite graphs represent}\label{sec:multipartite:apps}
+
+The same structure appears in very different fields under different names. \Cref{fig:multipartite:families} draws the schema graphs of seven families of applications that recur in this book; the domain is only an example in each case, and the methods do not depend on it.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm, fs/.style={draw=fcbrand, fill=fcbrand!8, rounded corners=2pt, thick, minimum height=5mm, minimum width=12mm, inner sep=1.5pt, font=\scriptsize\sffamily}, capt/.style={font=\small\sffamily}, rl/.style={draw=fcbrand, line width=1.0pt}, lp/.style={draw=fcbrand, line width=1.0pt, looseness=5}]
+  % 1 bill of materials
+  \begin{scope}[shift={(0,0)}]
+    \node[fs] (a) at (0,2.0) {product}; \node[fs] (b) at (0,1.2) {assembly}; \node[fs] (c) at (0,0.4) {part};
+    \node[fs] (d) at (1.7,0.9) {material}; \node[fs] (e) at (1.7,-0.1) {supplier};
+    \draw[rl] (a) -- (b) -- (c); \draw[rl] (c) -- (d); \draw[rl] (c) -- (e);
+    \node[capt] at (0.85,-0.9) {bill of materials};
+  \end{scope}
+  % 2 V-model traceability
+  \begin{scope}[shift={(4.3,0)}]
+    \node[fs] (a) at (0,2.0) {requirement}; \node[fs] (b) at (0,1.2) {function}; \node[fs] (c) at (0,0.4) {component};
+    \node[fs] (d) at (1.8,1.2) {test};
+    \draw[rl] (a) -- (b) -- (c); \draw[rl] (c) -- (d); \draw[rl] (a) -- (d);
+    \draw[lp] (c) to[out=-120, in=-60] (c);
+    \node[capt] at (0.9,-0.9) {V-model traceability};
+  \end{scope}
+  % 3 QFD
+  \begin{scope}[shift={(8.6,0)}]
+    \node[fs] (a) at (0,2.0) {customer need}; \node[fs] (b) at (0,1.2) {technical char.}; \node[fs] (c) at (0,0.4) {part char.};
+    \node[fs] (d) at (1.9,0.4) {process step};
+    \draw[rl] (a) -- (b) -- (c) -- (d);
+    \draw[lp] (b) to[out=-10, in=30] (b); \draw[lp] (c) to[out=-120, in=-60] (c);
+    \node[capt] at (0.9,-0.9) {quality function deployment};
+  \end{scope}
+  % 4 scientometrics
+  \begin{scope}[shift={(0.4,-3.7)}]
+    \node[fs] (p) at (0.9,1.0) {paper}; \node[fs] (a) at (0,2.0) {author}; \node[fs] (v) at (1.8,2.0) {venue}; \node[fs] (k) at (1.8,0.0) {concept};
+    \draw[rl] (p) -- (a); \draw[rl] (p) -- (v); \draw[rl] (p) -- (k); \draw[lp] (p) to[out=-150, in=-100] (p);
+    \node[capt] at (0.9,-0.9) {scientometrics};
+  \end{scope}
+  % 5 OCEL
+  \begin{scope}[shift={(4.7,-3.7)}]
+    \node[fs] (cu) at (0,2.0) {customer}; \node[fs] (o) at (1.6,2.0) {order}; \node[fs] (i) at (1.6,1.0) {item}; \node[fs] (pk) at (1.6,0.0) {package};
+    \node[fs] (ac) at (0,0.5) {activity};
+    \draw[rl] (cu) -- (o) -- (i) -- (pk); \draw[rl] (ac) -- (cu); \draw[rl] (ac) -- (o); \draw[rl] (ac) -- (i); \draw[rl] (ac) -- (pk);
+    \node[capt] at (0.8,-0.9) {object-centric event log};
+  \end{scope}
+  % 6 knowledge graph
+  \begin{scope}[shift={(8.9,-3.7)}]
+    \node[fs] (pr) at (0,1.0) {product}; \node[fs] (co) at (1.7,1.0) {component};
+    \node[fs] (st) at (0,2.0) {standard}; \node[fs] (mk) at (0,0.0) {market};
+    \node[fs] (ma) at (1.7,2.0) {material}; \node[fs] (su) at (1.7,0.0) {supplier};
+    \draw[rl] (pr) -- (co); \draw[rl] (pr) -- (st); \draw[rl] (pr) -- (mk); \draw[rl] (co) -- (ma); \draw[rl] (co) -- (su);
+    \draw[lp] (co) to[out=-20, in=20] (co);
+    \node[capt] at (0.85,-0.9) {product knowledge graph};
+  \end{scope}
+  % 7 ecology RLQ
+  \begin{scope}[shift={(4.3,-7.4)}]
+    \node[fs] (r) at (0,2.0) {environment}; \node[fs] (s) at (0,1.0) {site}; \node[fs] (l) at (1.9,1.0) {species}; \node[fs] (q) at (1.9,0.0) {trait};
+    \draw[rl] (r) -- node[rellbl, left]{R} (s); \draw[rl] (s) -- node[rellbl, above]{L} (l); \draw[rl] (l) -- node[rellbl, right]{Q} (q);
+    \node[capt] at (0.95,-0.9) {ecology (RLQ)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Schema graphs of seven families of multipartite data. Boxes are entity sets, lines relations, loops one-mode relations: interfaces between components, the roof of a house of quality, citations between papers, substitutes between components.}\label{fig:multipartite:families}
+\end{figure}
+
+A \emph{bill of materials} breaks products into assemblies, parts and materials and names the suppliers of the parts; it is a tree, or a chain when the supplier table is left out, and its tables are the product structure that cell formation and supplier management read. A \emph{V-model traceability} chain links requirements to functions, functions to components and components to tests, with a design structure matrix of the components and a direct link from tests back to the requirements they verify; the extra link closes a cycle, which is typical of engineering data. \emph{Quality function deployment} translates customer needs into technical characteristics, part characteristics and process steps through a sequence of houses of quality \cite{chan:2002}; the houses are a chain of two-mode tables, and the roof of each house, the correlations between technical characteristics, is a one-mode loop that may carry negative entries. \emph{Bibliographic data} link authors, papers, venues and concepts, with citations between papers as a loop; the schema is a star around the papers, the network schema of \cref{sec:schemas:typed} \cite{sun:2009b}.
+
+An \emph{object-centric event log} records events that touch several objects of several types at once, such as an order, its items and the package that ships them; counting how often two objects, or an object and an activity, occur in the same event gives a general schema with several cycles (\cref{sec:schemas:io}). A \emph{knowledge graph} gives a schema with one set per class and one relation per predicate, as the product knowledge graph of \cref{sec:schemas:kg} showed. In \emph{ecology}, finally, the three tables of the RLQ analysis link sites to environmental variables (R), sites to species (L) and species to their traits (Q) \cite{doledec:1996}; the chain environment--site--species--trait is the classical setting of the fourth-corner problem, which asks how traits relate to the environment through the sites and species that connect them \cite{dray:2008}.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.93\textwidth]{ch03_ocel_block}
+\caption{The block matrix of a generated object-centric event log of an online shop, co-ordered: customers, items, orders, packages and activities on both axes. The large item set dominates the matrix; the item--item block on its diagonal links items that share events.}\label{fig:multipartite:ocelblock}
+\end{figure}
+
+The event log of \cref{sec:schemas:io} shows what a general schema looks like as a block matrix. In \cref{fig:multipartite:ocelblock} all \cx{ch03_ocel_elements} objects and activities lie on both axes, and \cx{ch03_ocel_relations} relations fill most of the blocks. The co-ordered orders turn the item--order and item--package blocks into thin diagonal lines, because every item belongs to one order and one package, and the item--item block into small squares along the diagonal, the items that share events, mostly the items of one order. The activity band is narrow, eight activities, but its blocks are full: every object takes part in several activities. Such a picture is a quick check of an event log: an order whose items were shipped in packages of another customer would appear as a dot off the diagonal lines.
+
+\section{Generators for every pattern and schema}\label{sec:multipartite:generators}
+
+Testing a method needs data whose structure is known. The package contains generators for every kind of table and every shape of schema of this chapter, and each returns, besides the schema or the matrix, a \code{truth} dictionary with the planted structure. \Cref{tab:multipartite:generators} lists them.
+
+\begin{table}[tbp]\centering
+\caption{The generators of \code{cocross.datasets} and what they plant. Every generator shuffles the elements by default and returns the planted orders and group labels in its \code{truth}.}\label{tab:multipartite:generators}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.62\linewidth}}
+\toprule
+generator & what it plants \\
+\midrule
+\code{bipartite\_pattern} & one table of a given kind: blocks, biclique, complete, nested, banded, staircase, checkerboard, random, power law, Robinson; noise, link values \\
+\code{make\_star} & a centre set with several attribute tables, aligned groups \\
+\code{make\_chain} & a chain of sets with aligned groups \\
+\code{make\_cycle} & a cycle of sets, optionally twisted so that the groups do not close \\
+\code{make\_dsm} & a one-mode design structure matrix with modules and bus elements \\
+\code{make\_multipartite} & aligned groups on any schema given as an edge list or a networkx graph; loops become one-mode tables, parallel edges parallel relations \\
+\code{make\_signed} & a signed table (or one-mode table) with positive blocks and negative links between them \\
+\code{make\_overlapping} & blocks that share part of their rows and columns \\
+\code{make\_ocel\_log} & an object-centric event log of an online shop \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The most general generator is \code{make\_multipartite}. It takes the schema as a list of edges between set names, with an optional relation name, plants $k$ groups that are aligned across all sets, so that group $g$ of one set links mostly to group $g$ of its neighbours, and adds noise. The planted group labels make it possible to measure what a method recovers: \code{datasets.block\_contiguity} gives the share of groups that form one run in an order, and \code{datasets.order\_agreement} the absolute Kendall correlation between a found and a planted order, for structures such as bands where the order within the groups matters.
+\begin{lstlisting}
+from cocross import CoCross, datasets
+from cocross.datasets import block_contiguity
+spec = [("product", "assembly"), ("assembly", "part"),
+        ("part", "material"), ("part", "part")]
+s, truth = datasets.make_multipartite(spec, k=3, sizes=12, noise=0.02)
+print(s)
+print(sorted(truth), truth["n_blocks"])
+model = CoCross(random_state=0).fit(s)
+for name in s.sets:
+    print(name, block_contiguity(model.orders_[name],
+                                 truth["labels"][name]))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+Schema(sets=[product(12), assembly(12), part(12), material(12)], relations=[product-assembly[core], assembly-part[core], part-material[core], part-part[core]], kind='chain')
+['cells', 'edges', 'labels', 'n_blocks', 'orders', 'params'] 3
+product 1.0
+assembly 1.0
+part 1.0
+material 1.0
+\end{lstlisting}
+
+\begin{apibox}{datasets.make\_multipartite(schema\_spec, *, k=3, density=0.5, noise=0.05, random\_state=0, shuffle=True, sizes=20, weights="binary")}
+\code{schema\_spec}: edges \code{(a, b)} or \code{(a, b, name)}, or a networkx graph or multigraph whose nodes may carry a \code{size} and whose edges a \code{name}; a loop \code{(a, a)} gives a symmetric one-mode table and repeated edges give parallel relations. \code{k}: number of aligned groups. \code{density}: link probability inside a group. \code{noise}: share of flipped entries. \code{sizes}: elements per set, one number or a dictionary. \code{weights}: \code{"binary"} or counts. Returns \code{(schema, truth)} with \code{truth["labels"]}, \code{truth["orders"]}, \code{truth["cells"]}, \code{n\_blocks}, \code{edges} and \code{params}. The single-table generator \code{datasets.bipartite\_pattern(kind, n\_rows=30, n\_cols=40, *, k=4, noise=0.0, weights="binary", random\_state=0, shuffle=True, density=None)} returns \code{(matrix, truth)}; the kinds are listed in \code{datasets.PATTERN\_KINDS}.
+\end{apibox}
+
+\begin{figure}[tbp]\centering
+\cxfig{ch03_generators}
+\caption{Star, chain and cycle schemas generated with four groups and increasing noise, co-ordered, averaged over three data sets per level. Left: total crossing ratio of the found orders (solid) and of the planted orders (dashed). Right: block contiguity of the found orders, the share of planted groups that form one run.}\label{fig:multipartite:generators}
+\end{figure}
+
+\Cref{fig:multipartite:generators} uses the generators for a small study that every user of the package can repeat. Star, chain and cycle schemas with four planted groups are generated with noise from zero to twenty per cent and co-ordered. Without noise every group of every set is found in one piece. As noise grows, the crossing ratio of the found orders stays below that of the planted orders, about \cx{ch03_gen_chain_ratio10} against \cx{ch03_gen_chain_planted10} for the chain at ten per cent: co-ordering finds orders with fewer crossings than the truth. Yet the block contiguity falls quickly, to \cx{ch03_gen_chain_contig10} for the chain and \cx{ch03_gen_star_contig10} for the star at ten per cent. The two curves together state a fact that the rest of the book takes seriously: with noisy data, the order with the fewest crossings breaks some groups into pieces to save a few crossings at their borders. The orders are still useful, neighbours are still similar, but the cells must be cut with care (\cref{ch:cells}), and \cref{ch:coorder} introduces a variant of co-ordering that keeps groups whole.
+
+\input{worked/ch03a}
+
+\begin{summarybox}{Bipartite and multipartite graphs}
+\begin{itemize}
+\item A two-mode table can be complete, made of blocks or bicliques, nested, banded or staircase, a checkerboard, random or power law; the crossings left in its best order measure how much structure there is, and the crossing ratio puts them on a common scale.
+\item The best order is not always the planted one: a checkerboard becomes two blocks, a nested table turns into a lower triangle, and noise makes slightly different orders better than the truth.
+\item One-mode tables are Robinson (a band of similarities), modular (blocks on the diagonal, perhaps with buses) or co-occurrence tables; they are ordered by one order on both axes.
+\item Tables that share sets merge into one multipartite graph, drawn as layers, as a schema graph or as a block (supra-adjacency) matrix.
+\item The block pattern of the supra-adjacency matrix is the adjacency matrix of the schema graph: a star gives an arrowhead, a chain a block-tridiagonal matrix, a cycle a block-cyclic one, one-mode tables diagonal blocks; co-ordering is a block-diagonal permutation of it (\code{Schema.block\_matrix}, \code{viz.block\_matrix}).
+\item Bills of materials, traceability chains, quality function deployment, bibliographic data, event logs, knowledge graphs and ecological tables are all multipartite graphs; \code{datasets} generates every pattern and schema with its planted truth.
+\end{itemize}
+\end{summarybox}

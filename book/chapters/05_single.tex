@@ -1,0 +1,542 @@
+\chapter{Ordering a single table}\label{ch:single}
+
+\begin{roadmap}
+This chapter is about the simplest case of the book: one table, two orders to find. It starts with the one-sided problem, in which one side is fixed and the other is free, and works through six ways of solving it, from the barycentre to an exact algorithm, on the running example and on two hundred random tables. It then frees both sides, shows how alternating one-sided steps converge and where they get stuck, and asks what should be counted at all: weighted or unit crossings, or the neighbour criteria of seriation such as bond energy. The classical seriation methods (rank order clustering, the bond energy algorithm, spectral seriation, reciprocal averaging, optimal leaf ordering and simulated annealing) are explained one by one with what each of them optimises. The chapter closes with weighting techniques and a comparison of all fifteen methods of \code{cocross.seriate}, the losers included. After reading it you can choose an ordering method for a table, run it, and judge the order it returns.
+\end{roadmap}
+
+Ordering one table is an old problem with two traditions. Graph drawing asks for a two-layer drawing of a bipartite graph with few crossings and has produced fast heuristics with known guarantees \cite{eades:1994,junger:1997}. Seriation, which grew out of archaeology, ecology, production flow analysis and statistics, asks for an order in which similar rows and similar columns are neighbours, and has produced methods that optimise many different criteria \cite{liiv:2010,behrisch:2016}. The two traditions rarely meet, although they work on the same objects. This chapter treats both with one vocabulary and one package module, \code{cocross.seriate}, so that their methods can be run on the same table and compared by the same numbers. Everything here concerns a single relation; \cref{ch:coorder} carries the crossing heuristics over to schemas of many tables, and the reader who knows this chapter will recognise every step there.
+
+The crossing number $C(\pi,\sigma)$, the crossing matrix $c_{uv}$, the barycentre and the median, the expected number of crossings $\E[C]$ and the crossing ratio $\rho = C/\E[C]$ were introduced in \cref{ch:crossings}; this chapter uses them without repeating their definitions. The running example is the six-machine, seven-part table of \cref{ch:seeing}, with \cx{ch05_hand_recorded} crossings in the recorded order.
+
+\section{Fixing one side: the one-sided problem}\label{sec:single:onesided}
+
+The one-sided problem keeps the order of one side of the table fixed and asks for the best order of the other side. It is the building block of almost every crossing heuristic, because a sweep orders one side at a time (\cref{sec:single:alternation}), and it is a practical problem in its own right whenever one set already has a meaningful order: parts listed in catalogue order, years in time order, criteria in the order of a standard. \Cref{sec:crossings:lop} wrote it as a linear ordering problem: with the columns fixed, the crossings between the links of two rows $u$ and $v$ depend only on which of the two comes first, and with $c_{uv}$ the crossings when $u$ is placed before $v$, the crossings of a row order $\pi$ are
+\begin{equation}\label{eq:single:lop}
+  C(\pi) = \sum_{u \text{ before } v \text{ in } \pi} c_{uv},
+\end{equation}
+that is, for every pair one of the two orientations is paid for, subject to the choices forming an order \cite{marti:2011}. Whatever the order, each pair costs at least the smaller of its two values, which gives the lower bound
+\begin{equation}\label{eq:single:bound}
+  C(\pi) \;\geq\; \sum_{u<v} \min(c_{uv}, c_{vu}).
+\end{equation}
+
+\Cref{fig:single:fixed} shows the data of the problem for the running example. The parts stay in their recorded order P1, \ldots, P7, the machines are free, and the matrix on the right holds $c_{uv}$ for every ordered pair. Machine M1 uses parts P1 and P6, machine M2 uses P2, P4 and P7. If M1 comes before M2, only the link M1--P6 crosses links of M2, namely M2--P2 and M2--P4, so $c_{\text{M1},\text{M2}} = \cx{ch05_hand_c12}$; if M2 comes first, all three links of M2 cross M1--P1 and the link M2--P7 also crosses M1--P6, so $c_{\text{M2},\text{M1}} = \cx{ch05_hand_c21}$. The green entries are the cheaper orientation of every pair. Their sum, the bound \eqref{eq:single:bound}, is \cx{ch05_hand_lower} crossings, against \cx{ch05_hand_recorded} in the recorded machine order. An order that pays only green entries reaches the bound and is therefore optimal; the order \cx{ch05_hand_opt_order} does so. On most tables the green entries contradict each other (M1 before M2, M2 before M3 and M3 before M1, say), the bound cannot be reached, and finding the optimum becomes hard: the one-sided problem is NP-hard \cite{eades:1994}, as \cref{ch:crossings} discussed.
+
+\begin{figure}[tbp]\centering
+\cxtable{ch05_fixed_tikz}
+\caption{The one-sided problem on the running example. Left: the parts are fixed in their recorded order (positions 1 to 7 below them), the machines are free. Right: the crossing matrix, whose entry in row $u$ and column $v$ counts the crossings between the links of $u$ and $v$ when $u$ is placed before $v$; the cheaper orientation of every pair is shaded green.}\label{fig:single:fixed}
+\end{figure}
+
+\subsection{Barycentre and median}\label{sec:single:barymedian}
+
+The barycentre heuristic gives every free row the mean position of its columns and sorts the rows by these means; the median heuristic uses the median position instead (\cref{ch:crossings}). Neither looks at the crossing matrix, which is why they are fast: one pass over the links and one sort. Rows with equal values keep their current relative order, and a row without links keeps its place, so that a step never moves an element for no reason.
+
+The first half-step of the sweep in \cref{ch:seeing} was exactly this barycentre step, and on the running example it reaches the optimum: the barycentre order \cx{ch05_hand_bary_order} has \cx{ch05_hand_bary} crossings, and so has the median order. The worst-case guarantees of Eades and Wormald, discussed in \cref{sec:crossings:bary}, bound the median order by three times the optimum and the barycentre order by a factor of order $\sqrt{n}$ \cite{eades:1994}. These are worst cases; on real tables both are much closer to the optimum, though often not at it, as the experiment at the end of this section shows.
+
+\subsection{Greedy insertion}\label{sec:single:greedy}
+
+Greedy insertion builds the order one element at a time. It takes the rows in decreasing order of their weighted degree, because heavy rows decide most crossings, and inserts each row at the slot where it adds the fewest crossings with the rows already placed. If the placed rows are $a_1,\ldots,a_k$ and the new row $u$ goes into slot $s$, after $a_s$, the added cost is
+\begin{equation}\label{eq:single:slot}
+  f_u(s) = \sum_{t \le s} c_{a_t u} + \sum_{t > s} c_{u a_t}, \qquad s = 0, \ldots, k,
+\end{equation}
+and all slots are evaluated with two running sums. \Cref{alg:single:greedy} summarises the procedure. It is the insertion heuristic that J\"unger and Mutzel included in their comparison of two-layer heuristics \cite{junger:1997}.
+
+\begin{algobox}{Greedy insertion (one side)}{single:greedy}
+\KwIn{crossing matrix $c$ of the free side; weighted degrees $d_u$}
+\KwOut{an order $\pi$ of the free side}
+$\pi \leftarrow$ empty sequence\;
+\ForEach{element $u$, in decreasing order of $d_u$}{
+  compute $f_u(s)$ of \eqref{eq:single:slot} for every slot $s$ of $\pi$\;
+  insert $u$ into $\pi$ at the slot of smallest $f_u(s)$ (the first one on ties)\;
+}
+\Return{$\pi$}
+\end{algobox}
+
+\Cref{fig:single:greedy} traces the insertion on the running example. The machines arrive in the order \cx{ch05_greedy_seq}. In step 2 machine M6 can go before or after M4; the two slots cost \cx{ch05_greedy_step2} crossings (read from \cref{fig:single:fixed}: $c_{\text{M6},\text{M4}}$ and $c_{\text{M4},\text{M6}}$), so M6 goes first. Every later step compares more slots, and the final order \cx{ch05_greedy_order} has \cx{ch05_greedy_cost} crossings, the optimum again, although it is a different order from the barycentre's: the problem has several optimal solutions. Greedy insertion never revises a decision. An early row placed well with respect to the few rows present at the time may sit badly once all rows have arrived, and the local searches of the next subsection exist to repair such mistakes.
+
+\begin{figure}[tbp]\centering
+\cxtable{ch05_greedy_tikz}
+\caption{Greedy insertion of the machines of the running example against the fixed parts. In each step the green machine is inserted; the numbers in the gaps of the current order are the crossings it would add in that slot, and the framed number is the cheapest slot.}\label{fig:single:greedy}
+\end{figure}
+
+\subsection{Adjacent exchange and sifting}\label{sec:single:local}
+
+Local search starts from an order and improves it by small moves. Adjacent exchange swaps two neighbouring elements $a, b$ whenever $c_{ba} < c_{ab}$, which lowers the crossings by $c_{ab} - c_{ba}$ and changes nothing else, because the pairs of $a$ and $b$ with all other elements keep their orientation. Passes over the order repeat until no swap helps (\cref{alg:single:adjacent}). Sifting is stronger: it takes every element in turn, removes it, computes the cost $f_u(s)$ of \eqref{eq:single:slot} for every slot of the remaining order, and puts it back at the cheapest slot (\cref{alg:single:sifting}) \cite{matuszewski:1999}. One move of sifting can carry an element across the whole order, which a sequence of adjacent swaps can do only if every intermediate swap pays off. Both searches never increase the crossings, so in the package they start from the barycentre order and can only improve it. They are also available for any cost matrix: \code{refine.pairwise\_cost} builds the crossing matrix of one side from a table and the order of the other side, and \code{refine.adjacent\_exchange} and \code{refine.sift\_order} improve an order on it (\cref{sec:worked:ch05a} uses them).
+
+\begin{algobox}{Adjacent exchange}{single:adjacent}
+\KwIn{an order $\pi$ of the free side; crossing matrix $c$}
+\KwOut{an order whose crossings are not higher}
+\Repeat{no swap in a whole pass}{
+  \For{$k = 1, \ldots, n-1$}{
+    $a \leftarrow \pi_k$, $b \leftarrow \pi_{k+1}$\;
+    \lIf{$c_{ba} < c_{ab}$}{swap $\pi_k$ and $\pi_{k+1}$}
+  }
+}
+\end{algobox}
+
+\begin{algobox}{Sifting}{single:sifting}
+\KwIn{an order $\pi$ of the free side; crossing matrix $c$}
+\KwOut{an order whose crossings are not higher}
+\Repeat{no element moved, or a maximum number of rounds}{
+  \ForEach{element $u$ of $\pi$}{
+    remove $u$ from $\pi$; compute $f_u(s)$ of \eqref{eq:single:slot} for every slot $s$\;
+    insert $u$ at the slot of smallest $f_u(s)$\;
+  }
+}
+\end{algobox}
+
+\Cref{fig:single:local} shows both searches on the running example, started from the recorded machine order for the sake of illustration. Adjacent exchange needs \cx{ch05_adj_swaps} swaps in its first pass; the label of each step gives the two crossing counts compared, and after the third swap no neighbouring pair is in its expensive orientation any more, with \cx{ch05_adj_final} crossings. The lower part shows one sifting move: machine \cx{ch05_sift_elem} is taken out of the recorded order and tried in all six slots. Its pairs cost \cx{ch05_sift_profile} crossings from the first slot to the last; it currently pays \cx{ch05_sift_here} (dashed frame) and moves to the end, where it pays \cx{ch05_sift_best}. Sifting all machines in this way also ends at \cx{ch05_sift_final} crossings.
+
+\begin{figure}[tbp]\centering
+\cxtable{ch05_local_tikz}
+\caption{Local search on the running example, starting from the recorded machine order. Top: adjacent exchange; green machines have just been swapped, and the label gives the crossings of the pair after and before the swap. Bottom: sifting machine M4; the numbers and bars are the crossings of its pairs in each slot of the other machines, the dashed frame marks its current slot and the vermilion frame the best one.}\label{fig:single:local}
+\end{figure}
+
+\subsection{The exact solution}\label{sec:single:exact}
+
+For a free side of up to about fourteen elements the optimum can be found by dynamic programming over subsets. Let $F(S)$ be the smallest cost of an order of the subset $S$ placed at the front. The last element $u$ of such an order comes after all other elements of $S$, so
+\begin{equation}\label{eq:single:dp}
+  F(S) = \min_{u \in S} \Big[ F(S\setminus\{u\}) + \sum_{v \in S\setminus\{u\}} c_{vu} \Big], \qquad F(\emptyset) = 0,
+\end{equation}
+and $F$ of the whole side is the optimum. The table has $2^n$ entries and each costs $O(n)$, which is a fraction of a second for $n=14$ and hopeless for $n=40$. Beyond the subset limit the package solves the linear ordering problem as an integer program (\code{exact.solve\_lop}, \cref{ch:crossings}); branch and cut solves instances with a few dozen elements routinely \cite{junger:1997,marti:2011}. \code{seriate.one\_sided(..., "exact")} calls \code{exact.one\_sided\_exact}, which chooses between the two.
+
+The exact solution has two uses besides small tables. It is the yardstick against which the heuristics are measured in \cref{sec:single:onesidedquality}, and it is the inner step of the exact two-sided method of \cref{sec:single:stuck}. The same linear ordering problem, with a different cost matrix, returns in \cref{ch:rankings} as the Kemeny consensus of several rankings, where \code{exact.solve\_lop} is used unchanged.
+
+\subsection{The six heuristics in code}\label{sec:single:onesidedcode}
+
+\code{seriate.one\_sided} solves the one-sided problem with any of these rules. The listing orders the machines of the running example against the fixed recorded part order and prints each order with its crossings.
+
+\begin{lstlisting}[language=Python]
+import numpy as np
+from cocross import metrics, seriate
+
+W = np.array([[1, 0, 0, 0, 0, 1, 0], [0, 1, 0, 1, 0, 0, 1],
+              [1, 0, 1, 0, 0, 1, 0], [0, 1, 0, 0, 1, 1, 1],
+              [0, 0, 1, 0, 0, 1, 0], [0, 1, 0, 1, 1, 0, 1]])
+parts = np.arange(7)                 # the fixed order P1, ..., P7
+for m in ["identity", "degree", "barycenter", "median",
+          "greedy_insertion", "sifting", "exact"]:
+    rows = seriate.one_sided(W, parts, m)
+    print(f"{m:16s} M{rows + 1}  {metrics.crossings(W, rows, parts):.0f}")
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+identity         M[1 2 3 4 5 6]  51
+degree           M[4 6 2 3 1 5]  70
+barycenter       M[3 1 2 6 5 4]  44
+median           M[1 3 5 2 6 4]  44
+greedy_insertion M[1 3 5 2 6 4]  44
+sifting          M[3 1 2 6 5 4]  44
+exact            M[3 1 2 6 5 4]  44
+\end{lstlisting}
+
+Sorting by degree, heaviest first, is worse than the recorded order: it puts M4 and M6, which use parts from both ends of the order, at the top. Every crossing heuristic reaches the optimum of \cx{ch05_os_exact} on this small table, with two different optimal orders.
+
+\begin{apibox}{seriate.one\_sided(matrix, fixed\_order, method="barycenter", *, side="row", weighting=None, signed=False, random\_state=None, **method\_kw)}
+Orders one side of a table while the other keeps \code{fixed\_order}. \code{method}: \code{"identity"}, \code{"random"}, \code{"degree"}, \code{"barycenter"}, \code{"median"}, \code{"greedy\_insertion"}, \code{"adjacent"} and \code{"sifting"} (both start from the barycentre order), \code{"exact"} or \code{"anneal"}. \code{side}: \code{"row"} orders the rows against fixed columns, \code{"col"} the columns against fixed rows. \code{weighting}: a transform of \code{weights.transform\_matrix} applied first (\cref{sec:single:weighting}). \code{signed}: mirror rule for negative links (\cref{ch:weights}). \code{method\_kw}: \code{time\_limit} (\code{exact}), \code{n\_steps}, \code{window}, \code{t\_ratio} (\code{anneal}). Returns the order of the free side as an array of indices.
+\end{apibox}
+
+\subsection{How close the heuristics come to the optimum}\label{sec:single:onesidedquality}
+
+A single small table cannot separate the heuristics, so \cref{fig:single:onesidedbox} repeats the experiment on \cx{ch05_os_n} random tables with six to twelve free rows and eight to fifteen fixed columns, half of them binary and half with link values from one to five. For each table the exact optimum is computed first, and each heuristic is scored by how many per cent more crossings its order has. The box plot on the left shows the distribution of this gap on a logarithmic scale; the green figure at the right of each box is the share of tables on which the heuristic found an optimal order, and the bars on the right give the mean time per table.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch05_onesided_box}
+\caption{One-sided heuristics on two hundred small random tables. Left: crossings above the exact optimum, in per cent (boxes span the middle half, the vermilion line is the median, dots are single tables); the green figures give the share of tables solved optimally. Right: mean time per table; the dashed line is the exact solution.}\label{fig:single:onesidedbox}
+\end{figure}
+
+The figure separates the heuristics into three groups. Ordering by degree is useless (a median gap of \cx{ch05_os_gapmed_degree}\,\%, about as bad as a random order with \cx{ch05_os_gapmed_random}\,\%). The barycentre has a median gap of \cx{ch05_os_gapmed_barycenter}\,\% and is optimal on \cx{ch05_os_share_barycenter}\,\% of the tables; the median is clearly worse on these small tables, with a median gap of \cx{ch05_os_gapmed_median}\,\% and only \cx{ch05_os_share_median}\,\% optimal, because many rows share the same median position and the tie decides. The methods that look at the crossing matrix form the third group: greedy insertion is optimal on \cx{ch05_os_share_greedy_insertion}\,\% of the tables, adjacent exchange on \cx{ch05_os_share_adjacent}\,\%, sifting on \cx{ch05_os_share_sifting}\,\% (its largest gap is \cx{ch05_os_gapmax_sifting}\,\%) and annealing on \cx{ch05_os_share_anneal}\,\%. The price is time: the barycentre needs \cx{ch05_os_ms_barycenter}\,ms per table, sifting \cx{ch05_os_ms_sifting}\,ms, annealing \cx{ch05_os_ms_anneal}\,ms and the exact solution \cx{ch05_os_ms_exact}\,ms. On tables of this size sifting is the best buy; the exact solution is affordable as well, but it is the only one of the methods whose time grows exponentially.
+
+\section{Both sides free: ordering by alternation}\label{sec:single:alternation}
+
+When neither side is fixed, the natural strategy is to alternate: fix the columns and solve the one-sided problem for the rows, then fix the rows and solve it for the columns, and repeat. Each half-step uses the freshest order of the other side. With an exact rule, or a local search started from the current order, no half-step can increase the crossings, so the sequence of crossing counts falls until it reaches a fixed point, an order pair in which neither side can be improved alone. With the barycentre or the median a half-step can occasionally increase the crossings, because the rule minimises a proxy and not the count itself, so the package evaluates the crossings after every sweep and keeps the best orders seen. A sweep is one row step followed by one column step. \Cref{alg:single:alternate} is the skeleton shared by \code{barycenter}, \code{median} and \code{greedy\_insertion}; \code{adjacent}, \code{sifting} and \code{anneal} run it with the barycentre and then improve its result.
+
+\begin{algobox}{Alternating one-sided steps with restarts}{single:alternate}
+\KwIn{table $\mW$; one-sided rule $R$; starts $n_\text{init}$; patience $p$; at most $T$ sweeps}
+\KwOut{the row and column orders with the fewest crossings seen}
+\For{$r = 1, \ldots, n_\text{init}$}{
+  $(\pi,\sigma) \leftarrow$ spectral start if $r=1$, otherwise random orders\;
+  \For{$t = 1, \ldots, T$}{
+    $\pi \leftarrow R(\mW, \sigma)$ \tcp*{rows against fixed columns}
+    $\sigma \leftarrow R(\mW\T, \pi)$ \tcp*{columns against fixed rows}
+    keep $(\pi,\sigma)$ if $C(\pi,\sigma)$ is the smallest so far\;
+    stop if the orders did not change, or no improvement for $p$ sweeps\;
+  }
+}
+\Return{the best $(\pi,\sigma)$ over all starts}
+\end{algobox}
+
+\Cref{fig:single:alternation} follows the crossing ratio of a 30 by 40 table with four noisy blocks during alternation, for 20 random starts (grey) and the spectral start of \cref{ch:crossings} (vermilion). Most of the work is done in the first two sweeps, which bring the ratio from about one, the value of a random order, to below one half. The runs then settle within a few sweeps at different fixed points: the barycentre runs from random starts end between \cx{ch05_alt_rand_best} and \cx{ch05_alt_rand_worst}, and the spectral start begins where the random runs need two sweeps to arrive and ends at \cx{ch05_alt_spec}. The dashed green line is the planted order with \cx{ch05_alt_planted}: every run ends below it. The generator flips five per cent of the entries, and a crossing minimiser rearranges the rows and columns at the block borders to accommodate the flipped entries, so it beats the order that generated the table. The median rule (right) behaves alike, with a wider spread from random starts (\cx{ch05_alt_med_rand_best} to \cx{ch05_alt_med_rand_worst}).
+
+\begin{figure}[tbp]\centering
+\cxfig{ch05_alternation}
+\caption{Crossing ratio after each sweep of alternating barycentre (left) and median (right) steps on a 30 by 40 table with four noisy blocks: twenty random starts (grey) and the spectral start (vermilion). The dashed line is the crossing ratio of the planted order.}\label{fig:single:alternation}
+\end{figure}
+
+\subsection{Restarts}\label{sec:single:restarts}
+
+Because different starts end at different fixed points, the simplest improvement is to run the alternation several times and keep the best result. The iterated barycentre method, which J\"unger and Mutzel found to be the heuristic of choice for two free layers (\cref{sec:crossings:lop}), depends on its start, and \code{seriate} therefore restarts it by default with \code{n\_init=8}: the first start is the spectral one, the others are random.
+
+\Cref{fig:single:multistart} quantifies the benefit on four kinds of 30 by 40 tables. Each kind was ordered from \cx{ch05_ms_runs} random starts; the curves show the expected gap between the best of $k$ starts and the best of all runs, and the stars at the left mark a single run from the spectral start. With one random start the gap is \cx{ch05_ms_blocks_k1}\,\% on the block table and \cx{ch05_ms_banded_k1}\,\% on the band; eight starts reduce it to \cx{ch05_ms_blocks_k8}\,\% and \cx{ch05_ms_banded_k8}\,\%. The spectral start alone is as good as eight random starts on the blocks (\cx{ch05_ms_blocks_spec}\,\%) but not on the band (\cx{ch05_ms_banded_spec}\,\%), and on the nested table every start ends at practically the same order. Restarts are cheap insurance: their cost grows linearly with their number, and they remove most of the luck from the result.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.8\textwidth]{ch05_multistart}
+\caption{Expected crossings above the best of all runs when the best of $k$ random starts of the alternating barycentre is kept, for four kinds of 30 by 40 tables. The stars at the left are single runs from the spectral start.}\label{fig:single:multistart}
+\end{figure}
+
+\subsection{Where alternation gets stuck}\label{sec:single:stuck}
+
+A fixed point of the alternation is a local optimum, and even sifting and annealing applied to it may fail to leave it. The running example with link values shows how. The barycentre, the median, adjacent exchange, sifting and annealing all end at \cx{ch05_lo_heur} weighted crossings, while the exact two-sided solution has \cx{ch05_lo_opt} (greedy insertion happens to find it too):
+
+\begin{lstlisting}[language=Python]
+W = np.array([[4, 0, 0, 0, 0, 4, 0], [0, 5, 0, 4, 0, 0, 2],
+              [5, 0, 2, 0, 0, 3, 0], [0, 2, 0, 0, 4, 1, 3],
+              [0, 0, 5, 0, 0, 2, 0], [0, 5, 0, 3, 2, 0, 4]])
+for m in ["barycenter", "sifting", "anneal", "exact"]:
+    r = seriate.seriate(W, m, random_state=0)
+    print(f"{m:10s} {r.crossings:4.0f} {r.crossing_ratio:.3f}"
+          f"  M{r.row_order + 1}  P{r.col_order + 1}")
+print(r.info)
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+barycenter   86 0.129  M[5 3 1 4 6 2]  P[3 6 1 5 7 2 4]
+sifting      86 0.129  M[5 3 1 4 6 2]  P[3 6 1 5 7 2 4]
+anneal       86 0.129  M[5 3 1 4 6 2]  P[3 6 1 5 7 2 4]
+exact        84 0.126  M[1 3 5 4 6 2]  P[1 6 3 5 7 2 4]
+{'optimal': True, 'mode': 'global', 'lops_solved': 1}
+\end{lstlisting}
+
+\Cref{fig:single:localopt} draws the two solutions. They agree on the lower group of machines and parts and differ only in the upper group, which the exact solution turns upside down: \cx{ch05_lo_heur_rows} against \cx{ch05_lo_opt_rows} for the machines, \cx{ch05_lo_heur_cols} against \cx{ch05_lo_opt_cols} for the parts. Both have \cx{ch05_pair_exact_counts_unit} unit crossings; the difference lies in which links cross. Reversing a group is a single step in the space of orders, but for a heuristic that moves one element or one side at a time it is a long path, and every intermediate order on it has more crossings than either end. The barycentre cannot see the improvement because it works on positions, not on crossings, and sifting, which moves one element at a time, cannot reach it either. The example is tiny, but it is typical: local optima of crossing minimisation differ by the orientation of whole groups and by the placement of a few elements between groups.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch05_localopt}
+\caption{The running example with link values (line width) in the order found by the barycentre and sifting (left) and in the exact optimum (right). The two orders differ only in the orientation of the upper group of machines and parts.}\label{fig:single:localopt}
+\end{figure}
+
+\begin{apibox}{seriate.seriate(matrix, method="barycenter", *, one\_mode=None, weighting=None, signed=None, n\_init=8, max\_iter=50, random\_state=None, **method\_kw)}
+Orders the rows and columns of one table (a NumPy array, a sparse matrix or a DataFrame, whose labels are kept). \code{method}: one of the fifteen names of \code{seriate.METHODS} (\cref{tab:single:methods}). \code{one\_mode}: one order for a square table; detected automatically for symmetric tables. \code{weighting}: a transform applied to what the method sees, never to the reported crossings. \code{signed}: mirror rule for negative links. \code{n\_init}: starts of the multi-start methods. \code{max\_iter}: sweeps or iterations. \code{method\_kw}: \code{init} (\code{"spectral"}, \code{"atkins"}, \code{"identity"}, \code{"random"}, \code{"degree"}, another method name or a pair of orders), \code{patience}; \code{max\_rounds}, \code{budget} (local search); \code{metric}, \code{linkage\_method} (\code{olo}); \code{n\_steps}, \code{t\_start}, \code{t\_ratio}, \code{phases}, \code{window} (\code{anneal}). Returns a \code{SeriationResult} with \code{row\_order}, \code{col\_order}, \code{crossings}, \code{crossing\_ratio} (always of the input table), \code{method}, \code{time}, \code{history} (crossings per sweep or phase), \code{one\_mode}, \code{info} (such as \code{optimal} for \code{exact}), \code{row\_labels}, \code{col\_labels}, and the method \code{apply(matrix)}, which reorders an array, sparse matrix or DataFrame.
+\end{apibox}
+
+The exact two-sided solution exploits the smallness of one side. It enumerates the orders of the smaller side, one of every reversed pair, solves the one-sided problem of the larger side exactly for each, and skips an order of the smaller side whenever the bound \eqref{eq:single:bound} of the larger side already exceeds the best solution found. On the running example a single linear ordering problem had to be solved (\code{lops\_solved} in the output). The result is the proved global optimum when the smaller side has at most eight elements and the larger at most twenty-four; on larger tables \code{exact} alternates exact one-sided steps, which gives a fixed point of \cref{alg:single:alternate} with an optimal rule, but not necessarily the global optimum, and it refuses tables with more than sixty elements on a side. The \code{info} dictionary of the result records what was proved: \code{optimal} is true only for the global optimum, and \code{mode} says whether the enumeration (\code{"global"}) or the alternation of exact one-sided steps (\code{"alternating"}) was used. The difference matters in practice: on the 30 by 40 tables of the benchmark of \cref{sec:single:which}, where both sides exceed eight elements, another method found fewer crossings than \code{exact} on \cx{ch05_b30_exact_beaten} of \cx{ch05_b30_exact_tables} structured tables, by small margins. An exact inner step does not make the outer alternation exact.
+
+\begin{table}[tbp]\centering
+\caption{Five orders of the running example with link values, evaluated by the four crossing counts of \cref{ch:crossings} and by bond energy. The first four orders were computed on the link values (counts) or on the binary pattern; the last by the bond energy algorithm.}\label{tab:single:pairs}
+{\small\cxtable{ch05_pairs}}
+\end{table}
+
+\section{What to count}\label{sec:single:criteria}
+
+Every ordering method optimises something, and before methods can be compared it must be clear what. The crossing count itself comes in several variants (\cref{ch:crossings}): with link values, a crossing of two links can cost the product of their values (the default), the smaller or the larger of the two, or one regardless of the values (the unit count). Seriation adds criteria that look only at neighbouring rows and columns. The choice matters, because an order that is optimal for one criterion can be poor for another.
+
+\subsection{Weighted and unit crossings}\label{sec:single:pairs}
+
+Whether link values enter the count changes which order is best, and the running example with link values shows by how much. \Cref{tab:single:pairs} evaluates five of its orders under every pair rule. The orders were found by the barycentre and by the exact method, each once on the link values and once on the binary pattern (\code{weighting="binary"}, which makes the method minimise unit crossings), and by the bond energy algorithm of \cref{sec:single:bea}. The two orders computed on link values are also optimal for the unit count, with \cx{ch05_pair_exact_counts_unit} unit crossings, but the converse fails: the orders computed on the binary pattern have \cx{ch05_pair_exact_binary_product} weighted crossings instead of \cx{ch05_pair_exact_counts_product}, because the unit count cannot tell a crossing of two heavy links from a crossing of two light ones and its many optimal orders include some that cross the heavy links. The min and max rules rank these orders in the same way as the product, and the last row gives the expectations under random orders, the denominators of the crossing ratio.
+
+The rules disagree when the link values are very unequal. \Cref{fig:single:pairsfig} shows a table of five rows and five columns in which row R1 has two links of value \cx{ch05_pr_heavy} and all other links have the value 1 or 2. All its order pairs were evaluated under every rule, and the panels show the best ones. The order that minimises the product (left) keeps the two heavy links nearly free of crossings and accepts \cx{ch05_pr_product_unit} unit crossings. The order with the fewest unit crossings (right), which on this table also minimises the min rule, has only \cx{ch05_pr_unit_unit}, but light links cross both heavy ones, and its product count is \cx{ch05_pr_unit_product} against the optimum of \cx{ch05_pr_product_product}. The min rule charges a crossing at the lighter of its two links and so forgives a heavy link that crosses many light ones; the max rule charges it at the heavier link, without multiplying, and its best order (middle, \cx{ch05_pr_max_max} against \cx{ch05_pr_unit_max} for the unit optimum) lies between the two extremes. Which rule is right depends on what a heavy link means. If it is a strong relationship that the reader must be able to follow, the product or the max rule protects it; if every link is a fact of equal standing whatever its value, the unit count is the honest measure.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch05_pairs_fig}
+\caption{The best orders of a small table with two heavy links (line width) under three ways of counting crossings, found by evaluating every order pair. Above each panel: the crossings of the order under all four rules.}\label{fig:single:pairsfig}
+\end{figure}
+
+Element weights, such as the volume of a part, can enter the count as well: the cost of a crossing is then also multiplied by the weights of the elements at the ends of the two links (\code{metrics.crossings(..., row\_weights=..., col\_weights=...)}), and \cref{ch:weights} discusses when that is appropriate. For a one-mode table, such as the co-appearances of \cref{sec:single:real}, rows and columns share one order and the crossings are counted on the drawing with that order on both layers (\cref{ch:crossings}).
+
+The rule to remember is that a method can only minimise what it sees. \code{seriate} reports the weighted (product) crossings of the input table whatever the method saw, so that a method run on a transformed or binarised table is judged on the same scale as the others; \code{metrics.crossings(W, rows, cols, pair=...)} evaluates any order under any rule.
+
+\subsection{Bond energy and other neighbour criteria}\label{sec:single:bond}
+
+McCormick, Schweitzer and White measured the quality of an order by the sum of the products of neighbouring entries \cite{mccormick:1972}. With rows in order $\pi$ and columns in order $\sigma$, the bond energy is
+\begin{equation}\label{eq:single:bond}
+  \mathrm{BE}(\pi,\sigma) = \sum_{k=1}^{n_A}\sum_{l=1}^{n_B-1} w_{\pi_k\sigma_l}\,w_{\pi_k\sigma_{l+1}}
+  + \sum_{k=1}^{n_A-1}\sum_{l=1}^{n_B} w_{\pi_k\sigma_l}\,w_{\pi_{k+1}\sigma_l},
+\end{equation}
+every horizontally or vertically adjacent pair counted once (the original measure counts each twice). Large values sit next to large values when the bond energy is high, so it rewards dense patches. It splits into a row part and a column part: the second sum depends only on the row order and equals $\sum_k s_{\pi_k\pi_{k+1}}$ with the row similarity $s_{uv} = \sum_j w_{uj}w_{vj}$, and the first depends only on the column order. Maximising bond energy is therefore two separate travelling salesman problems, one on the rows and one on the columns \cite{arabie:1990} (\cref{prop:proofs:bond}).
+Two other neighbour criteria appear in the comparisons of this chapter. Moran's I \cite{moran:1950} is the spatial autocorrelation of the ordered table on its grid: positive when neighbouring entries have similar values. For one-mode tables, the number of anti-Robinson events counts the triples that violate the Robinson shape, in which values fall away from the diagonal \cite{robinson:1951}; \code{metrics.bond\_energy}, \code{metrics.morans\_i} and \code{metrics.anti\_robinson\_events} compute the three.
+
+\Cref{fig:single:criteria} shows how neighbour criteria and crossings part ways. A table with three dense blocks is drawn twice. On the left the row blocks and the column blocks come in the same sequence; on the right the second and third column blocks are swapped. The blocks are as compact as before, so the bond energy hardly changes (\cx{ch05_crit_bond_al} against \cx{ch05_crit_bond_mis}), and Moran's I barely moves (\cx{ch05_crit_moran_al} against \cx{ch05_crit_moran_mis}). The crossings more than double, from \cx{ch05_crit_cross_al} to \cx{ch05_crit_cross_mis}, because every link of the misplaced blocks now crosses every link of the block it jumped over. Bond energy is local: it sees whether neighbours agree, not whether the row sequence and the column sequence tell the same story. Crossings are global: every pair of links counts, however far apart. Reversing the order inside one column block is a smaller change that both criteria register mildly (\cx{ch05_crit_cross_rev} crossings, bond energy \cx{ch05_crit_bond_rev}). Which criterion is right depends on the use of the order. A reader who scans the table for patches is served by bond energy; a reader who follows a row to its columns, or who wants the same order to make sense in a drawing or in a second table, needs aligned sequences, which only the crossing count enforces.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch05_criteria}
+\caption{The same table with three noisy blocks in two orders: row and column blocks aligned (left), and the second and third column blocks swapped (right). Bond energy, a neighbour criterion, is almost unchanged; the crossings more than double.}\label{fig:single:criteria}
+\end{figure}
+
+\section{Classical seriation methods}\label{sec:single:classical}
+
+The methods of this section were developed in production flow analysis, operations research, ecology and cluster analysis, long before crossings were counted. Each has a clear idea and optimises its own criterion, often implicitly. They are fast, they are widely available (the R package \code{seriation} offers most of them \cite{hahsler:2008,hahsler:2017}), and they are the natural reference against which crossing minimisation must be judged. \Cref{tab:single:methods} lists all fifteen methods of \code{cocross.seriate}; the six that have not appeared yet follow one by one, each with a small illustration and with what it optimises.
+
+\begin{table}[tbp]\centering
+\caption{The fifteen methods of \code{cocross.seriate}: what each optimises and where it is explained.}\label{tab:single:methods}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{0.2\textwidth}>{\raggedright}X>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+Method & Idea and criterion & Section\\
+\midrule
+\code{identity}, \code{random} & input order, uniformly random order (baselines) & --\\
+\code{degree} & rows and columns by weighted degree, heaviest first & --\\
+\code{barycenter}, \code{median} & alternating mean or median positions of the other side; proxies for crossings & \ref{sec:single:barymedian}, \ref{sec:single:alternation}\\
+\code{greedy\_insertion} & insert elements where they add the fewest crossings; crossings & \ref{sec:single:greedy}\\
+\code{adjacent}, \code{sifting} & local search on the crossings from the barycentre order & \ref{sec:single:local}\\
+\code{exact} & exact one-sided steps; global optimum on tiny tables; crossings & \ref{sec:single:exact}, \ref{sec:single:stuck}\\
+\code{roc} & rank order clustering: sort by binary words; no explicit criterion & \ref{sec:single:roc}\\
+\code{bea} & bond energy algorithm: greedy placement; bond energy & \ref{sec:single:bea}\\
+\code{spectral} & Fiedler vectors of row and column similarities; a quadratic relaxation & \ref{sec:single:spectral}\\
+\code{ra} & reciprocal averaging, the first correspondence analysis axis; a quadratic criterion & \ref{sec:single:ra}\\
+\code{olo} & clustering tree with optimal leaf order; sum of neighbour distances & \ref{sec:single:olo}\\
+\code{anneal} & simulated annealing on the crossings from the barycentre order & \ref{sec:single:anneal}\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Rank order clustering}\label{sec:single:roc}
+
+King's rank order clustering was designed for machine--part tables in production flow analysis \cite{king:1980}, the setting of the running example. It reads every row of the binary table as a binary number whose leading digit is the first column, sorts the rows by these numbers in decreasing order, then reads every column as a binary number whose leading digit is the first row and sorts the columns, and repeats until neither order changes (\cref{alg:single:roc}). Rows that use the leading columns move up, columns that are used by the leading rows move left, and the ones gather in blocks along the diagonal when the table has a block structure.
+
+\begin{algobox}{Rank order clustering}{single:roc}
+\KwIn{binary table $\mathbf{b}$ ($b_{ij}=1$ if $w_{ij}\neq 0$)}
+\KwOut{row order $\pi$ and column order $\sigma$}
+\Repeat{neither $\pi$ nor $\sigma$ changed}{
+  value of row $i$: $\sum_{l} b_{i\sigma_l}\,2^{\,n_B-l}$; sort the rows by decreasing value (ties keep their order)\;
+  value of column $j$: $\sum_{k} b_{\pi_k j}\,2^{\,n_A-k}$; sort the columns by decreasing value\;
+}
+\end{algobox}
+
+\Cref{fig:single:roc} carries out the algorithm on the running example. In panel (a) the columns carry the weights 64 to 1 in their recorded order and every row its binary word as a number; machine M1 uses P1 and P6 and gets $64+2=\cx{ch05_roc_m1}$. Sorting by these numbers gives the machine order \cx{ch05_roc_rows1}. In panel (b) the rows carry the weights 32 to 1, and the column words below the table give the part order \cx{ch05_roc_cols1}. After \cx{ch05_roc_iters} iterations the orders stop changing (panel c): machines \cx{ch05_roc_rows}, parts \cx{ch05_roc_cols}, with \cx{ch05_roc_cross} crossings, against the optimum of \cx{ch05_bin_opt} found by the crossing heuristics. The groups are found, but the exceptional part P6 has been pulled to the front of the first group, because the first machine uses it, and the exceptional link of machine M4 now crosses the whole first block.
+
+\begin{figure}[tbp]\centering
+\cxtable{ch05_roc_tikz}
+\caption{Rank order clustering of the running example. (a) Column weights (blue) and the binary word of every row as a number (vermilion). (b) Rows sorted by their numbers; row weights (blue) and the word of every column (vermilion). (c) The fixed point after the iterations.}\label{fig:single:roc}
+\end{figure}
+
+Rank order clustering optimises no explicit criterion; its fixed point is a lexicographic order that pushes the ones towards the upper left corner. This makes it fast and easy to compute by hand, which explains its popularity in cell formation \cite{chandrasekharan:1986}, but it also makes it fragile. The leading columns dominate the binary words, so a single stray entry in a leading column moves a row far away, and link values are ignored entirely. On nested tables the method produces the upper-left staircase, which has more crossings than a random order (\cref{sec:single:which}).
+
+\subsection{The bond energy algorithm}\label{sec:single:bea}
+
+The bond energy algorithm of McCormick, Schweitzer and White maximises the bond energy \eqref{eq:single:bond} greedily \cite{mccormick:1972}. Since the criterion splits into a row part and a column part, the two orders are found separately. For the columns, the bond of two columns is $s_{jl} = \sum_i w_{ij}w_{il}$, the number of machines (or the weight of the machines) they share. The algorithm places one column, then repeatedly inserts the column and the slot with the largest gain in bond energy: inserting column $u$ between neighbours $a$ and $b$ gains $s_{au} + s_{ub} - s_{ab}$, and at an end only one bond is added (\cref{alg:single:bea}). The rows are ordered in the same way with their own bonds. The package runs the placement from \code{n\_init} first elements, keeps the best, and reverses the column order if that gives fewer crossings, because bond energy cannot tell an order from its reverse.
+
+\begin{algobox}{Bond energy algorithm (one side)}{single:bea}
+\KwIn{bonds $s_{uv}$ of the elements of one side; a first element $u_0$}
+\KwOut{an order $\pi$ with large $\sum_k s_{\pi_k\pi_{k+1}}$}
+$\pi \leftarrow (u_0)$\;
+\While{elements remain}{
+  for every remaining $u$ and every slot between $a$ and $b$ (or at an end): gain $s_{au}+s_{ub}-s_{ab}$\;
+  insert the element with the largest gain at its best slot\;
+}
+\end{algobox}
+
+\Cref{fig:single:bea} computes the column order of the running example. The bond matrix at the top counts the machines shared by two parts; P2 and P7, for instance, share \cx{ch05_bea_b27} machines. Starting from P1, every step inserts the part with the largest gain, and the numbers in the gaps are the gains of the inserted part at each slot. The result \cx{ch05_bea_order} chains the parts so that neighbours share as many machines as possible, with a total bond of \cx{ch05_bea_chain} along the chain.
+
+\begin{figure}[tbp]\centering
+\cxtable{ch05_bondmat_tikz}\par\medskip
+\cxtable{ch05_bea_tikz}
+\caption{The bond energy algorithm on the parts of the running example. Top: the bond of two parts, the number of machines that use both. Bottom: the placement; in each step the green part is inserted, the numbers are the bond gains of its slots, and the framed slot is chosen.}\label{fig:single:bea}
+\end{figure}
+
+On the running example with link values, the bond energy algorithm reaches the largest bond energy of all methods, \cx{ch05_gal_bea_bond}, and at the same time the most crossings of all non-baseline methods, \cx{ch05_gal_bea_cross} (\cref{fig:single:gallery}). The two groups are there and compact, but inside each group the machines run in the opposite direction to their parts. The algorithm orders rows and columns independently, so nothing aligns the row sequence with the column sequence; this is the effect of \cref{fig:single:criteria} on real data. Arabie and Hubert showed that the method is a heuristic for two travelling salesman problems and that better tours give higher bond energy \cite{arabie:1990}; better tours do not cure the misalignment, which lies in the criterion and not in the heuristic.
+
+\subsection{Spectral seriation}\label{sec:single:spectral}
+
+Spectral seriation replaces the search for an order by an eigenvalue problem \cite{atkins:1998}. For the rows, build the similarity $\mS = \abs{\mW}\abs{\mW}\T$, whose entry $s_{uv}$ is the shared weight of rows $u$ and $v$, and its Laplacian $\mL = \mD - \mS$ with the row sums of $\mS$ on the diagonal $\mD$. The eigenvector $\mathbf{f}$ of the second smallest eigenvalue of $\mL$, the Fiedler vector \cite{fiedler:1973}, minimises $\sum_{u,v} s_{uv}(f_u - f_v)^2$ among unit vectors orthogonal to the constant vector, so similar rows get close values; sorting the rows by $\mathbf{f}$ gives the order (\cref{alg:single:spectral}). The columns are treated in the same way with $\abs{\mW}\T\abs{\mW}$, and the column direction is chosen by the crossings. Atkins, Boman and Hendrickson proved that this order is exact for tables with the consecutive ones property: if the rows can be ordered so that the ones of every column are consecutive, the Fiedler vector finds such an order, provided its eigenvalue is simple. The package handles every connected component separately and orders runs of tied entries of the Fiedler vector recursively, as Atkins' algorithm prescribes.
+The relaxation of the crossing energy in \cref{ch:crossings} leads to the same kind of eigenvector on the graph of the links, and the spectral start of \cref{alg:single:alternate} is that joint version.
+
+\begin{algobox}{Spectral seriation (rows)}{single:spectral}
+\KwIn{table $\mW$}
+\KwOut{row order $\pi$}
+$\mS \leftarrow \abs{\mW}\abs{\mW}\T$; $\mL \leftarrow \mD - \mS$ with $d_{uu}=\sum_v s_{uv}$\;
+\ForEach{connected component of the graph of $\mS$}{
+  $\mathbf{f} \leftarrow$ eigenvector of the second smallest eigenvalue of $\mL$ on the component\;
+  order the component by $\mathbf{f}$; order tied runs recursively\;
+}
+$\pi \leftarrow$ the components one after the other\;
+\end{algobox}
+
+\Cref{fig:single:spectral} shows both sides of this result. A staircase table, in which every row holds one run of consecutive columns, is shuffled (upper left, \cx{ch05_spec_shuf} crossings) and ordered by the spectral method (upper right): the staircase reappears exactly, with \cx{ch05_spec_clean} crossings, the number of the planted order. The lower right panel plots the Fiedler vector of the rows in the found order; without noise it rises smoothly through flat runs. With five per cent of the entries flipped (lower left), similarities between distant rows are no longer zero, the vector bends in the wrong places, and the order breaks into misplaced runs, with \cx{ch05_spec_noisy} crossings (ratio \cx{ch05_spec_noisy_ratio}), whereas the barycentre finds \cx{ch05_spec_noisy_bary} (ratio \cx{ch05_spec_noisy_bary_ratio}) on the same noisy table. One eigenvector summarises the whole table; when the table has more than one direction of variation, such as several groups or noise, one vector cannot separate them all. On the running example the spectral method gives \cx{ch05_spec_running} crossings against the optimum of \cx{ch05_bin_opt}.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch05_spectral}
+\caption{Spectral seriation of a 24 by 30 staircase table. Top: shuffled, and ordered by the spectral method. Bottom left: ordered by the spectral method after five per cent of the entries were flipped. Bottom right: the Fiedler vector of the rows in the found order, without and with noise.}\label{fig:single:spectral}
+\end{figure}
+
+\subsection{Reciprocal averaging}\label{sec:single:ra}
+
+Reciprocal averaging comes from plant ecology, where tables record which species grow at which sites \cite{hill:1973}. Every site gets the average score of its species, weighted by abundance, every species the average score of its sites, and the two steps repeat:
+\begin{equation}\label{eq:single:ra}
+  x_i \leftarrow \frac{\sum_j w_{ij}\,y_j}{\sum_j w_{ij}}, \qquad
+  y_j \leftarrow \frac{\sum_i w_{ij}\,x_i}{\sum_i w_{ij}},
+\end{equation}
+each followed by a rescaling of the scores to the interval from 0 to 1, without which they would shrink to a constant. This is the barycentre update without the rank step: the barycentre method sorts the scores after every half-step and continues with positions, reciprocal averaging continues with the scores themselves. Hill showed that the iteration converges to the first non-trivial axis of correspondence analysis, so the method is an eigenvector method in disguise, and the rescaling to $[0,1]$ does not change the limit order (\cref{prop:proofs:fiedler} and the remark after it). The package computes that axis directly by a singular value decomposition (\code{"ra"}), separately for every connected component.
+
+\Cref{fig:single:ra} runs the iteration with the package's barycentre numerators and denominators (\code{order.set\_pull}) on a band of \cx{ch05_ra_nsites} sites and \cx{ch05_ra_nspecies} species with abundances, starting from the recorded species order. The site scores on the left settle after about \cx{ch05_ra_iters} iterations into a stable order, the same as the order computed by the method \code{"ra"}. The right panel places the sites and the species at their final scores on two parallel lines: every site sits among its species, and rows and columns come out aligned on one gradient, which is the strength of reciprocal averaging. On this noise-free band its order has \cx{ch05_ra_cross} weighted crossings, the planted and optimal value.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch05_ra}
+\caption{Reciprocal averaging on a band of sites and species with abundances. Left: site scores, rescaled to the interval from 0 to 1 after every iteration. Right: sites (circles) and species (squares) at their final scores, with their links; line width shows the abundance.}\label{fig:single:ra}
+\end{figure}
+
+The weakness of the first axis appears on block structures. On the running example the axis separates the two groups of machines and parts, giving one group scores near 0 and the other near 1, and the order inside each group is decided by small differences. The result, \cx{ch05_ra_running_rows} for the machines, is the barycentre's order and has \cx{ch05_ra_running} weighted crossings against the optimum of \cx{ch05_lo_opt}. With more groups, the first axis separates one of them from the rest and leaves the others mixed; correspondence analysis then needs further axes, which a single order cannot show. \Cref{ch:weights} returns to correspondence analysis as a weighting of count tables.
+
+\subsection{Optimal leaf ordering}\label{sec:single:olo}
+
+Hierarchical clustering produces a tree whose leaves can be drawn in $2^{n-1}$ orders, because the two branches below every inner node can be swapped. The heat maps of genomics order rows and columns by such trees, and Bar-Joseph, Gifford and Jaakkola showed how to choose, among all leaf orders compatible with the tree, the one that minimises the sum of distances between neighbouring leaves, in polynomial time by dynamic programming over the tree \cite{barjoseph:2001}. The package clusters the rows by average linkage on cosine distances, applies the optimal leaf ordering of \code{scipy}, does the same for the columns, and chooses the column direction by the crossings. Cosine distance is the default because Euclidean distance groups sparse rows by their degree rather than by their pattern.
+
+\Cref{fig:single:olo} applies the method to the women of Davis' Southern Women table \cite{davis:1941}, introduced in \cref{ch:seeing}. The left tree is drawn in the leaf order that the clustering returns, the middle one in the optimal leaf order; the trees are the same, only branches are swapped. The sum of cosine distances between neighbouring women falls from \cx{ch05_olo_path_plain} to \cx{ch05_olo_path_olo}. The heat map on the right shows the table in the optimal leaf orders of women and events: the two circles of women and their events stand out, and the bond energy is \cx{ch05_olo_bond}, slightly above the barycentre's \cx{ch05_olo_bary_bond}. The crossings tell another story: \cx{ch05_olo_cross} against \cx{ch05_olo_bary_cross} for the barycentre. The event order \cx{ch05_olo_cols} was built from the events' own tree, and nothing makes it follow the women: the events that both circles attend, E7, E8 and E9, end up at the far right, next to the events of the second circle, so every link from the first circle to them crosses the whole second block. The tree guarantees good neighbours on each side, not aligned sides.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch05_olo}
+\caption{Optimal leaf ordering of Davis' Southern Women. Left: the average-linkage tree of the women (cosine distance) in the leaf order of the clustering. Middle: the same tree in the optimal leaf order. Right: the table with women and events in their optimal leaf orders.}\label{fig:single:olo}
+\end{figure}
+
+\subsection{Simulated annealing}\label{sec:single:anneal}
+
+Simulated annealing escapes local optima by accepting some moves that make the order worse \cite{kirkpatrick:1983}. A move swaps two elements of one side or moves one element to another slot, both within a window of ten positions; its effect on the crossings, $\Delta$, is read from the crossing matrix of that side. Improving moves are always accepted, worsening ones with probability $\exp(-\Delta/T)$, where the temperature $T$ falls geometrically during the run (\cref{alg:single:anneal}). Early on, at high temperature, the order wanders almost freely; at the end only improvements pass, and the run ends in a local optimum, hopefully a better one than its start. The package starts from the barycentre order, alternates the sides in twenty phases of the run, sets the initial temperature so that the median uphill move is accepted with probability one half, cools to a thousandth of it over \code{n\_steps} moves (20\,000 by default), and returns the best orders visited.
+
+\begin{algobox}{Simulated annealing on the crossings}{single:anneal}
+\KwIn{start orders $(\pi,\sigma)$; moves $N$; start temperature $T_0$; ratio $r$; phases $P$}
+\KwOut{the best orders visited}
+\For{$t = 0, \ldots, N-1$}{
+  side $\leftarrow$ rows in even phases, columns in odd phases (crossing matrix of that side against the other)\;
+  $T \leftarrow T_0\,r^{\,t/(N-1)}$; propose a swap or an insertion within the window\;
+  accept it if $\Delta \le 0$, otherwise with probability $\exp(-\Delta/T)$\;
+  remember the orders if they have the fewest crossings so far\;
+}
+\end{algobox}
+
+\Cref{fig:single:anneal} follows two runs of 40\,000 moves on a 30 by 40 table with four noisy blocks. From a random order (vermilion) the crossing ratio falls from \cx{ch05_an_rand_start} to \cx{ch05_an_rand_end} as the temperature (dashed, right axis) drops. From the barycentre order (blue), which starts at \cx{ch05_an_bary_start}, the run first gets worse while the temperature is high, then finds a better region and ends at \cx{ch05_an_bary_end}. The comparison makes two points. Annealing is a refinement, not a substitute for a good start: with the same number of moves, the random start ends worse than the barycentre start. And its improvements over the barycentre are real but small, a few per cent of the crossings, which is consistent with the experiments of \cref{sec:single:which}.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.88\textwidth]{ch05_anneal}
+\caption{Simulated annealing on a 30 by 40 table with four noisy blocks, from a random order and from the barycentre order: crossing ratio of the current orders during the run (solid), the best ratio reached (dotted), and the temperature (dashed, logarithmic right axis).}\label{fig:single:anneal}
+\end{figure}
+
+\subsection{Six methods on the running example}\label{sec:single:gallery}
+
+The six classical methods can now be compared on the table that has accompanied the chapter, the running example with link values (\cref{fig:single:gallery}). The recorded order has \cx{ch05_gal_identity_cross} weighted crossings and the exact optimum \cx{ch05_gal_exact_cross}. Annealing and optimal leaf ordering find \cx{ch05_gal_anneal_cross}, spectral seriation and reciprocal averaging \cx{ch05_gal_spectral_cross}: four very different methods agree on a good order of this small, clean table. Rank order clustering, with \cx{ch05_gal_roc_cross} crossings, ignores the link values and pulls the exceptional part to the front.
+
+The bond energy algorithm finds both groups but runs each of them backwards, so its \cx{ch05_gal_bea_cross} crossings are far above the rest while its bond energy, \cx{ch05_gal_bea_bond}, is the highest. The heat maps show why both readings are defensible: every panel except rank order clustering shows two compact blocks, but only in the low-crossing panels does each block run from its upper left to its lower right corner, so that the strongest links of a machine sit under the part it shares with its neighbour.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch05_gallery}
+\caption{The running example with link values ordered by the six classical methods, with the weighted crossings and the bond energy of each order. Darker squares mark larger counts.}\label{fig:single:gallery}
+\end{figure}
+
+\section{Weighting the table before ordering}\label{sec:single:weighting}
+
+Link values decide how strongly a row is pulled towards its columns, and when they are very unequal a few large values decide the whole order. A count table in which one entry is a thousand times the median is ordered around that entry, which may or may not be what the analyst wants. The standard remedy is to transform the values before ordering. \code{seriate(..., weighting=...)} applies any transform of \code{weights.transform\_matrix} to what the method sees, while the reported crossings stay those of the input table, so that orders computed under different transforms remain comparable. \Cref{tab:single:weightings} lists the transforms.
+
+\begin{table}[tbp]\centering
+\caption{Transforms of link values available as \code{weighting} (signs are kept; $r_i$ and $c_j$ are row and column sums).}\label{tab:single:weightings}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright}p{0.32\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Name & New value & Use\\
+\midrule
+\code{none} & $w_{ij}$ & values on a meaningful scale\\
+\code{binary} & $\operatorname{sign}(w_{ij})$ & presence only; minimises unit crossings\\
+\code{log1p} & $\operatorname{sign}(w_{ij})\log(1+\abs{w_{ij}})$ & counts and flows with a long tail\\
+\code{sqrt} & $\operatorname{sign}(w_{ij})\sqrt{\abs{w_{ij}}}$ & milder compression, Poisson counts\\
+\code{rank} & rank of $\abs{w_{ij}}$ among the links, scaled to $(0,1]$ & ordinal values, outliers\\
+\code{row}, \code{col} & $w_{ij}/r_i$, $w_{ij}/c_j$ & profiles: rows (or columns) of different size\\
+\code{chi2} & $w_{ij}/\sqrt{r_i c_j}$, rescaled to the total & contingency tables (correspondence analysis)\\
+\code{residual} & $(p_{ij}-p_{i\cdot}p_{\cdot j})/\sqrt{p_{i\cdot}p_{\cdot j}}$ & departures from independence (signed)\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\Cref{fig:single:weighting} orders a heavy-tailed table with the barycentre under eight transforms. The table has four planted blocks, eight per cent noise and \cx{ch05_wt_links} links whose values range up to \cx{ch05_wt_max} with a median of \cx{ch05_wt_median}; the largest five per cent of the links carry \cx{ch05_wt_top_share}\,\% of the total weight. Each panel shows the table in the order found under one transform; the squares are shaded on a logarithmic scale in every panel, so that the patterns can be compared. The two numbers above each panel are the crossing ratio of the order counted with the original values and counted as unit crossings. \Cref{fig:single:weightingtradeoff} plots the same two numbers against each other.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch05_weighting}
+\caption{A heavy-tailed count table with four planted blocks ordered by the barycentre under eight transforms of its values. Above each panel: the crossing ratio with the original values and the unit crossing ratio. The squares are shaded on a logarithmic scale.}\label{fig:single:weighting}
+\end{figure}
+
+\begin{figure}[tbp]\centering
+\cxfig[0.72\textwidth]{ch05_weighting_tradeoff}
+\caption{The orders of the previous figure as points: crossing ratio with the original values against the unit crossing ratio, one point per transform.}\label{fig:single:weightingtradeoff}
+\end{figure}
+
+No transform wins on both counts, and each wins where its definition says it should. Without a transform the weighted ratio is the lowest, \cx{ch05_wt_none_w}, because the method sees exactly what is counted, but the unit ratio is poor, \cx{ch05_wt_none_u}: the order serves the heavy links and lets the light ones cross freely. The binary transform gives the lowest unit ratio, \cx{ch05_wt_binary_u}, and the highest weighted one, \cx{ch05_wt_binary_w}, and it breaks the planted blocks: their contiguity, the minimum number of block changes along an order divided by the actual number, drops to \cx{ch05_wt_binary_cont}, against \cx{ch05_wt_none_cont} without a transform, because a noise link counts as much as a link of the pattern and the method rearranges the order to accommodate the noise. The compressing transforms \code{log1p}, \code{sqrt} and \code{rank} lie between the two, with weighted ratios between \cx{ch05_wt_sqrt_w} and \cx{ch05_wt_rank_w}, unit ratios between \cx{ch05_wt_rank_u} and \cx{ch05_wt_sqrt_u}, and blocks kept whole. The normalising transforms keep the weighted ratio low, but \code{row} and \code{chi2} give the worst unit ratios (\cx{ch05_wt_row_u} and \cx{ch05_wt_chi2_u}) and split some blocks (contiguity \cx{ch05_wt_row_cont} and \cx{ch05_wt_chi2_cont}), because they inflate the links of light rows and columns. The practical advice follows: use \code{log1p} or \code{rank} for counts with a long tail, \code{binary} only when presence is all that matters, \code{chi2} when the table is a contingency table, and compare orders under the original values, as \code{seriate} does by default. \Cref{ch:weights} treats weights in multipartite networks, where the relative weight of whole tables enters as well.
+
+\section{Which method when}\label{sec:single:which}
+
+The comparison of all methods on many tables comes from the benchmark script \code{benchmarks/seriation.py} of the repository; the figures and numbers of this section are read from its result files (\code{benchmarks/results/seriation\_patterns.csv} and \code{seriation\_real.csv}). The script draws the eight kinds of bipartite pattern of \cref{ch:multipartite} with four groups, five per cent of the entries flipped and rows and columns shuffled, at two sizes, 30 by 40 and 200 by 300, with \cx{ch05_b_seeds} seeds each, and adds Davis' Southern Women and the co-appearance table of Les Mis\'erables \cite{knuth:1993}, both shuffled.
+
+\subsection{Crossings on the pattern gallery}\label{sec:single:bench}
+
+A heat table summarises the crossings of all methods on all kinds of pattern. \Cref{fig:single:bench} gives the mean crossing ratio of every method on every kind of 30 by 40 table, green where it is low and vermilion where it is near or above one, the level of a random order. The rows fall into three bands. The baselines (identity, random, degree) are near one everywhere, and degree is far above one on the nested tables. The crossing minimisers form a solid green band: on the six structured kinds without the power-law tables, their mean ratios lie between \cx{ch05_b30_anneal} (annealing) and \cx{ch05_b30_barycenter} (barycentre), while the planted orders have \cx{ch05_b30_planted}. The classical methods are mixed: reciprocal averaging (\cx{ch05_b30_ra}) is the best of them and close to the crossing minimisers, spectral seriation (\cx{ch05_b30_spectral}) is good on bands and staircases and weak on noisy blocks, and rank order clustering (\cx{ch05_b30_roc}), the bond energy algorithm (\cx{ch05_b30_bea}) and optimal leaf ordering (\cx{ch05_b30_olo}) trail.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch05_bench}
+\caption{Mean crossing ratio of every method on the eight kinds of 30 by 40 tables of the benchmark (five per cent noise, three seeds), and of the planted orders. Lower is better; one is the level of a random order.}\label{fig:single:bench}
+\end{figure}
+
+The columns tell their own stories. The random tables have no structure, and the best any method reaches there is a ratio of \cx{ch05_b30_random_best} at this size and \cx{ch05_b200_random_best} at 200 by 300; a ratio near these values on real data means that the order has found nothing beyond chance. On nested tables the planted order and the degree order put the staircase in the upper left corner and have ratios above one; the crossing minimisers turn it towards the other diagonal by reversing one side. Ecologists draw nested tables in the upper-left form, and for that convention the crossing ratio is the wrong yardstick. Rank order clustering, which also produces the upper-left form, is worse than random on nested tables for the same reason. At 200 by 300 the ranking of the methods is the same, with the crossing minimisers at \cx{ch05_b200_sifting} to \cx{ch05_b200_barycenter}, reciprocal averaging at \cx{ch05_b200_ra}, spectral seriation at \cx{ch05_b200_spectral}, optimal leaf ordering at \cx{ch05_b200_olo}, the bond energy algorithm at \cx{ch05_b200_bea} and rank order clustering at \cx{ch05_b200_roc}.
+
+\subsection{Crossings and bond energy disagree}\label{sec:single:disagree}
+
+Bond energy, the criterion of the oldest seriation method, ranks the methods very differently from the crossings. \Cref{fig:single:tradeoff} sets the mean crossing ratio of every method against its mean bond energy relative to the best method on the same table. If the two criteria agreed, the points would line up from the upper left (few crossings, high bond energy) to the lower right. They do not. The bond energy algorithm has the highest bond energy at both sizes (\cx{ch05_trade_30_40_bea_bond} and \cx{ch05_trade_200_300_bea_bond} of the best) and optimal leaf ordering is close behind (\cx{ch05_trade_30_40_olo_bond}), but both have far more crossings than the crossing minimisers, whose bond energy is around \cx{ch05_trade_30_40_anneal_bond} of the best. Reciprocal averaging and spectral seriation have neither the fewest crossings nor the highest bond energy.
+
+The reason is the one shown in \cref{fig:single:criteria}: bond energy and leaf distances are sums over neighbours on each side separately, and they are satisfied by compact blocks in any sequence, whereas crossings require the row blocks and the column blocks to come in the same sequence and in the same direction. Neither criterion is wrong. A method should be judged by the criterion that matches the purpose of the order, and a comparison that uses only one of them, in either direction, is not neutral.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch05_tradeoff}
+\caption{Mean crossing ratio against mean bond energy relative to the best method on the same table, over the six structured kinds of the benchmark, at two table sizes. Blue: crossing minimisers (the unlabelled points next to the barycentre are the median, greedy insertion, adjacent exchange, sifting, exact and annealing); green: spectral seriation and reciprocal averaging; vermilion: rank order clustering, bond energy algorithm and optimal leaf ordering; grey: degree.}\label{fig:single:tradeoff}
+\end{figure}
+
+\subsection{Two real tables}\label{sec:single:real}
+
+Generated patterns have known structure and controlled noise; real tables have neither, so the benchmark adds two of them. \Cref{tab:single:real} repeats the comparison on Davis' Southern Women (18 women, 14 events) and on the co-appearances of the 77 characters of Les Mis\'erables, a one-mode table ordered with one order for rows and columns. On Davis every crossing minimiser reaches a ratio of \cx{ch05_real_davis_bary}, the best value found, and reciprocal averaging is close with \cx{ch05_real_davis_ra}; the bond energy algorithm has the highest bond energy and a ratio of \cx{ch05_real_davis_bea}, optimal leaf ordering \cx{ch05_real_davis_olo}. On Les Mis\'erables the best ratio is \cx{ch05_real_lesmis_best}, by annealing, with the barycentre at \cx{ch05_real_lesmis_bary}; the bond energy algorithm and rank order clustering are at \cx{ch05_real_lesmis_bea} and \cx{ch05_real_lesmis_roc}. The exact method refuses the 77 characters (more than sixty elements).
+
+\begin{table}[tbp]\centering
+\caption{Crossing ratio and bond energy relative to the best method on two real tables, means over three shuffles (from \code{benchmarks/seriation.py}).}\label{tab:single:real}
+{\small\cxtable{ch05_real}}
+\end{table}
+
+\Cref{fig:single:lesmis} shows Les Mis\'erables in four of these orders (from one shuffle of our own, so the numbers differ slightly from the table). The barycentre order puts the dense groups of characters, the scenes and families of the novel, as squares along the diagonal, with the central characters, who appear with everybody, as crosses of lines. Spectral seriation finds a similar arrangement with more spread. The bond energy algorithm has by far the highest bond energy, \cx{ch05_lm_bea_bond} against \cx{ch05_lm_barycenter_bond} for the barycentre: it packs the heavy co-appearances of the main characters into one dense centre, which is exactly what the criterion rewards, but it scatters the smaller groups, and its crossing ratio is \cx{ch05_lm_bea_ratio}. Optimal leaf ordering keeps most groups together but places them in an arbitrary sequence, so that the links between groups run far from the diagonal (ratio \cx{ch05_lm_olo_ratio}).
+
+\begin{figure}[tbp]\centering
+\cxfig{ch05_lesmis}
+\caption{The co-appearance table of Les Mis\'erables (77 characters, one order for rows and columns) ordered by the barycentre, spectral seriation, the bond energy algorithm and optimal leaf ordering, with crossing ratio and bond energy.}\label{fig:single:lesmis}
+\end{figure}
+
+\subsection{Time}\label{sec:single:time}
+
+Speed matters for large tables and for interactive use, and the methods differ in it by two orders of magnitude. \Cref{fig:single:runtime} gives the time of one call of every method on block tables of growing size, measured on the machine that built this book. The eigenvector methods, rank order clustering and optimal leaf ordering need at most a few tens of milliseconds up to a table of 192 by 256 (reciprocal averaging \cx{ch05_rt_ra}\,s); the bond energy algorithm needs \cx{ch05_rt_bea}\,s.
+
+The crossing minimisers are slower by one or two orders of magnitude, because they run eight starts of repeated sweeps and, for sifting and annealing, a local search on top, but they still need about a second at that size (\cx{ch05_rt_barycenter}\,s for the barycentre, \cx{ch05_rt_anneal}\,s for annealing); greedy insertion, which evaluates every slot for every element in every sweep, is the slowest at \cx{ch05_rt_greedy_insertion}\,s. The exact method needed \cx{ch05_rt_exact24}\,s for 24 by 32 and is not defined beyond sixty elements per side. For tables of tens of thousands of elements, \cref{ch:coorder} adds multilevel coarsening to the sweeps.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.85\textwidth]{ch05_runtime}
+\caption{Time of one call of each method (default parameters) on block tables of growing size, logarithmic axes. Solid lines: crossing minimisers and the exact method; dashed and dotted: classical methods.}\label{fig:single:runtime}
+\end{figure}
+
+\subsection{Choosing a method}\label{sec:single:choose}
+
+The evidence of this chapter leads to a short list of rules, collected in the box below. They concern one table; with several tables that share sets, the same crossing heuristics carry over, while the classical methods do not, because they have no way to take a second table into account (\cref{ch:coorder}).
+
+Hahsler, Hornik and Buchta's \code{seriation} package for R offers a much larger collection of criteria and methods for single tables and dissimilarity matrices \cite{hahsler:2008,hahsler:2017}, and the recent ReorderBench collects reordering methods and a benchmark of matrices for visualisation \cite{zhu:2025}; \code{cocross.seriate} covers the methods most often used, with the crossing count as the common yardstick, and \code{seriate.compare} runs any selection of them side by side on one's own table.
+
+\begin{hintbox}{Choosing an ordering method for one table}
+\begin{itemize}
+\item Start with the default, \code{seriate(W)}: barycentre sweeps with eight starts, fast and within one or two per cent of the best crossings found by anything else.
+\item If the crossings matter, add \code{method="sifting"} or \code{"anneal"}; for a table with at most eight elements on one side and twenty-four on the other, \code{"exact"} proves the optimum.
+\item For a gradient (a band, a staircase, sites along an environmental axis), compare with \code{"ra"} and \code{"spectral"}, which recover clean gradients exactly.
+\item If compact patches matter more than aligned sequences, use \code{"bea"} or \code{"olo"}, and do not judge them by crossings.
+\item Compress long-tailed values with \code{weighting="log1p"} or \code{"rank"}; judge every order on the original values.
+\item Compare: \code{seriate.compare(W)} prints crossings, ratio, bond energy, Moran's I and time of every method; a crossing ratio near that of a random table of the same size means there is nothing to see.
+\end{itemize}
+\end{hintbox}
+
+\begin{apibox}{seriate.compare(matrix, methods=None, *, one\_mode=None, n\_repeats=3, random\_state=0, weighting=None, signed=None)}
+Runs several methods on one table. \code{methods}: a list of method names (all fifteen by default) or a dictionary from a row label to keyword arguments of \code{seriate}, such as \code{\{"bary (log1p)": \{"method": "barycenter", "weighting": "log1p"\}\}}. \code{n\_repeats}: runs of every randomised method with seeds \code{random\_state}, \code{random\_state + 1}, \ldots; deterministic methods run once. Returns a DataFrame indexed by method with the columns \code{crossings}, \code{ratio} (of the input table), \code{bond\_energy} (of its absolute values), \code{morans\_i}, \code{time\_s}, \code{runs} and \code{note} (why a method gave no result, such as \code{exact} on a large table).
+\end{apibox}
+
+\input{worked/ch05a}
+
+\input{worked/ch05b}
+
+\begin{summarybox}{Ordering a single table}
+\begin{itemize}
+\item With one side fixed, ordering the other is a linear ordering problem on the crossing matrix; barycentre and median are fast proxies, greedy insertion, adjacent exchange and sifting work on the crossing matrix itself, and subset dynamic programming solves it exactly for up to about fourteen elements.
+\item With both sides free, alternating one-sided steps reach a fixed point in a few sweeps; restarts remove most of the dependence on the start, but local optima that differ by the orientation of whole groups remain.
+\item What is counted decides what is optimal: weighted and unit crossings favour different orders, and neighbour criteria such as bond energy reward compact blocks in any sequence, whereas crossings demand aligned row and column sequences.
+\item Rank order clustering, the bond energy algorithm, spectral seriation, reciprocal averaging, optimal leaf ordering and simulated annealing each optimise their own criterion; reciprocal averaging and spectral seriation recover clean gradients exactly, the bond energy algorithm and optimal leaf ordering win on bond energy and lose on crossings.
+\item Transforms of the link values (log, rank, binary, chi-square, profiles) change what the method sees; compressing transforms balance heavy and light links, and orders should always be compared on the original values.
+\end{itemize}
+\end{summarybox}

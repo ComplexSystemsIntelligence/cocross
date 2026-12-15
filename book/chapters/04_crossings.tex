@@ -1,0 +1,804 @@
+\usetikzlibrary{decorations.pathmorphing}% for the springs of fig:crossings:springs
+\chapter{Crossings and barycentric coordinates}\label{ch:crossings}
+
+\begin{roadmap}
+\Cref{ch:seeing} used crossings as an informal measure of how readable an order is, and \cref{ch:multipartite} showed which structures tables of linked sets can hold. This chapter makes the measure precise and builds the tools that every algorithm of the book uses. After it the reader can count the crossings of any drawing by hand and explain why the package counts them in near-linear time; choose how a crossing of two weighted links should be charged; write the one-sided problem as a linear ordering problem and read its crossing matrix; explain the barycentre of an element as the centre of mass of its neighbours and say when the median is the better summary; derive the barycentre from a quadratic energy and relate it to the Fiedler vector and to correspondence analysis; judge a crossing count against its expectation under random orders; count crossings of one-mode tables, chains, records and uncertain links; and say what is hard about crossing minimisation and what is not. Proofs are collected in \cref{app:proofs}.
+\end{roadmap}
+
+\section{When two links cross}\label{sec:crossings:define}
+
+A two-layer drawing, introduced in \cref{sec:seeing:drawing}, places the elements of one set on a line in some order and the elements of a second set on a parallel line in another order, and draws every link of the table between them as a straight segment. Whether two segments cross depends only on the relative order of their four ends. \Cref{fig:crossings:cases} lists the four situations that two links can be in. If they share a row, they leave from the same point and fan out without crossing; if they share a column, they meet at the same point; if their rows and their columns come in the same order, the segments run side by side. Only when the rows come in one order and the columns in the opposite order do the segments cross, and then exactly once.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\cap in {0/{shared row},3.3/{shared column},6.6/{same order},9.9/{opposite order}}{
+  \begin{scope}[xshift=\dx cm]
+    \node[rown] (i) at (0,1.5) {$i$}; \node[rown] (k) at (1.6,1.5) {$k$};
+    \node[coln] (j) at (0,0) {$j$};   \node[coln] (l) at (1.6,0) {$l$};
+    \node[font=\footnotesize, text=fcink] at (0.8,-0.65) {\cap};
+  \end{scope}}
+\begin{scope}[on background layer]
+\draw[lnk] (0,1.5) -- (0,0); \draw[lnk] (0,1.5) -- (1.6,0);
+\draw[lnk] (3.3,1.5) -- (3.3,0); \draw[lnk] (4.9,1.5) -- (3.3,0);
+\draw[lnk] (6.6,1.5) -- (6.6,0); \draw[lnk] (8.2,1.5) -- (8.2,0);
+\draw[lnk] (9.9,1.5) -- (11.5,0); \draw[lnk] (11.5,1.5) -- (9.9,0);
+\end{scope}
+\node[xdot, minimum size=4.2pt] at (10.7,0.75) {};
+\node[font=\scriptsize, text=fcverm, fill=white, inner sep=1pt] at (10.7,1.12) {one crossing};
+\end{tikzpicture}
+\caption{The four situations of two links in a two-layer drawing. Rows are circles on the upper layer, columns rounded squares on the lower layer. Two links cross only when their rows and their columns come in opposite orders; links that share an end never cross.}\label{fig:crossings:cases}
+\end{figure}
+
+Write the table as a matrix $\mW$ with entries $w_{ij}$, the rows in an order $\pi$ and the columns in an order $\sigma$, and let $p_\pi(i)$ be the position of row $i$ in $\pi$ (in hand examples the first element has position 1). A link is a pair $(i,j)$ with $w_{ij}\neq 0$. Two links $(i,j)$ and $(k,l)$ cross when $p_\pi(i)<p_\pi(k)$ and $p_\sigma(j)>p_\sigma(l)$, or the other way round, and the crossing number of the drawing adds a cost for every crossing pair,
+\begin{equation}\label{eq:crossings:def}
+  C(\pi,\sigma) = \sum_{\{(i,j),(k,l)\}} w_{ij}\,w_{kl}\;
+  \bigl[\,(p_\pi(i)-p_\pi(k))\,(p_\sigma(j)-p_\sigma(l)) < 0\,\bigr],
+\end{equation}
+where the sum runs over unordered pairs of links and the bracket is one when the condition holds and zero otherwise. The product of the signs is negative exactly in the fourth situation of \cref{fig:crossings:cases}; a shared row or a shared column makes it zero. With binary links every crossing costs one and $C$ is the classical crossing number of the drawing; with link values a crossing of two strong links costs more than a crossing of two weak ones, a choice that \cref{sec:crossings:weighted} discusses.
+
+The definition can be checked by hand on the running example. \Cref{fig:crossings:handcount} shows the table of six machines and seven parts in its planted order, the order in which the two groups of machines face their groups of parts, as a matrix on the left and as a two-layer drawing on the right. Every crossing carries a number. The first group, machines M2, M6 and M4 with parts P4, P2, P7 and P5, produces crossings 1 to 7, because the three machines share their parts only partly; the second group produces crossings 10 to 13; and the exceptional link from M4 to P6, the one link that joins the groups, adds crossings 8 and 9. The total is \cx{ch04_planted_cross}. In the order in which the table was recorded the same \cx{ch04_n_links} links cross \cx{ch04_rec_cross} times, and the best order of all, found in \cref{sec:crossings:lop}, has \cx{ch04_opt_cross}.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+% matrix in planted order
+\begin{scope}[xshift=-3.55cm, yshift=2.6cm]
+  \foreach \c [count=\j from 0] in {P4,P2,P7,P5,P1,P6,P3}{\node[matlbl, rotate=90, anchor=west] at (\j*0.36,0.25) {\c};}
+  \foreach \r [count=\i from 0] in {M2,M6,M4,M3,M1,M5}{\node[matlbl, anchor=east] at (-0.25,-\i*0.36) {\r};}
+  \foreach \row [count=\i from 0] in {{1,1,1,0,0,0,0},{1,1,1,1,0,0,0},{0,1,1,1,0,1,0},{0,0,0,0,1,1,1},{0,0,0,0,1,1,0},{0,0,0,0,0,1,1}}{
+    \foreach \v [count=\j from 0] in \row {
+      \ifnum\v=1 \node[cell1, minimum size=3.5mm] at (\j*0.36,-\i*0.36) {};
+      \else \node[cell0, minimum size=3.5mm] at (\j*0.36,-\i*0.36) {}; \fi}}
+  \node[font=\footnotesize, text=fcink] at (1.08,-2.4) {planted order};
+\end{scope}
+% two-layer drawing
+\begin{scope}[x=0.8cm]
+\node[rown] (m0) at (0.575,3.0) {M2};
+\node[rown] (m1) at (1.725,3.0) {M6};
+\node[rown] (m2) at (2.875,3.0) {M4};
+\node[rown] (m3) at (4.025,3.0) {M3};
+\node[rown] (m4) at (5.175,3.0) {M1};
+\node[rown] (m5) at (6.325,3.0) {M5};
+\node[coln] (p0) at (0.000,0) {P4};
+\node[coln] (p1) at (1.150,0) {P2};
+\node[coln] (p2) at (2.300,0) {P7};
+\node[coln] (p3) at (3.450,0) {P5};
+\node[coln] (p4) at (4.600,0) {P1};
+\node[coln] (p5) at (5.750,0) {P6};
+\node[coln] (p6) at (6.900,0) {P3};
+\begin{scope}[on background layer]
+\foreach \a/\b in {0/0,0/1,0/2,1/0,1/1,1/2,1/3,2/1,2/2,2/3,3/4,3/5,3/6,4/4,4/5,5/5,5/6}{\draw[lnk] (m\a) -- (p\b);}
+\draw[hilnk] (m2) -- (p5);
+\end{scope}
+\foreach \k/\x/\y/\pos in {1/0.862/1.5/left,2/1.150/2.0/above,3/1.437/1.5/below left,4/1.725/1.0/below,5/2.013/1.5/below right,6/2.300/2.0/above,7/2.587/1.5/right,8/4.312/1.5/left,9/4.791/1.0/below,10/4.887/1.5/above left,11/4.983/2.0/above,12/5.462/1.5/right,13/5.942/1.0/below}{
+  \node[xdot, minimum size=3.6pt] (x\k) at (\x,\y) {};
+  \node[font=\tiny\sffamily\bfseries, text=fcverm, inner sep=1.2pt, \pos=1pt of x\k] {\k};}
+\end{scope}
+% list of crossings by pairs of machines
+\node[anchor=north west, font=\scriptsize, align=left] at (5.72,3.25) {%
+  \begin{tabular}{@{}l@{\hspace{4pt}}c@{\hspace{4pt}}l@{}}
+  \multicolumn{3}{@{}l}{pairs of machines}\\[1pt]
+  M2, M6 & 3 & 1, 2, 3\\
+  M2, M4 & 1 & 4\\
+  M6, M4 & 3 & 5, 6, 7\\
+  M4, M3 & 1 & 8\\
+  M4, M1 & 1 & 9\\
+  M3, M1 & 3 & 10, 11, 12\\
+  M3, M5 & 1 & 13\\
+  \hline
+  total & \cx{ch04_planted_cross} &
+  \end{tabular}};
+\end{tikzpicture}
+\caption{The running example in its planted order, as a matrix (left) and as a two-layer drawing (middle) with all crossings numbered. The exceptional link from M4 to P6 is drawn in vermilion. Grouped by the pair of machines whose links cross (right), the crossings add up to the crossing number of the drawing.}\label{fig:crossings:handcount}
+\end{figure}
+
+The list on the right of \cref{fig:crossings:handcount} groups the crossings by the pair of machines whose links take part, and this grouping is more than bookkeeping. Whether a link of M2 crosses a link of M6 depends only on which of the two machines comes first and on the fixed order of the parts, not on where the other machines are. The crossing number of any machine order is therefore a sum of pairwise costs, one for each pair of machines, and this observation turns the problem of ordering one layer into the linear ordering problem of \cref{sec:crossings:lop}. The same list shows that pairs of machines from different groups contribute nothing at all, except through the exceptional link: the groups are separated in the drawing, and the crossings that remain are those inside each group, which no order can remove entirely.
+
+\section{Counting crossings fast}\label{sec:crossings:counting}
+
+Counting by looking at every pair of links takes time proportional to the square of the number of links $E$, which is fine for the \cx{ch04_n_links} links of the running example and hopeless for a table with a hundred thousand. A much faster count follows from a different reading of the drawing. List the links in the order of their rows, and within one row in the order of their columns, and write down the column position of each link. For the planted order of the running example this gives the sequence
+\begin{center}
+\cx{ch04_inv_seq},
+\end{center}
+in which the first three entries are the parts of M2, the next four those of M6, and so on. Two links cross exactly when the one that comes earlier in this sequence has the larger column position, because the earlier link has the earlier row. A pair of entries out of order is called an inversion of the sequence, and so the crossing number is the number of inversions of the sequence of column positions (\cref{prop:proofs:inversions}). Equal entries are not inversions, which is what links sharing a column require, and links sharing a row never form an inversion because their entries are sorted within the row.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\def\w{0.555}
+\foreach \v/\inv/\x [count=\k] in {1/0/0,2/0/1,3/0/2, 1/2/3.3,2/1/4.3,3/0/5.3,4/0/6.3, 2/3/7.6,3/1/8.6,4/0/9.6,6/0/10.6, 5/1/11.9,6/0/12.9,7/0/13.9, 5/3/15.2,6/1/16.2, 6/1/17.5,7/0/18.5}{
+  \node[draw=fcbrand, fill=fcbrand!8, minimum width=0.45cm, minimum height=0.45cm, inner sep=0pt, font=\footnotesize\sffamily] (s\k) at (\x*\w,0) {\v};
+  \node[font=\scriptsize\sffamily, text=\ifnum\inv>0 fcverm\else fcgray\fi] at (\x*\w,-0.55) {\inv};}
+\foreach \lab/\a/\b in {M2/1/3,M6/4/7,M4/8/11,M3/12/14,M1/15/16,M5/17/18}{
+  \draw[fcgray, line width=0.5pt] ([yshift=4pt]s\a.north west) -- ([yshift=4pt]s\b.north east);
+  \node[font=\scriptsize\sffamily\bfseries, text=fcink] at ($([yshift=10pt]s\a.north)!0.5!([yshift=10pt]s\b.north)$) {\lab};}
+% arcs of the inversions of entry 8 (the 2 of M4)
+\foreach \e in {3,6,7}{\draw[fcverm, line width=0.7pt, -{Latex[length=1.6mm]}] ([yshift=-0.62cm]s\e.south) to[bend right=32] ([yshift=-0.62cm]s8.south);}
+\node[anchor=east, font=\scriptsize, text=fcgray] at (-0.35,-0.55) {inversions};
+\node[anchor=east, font=\scriptsize, text=fcgray] at (-0.35,0) {position};
+\node[anchor=north east, font=\scriptsize, text=fcink] at (18.5*\w+0.25,-0.85) {sum of the inversions $=\cx{ch04_inv_total}$};
+\end{tikzpicture}
+\caption{Crossings as inversions. The links of the running example in its planted order are listed row by row (machines above the brackets), each by the position of its part. Under every entry is the number of earlier entries that are larger; each such pair is a crossing, and the numbers add up to the crossing number. The arcs show the three inversions of the first link of M4, which runs to P2 and crosses one link of M2 and two links of M6.}\label{fig:crossings:inversions}
+\end{figure}
+
+\Cref{fig:crossings:inversions} counts the inversions entry by entry: under every entry stands the number of earlier entries that are larger, and the arcs show the three for the first link of M4. These per-entry counts add up to \cx{ch04_inv_total}, the number found in \cref{fig:crossings:handcount}. Counting inversions is a classical task with an $O(E\log E)$ solution, the merge step of merge sort: when two sorted halves are merged and an element of the right half is placed while $a$ elements of the left half are still waiting, those $a$ elements are larger and earlier, so $a$ inversions are added. Barth, Mutzel and J\"unger turned this idea into the accumulator tree that counts two-layer crossings in $O(E\log n)$ time for $n$ columns \cite{barth:2004}, and their method made the count a routine step of the layered drawing framework of Sugiyama, Tagawa and Toda \cite{sugiyama:1981}. With weighted links each entry carries its weight, and a merge step adds the product of the weight of the placed element and the total weight of the waiting larger ones, which gives the weighted count of \eqref{eq:crossings:def}.
+
+\begin{algobox}{Counting crossings by weighted inversions}{crossings:count}
+\KwIn{links $(i,j,w_{ij})$; row positions $p_\pi$; column positions $p_\sigma$}
+\KwOut{crossing number $C(\pi,\sigma)$}
+sort the links by $p_\pi(i)$, ties by $p_\sigma(j)$; let $s_1,\dots,s_E$ be their column positions and $w_1,\dots,w_E$ their weights\;
+$C\leftarrow 0$\;
+\For{block size $b = 1, 2, 4, \dots$ while $b<E$}{
+  \ForEach{pair of neighbouring sorted blocks $L$, $R$ of size $b$}{
+    \ForEach{element $t$ of $R$}{
+      $C \leftarrow C + w_t \cdot \sum\{w_u : u\in L,\ s_u > s_t\}$\;
+    }
+    merge $L$ and $R$ into one sorted block\;
+  }
+}
+\Return{$C$}
+\end{algobox}
+
+\Cref{alg:crossings:count} is the version that the package uses. It works bottom-up, block size doubling at every level, and handles all block pairs of one level at once with array operations: one binary search places every element of a right block among the elements of its left block, and one cumulative sum gives the weight of the larger left elements. The cost is $O(E\log^2 E)$ array work without a loop in Python, a little more than the accumulator tree in theory and much faster in practice. \code{metrics.crossings} counts the crossings of a table under given orders, \code{metrics.weighted\_inversions} exposes the inner count, and \code{metrics.crossings\_bruteforce} is the quadratic count over all pairs that the tests use as a reference. On the running example:
+\begin{lstlisting}[language=Python]
+import running_example as rx
+from cocross import metrics
+
+W, machines, parts = rx.table()
+rows, cols = rx.planted_orders()
+print(metrics.crossings(W))               # recorded order
+print(metrics.crossings(W, rows, cols))   # planted order
+r, c = metrics.per_element_crossings(W, rows, cols)
+print(" ".join(f"{machines[i]}:{r[i]:.0f}" for i in rows))
+print(" ".join(f"{parts[j]}:{c[j]:.0f}" for j in cols))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+51.0
+13.0
+M2:4 M6:6 M4:6 M3:5 M1:4 M5:1
+P4:2 P2:5 P7:5 P5:2 P1:4 P6:5 P3:3
+\end{lstlisting}
+The first two lines are the counts of the recorded and the planted order. The last two split the planted count over the elements: \code{per\_element\_crossings} charges every crossing to both rows and both columns whose links take part, so that each list adds up to twice the crossing number. Machine M4 takes part in \cx{ch04_pe_pl_M4} crossings, four inside its group and two caused by its exceptional link, and machine M5 in \cx{ch04_pe_pl_M5}, crossing 13 of \cref{fig:crossings:handcount}.
+
+\begin{apibox}{metrics.crossings(matrix, row\_order=None, col\_order=None, signed=False, weighted=True, row\_weights=None, col\_weights=None, pair="product")}
+\code{matrix}: array, sparse matrix or DataFrame. \code{row\_order}, \code{col\_order}: element indices from first to last (default: the given order). \code{signed}: draw negative links to the mirror position of their column (\cref{sec:crossings:weighted}). \code{weighted}: \code{False} charges every crossing 1 (the same as \code{pair="unit"}). \code{row\_weights}, \code{col\_weights}: element weights that multiply the links of a row or column. \code{pair}: \code{"product"}, \code{"min"}, \code{"max"} or \code{"unit"}, the cost of one crossing. Returns the crossing number as a float. \code{metrics.per\_element\_crossings} takes the same arguments (keyword-only after the orders) and returns one array for the rows and one for the columns, each summing to $2C$.
+\end{apibox}
+
+\begin{figure}[tbp]\centering
+\cxfig[0.98\textwidth]{ch04_per_element}
+\caption{Crossings per element of the running example in the order in which it was recorded (left) and in an optimal order (right). The number next to each machine and part is the number of crossings its links take part in; every crossing is marked by a dot.}\label{fig:crossings:perelement}
+\end{figure}
+
+Per-element counts locate the elements that make a drawing hard to read. \Cref{fig:crossings:perelement} writes them next to every element of the running example, once in the recorded order and once in an optimal order. In the recorded order part \cx{ch04_pe_rec_col} takes part in \cx{ch04_pe_rec_col_val} crossings and machine \cx{ch04_pe_rec_row} in \cx{ch04_pe_rec_row_val}: their links run across the whole drawing. In the optimal order the largest count is \cx{ch04_pe_opt_row_val}, for machine \cx{ch04_pe_opt_row}, and the counts of each layer add up to \cx{ch04_pe_opt_sum} instead of \cx{ch04_pe_rec_sum}. The min--max refinement of \cref{ch:coorder} lowers the largest of these counts, and the element scores of \cref{ch:anomalies} compare them with their expectation to flag elements whose links do not fit the order.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.62\textwidth]{ch04_timing}
+\caption{Time to count the crossings of random weighted tables against the number of links: the package count by sorting and merging (circles) and the count over all pairs of links (squares). Both axes are logarithmic.}\label{fig:crossings:timing}
+\end{figure}
+
+The difference between the two ways of counting is large in practice. \Cref{fig:crossings:timing} times both on random weighted tables with up to a hundred thousand links. The pairwise count grows with the square of the number of links and needs \cx{ch04_time_brute_2000}\,ms for two thousand links, where the inversion count needs \cx{ch04_time_fast_2000}\,ms, a factor of about \cx{ch04_time_speedup_2000}; a hundred thousand links take \cx{ch04_time_fast_1e5}\,s. Since every algorithm of the book evaluates crossings many times, this speed is what makes multi-start, local search and the statistical tests of \cref{ch:anomalies} affordable.
+
+\section{Weighted and signed crossings}\label{sec:crossings:weighted}
+
+Link values change what a crossing should cost. A count table records how often a machine works on a part, an intensity table how strongly two elements are related, and in both a crossing of two strong links hides more than a crossing of two weak ones. Definition \eqref{eq:crossings:def} charges the product $w_e w_f$ of the two link values $w_e$ and $w_f$, but this is a choice, and three others are natural. \Cref{fig:crossings:pairs} shows them on two small cases. The product rule charges $w_e w_f$, the minimum rule $\min(w_e,w_f)$, the maximum rule $\max(w_e,w_f)$, and the unit rule charges every crossing one whatever the values.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\wa/\wb/\la/\lb/\pr/\mi/\ma in {0/2.4pt/0.8pt/3/1/3/1/3, 6.0/2.4pt/1.6pt/3/2/6/2/3}{
+\begin{scope}[xshift=\dx cm]
+  \node[rown] (i) at (0,1.6) {$i$}; \node[rown] (k) at (1.8,1.6) {$k$};
+  \node[coln] (j) at (0,0) {$j$};   \node[coln] (l) at (1.8,0) {$l$};
+  \begin{scope}[on background layer]
+  \draw[lnk=\wa] (i) -- (l); \draw[lnk=\wb] (k) -- (j);
+  \end{scope}
+  \node[xdot, minimum size=4pt] at (0.9,0.8) {};
+  \node[font=\scriptsize, text=fcbrand] at (0.3,1.12) {\la};
+  \node[font=\scriptsize, text=fcbrand] at (1.5,1.12) {\lb};
+  \node[anchor=west, font=\scriptsize] at (2.4,1.25) {product};  \node[anchor=east, font=\scriptsize] at (4.4,1.25) {\pr};
+  \node[anchor=west, font=\scriptsize] at (2.4,0.92) {minimum};  \node[anchor=east, font=\scriptsize] at (4.4,0.92) {\mi};
+  \node[anchor=west, font=\scriptsize] at (2.4,0.59) {maximum};  \node[anchor=east, font=\scriptsize] at (4.4,0.59) {\ma};
+  \node[anchor=west, font=\scriptsize] at (2.4,0.26) {unit};     \node[anchor=east, font=\scriptsize] at (4.4,0.26) {1};
+\end{scope}}
+\end{tikzpicture}
+\caption{The cost of one crossing under the four pair rules. Left: a link of value 3 crosses a link of value 1. Right: a link of value 3 crosses a link of value 2. Line width shows the link value.}\label{fig:crossings:pairs}
+\end{figure}
+
+Each rule answers a different question. The product treats a link of value 3 as three parallel links of value 1, so a crossing of a 3-link with a 2-link counts as the six crossings of their parallel copies; it is the rule that matches the spring energy of \cref{sec:crossings:energy} and that \c{C}ak{\i}ro\u{g}lu and co-authors studied as the weighted crossing number \cite{cakiroglu:2007}, and it is the default of the package. The minimum rule charges what the weaker link loses: a strong link crossed by a weak one is barely disturbed, and the crossing costs the weak value. The maximum rule charges what the stronger link loses and so protects strong links from being crossed at all. The unit rule ignores the values in the count, so that the values still guide the algorithm through the barycentres but the reported quality is the plain crossing number. On the count table of the running example in its planted order the four rules give
+\begin{lstlisting}[language=Python]
+W, machines, parts = rx.table("counts")
+rows, cols = rx.planted_orders()
+for rule in metrics.PAIR_RULES:
+    c = metrics.crossings(W, rows, cols, pair=rule)
+    e = metrics.expected_crossings(W, pair=rule)
+    print(f"{rule:8s} {c:6.0f} {e:7.1f} {c / e:6.3f}")
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+product      94   664.5  0.141
+min          26   156.5  0.166
+max          47   238.5  0.197
+unit         13    58.5  0.222
+\end{lstlisting}
+with the crossing count in the first column of numbers, its expectation under random orders (\cref{sec:crossings:expected}) in the second and their ratio in the third. The raw counts are on different scales, which is why only the ratios can be compared across rules. The product rule gives the smallest ratio here, because the crossings that remain in the planted order are between lighter links than an average pair: under the product rule they cost \cx{ch04_pair_avg_planted} on average, against \cx{ch04_pair_avg_random} for a crossing under random orders.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.92\textwidth]{ch04_pair_orders}
+\caption{One table of five rows and six fixed columns with link values 1, 2 and 5 (line width), ordered optimally under each pair rule. Each panel gives the cost of its order under its own rule; the four optimal row orders are all different.}\label{fig:crossings:pairorders}
+\end{figure}
+
+The rule can change the best order, although on tables with clear groups it rarely does. On the running example the optimal order of the machines for the optimal part order is \cx{ch04_pair_running_same} under all four rules. \Cref{fig:crossings:pairorders} shows a table on which the rules disagree completely, five rows with \cx{ch04_pt_links} links of values 1, 2 and 5 against six columns in a fixed order; each panel shows the row order that is optimal for one rule, found by trying all orders. The product rule puts the rows in the order \cx{ch04_pt_product_order} and keeps the two heavy links of value 5, from row a to column 4 and from row b to column 5, free of crossings with each other. The unit rule, blind to the values, prefers \cx{ch04_pt_unit_order}, which has the fewest crossings, \cx{ch04_pt_unit_cost}, but lets the heavy links cross. \Cref{tab:crossings:pairs} evaluates every one of the four orders under every rule. Each column has its smallest entry in the row of its own optimal order, and the off-diagonal entries show what one gives up by optimising for the wrong rule: the product-optimal order has \cx{ch04_pt_unit_of_product} plain crossings instead of \cx{ch04_pt_unit_cost}.
+
+\begin{table}[tbp]\centering
+\caption{The four optimal row orders of \cref{fig:crossings:pairorders} evaluated under each pair rule. Each column is minimal in the row of the order that is optimal for it.}\label{tab:crossings:pairs}
+{\small\cxtable{ch04_pair_table}}
+\end{table}
+
+Negative links need a different drawing rather than a different cost. In a signed table a negative entry says that two elements repel each other, for example a part that a machine must never process or a criterion that works against a goal, and a good order puts the ends of such a link far apart, the opposite of what it wants for a positive link. The package handles this with the mirror rule: a negative link $(i,j)$ is drawn from $i$ to the mirror position of $j$, the position $n-1-p_\sigma(j)$ counted from the other end of the column layer, and is then counted like a positive link. A negative link whose ends are close in the real drawing lands far away in the mirrored one and crosses many links, while a negative link whose ends are far apart lands close and crosses few. \Cref{fig:crossings:mirror} shows the rule on a three-by-three table with one negative entry, from row $r_1$ to column $c_3$. Counted like a positive link, the negative link would cross both other links that pass under it, and the drawing would have \cx{ch04_signed_plain} crossings. Drawn to the mirror position of $c_3$, which is the first position, it crosses nothing, and the count is \cx{ch04_signed_mirror}: the ends of the repulsive link are as far apart as they can be, and the order is rewarded for it. The option \code{signed=True} of every crossing function applies the rule, and \cref{ch:weights} discusses signed tables, their drawings and their pitfalls in detail.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\ttl in {0/{counted as positive: \cx{ch04_signed_plain} crossings}, 5.2/{mirror rule: \cx{ch04_signed_mirror} crossing}}{
+\begin{scope}[xshift=\dx cm]
+  \node[font=\scriptsize, text=fcink] at (1.2,2.15) {\ttl};
+  \node[rown] (r1) at (0,1.5) {$r_1$}; \node[rown] (r2) at (1.2,1.5) {$r_2$}; \node[rown] (r3) at (2.4,1.5) {$r_3$};
+  \node[coln] (c1) at (0,0) {$c_1$}; \node[coln] (c2) at (1.6,0) {$c_2$}; \node[coln] (c3) at (2.4,0) {$c_3$};
+\end{scope}}
+\begin{scope}[on background layer]
+\draw[lnk] (0,1.5) -- (0,0); \draw[lnk] (1.2,1.5) -- (1.6,0); \draw[lnk] (2.4,1.5) -- (0,0);
+\draw[neglnk=1.1pt] (0,1.5) -- (2.4,0);
+\draw[lnk] (5.2,1.5) -- (5.2,0); \draw[lnk] (6.4,1.5) -- (6.8,0); \draw[lnk] (7.6,1.5) -- (5.2,0);
+\draw[neglnk=1.1pt] (5.2,1.5) to[bend right=25] (5.2,-0.62);
+\end{scope}
+\node[coln, fill=white, draw=fcverm, text=fcverm, densely dashed] at (5.2,-0.62) {$c_3'$};
+\node[circle, draw=fcverm, fill=white, inner sep=0pt, minimum size=3.6pt] at (1.44,0.6) {};
+\node[circle, draw=fcverm, fill=white, inner sep=0pt, minimum size=3.6pt] at (1.2,0.75) {};
+\node[xdot] at (1.371,0.857) {};
+\node[xdot] at (6.571,0.857) {};
+\node[font=\tiny, text=fcverm, anchor=west] at (5.55,-0.62) {mirror position of $c_3$};
+\end{tikzpicture}
+\caption{The mirror rule for a negative link (dashed). Left: counted like a positive link, the link from $r_1$ to $c_3$ would cross both links that pass under it (open dots). Right: the rule draws it to the mirror position of $c_3$, the first position, where it crosses nothing; one crossing of positive links remains.}\label{fig:crossings:mirror}
+\end{figure}
+
+\section{The crossing matrix and the linear ordering problem}\label{sec:crossings:lop}
+
+Fix the order of the columns and look at two rows $a$ and $b$ alone. Whether a link of $a$ crosses a link of $b$ depends only on which of the two rows comes first, as the grouping of \cref{fig:crossings:handcount} showed. Write $c_{ab}$ for the cost of the crossings between the links of $a$ and the links of $b$ when $a$ is placed before $b$. Placing $a$ first, a link $(a,j)$ crosses a link $(b,l)$ when $j$ comes after $l$, so
+\begin{equation}\label{eq:crossings:cab}
+  c_{ab} = \sum_{j}\sum_{l} w_{aj}\,w_{bl}\,\bigl[p_\sigma(j) > p_\sigma(l)\bigr],
+\end{equation}
+and placing $b$ first costs $c_{ba}$, the same sum with the inequality reversed. The pairs with $j=l$ appear in neither sum, so $c_{ab}+c_{ba}$ is the product of the row sums of $a$ and $b$ minus their shared weight. The matrix $\mC=[c_{ab}]$ of all these costs is the crossing matrix of the free layer, and the crossing number of any row order $\pi$ is the sum of the costs of the pairs in the order in which $\pi$ puts them,
+\begin{equation}\label{eq:crossings:lop}
+  C(\pi) = \sum_{a,b:\ p_\pi(a) < p_\pi(b)} c_{ab}.
+\end{equation}
+Finding the order that minimises a sum of this kind is the linear ordering problem, one of the classical problems of combinatorial optimisation \cite{marti:2011}. In matrix terms: reordering the rows and columns of $\mC$ by $\pi$ and adding the entries above the diagonal gives $C(\pi)$, so the best order is the one that moves the small entries above the diagonal and the large ones below it.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+% (a) the table
+\begin{scope}[xshift=0cm, yshift=0cm]
+  \node[font=\footnotesize\bfseries, anchor=west] at (-0.7,1.05) {(a) table};
+  \foreach \c in {1,...,7}{\node[matlbl] at (\c*0.4-0.4,0.62) {\c};}
+  \foreach \r [count=\i from 0] in {u,v,x,y}{\node[matlbl, anchor=east] at (-0.3,-\i*0.4) {$\r$};}
+  \foreach \row [count=\i from 0] in {{0,1,1,0,0,0,1},{0,0,1,0,1,1,1},{0,0,1,1,0,0,0},{1,0,0,1,1,0,0}}{
+    \foreach \v [count=\j from 0] in \row {
+      \ifnum\v=1 \node[cell1, minimum size=3.9mm] at (\j*0.4,-\i*0.4) {};
+      \else \node[cell0, minimum size=3.9mm] at (\j*0.4,-\i*0.4) {}; \fi}}
+  \foreach \r/\b [count=\i from 0] in {u/ch04_lop_bary_u,v/ch04_lop_bary_v,x/ch04_lop_bary_x,y/ch04_lop_bary_y}{
+    \node[bary, anchor=west] at (2.75,-\i*0.4) {\cx{\b}};}
+  \node[posl] at (3.1,0.62) {barycentre};
+\end{scope}
+% (b) pair u, x both ways
+\begin{scope}[xshift=4.9cm, yshift=-1.5cm]
+  \node[font=\footnotesize\bfseries, anchor=west] at (-0.4,2.55) {(b) the pair $u$, $x$ in both orders};
+  \foreach \dx/\first/\second/\cnt in {0/u/x/2, 3.4/x/u/3}{
+  \begin{scope}[xshift=\dx cm]
+    \node[rown, lightn] (A) at (1.0,1.3) {$\first$}; \node[rown, lightn] (B) at (2.0,1.3) {$\second$};
+    \foreach \j in {1,...,7}{\node[coln, lightn, font=\tiny\sffamily\bfseries] (c\j) at (\j*0.45-0.45,0) {\j};}
+    \node[font=\scriptsize, text=fcverm] at (1.35,-0.48) {\cnt\ crossings};
+  \end{scope}}
+  \begin{scope}[on background layer]
+  \draw[lnk] (1.0,1.3) -- (0.45,0); \draw[lnk] (1.0,1.3) -- (0.9,0); \draw[lnk] (1.0,1.3) -- (2.7,0);
+  \draw[lnk] (2.0,1.3) -- (0.9,0); \draw[lnk] (2.0,1.3) -- (1.35,0);
+  \draw[lnk] (5.4,1.3) -- (3.85,0); \draw[lnk] (5.4,1.3) -- (4.3,0); \draw[lnk] (5.4,1.3) -- (6.1,0);
+  \draw[lnk] (4.4,1.3) -- (4.3,0); \draw[lnk] (4.4,1.3) -- (4.75,0);
+  \end{scope}
+  \foreach \x/\y in {1.607/0.836, 1.723/0.747}{\node[xdot] at (\x,\y) {};}
+  \foreach \x/\y in {4.331/0.403, 4.584/0.616, 4.641/0.403}{\node[xdot] at (\x,\y) {};}
+\end{scope}
+% (c) crossing matrix
+\begin{scope}[xshift=0.2cm, yshift=-3.6cm]
+  \node[font=\footnotesize\bfseries, anchor=west] at (-0.9,0.75) {(c) crossing matrix $c_{ab}$};
+  \foreach \r [count=\i from 0] in {u,v,x,y}{
+    \node[matlbl, anchor=east] at (-0.35,-\i*0.5) {$\r$};
+    \node[matlbl] at (\i*0.6,0.38) {$\r$};}
+  \foreach \i/\j/\k in {0/1/uv,0/2/ux,0/3/uy,1/0/vu,1/2/vx,1/3/vy,2/0/xu,2/1/xv,2/3/xy,3/0/yu,3/1/yv,3/2/yx}{
+    \node[font=\scriptsize\sffamily] (c\i\j) at (\j*0.6,-\i*0.5) {\cx{ch04_lop_c_\k}};}
+  \foreach \i in {0,...,3}{\node[font=\scriptsize, text=fcgray] at (\i*0.6,-\i*0.5) {--};}
+  \foreach \i/\j in {0/1,0/2,3/0,2/1,3/1,2/3}{\draw[fcgreen, line width=0.7pt] (\j*0.6,-\i*0.5) circle (0.17);}
+\end{scope}
+% (d) preference graph
+\begin{scope}[xshift=6.6cm, yshift=-4.5cm]
+  \node[font=\footnotesize\bfseries, anchor=west] at (-1.1,1.75) {(d) pairwise preferences};
+  \node[rown] (u) at (0,1.0) {$u$}; \node[rown] (x) at (2.2,1.0) {$x$};
+  \node[rown] (y) at (1.1,-0.5) {$y$}; \node[rown] (v) at (4.6,0.25) {$v$};
+  \draw[ed, fcverm, line width=1pt] (u) -- node[above, font=\tiny, text=fcverm] {\cx{ch04_lop_c_ux} : \cx{ch04_lop_c_xu}} (x);
+  \draw[ed, fcverm, line width=1pt] (x) -- node[right, font=\tiny, text=fcverm, pos=0.4] {\cx{ch04_lop_c_xy} : \cx{ch04_lop_c_yx}} (y);
+  \draw[ed, fcverm, line width=1pt] (y) -- node[left, font=\tiny, text=fcverm, pos=0.6] {\cx{ch04_lop_c_yu} : \cx{ch04_lop_c_uy}} (u);
+  \draw[ed] (u) to[bend left=32] node[above, font=\tiny, text=fcgray, pos=0.6] {\cx{ch04_lop_c_uv} : \cx{ch04_lop_c_vu}} (v);
+  \draw[ed] (x) -- node[below, font=\tiny, text=fcgray, pos=0.5, sloped] {\cx{ch04_lop_c_xv} : \cx{ch04_lop_c_vx}} (v);
+  \draw[ed] (y) -- node[below, font=\tiny, text=fcgray, sloped] {\cx{ch04_lop_c_yv} : \cx{ch04_lop_c_vy}} (v);
+\end{scope}
+\end{tikzpicture}
+\caption{The crossing matrix of four free rows against seven fixed columns. (a) The table, with the barycentre of every row. (b) Rows $u$ and $x$ alone: placing $u$ first costs two crossings, placing $x$ first three. (c) The crossing matrix: entry $c_{ab}$ is the cost of placing row $a$ before row $b$; the smaller entry of every pair is circled. (d) The preferences: an arrow from $a$ to $b$ means that $a$ wants to come before $b$, labelled with the two costs. The vermilion arrows form a cycle, so no order can follow every preference.}\label{fig:crossings:lopsmall}
+\end{figure}
+
+\Cref{fig:crossings:lopsmall} works through a small case by hand. Four rows $u$, $v$, $x$ and $y$ have their links among seven columns in a fixed order (panel a). Panel (b) draws rows $u$ and $x$ alone in both orders: with $u$ first, the link from $u$ to column 7 crosses both links of $x$, which gives $c_{ux}=\cx{ch04_lop_c_ux}$; with $x$ first, the links of $x$ to columns 3 and 4 cross the links of $u$ to columns 2 and 3 three times, which gives $c_{xu}=\cx{ch04_lop_c_xu}$, while the shared column 3 contributes nothing in either order. Repeating this for all six pairs fills the crossing matrix of panel (c). Every pair has a preferred order, the one with the smaller of its two entries, circled in the matrix and drawn as an arrow in panel (d). Row $v$ is easy: every other row wants to come before it. The other three are not: $u$ wants to precede $x$, $x$ wants to precede $y$, and $y$ wants to precede $u$. This cycle of preferences is what makes the linear ordering problem hard. Adding the smaller entry of every pair gives a lower bound of \cx{ch04_lop_bound} crossings that no order can beat, and because of the cycle no order reaches it; the best orders pay one crossing more, \cx{ch04_lop_opt_cost}, by giving up one preference of the cycle, each of which is worth exactly one crossing here. There are \cx{ch04_lop_n_opt} such orders, \cx{ch04_lop_opt_all}, one for each preference of the cycle that is given up. Sorting the rows by their barycentres (panel a) gives \cx{ch04_lop_bary_order}, which breaks two preferences and pays \cx{ch04_lop_bary_cost}; \cref{sec:crossings:bary} explains why.
+
+The package computes the crossing matrix and solves the linear ordering problem exactly for small sets:
+\begin{lstlisting}[language=Python]
+import numpy as np
+from cocross import exact
+
+W = np.array([[0, 1, 1, 0, 0, 0, 1],    # u
+              [0, 0, 1, 0, 1, 1, 1],    # v
+              [0, 0, 1, 1, 0, 0, 0],    # x
+              [1, 0, 0, 1, 1, 0, 0]])   # y
+cols = np.arange(7)                     # columns 1..7, fixed
+C = exact.crossing_matrix(W, cols)
+np.fill_diagonal(C, 0)                  # the diagonal is not used
+print(C.astype(int))
+print(exact.one_sided_exact(W, cols))   # x y u v, 15 crossings
+print(exact.solve_lop(C))               # order, cost, proved optimal
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+[[0 3 2 5]
+ [7 0 6 9]
+ [3 1 0 2]
+ [4 2 3 0]]
+(array([2, 3, 0, 1]), 15.0)
+(array([2, 3, 0, 1]), 15.0, True)
+\end{lstlisting}
+The matrix is that of panel (c). \code{one\_sided\_exact} builds the crossing matrix of a table for a fixed order of the other layer and solves the linear ordering problem as a mixed-integer program; \code{solve\_lop} solves it for any cost matrix and also reports whether optimality was proved within its time limit. Both found the optimal order $x, y, u, v$, which gives up the preference of $u$ over $x$.
+
+\begin{apibox}{exact.crossing\_matrix(matrix, fixed\_order, side="row", signed=False)}
+\code{matrix}: the table. \code{fixed\_order}: order of the fixed layer. \code{side}: \code{"row"} when the rows are free, \code{"col"} when the columns are. Returns the square matrix $\mC$ with $c_{ab}$ the crossing cost of placing $a$ before $b$ (product rule); the diagonal is not used. \code{exact.one\_sided\_exact(matrix, fixed\_order, side="row", signed=False, time\_limit=60.0, return\_status=False)} returns the optimal order of the free side and its crossings (and whether optimality was proved); \code{exact.solve\_lop(cost, time\_limit=60.0)} returns order, cost and the proof flag for any cost matrix; \code{exact.order\_cost(order, cost)} evaluates \eqref{eq:crossings:lop}.
+\end{apibox}
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch04_cmatrix}
+\caption{Crossing matrices with the parts in their optimal order. Left and middle: the six machines of the running example in the recorded order and in the optimal order; the crossing number is the sum of the entries above the diagonal. Right: a table of sixteen rows in three noisy blocks; the shade is the net cost of placing the row of an entry before its column, blue where that is cheaper. In the optimal order every entry above the diagonal is blue or white.}\label{fig:crossings:cmatrix}
+\end{figure}
+
+\Cref{fig:crossings:cmatrix} shows what a solved linear ordering problem looks like. The left and middle panels are the crossing matrix of the six machines of the running example, with the parts fixed in their optimal order. In the recorded machine order the entries above the diagonal add up to \cx{ch04_cm_rec_upper}, in the optimal order to \cx{ch04_cm_opt_upper}: the large entries have moved below the diagonal, and above it remain the small costs of the pairs inside each group, such as $c=\cx{ch04_cm_m2m6}$ for M2 before M6 against \cx{ch04_cm_m6m2} the other way round. The right panel shows the same structure for a table of sixteen rows in three noisy blocks, drawn as the net matrix $c_{ab}-c_{ba}$, which is negative (blue) when $a$ should come first. In the optimal order not one of the \cx{ch04_cm_big_pairs} entries above the diagonal is positive: every pairwise preference is followed, the order costs \cx{ch04_cm_big_cost}, and that equals the lower bound $\sum_{a<b}\min(c_{ab},c_{ba})=\cx{ch04_cm_big_bound}$. Tables with clear groups often behave like this, without cycles among the preferences; the hard instances are those with weak or overlapping structure, where cycles like the one in \cref{fig:crossings:lopsmall} abound.
+
+The linear ordering view has three consequences that the rest of the book uses. First, it gives exact solutions for small free layers. J\"unger and Mutzel solved the one-sided problem in this form by branch and cut, concluded that with one layer fixed heuristics are not needed at the sizes they tested, and found that for two free layers the iterated barycentre method was the heuristic of choice among those they compared with the optima \cite{junger:1997}; the exact solver of J\"unger, J\"unger and Mutzel for the PACE 2024 challenge on one-sided crossing minimisation also starts from this formulation \cite{junger:2024}. Second, it supplies the lower bound $\sum\min(c_{ab},c_{ba})$, which tells how far any order can be from the optimum without knowing the optimum. Third, it connects crossing minimisation to rank aggregation. The Kemeny consensus of several rankings minimises the number of pairwise disagreements with them, which is again a linear ordering problem whose costs count, for every pair, the rankings that put it the other way round; Biedl, Brandenburg and Deng studied crossing minimisation for sets of permutations and its close relation to Kemeny aggregation \cite{biedl:2006}, and \cref{ch:rankings} uses this relation to read co-ordered tables as consensus rankings.
+
+\section{Barycentric coordinates}\label{sec:crossings:bary}
+
+Exact solutions are out of reach for large layers, and the method that every chapter of this book relies on instead is the barycentre heuristic of Sugiyama, Tagawa and Toda \cite{sugiyama:1981}: place every free element at the average position of its neighbours on the fixed layer and sort. \Cref{sec:seeing:barycentre} introduced it as the balance point of a ruler and carried out one sweep on the running example. The idea is more than a recipe: sorting by the barycentre removes crossings for a reason that also shows when it goes wrong, and the barycentre minimises an energy that carries over from one table to a whole schema.
+
+Recall the definitions of \cref{sec:seeing:barycentre}. The fixed layer has its elements at the scaled positions $x_j = p_\sigma(j)/(n-1)$, with positions counted from 0, so that the first element sits at 0 and the last at 1. A free element $i$ linked to some of them with link values $w_{ij}$ has the barycentre, or barycentric coordinate,
+\begin{equation}\label{eq:crossings:bary}
+  b_i = \frac{\sum_j w_{ij}\,x_j}{\sum_j w_{ij}} ,
+\end{equation}
+the centre of mass of masses $w_{ij}$ placed at the coordinates $x_j$ of its neighbours on a weightless rod. The barycentre lies on the same line as the fixed layer, so it can be compared with the positions of the fixed elements and with the barycentres of the other free elements. Any increasing affine rescaling of the positions gives the same sort, and the hand examples of this section therefore use the positions $1,\dots,n$ directly.
+
+\Cref{fig:crossings:balance} draws this for machine M4 of the running example with the parts in their planted order. M4 works on P2, P7, P5 and P6, at positions 2, 3, 4 and 6. With binary links all four masses are equal and the rod balances at their mean, \cx{ch04_bary_bin_M4}. With the counts of the count table as masses, 2, 3, 4 and 1, the heavy link to P5 and the light exceptional link to P6 move the balance point to \cx{ch04_bary_cnt_M4}. The barycentre therefore summarises where an element belongs on the fixed layer, and the link values say how much each neighbour has to say about it.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+\foreach \yy/\lab/\bc/\m in {0/{binary links}/3.75/{1,1,1,1}, -2.75/{counts as masses}/3.5/{2,3,4,1}}{
+\begin{scope}[yshift=\yy cm]
+  \draw[fcink, line width=1.6pt] (0.7,0) -- (7.3,0);
+  \foreach \k/\pp in {1/P4,2/P2,3/P7,4/P5,5/P1,6/P6,7/P3}{
+    \draw[fcgray] (\k,0.08) -- (\k,-0.08);
+    \node[posl, font=\scriptsize\sffamily] at (\k,0.3) {\k};
+    \node[posl] at (\k,0.58) {\pp};}
+  \foreach \k/\mm in {2/a,3/b,4/c,6/d}{}
+  \node[font=\footnotesize\bfseries, anchor=west, text=fcink] at (7.5,0.3) {\lab};
+  \fill[fcverm] (\bc,-0.05) -- (\bc-0.18,-0.42) -- (\bc+0.18,-0.42) -- cycle;
+\end{scope}}
+% masses, binary
+\foreach \k in {2,3,4,6}{\draw[fcgray] (\k,0) -- (\k,-0.9); \fill[fcbrand] (\k,-1.05) circle (0.15);}
+\node[font=\tiny, text=white] at (2,-1.05) {1};\node[font=\tiny, text=white] at (3,-1.05) {1};
+\node[font=\tiny, text=white] at (4,-1.05) {1};\node[font=\tiny, text=white] at (6,-1.05) {1};
+% masses, counts
+\foreach \k/\r/\mm in {2/0.19/2,3/0.23/3,4/0.27/4,6/0.13/1}{
+  \draw[fcgray] (\k,-2.75) -- (\k,-3.55); \fill[fcbrand] (\k,-3.55-\r) circle (\r);
+  \node[font=\tiny, text=white] at (\k,-3.55-\r) {\mm};}
+\draw[fcverm, densely dashed] (3.75,-0.42) -- (3.75,-1.35);
+\node[bary, text=fcverm, anchor=north] at (3.75,-1.35) {balance point \cx{ch04_bary_bin_M4}};
+\draw[fcverm, densely dashed] (3.5,-3.17) -- (3.5,-4.3);
+\node[bary, text=fcverm, anchor=north] at (3.5,-4.3) {balance point \cx{ch04_bary_cnt_M4}};
+\node[font=\scriptsize, anchor=west, align=left] at (7.5,-0.4) {$(2+3+4+6)/4$};
+\node[font=\scriptsize, anchor=west, align=left] at (7.5,-3.15) {$(2\cdot 2+3\cdot 3+4\cdot 4+1\cdot 6)/10$};
+\end{tikzpicture}
+\caption{The barycentre as a centre of mass. The parts of the running example lie on a rod at their positions in the planted order, and machine M4 hangs a mass at each of its four parts. With binary links (top) all masses are equal and the rod balances at the mean position; with the counts as masses (bottom) the heavy link to P5 pulls the balance point to the right of the light one to P6, and the rod balances at the weighted mean.}\label{fig:crossings:balance}
+\end{figure}
+
+\begin{figure}[tbp]\centering
+\cxfig[0.9\textwidth]{ch04_bary_running}
+\caption{Barycentres of the six machines of the running example with the parts in their planted order. Every machine has a line; its parts are dots whose size is the count of the link; the vertical bar is the barycentre with binary links and the triangle the barycentre with the counts. The numbers on the right are the two barycentres.}\label{fig:crossings:baryrunning}
+\end{figure}
+
+\Cref{fig:crossings:baryrunning} does the same for all six machines. Every machine has a line on which its parts appear as dots, sized by the count; the bar marks the binary barycentre and the triangle the weighted one. The machines of the first group have their barycentres between \cx{ch04_bary_cnt_M2} and \cx{ch04_bary_bin_M4}, those of the second between \cx{ch04_bary_bin_M1} and \cx{ch04_bary_cnt_M5}, and so the barycentres alone separate the groups. Within the groups they also decide the order: sorting the machines by their binary barycentres gives \cx{ch04_bary_bin_order}, which differs from the planted order by the swap of M3 and M1 and has \cx{ch04_bary_bin_cross} crossings instead of \cx{ch04_planted_cross}. One half-step of the barycentre heuristic thus reaches the optimal crossing number from the planted order. With the counts the order is \cx{ch04_bary_cnt_order} too, and the weighted crossings fall from \cx{ch04_bary_cnt_planted_cross} to \cx{ch04_bary_cnt_cross}.
+
+Why should sorting by barycentres remove crossings? Take two free elements $a$ and $b$ and compare the cost of the two orders, $c_{ab}-c_{ba}$, with the difference of their barycentres. From \eqref{eq:crossings:cab}, every pair of a neighbour $j$ of $a$ and a neighbour $l$ of $b$ adds $w_{aj}w_{bl}$ to $c_{ab}$ when $j$ comes after $l$ and to $c_{ba}$ when it comes before, so
+\begin{equation}\label{eq:crossings:signsize}
+  c_{ab}-c_{ba} = \sum_j\sum_l w_{aj}w_{bl}\,\operatorname{sign}(x_j - x_l),
+  \qquad
+  d_a d_b\,(b_a - b_b) = \sum_j\sum_l w_{aj}w_{bl}\,(x_j - x_l),
+\end{equation}
+where $d_a=\sum_j w_{aj}$ is the weighted degree of $a$ (\cref{prop:proofs:signsize}). Both sums run over the same pairs of neighbours. The crossings look only at the sign of each difference of positions, the barycentres also at its size. Placing $a$ first is right when the left sum is negative, and sorting by barycentres places $a$ first when the right sum is negative. The two agree whenever all differences have the same sign, that is, when the neighbours of $a$ all lie on one side of those of $b$; then one order has no crossings between the two elements and the barycentres find it. They also agree for elements with a single link each, so the barycentre heuristic is exact when every free element has degree one. They can disagree when the neighbours interleave and one difference is much larger than the others.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\fa/\fb/\cnt in {0/a/b/1, 3.6/b/a/2}{
+\begin{scope}[xshift=\dx cm]
+  \node[rown, lightn] at (0.9,1.3) {$\fa$}; \node[rown, lightn] at (1.8,1.3) {$\fb$};
+  \foreach \j in {1,...,7}{\node[coln, lightn, font=\tiny\sffamily\bfseries] at (\j*0.45-0.45,0) {\j};}
+  \node[font=\scriptsize, text=fcverm] at (1.35,-0.5) {$\fa$ first: \cnt\ crossing\ifnum\cnt>1 s\fi};
+\end{scope}}
+\begin{scope}[on background layer]
+\draw[lnk] (0.9,1.3) -- (0,0); \draw[lnk] (0.9,1.3) -- (0.45,0); \draw[lnk] (0.9,1.3) -- (2.7,0);
+\draw[lnk] (1.8,1.3) -- (0.9,0);
+\draw[lnk] (4.5,1.3) -- (4.5,0);
+\draw[lnk] (5.4,1.3) -- (3.6,0); \draw[lnk] (5.4,1.3) -- (4.05,0); \draw[lnk] (5.4,1.3) -- (6.3,0);
+\end{scope}
+\node[xdot] at (1.5,0.867) {};
+\node[xdot] at (4.5,0.65) {}; \node[xdot] at (4.5,0.433) {};
+\node[anchor=west, font=\scriptsize] at (7.2,0.7) {%
+\begin{tabular}{@{}ccrc@{}}
+\toprule
+$j$ of $a$ & $l$ of $b$ & $x_j-x_l$ & sign\\
+\midrule
+1 & 3 & $-2$ & $-$\\
+2 & 3 & $-1$ & $-$\\
+7 & 3 & $+4$ & $+$\\
+\midrule
+\multicolumn{2}{@{}l}{sum} & $+1$ & $-1$\\
+\bottomrule
+\end{tabular}};
+\node[bary, anchor=west] at (7.25,-0.8) {barycentres $b_a=\cx{ch04_ss_bary_a}$, $b_b=\cx{ch04_ss_bary_b}$};
+\end{tikzpicture}
+\caption{Signs against sizes. Element $a$ is linked to columns 1, 2 and 7, element $b$ to column 3. With $a$ first one crossing remains, with $b$ first two. The table lists the differences of positions for every pair of neighbours: the crossings follow the sum of their signs, which favours $a$ first, the barycentres follow the sum of their values, which the far link to column 7 tips in favour of $b$.}\label{fig:crossings:signsize}
+\end{figure}
+
+\Cref{fig:crossings:signsize} shows the smallest such case. Element $a$ is linked to columns 1, 2 and 7, element $b$ to column 3. With $a$ first, only the link from $a$ to column 7 crosses the link of $b$; with $b$ first, the link of $b$ crosses the links of $a$ to columns 1 and 2. So $c_{ab}=\cx{ch04_ss_cab}$ and $c_{ba}=\cx{ch04_ss_cba}$, and $a$ should come first. The table on the right lists the three differences of positions: two are negative and one positive, which is what the crossings count, but the positive one is large, and it tips the sum of the values to $+1$. The barycentre of $a$ is \cx{ch04_ss_bary_a}, that of $b$ is \cx{ch04_ss_bary_b}, and sorting by barycentres puts $b$ first, at a cost of \cx{ch04_ss_bary_cost} crossings instead of \cx{ch04_ss_cab}. A single far link pulls the average of $a$ further than the crossings justify. The same mechanism explains the suboptimal barycentre order of \cref{fig:crossings:lopsmall}, where the link of $u$ to column 7 pushes $u$ behind $x$ and $y$.
+
+The remedy for outliers is the median. Instead of the mean of the neighbours' positions, take their median, the position with half of the neighbours on each side (with link values: half of the total weight on each side). Moving a single neighbour, however far, shifts the median at most to the next neighbour. \Cref{fig:crossings:median} shows the difference on an element with neighbours at positions 1, 2, 2 and 3 and one outlier at 7: the outlier moves the barycentre from \cx{ch04_med_bary_no} to \cx{ch04_med_bary} and leaves the median at \cx{ch04_med_median}. In \cref{fig:crossings:signsize} the median of $a$ is 2, smaller than the 3 of $b$, and the median order puts $a$ first, which is optimal.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+\foreach \yy/\lab/\bc/\md/\outl in {0/{with the outlier}/3/2/1, -1.5/{without it}/2/2/0}{
+\begin{scope}[yshift=\yy cm]
+  \draw[fcgray, line width=0.8pt] (0.6,0) -- (7.4,0);
+  \foreach \k in {1,...,7}{\draw[fcgray] (\k,0.07) -- (\k,-0.07); \node[posl, font=\scriptsize\sffamily] at (\k,-0.28) {\k};}
+  \fill[fcbrand] (1,0.2) circle (0.11); \fill[fcbrand] (2,0.2) circle (0.11); \fill[fcbrand] (2,0.45) circle (0.11);
+  \fill[fcbrand] (3,0.2) circle (0.11);
+  \ifnum\outl=1 \fill[fcverm] (7,0.2) circle (0.11); \node[font=\scriptsize, text=fcverm, anchor=south] at (7,0.32) {outlier}; \fi
+  \fill[fcverm] (\bc,-0.48) -- (\bc-0.13,-0.75) -- (\bc+0.13,-0.75) -- cycle;
+  \draw[fcgreen, line width=1.6pt] (\md,0.72) -- (\md,0.95);
+  \node[font=\scriptsize, text=fcink, anchor=west] at (7.6,0.15) {\lab};
+  \node[font=\scriptsize, text=fcverm, anchor=west] at (7.6,-0.3) {barycentre \bc};
+  \node[font=\scriptsize, text=fcgreen!70!black, anchor=west] at (7.6,-0.65) {median \md};
+\end{scope}}
+\end{tikzpicture}
+\caption{Barycentre and median of an element with neighbours at positions 1, 2, 2 and 3. One more neighbour far away at position 7 (top) moves the barycentre (triangle) by one position and leaves the median (bar) where it was.}\label{fig:crossings:median}
+\end{figure}
+
+\begin{apibox}{seriate.one\_sided(matrix, fixed\_order, method="barycenter", *, side="row", weighting=None, signed=False, random\_state=None, **method\_kw)}
+Orders the free side of a table against a fixed order of the other side. \code{method}: \code{"barycenter"}, \code{"median"}, or one of the other one-sided methods of \cref{ch:single} (\code{"exact"} solves the linear ordering problem). \code{side}: \code{"row"} when the rows are free. \code{weighting}: a transform of the link values used only for ordering. \code{signed}: apply the mirror rule. Returns the order of the free side. For a whole schema, \code{order.set\_pull(schema, name, x, relation\_weighting="equal\_mass")} returns the numerator and the denominator of \eqref{eq:crossings:barymin} for every element of set \code{name}, given scaled coordinates \code{x} of all sets.
+\end{apibox}
+
+The two rules have complementary strengths, and both are approximations. Eades and Wormald proved that the median rule never produces more than three times the optimal number of crossings of the one-sided problem, while the barycentre rule can be worse than the optimum by a factor that grows with the square root of the number of elements \cite{eades:1994}. On typical tables the picture is the reverse. In \cx{ch04_study_trials} random tables of eight free rows and ten fixed columns, sorting by barycentres found an optimal order in \cx{ch04_study_bary_hit}\% of the cases and was on average \cx{ch04_study_bary_gap}\% above the optimum, at worst \cx{ch04_study_bary_max}\%; the median rule found the optimum in \cx{ch04_study_med_hit}\% of the cases and was on average \cx{ch04_study_med_gap}\% above it, at worst \cx{ch04_study_med_max}\%. The median loses information through ties, because many elements of a small table share the same median, and through its blindness to everything but the middle neighbour. The barycentre uses all links and pays for it only when a few far links pull an element out of its group. This is why the package uses barycentres by default, offers the median as an option (\code{method="median"} in \code{seriate.one\_sided} and \code{seriate.seriate}), and repairs the remaining mistakes by local search (\cref{ch:single}).
+
+
+\section{An energy for every schema}\label{sec:crossings:energy}
+
+The barycentre has a second derivation, and it is the one that carries over from a single table to a whole schema. Imagine every link as a spring of rest length zero between its two ends, with stiffness equal to the link value. \Cref{fig:crossings:springs} draws this for machine M4: the parts are fixed on the lower layer, M4 can slide along the upper layer, and its four springs pull it towards its parts. A spring of rest length zero between points at horizontal distance $d$ and vertical distance $h$ stores the energy $\tfrac12 w(d^2+h^2)$, and the vertical part is the same for every placement. The element comes to rest where the horizontal pulls $w_{ij}(x_j-x_i)$ cancel, which is exactly its barycentre.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+\draw[fcgray, line width=0.8pt] (0.6,3.0) -- (7.4,3.0);
+\node[font=\scriptsize\sffamily\bfseries, text=fcink, anchor=west] at (7.5,3.0) {rail};
+\foreach \k/\pp in {1/P4,2/P2,3/P7,4/P5,5/P1,6/P6,7/P3}{\node[coln] (p\k) at (\k,0) {\pp}; \node[posl] at (\k,-0.45) {\k};}
+\node[rown] (m) at (3.5,3.0) {M4};
+\begin{scope}[on background layer]
+\foreach \k/\lw in {2/0.7pt,3/0.9pt,4/1.1pt,6/0.5pt}{
+  \draw[fcbrand!85, line width=\lw, decorate, decoration={zigzag, segment length=2.4mm, amplitude=1.1mm, pre length=4mm, post length=4mm}] (m) -- (p\k);}
+\end{scope}
+\foreach \k/\w in {2/2,3/3,4/4,6/1}{\node[font=\scriptsize, text=fcbrand, fill=white, inner sep=1pt] at ($(m)!0.78!(p\k)$) {$w=\w$};}
+\draw[fcverm, -{Latex[length=1.6mm]}] (3.5,3.65) -- (3.5,3.32);
+\node[bary, text=fcverm, anchor=south] at (3.5,3.62) {rest at \cx{ch04_bary_cnt_M4}};
+\end{tikzpicture}
+\caption{Links as springs. Machine M4 slides on the upper layer and is held by springs of rest length zero to its four parts, with stiffness equal to the count of the link (line width). The springs pull it to the point where their horizontal pulls cancel, the weighted barycentre of its parts.}\label{fig:crossings:springs}
+\end{figure}
+
+Adding the springs of all links of all relations gives the energy of a placement. A placement $\vx$ assigns a coordinate $x_u$ to every element $u$ of every set, each spring contributes its stiffness times the squared horizontal distance of its ends, and the weight $\lambda_m$ of a relation scales all springs of its table, so that
+\begin{equation}\label{eq:crossings:energy}
+  E(\vx) = \sum_m \lambda_m \sum_{(u,v)\in R_m} w_{uv}\,(x_u - x_v)^2 ,
+\end{equation}
+where the outer sum runs over the relations $R_m$ of the schema and the inner one over their links. The energy is small when linked elements sit close to each other, and an order with few crossings is of this kind: every block of rows faces its block of columns. Holding all coordinates but $x_u$ fixed, the energy is a parabola in $x_u$, and setting its derivative to zero gives
+\begin{equation}\label{eq:crossings:barymin}
+  \frac{\partial E}{\partial x_u} = 2\sum_m \lambda_m \sum_{v} w_{uv}(x_u - x_v) = 0
+  \quad\Longrightarrow\quad
+  x_u = \frac{\sum_m \lambda_m \sum_v w_{uv}\,x_v}{\sum_m \lambda_m \sum_v w_{uv}} ,
+\end{equation}
+the weighted average of the coordinates of all neighbours of $u$ over all relations in which $u$ takes part (\cref{prop:proofs:barymin}). With one relation this is \eqref{eq:crossings:bary}; with several it is the barycentre over all tables that share the set of $u$, each table weighted by $\lambda_m$.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch04_energy_curves}
+\caption{The energy of the links of machine M4 as a function of its coordinate, with all parts fixed in the planted order (dotted lines mark the four parts of M4). Left: the sum of squared distances, a parabola whose minimum (dot) is the barycentre. Right: the sum of absolute distances, a broken line whose minimum (thick segment) is the median. Dashed: binary links; solid: counts as weights.}\label{fig:crossings:energycurves}
+\end{figure}
+
+\Cref{fig:crossings:energycurves} plots this parabola for M4, whose parts sit at \cx{ch04_en_m4_parts} in the planted order. The left panel is the squared energy of the links of M4 as a function of its coordinate, dashed for binary links and solid with the counts; the minima are the barycentres \cx{ch04_en_m4_bary_bin} and \cx{ch04_en_m4_bary_cnt}. The right panel replaces squared distances by absolute ones. The sum $\sum_v w_{uv}\lvert x_u-x_v\rvert$ is a broken line whose slope changes at every neighbour, and it is smallest at the median: between 3 and 4 with binary links, where it is flat, so that every point of the segment is a median. The two summaries are therefore the minimisers of two energies, squared and absolute distances, and the robustness of the median is the familiar robustness of absolute against squared errors.
+
+Moving every element of one set to its barycentre at once minimises the energy over the coordinates of that set with all other sets fixed, because in a two-mode relation the elements of one set are not linked to each other and their updates do not interact. Sweeping the sets in turn is therefore block coordinate descent on \eqref{eq:crossings:energy}, the Gauss--Seidel method. This is the sense in which the star algorithm of \cref{ch:coorder} and all its generalisations to chains, trees and cycles are one algorithm: a star, a chain and a cycle differ only in which terms appear in the energy and in the order in which the sets are visited. A one-mode relation puts elements of one set on both ends of a spring; its update then uses the current coordinates of the other elements of the same set, a Jacobi step rather than an exact minimisation over the set.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch04_ra}
+\caption{Iterated barycentres on a noise-free banded table of twenty rows and twenty-six columns, started from random column coordinates; one line per row, coloured by its planted position along the band. Left: plain averaging pulls all coordinates together towards the trivial minimum of the energy. Right: centring and scaling after every half-step (reciprocal averaging) keeps them apart, and they converge to coordinates that recover the planted order of the rows.}\label{fig:crossings:ra}
+\end{figure}
+
+The energy has a flaw that every practical method must deal with: it is smallest when all coordinates are equal, because then no spring is stretched. \Cref{fig:crossings:ra} shows what happens when barycentres are iterated without any precaution, on a banded table whose rows have a natural order along the band. In the left panel each half-step replaces the row coordinates by the averages of their columns and the column coordinates by the averages of their rows. Averages of averages contract, and after \cx{ch04_ra_iters} iterations the spread of the row coordinates has shrunk from \cx{ch04_ra_spread_start} to \cx{ch04_ra_spread_end}; continued, all coordinates collapse to one value. Two remedies keep the coordinates apart. The first, used by the barycentre heuristic, replaces the coordinates of the updated set by their ranks scaled to $[0,1]$ after every step. This keeps the elements spread out but is a projection that the energy does not see, so the energy is no longer guaranteed to fall from sweep to sweep, and the package therefore monitors the crossings themselves and keeps the best orders seen. The second remedy centres the coordinates to mean zero and scales them to unit spread after every half-step. This is reciprocal averaging, the iterative form of correspondence analysis \cite{hill:1973}, and the right panel shows its coordinates converging: the rows end up in exactly their planted order along the band (Kendall distance \cx{ch04_ra_planted_kendall}), the order that \code{seriate.seriate(W, "ra")} computes directly from the first correspondence axis.
+
+What reciprocal averaging converges to can be written down. Minimising the energy subject to a centring and a scaling constraint, $\min E(\vx)$ subject to $\sum_u d_u x_u=0$ and $\sum_u d_u x_u^2=1$ with $d_u$ the weighted degree of element $u$, is a generalised eigenvalue problem,
+\begin{equation}\label{eq:crossings:fiedler}
+  \mL\,\mathbf{f} = \lambda\,\mD\,\mathbf{f}, \qquad \mL = \mD - \mA ,
+\end{equation}
+where $\mA$ is the matrix of the spring stiffnesses of the whole schema, the structured block matrix of \cref{ch:multipartite} with each relation scaled by $\lambda_m$, $\mD$ is the diagonal matrix of the weighted degrees and $\mL$ the Laplacian. The smallest eigenvalue is zero with a constant eigenvector, the collapsed placement, which the centring constraint excludes; the solution is the eigenvector of the second smallest eigenvalue, the degree-normalised Fiedler vector \cite{fiedler:1973} (\cref{prop:proofs:fiedler}). For a single two-mode table it gives the first axis of correspondence analysis, and sorting it is a close relative of the spectral seriation of Atkins, Boman and Hendrickson, which sorts the Fiedler vector of a similarity matrix of one set \cite{atkins:1998}. For a schema it places the elements of all sets on one line at once.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch04_fiedler}
+\caption{The spectral relaxation of a noisy table with three blocks of rows and columns (colours). Left: the Fiedler coordinates of all rows and columns on one line; the blocks occupy separate intervals. Right: the position of every row when the rows are sorted by their Fiedler coordinates against its position after barycentre sweeps.}\label{fig:crossings:fiedler}
+\end{figure}
+
+\Cref{fig:crossings:fiedler} shows the relaxation on a noisy block table. In the left panel the rows and the columns of the three blocks have their Fiedler coordinates on one common line, and each block occupies its own interval on both sets: the continuous relaxation already sees the groups. The right panel compares the row order obtained by sorting the Fiedler vector with the order found by barycentre sweeps from several starts. The two agree on the groups and differ only by small moves inside them; the crossing ratios are \cx{ch04_fd_spec_ratio} for the sorted Fiedler vector and \cx{ch04_fd_bary_ratio} after the sweeps, against \cx{ch04_fd_rand_ratio} for random orders. On the running example the sorted Fiedler vector alone has \cx{ch04_fd_running_cross} crossings, the optimum. This is why the package starts its sweeps from the sorted Fiedler vector of the whole schema (\code{order.spectral\_orders}), and why \cref{ch:coorder} can treat the spectral start, the sweeps and the refinement as three stages of minimising one energy.
+
+The energy view also explains how the extensions of later chapters enter the algorithm. A relation weight $\lambda_m$ makes the springs of one table stiffer, a context coupling softens them, and a supplementary relation has no springs at all. An anchor adds a spring from an element to a fixed target coordinate (\cref{ch:context}), and a negative link becomes a spring to the mirror position (\cref{ch:weights}). What changes from one schema to another is only which springs exist and in which order the sets are updated.
+
+\section{How many crossings to expect}\label{sec:crossings:expected}
+
+A crossing number means little on its own. The running example has \cx{ch04_opt_cross} crossings in its best order, a table of thirty rows and forty columns may have thousands in its best order, and both may be well ordered. What makes a count small or large is a comparison with the count that orders carrying no information would give. Let both layers be ordered uniformly at random and independently, and take two links $e=(i,j)$ and $f=(k,l)$ that share neither a row nor a column. \Cref{fig:crossings:fourcases} lists the four equally likely arrangements of their ends: $i$ before or after $k$, and $j$ before or after $l$. In two of them the orders agree and the links do not cross; in the other two they disagree and the links cross. Two disjoint links therefore cross with probability one half, whatever the size of the table, and links that share an end never cross.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\ta/\tb/\ba/\bb/\cr [count=\n] in {0/i/k/j/l/0, 2.9/i/k/l/j/1, 5.8/k/i/j/l/1, 8.7/k/i/l/j/0}{
+\begin{scope}[xshift=\dx cm]
+  \node[rown, lightn] (A\n) at (0,1.3) {$\ta$}; \node[rown, lightn] (B\n) at (1.4,1.3) {$\tb$};
+  \node[coln, lightn] (C\n) at (0,0) {$\ba$}; \node[coln, lightn] (D\n) at (1.4,0) {$\bb$};
+  \ifnum\cr=1 \node[font=\scriptsize, text=fcverm] at (0.7,-0.55) {cross};
+  \else \node[font=\scriptsize, text=fcgray] at (0.7,-0.55) {do not cross}; \fi
+\end{scope}}
+\begin{scope}[on background layer]
+\draw[lnk] (0,1.3) -- (0,0); \draw[lnk] (1.4,1.3) -- (1.4,0);
+\draw[lnk] (2.9,1.3) -- (4.3,0); \draw[lnk] (4.3,1.3) -- (2.9,0);
+\draw[lnk] (5.8,1.3) -- (7.2,0); \draw[lnk] (7.2,1.3) -- (5.8,0);
+\draw[lnk] (8.7,1.3) -- (8.7,0); \draw[lnk] (10.1,1.3) -- (10.1,0);
+\end{scope}
+\node[xdot, minimum size=4pt] at (3.6,0.65) {}; \node[xdot, minimum size=4pt] at (6.5,0.65) {};
+\end{tikzpicture}
+\caption{Two links $(i,j)$ and $(k,l)$ without a shared end under random orders of both layers. The four arrangements of their ends are equally likely, and in two of them the links cross.}\label{fig:crossings:fourcases}
+\end{figure}
+
+Linearity of expectation turns this into a closed form. Summing the probability one half times the cost $w_e w_f$ over all pairs of disjoint links, and counting those pairs by inclusion and exclusion, gives
+\begin{equation}\label{eq:crossings:expected}
+  \E[C] = \frac12 \sum_{\{e,f\}\ \text{disjoint}} w_e w_f
+        = \frac14\Bigl(S^2 - \sum_i r_i^2 - \sum_j s_j^2 + \sum_{i,j} w_{ij}^2\Bigr),
+\end{equation}
+with $S$ the total link weight and $r_i$, $s_j$ the row and column sums (\cref{prop:proofs:expected}). In the second form $S^2$ counts all ordered pairs of links, $\sum_i r_i^2$ the pairs that share a row, $\sum_j s_j^2$ those that share a column, and the pairs of a link with itself, subtracted in both, are added back once; halving turns ordered into unordered pairs, and the probability one half gives the second factor of one half. For the running example $S=\cx{ch04_exp_S}$, $\sum_i r_i^2=\cx{ch04_exp_rows_sq}$, $\sum_j s_j^2=\cx{ch04_exp_cols_sq}$ and $\sum w_{ij}^2=\cx{ch04_exp_self}$, so $\E[C]=\cx{ch04_exp_value}$. The formula needs one pass over the links; \code{metrics.expected\_crossings} evaluates it, with the same \code{pair} argument as \code{crossings}, and for the minimum and maximum rules it uses the analogous closed forms obtained from the sorted link values.
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch04_null}
+\caption{Crossings under random orders. Left: the crossing numbers of the running example for \cx{ch04_null_n} pairs of random orders, with the closed-form expectation (solid line) and the recorded, planted and optimal orders (dashed). Right: crossings of a thirty-by-forty count table with four noisy blocks for \cx{ch04_null_nb} random order pairs, divided by the expectation, and the ratio of the table after ordering.}\label{fig:crossings:null}
+\end{figure}
+
+\Cref{fig:crossings:null} checks the formula and shows the spread around it. The left panel is the distribution of the crossing number of the running example over \cx{ch04_null_n} pairs of random orders. Its mean is \cx{ch04_null_mc}, against the closed form \cx{ch04_null_exp}, and its standard deviation \cx{ch04_null_sd}. The recorded order, with \cx{ch04_rec_cross} crossings, lies in the bulk of the distribution: it is a typical random order, and nothing in it helps the reader. The planted order with \cx{ch04_planted_cross} crossings matches the smallest value seen in all the samples, reached by \cx{ch04_null_le13_pct}\% of them, and no random order came down to the optimal \cx{ch04_opt_cross}. The right panel does the same for a table of thirty rows and forty columns with count values. The closed form, \cx{ch04_null_big_exp}, and the mean of the samples, \cx{ch04_null_big_mc}, agree to within \cx{ch04_null_big_relerr}\%, the spread is narrow, \cx{ch04_null_big_sd_pct}\% of the mean, and the ordered table at \cx{ch04_null_big_ratio} times the expectation is far outside anything chance produces.
+
+The ratio of the observed crossings to their expectation,
+\begin{equation}\label{eq:crossings:ratio}
+  \rho(\pi,\sigma) = \frac{C(\pi,\sigma)}{\E[C]} ,
+\end{equation}
+is the crossing ratio that \code{metrics.crossing\_ratio} returns and that the package reports for every relation. It is free of the scale of the link values and of the size of the table: a ratio near one means that the orders show no more structure than random orders would, a ratio near zero a clean block or band structure. The running example has a ratio of \cx{ch04_rec_ratio} in its recorded order, \cx{ch04_planted_ratio} in the planted order and \cx{ch04_opt_ratio} in the optimal one. Because the ratios of different relations are comparable, the objective of co-ordering adds them, each multiplied by the weight of its relation,
+\begin{equation}\label{eq:crossings:total}
+  F(\{\pi_A\}) = \sum_m \lambda_m\, \frac{C_m(\pi_{A_m},\pi_{B_m})}{\E[C_m]} ,
+\end{equation}
+where relation $m$ links the sets $A_m$ and $B_m$; \code{metrics.total\_objective} evaluates it, and \code{normalized=False} adds the raw crossing numbers instead.
+
+\begin{apibox}{metrics.expected\_crossings(matrix, weighted=True, pair="product")}
+Closed-form expectation \eqref{eq:crossings:expected} of the crossings under independent uniform random orders of both sides, for any pair rule. \code{metrics.crossing\_ratio(matrix, row\_order=None, col\_order=None, signed=False, weighted=True, row\_weights=None, col\_weights=None, pair="product")} returns $C/\E[C]$ with the arguments of \code{crossings}. \code{metrics.total\_objective(schema, orders, normalized=True, include="active", element\_weights=False)} returns \eqref{eq:crossings:total}; \code{include="all"} also counts supplementary relations, and \code{element\_weights=True} multiplies every link by the weights of its two elements.
+\end{apibox}
+
+\begin{figure}[tbp]\centering
+\cxfig[0.62\textwidth]{ch04_ratio_size}
+\caption{Crossing ratio after ordering against the size of the table, for random tables (circles) and for tables with four noisy blocks (squares); mean of three tables per size. Random orders have ratio one (dotted line).}\label{fig:crossings:ratiosize}
+\end{figure}
+
+A ratio must still be read against what ordering alone achieves, because any order found by an algorithm is chosen to have few crossings, even on a table without structure. \Cref{fig:crossings:ratiosize} plots the ratio after barycentre ordering against the size of the table for random tables and for tables with planted blocks. A random table of \cx{ch04_rs_n_small} rows ordered by the algorithm has a ratio of \cx{ch04_rs_rand_small}, because with few links there is always an order that avoids most crossings; at \cx{ch04_rs_n_large} rows the ratio of a random table rises to \cx{ch04_rs_rand_large}. The block tables stay well below, from \cx{ch04_rs_block_small} to \cx{ch04_rs_block_large}. A small ratio on a small table is therefore weak evidence of structure, and the honest comparison is with random tables of the same size and density, which is what the permutation tests of \cref{ch:anomalies} do.
+
+For a one-mode table the formula is only an approximation. Its rows and columns are the same elements in the same random order, so the two orders are not independent, and a link and its mirror image always cross (\cref{sec:crossings:beyond}). For the five-element table of \cref{fig:crossings:onemode} the closed form gives \cx{ch04_om_closed}, while the mean over all orders, enumerated exhaustively, is \cx{ch04_om_mean}; \cref{prop:proofs:expected1} gives the exact expectation. The package uses the closed form for every relation nonetheless, because the expectation serves to put relations on a common scale, not to test them.
+
+\section{Crossings beyond two layers}\label{sec:crossings:beyond}
+
+The two-layer crossing is the building block, and six other kinds of crossing have a meaning in linked tables: the crossings of one-mode tables, of a whole schema, of paths through a chain and of records with more than two parts, the expected crossings of uncertain links, and the crossings between two orders of one set.
+
+A one-mode table relates a set to itself, like the design structure matrix of a product or the co-occurrence of characters in a novel, and it is drawn with the same order on both layers. \Cref{fig:crossings:onemode} draws a five-element table this way. Each symmetric pair of entries becomes two links, from $a$ above to $b$ below and from $b$ above to $a$ below, and these two always cross, whatever the order. The vermilion dots mark these mirror crossings: there are \cx{ch04_om_links} of them, one per pair of linked elements, and no order removes them. The other crossings come in mirror pairs as well, because the drawing is symmetric under exchanging the two layers, so the crossing number of a symmetric one-mode table without links on its diagonal is the number of its linked pairs plus an even number (\cref{prop:proofs:mplus2k}). In the order $a, b, c, d, e$ the table has \cx{ch04_om_ident} crossings, the minimum over all orders, reached by \cx{ch04_om_n_best} of them; the worst order has \cx{ch04_om_worst}. The package counts a one-mode relation with the same order on both layers (\code{metrics.relation\_crossings}), and its blocks then fall on the diagonal of the heat map.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[xshift=-0.2cm, yshift=1.9cm]
+  \foreach \c [count=\j from 0] in {a,b,c,d,e}{\node[matlbl] at (\j*0.42,0.36) {$\c$}; \node[matlbl, anchor=east] at (-0.28,-\j*0.42) {$\c$};}
+  \foreach \row [count=\i from 0] in {{0,1,1,0,0},{1,0,1,0,0},{1,1,0,1,0},{0,0,1,0,1},{0,0,0,1,0}}{
+    \foreach \v [count=\j from 0] in \row {
+      \ifnum\v=1 \node[cell1, minimum size=4mm] at (\j*0.42,-\i*0.42) {};
+      \else \node[cell0, minimum size=4mm] at (\j*0.42,-\i*0.42) {}; \fi}}
+\end{scope}
+\begin{scope}[xshift=3.4cm]
+  \foreach \c [count=\i from 0] in {a,b,c,d,e}{\node[rown] (t\i) at (\i*1.05,2.4) {$\c$}; \node[rown] (b\i) at (\i*1.05,0) {$\c$};}
+  \begin{scope}[on background layer]
+  \foreach \i/\j in {0/1,0/2,1/0,1/2,2/0,2/1,2/3,3/2,3/4,4/3}{\draw[lnk] (t\i) -- (b\j);}
+  \end{scope}
+  \foreach \x/\y in {0.5/1.2, 1.0/1.2, 1.5/1.2, 2.5/1.2, 3.5/1.2}{\node[xdot, minimum size=4pt] at (\x*1.05,\y) {};}
+  \foreach \x/\y in {0.667/0.8, 0.667/1.6, 1.333/0.8, 1.333/1.6}{\node[circle, fill=fcink, inner sep=0pt, minimum size=3.4pt] at (\x*1.05,\y) {};}
+  \node[font=\scriptsize, anchor=west, align=left] at (4.9,1.45) {\textcolor{fcverm}{$\bullet$} mirror crossings: \cx{ch04_om_links}\\ \textcolor{fcink}{$\bullet$} other crossings: \cx{ch04_om_other}\\ total: \cx{ch04_om_ident}};
+\end{scope}
+\end{tikzpicture}
+\caption{A one-mode table of five elements (left) drawn with the same order on both layers (right). Every pair of linked elements gives two links, which always cross (vermilion dots); the remaining crossings (dark dots) come in mirror pairs.}\label{fig:crossings:onemode}
+\end{figure}
+
+A schema has one order for every set and one crossing number for every relation, and its quality is the weighted sum \eqref{eq:crossings:total} of the crossing ratios. The package evaluates the parts and the whole with \code{relation\_crossings} and \code{total\_objective}. On the chain of the running example, operators--machines--parts--materials, co-ordered with \code{CoCross}:
+\begin{lstlisting}[language=Python]
+from cocross import CoCross
+
+s = rx.chain_schema()                   # a chain of four sets
+orders = CoCross(random_state=0).fit(s).orders_
+for r in s.relations:
+    print(r.name, metrics.relation_crossings(r, orders))
+path = ["operators", "machines", "parts", "materials"]
+print(metrics.path_crossings(s, orders, path))
+print(round(metrics.total_objective(s, orders), 3))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+uses 13.0
+runs 3.0
+madeof 0.0
+87.0
+0.416
+\end{lstlisting}
+The machine--part table has \cx{ch04_path_rel_uses} crossings here rather than its optimal \cx{ch04_opt_cross}, because the machine order must also suit the operators and the part order the materials; the sum of the three ratios, the objective of the chain, is \cx{ch04_path_total_obj}. The fifth line is a different kind of count, explained next.
+
+In a chain of tables an element of the first set reaches the last one through paths, such as an operator through the machines that the operator runs to the parts they make and on to the materials. Drawn across all layers, every path is a polyline, and two paths cross wherever their segments cross. The path crossing number counts these crossings over all gaps, and it differs from the sum of the relation crossings because a link that carries many paths counts once for every path. \Cref{fig:crossings:paths} shows the smallest example. Between the first two layers the links $a_1b_2$ and $a_2b_1$ cross once; but $b_1$ has two links to the third layer, so the link $a_2b_1$ carries two paths, and the one crossing of the relation becomes \cx{ch04_pth_path} crossings of paths. Swapping $a_1$ and $a_2$ removes both. The path crossings of the chain above, \cx{ch04_path_cross4}, are far more than the \cx{ch04_path_rel_sum} relation crossings because many paths share every crossed link. They are the quantity that storyline and Sankey layouts minimise \cite{tanahashi:2012,gronemann:2016,zarate:2018}, and \code{metrics.path\_crossings(schema, orders, path)} counts them.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\aa/\ab/\cnt/\rc in {0/a_1/a_2/\cx{ch04_pth_path}/\cx{ch04_pth_rel}, 4.6/a_2/a_1/\cx{ch04_pth_path2}/\cx{ch04_pth_rel2}}{
+\begin{scope}[xshift=\dx cm]
+  \node[rown] at (0,2.6) {$\aa$}; \node[rown] at (1.6,2.6) {$\ab$};
+  \node[coln] at (0,1.3) {$b_1$}; \node[coln] at (1.6,1.3) {$b_2$};
+  \node[thirdn] at (0,0) {$c_1$}; \node[thirdn] at (1.6,0) {$c_2$};
+  \node[font=\scriptsize, anchor=west, align=left] at (2.1,1.3) {relation\\crossings: \rc\\[2pt]path\\crossings: \cnt};
+\end{scope}}
+\begin{scope}[on background layer]
+\draw[lnk] (0,2.6) -- (1.6,1.3); \draw[lnk=2pt] (1.6,2.6) -- (0,1.3);
+\draw[lnk] (0,1.3) -- (0,0); \draw[lnk] (0,1.3) -- (1.6,0); \draw[lnk] (1.6,1.3) -- (1.6,0);
+\draw[lnk=2pt] (4.6,2.6) -- (4.6,1.3); \draw[lnk] (6.2,2.6) -- (6.2,1.3);
+\draw[lnk] (4.6,1.3) -- (4.6,0); \draw[lnk] (4.6,1.3) -- (6.2,0); \draw[lnk] (6.2,1.3) -- (6.2,0);
+\end{scope}
+\node[xdot, minimum size=4.4pt] at (0.8,1.95) {};
+\end{tikzpicture}
+\caption{Relation crossings and path crossings in a chain of three sets. Left: one crossing between the first two layers, but the thick link carries two paths (to $c_1$ and to $c_2$), so two paths cross there. Right: swapping $a_1$ and $a_2$ removes the crossing of the relation and both crossings of paths.}\label{fig:crossings:paths}
+\end{figure}
+
+Records with more than two parts, such as an event with its case, activity and resource, are hyperedges. Drawn as polylines across ordered axes, as in categorical parallel coordinates and Parallel Sets \cite{kosara:2006}, two records cross between two neighbouring axes when they swap order there. \Cref{fig:crossings:hyper} draws four events of a small process across three axes. In the given orders of the axes the polylines cross \cx{ch04_hyp_gap1} times between cases and activities and \cx{ch04_hyp_gap2} times between activities and resources; with the activities in the order \cx{ch04_hyp_best_act} and the resources in the order \cx{ch04_hyp_best_res}, \cx{ch04_hyp_best} crossing remains. Between two axes the crossings of the polylines equal the weighted crossings of the contingency table of the two columns, because records with the same pair of values never cross and two crossing records count with the product of their weights. \code{metrics.hyperedge\_crossings} counts them per gap or in total:
+\begin{lstlisting}[language=Python]
+import pandas as pd
+
+rec = pd.DataFrame({"case":     [0, 1, 2, 3],
+                    "activity": [1, 0, 2, 0],    # receive, check, ship
+                    "resource": [0, 2, 1, 1]})   # Ann, Bob, Cyd
+orders = {"case": np.arange(4), "activity": np.arange(3),
+          "resource": np.arange(3)}
+print(metrics.hyperedge_crossings(rec, orders, per_gap=True))
+orders = {"case": np.arange(4), "activity": np.array([1, 0, 2]),
+          "resource": np.array([0, 2, 1])}
+print(metrics.hyperedge_crossings(rec, orders))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+{('case', 'activity'): 3.0, ('activity', 'resource'): 3.0}
+1.0
+\end{lstlisting}
+\code{context.records\_schema} turns a table of records into a chain of contingency tables between neighbouring axes, so that co-ordering the chain orders the values on every axis to keep the polylines apart (\cref{ch:context}).
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\ttl in {0/{given orders: \cx{ch04_hyp_total} crossings}, 6.1/{optimised orders: \cx{ch04_hyp_best} crossing}}{
+  \node[font=\scriptsize, text=fcink] at (\dx+1.5,3.55) {\ttl};}
+\foreach \dx in {0,6.1}{
+  \foreach \y/\lab in {3/case,1.5/activity,0/resource}{\draw[fcgray!60, line width=0.6pt] (\dx-0.4,\y) -- (\dx+3.4,\y); \node[font=\scriptsize, text=fcgray, anchor=east] at (\dx-0.45,\y) {\lab};}}
+% left: given orders
+\begin{scope}
+  \foreach \c [count=\i from 0] in {c1,c2,c3,c4}{\node[rown, lightn, font=\tiny\sffamily\bfseries] (lc\i) at (\i,3) {\c};}
+  \foreach \a [count=\i from 0] in {receive,check,ship}{\node[coln, minimum width=9mm, font=\tiny\sffamily\bfseries] (la\i) at (\i+0.5,1.5) {\a};}
+  \foreach \r [count=\i from 0] in {Ann,Bob,Cyd}{\node[thirdn, minimum size=7.5mm, font=\tiny\sffamily\bfseries] (lr\i) at (\i+0.5,0) {\r};}
+  \begin{scope}[on background layer]
+  \draw[lnk, fcblue] (0,3) -- (1.5,1.5) -- (0.5,0);
+  \draw[lnk, fcorange] (1,3) -- (0.5,1.5) -- (2.5,0);
+  \draw[lnk, fcgreen] (2,3) -- (2.5,1.5) -- (1.5,0);
+  \draw[lnk, fcpurple] (3,3) -- (0.5,1.5) -- (1.5,0);
+  \end{scope}
+  \foreach \x/\y in {0.75/2.25, 1.125/1.875, 2.167/2.5, 1.167/1.0, 1.0/0.75, 1.833/0.5}{\node[xdot, minimum size=4pt] at (\x,\y) {};}
+\end{scope}
+% right: optimised orders
+\begin{scope}[xshift=6.1cm]
+  \foreach \c [count=\i from 0] in {c1,c2,c3,c4}{\node[rown, lightn, font=\tiny\sffamily\bfseries] at (\i,3) {\c};}
+  \foreach \a/\x in {check/0.5,receive/1.5,ship/2.5}{\node[coln, minimum width=9mm, font=\tiny\sffamily\bfseries] at (\x,1.5) {\a};}
+  \foreach \r/\x in {Ann/0.5,Cyd/1.5,Bob/2.5}{\node[thirdn, minimum size=7.5mm, font=\tiny\sffamily\bfseries] at (\x,0) {\r};}
+  \begin{scope}[on background layer]
+  \draw[lnk, fcblue] (0,3) -- (0.5,1.5) -- (0.5,0);
+  \draw[lnk, fcorange] (1,3) -- (1.5,1.5) -- (1.5,0);
+  \draw[lnk, fcgreen] (2,3) -- (2.5,1.5) -- (2.5,0);
+  \draw[lnk, fcpurple] (3,3) -- (1.5,1.5) -- (2.5,0);
+  \end{scope}
+  \node[xdot, minimum size=4pt] at (2.25,2.25) {};
+\end{scope}
+\end{tikzpicture}
+\caption{Four events (case, activity, resource) as polylines across three axes. Left: with the activities and resources in their given orders the polylines cross \cx{ch04_hyp_total} times. Right: reordering the activities and the resources leaves one crossing, between the cases c3 and c4, which no order of the activities can avoid while the cases keep their order.}\label{fig:crossings:hyper}
+\end{figure}
+
+When a link exists only with a probability, as a link predicted by a model or observed with error, the crossing number of given orders becomes a random variable. If link $e$ is present with probability $p_e$, independently of the others, its expectation is
+\begin{equation}\label{eq:crossings:prob}
+  \E[C(\pi,\sigma)] = \sum_{\{e,f\}} p_e\,p_f\,w_e\,w_f\,\bigl[e \text{ and } f \text{ cross}\bigr] ,
+\end{equation}
+the ordinary crossing number of the table with link values $p_e w_e$, because two distinct links are both present with probability $p_e p_f$ (\cref{sec:proofs:prob}). \code{metrics.probabilistic\_crossings} computes it. \Cref{fig:crossings:prob} applies it to the running example: the \cx{ch04_n_links} observed links are taken to be present with probability 0.9, and three links that a model suggests between the groups with probability 0.3. In the optimal orders the certain table has \cx{ch04_prob_det} crossings; with the uncertain links the expected number is \cx{ch04_prob_exp}, and the mean over \cx{ch04_prob_n} sampled tables, \cx{ch04_prob_mc}, confirms it. The histogram is wide and has two humps, because each suggested link that does appear adds several crossings at once: uncertainty about a few links between groups is uncertainty about the readability of the whole drawing.
+\begin{lstlisting}[language=Python]
+from cocross import seriate
+
+W, machines, parts = rx.table()
+res = seriate.seriate(W, "exact")         # proved optimal orders
+P = np.where(W > 0, 0.9, 0.0)             # observed links
+for i, j in [(1, 0), (2, 1), (4, 6)]:     # M2-P1, M3-P2, M5-P7
+    P[i, j] = 0.3                         # suggested links
+print(metrics.crossings(W, res.row_order, res.col_order))
+print(round(metrics.probabilistic_crossings(P, res.row_order,
+                                            res.col_order), 2))
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+11.0
+16.2
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\cxfig[\textwidth]{ch04_prob}
+\caption{Uncertain links on the running example in its optimal orders. Left: the observed links (dark, probability 0.9) and three links suggested by a model (light, probability 0.3). Right: crossing numbers of \cx{ch04_prob_n} tables sampled from these probabilities, and the expected number computed in closed form (vertical line).}\label{fig:crossings:prob}
+\end{figure}
+
+A last kind of crossing joins two orders of the same set, for example the orders of the machines in two consecutive months. Drawing the set twice, once in each order, and joining every element to itself gives a two-layer drawing whose crossings are the pairs of elements that swapped places. Their number is the Kendall distance between the two orders \cite{kendall:1938}, \code{metrics.kendall\_distance} computes it in normalised form, and \cref{ch:context} uses it to measure how much the orders of a time series of tables drift.
+
+\begin{apibox}{metrics.path\_crossings(schema, orders, path, max\_paths=2000000)}
+Crossings of the walks through the sets of \code{path}, a walk weighing the product of its link values; refuses when there are more than \code{max\_paths} walks. \code{metrics.hyperedge\_crossings(records, orders, axes=None, weight=None, per\_gap=False)}: crossings of records (rows of a DataFrame holding element codes) drawn as polylines across the axes, in total or per gap. \code{metrics.probabilistic\_crossings(probabilities, row\_order=None, col\_order=None, weights=None, signed=False)}: expected crossings \eqref{eq:crossings:prob} of independent links. \code{metrics.relation\_crossings(relation, orders, normalized=False)}: crossings or crossing ratio of one relation of a schema. \code{metrics.kendall\_distance(order1, order2, undirected=False)}: share of pairs in opposite order.
+\end{apibox}
+
+\section{How hard crossing minimisation is}\label{sec:crossings:hard}
+
+Minimising crossings is NP-hard already in the simplest setting. Garey and Johnson showed that deciding whether a graph can be drawn with at most a given number of crossings is NP-complete \cite{garey:1983}, and Eades and Wormald proved that the two-layer problem stays NP-hard even when the order of one layer is fixed \cite{eades:1994}. Co-ordering a schema contains this one-sided problem as a special case, a star with one free set, so no polynomial algorithm can be expected for it either unless P equals NP. The linear ordering form of \cref{sec:crossings:lop} shows where the difficulty lies: in the cycles among the pairwise preferences, which force every order to give up some of them.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.62\textwidth]{ch04_exact_time}
+\caption{Time to solve the one-sided problem exactly (circles) and by sorting barycentres (squares) on random tables with thirty fixed columns, against the number of free rows; median of three tables, logarithmic time axis. The numbers above the squares are the average excess of the barycentre order over the optimum.}\label{fig:crossings:exacttime}
+\end{figure}
+
+NP-hardness does not mean that every instance is hard, and three facts make the problem manageable in practice. First, small free layers can be solved exactly. \Cref{fig:crossings:exacttime} times the exact solver of the package, the linear ordering problem as a mixed-integer program, on random tables with thirty fixed columns: \cx{ch04_et_time_20}\,s for twenty free rows and \cx{ch04_et_time_max}\,s for \cx{ch04_et_n_max}; the time grows quickly with the size and with the number of preference cycles, but the free layers of many real tables, criteria, functions or departments, are within reach. \code{seriate.seriate(W, "exact")} even proves the two-sided optimum when the smaller side has at most eight elements and the larger at most twenty-four, as for the running example. Second, the heuristics come close on the instances that matter: on the same tables sorting by barycentres was never more than \cx{ch04_et_gap_max}\% above the optimum, at a fraction of a millisecond. Third, tables with strong structure have few cycles among their preferences, as \cref{fig:crossings:cmatrix} showed, and then the lower bound $\sum\min(c_{ab},c_{ba})$ is close to the optimum and certifies the quality of a heuristic order. The algorithms of \cref{ch:single,ch:coorder} combine these facts: a spectral start from the relaxation of \cref{sec:crossings:energy}, barycentre or median sweeps, local search on the crossing matrix, and exact solutions wherever a free set is small.
+
+\input{worked/ch04a}
+
+\input{worked/ch04b}
+
+\begin{summarybox}{Crossings and barycentric coordinates}
+\begin{itemize}
+\item Two links cross when their rows and their columns come in opposite orders; links that share an end never cross. The crossing number adds a cost for every crossing pair.
+\item Read row by row, the column positions of the links form a sequence whose inversions are the crossings; counting them by merging takes near-linear time.
+\item A crossing of two weighted links costs their product by default; the minimum, maximum and unit rules answer other questions and can change the best order. Negative links are drawn to the mirror position.
+\item With one layer fixed, the crossings are a sum of pairwise costs $c_{ab}$, and minimising them is the linear ordering problem; cycles among the pairwise preferences make it hard, and $\sum\min(c_{ab},c_{ba})$ bounds it from below.
+\item The barycentre of an element is the centre of mass of its neighbours; sorting by barycentres follows the sizes of the position differences where the crossings follow their signs. The median is robust to far links.
+\item The barycentre minimises a quadratic spring energy, the median an absolute one; the energy treats every schema alike, and its constrained relaxation is the Fiedler vector, its iterated form correspondence analysis.
+\item Under random orders two disjoint links cross with probability one half, which gives the expected crossings in closed form and the crossing ratio as a scale-free quality.
+\item One-mode tables, schemas, paths through chains, records on parallel axes, uncertain links and pairs of orders each have their own crossings, and the package counts all of them.
+\end{itemize}
+\end{summarybox}

@@ -1,0 +1,721 @@
+\chapter{Linked tables, labelled graphs and schemas}\label{ch:schemas}
+
+\begin{roadmap}
+\Cref{ch:seeing} looked at tables as drawings. This chapter gives the vocabulary that the rest of the book uses for collections of such tables. After reading it you will be able to move freely between a table and the graph it encodes, for two-mode and one-mode tables with weighted, signed and missing entries; to describe data as entity sets and relations and build a \code{Schema} in code; to read typed graphs and RDF knowledge graphs as linked tables, including the rule that turns triples into tables; to recognise the shape of a schema graph and the role of each relation; and to bring data in from arrays, long tables, spreadsheets, graphs, event logs and Turtle files and to send the results out again.
+\end{roadmap}
+
+A data set that deserves co-ordering rarely arrives as one table. A machine shop keeps a routing sheet, a list of operator qualifications and a tool catalogue; a manufacturer keeps bills of materials, supplier contracts and certificates; a bibliographic database keeps authors, papers, venues and keywords. Each of these sources is a table between two kinds of things, and the tables share their kinds: the machines of the routing sheet are the machines of the qualification list. Before any order can be computed, the analyst must say which kinds of things there are, which tables connect them, and what the entries of the tables mean. The description grows from one table to graphs with typed nodes and labelled edges, to knowledge graphs written in RDF, and finally to the schema graph that summarises a whole collection of tables.
+
+\section{From a table to a graph and back}\label{sec:schemas:tablegraph}
+
+A table with rows from one set and columns from another set is called \emph{two-mode}, because it relates two kinds of things \cite{wasserman:1994}. The running example of \cref{ch:seeing} is such a table: six machines in the rows, seven parts in the columns, and a one wherever a part visits a machine. Its \cx{ch02_rx_cells} squares hold \cx{ch02_rx_links} ones, a density of \cx{ch02_rx_density}. Every one is a \emph{link} between a machine and a part, and the whole table is therefore a \emph{bipartite graph}: one node for every machine, one node for every part, and one edge for every link, with no edge between two machines or between two parts \cite{newman:2010}. The matrix of link values $\mW\in\R^{n_A\times n_B}$ is the biadjacency matrix of this graph, and the graph is nothing but a list of the non-zero entries of $\mW$.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm, matlbl/.append style={font=\scriptsize\sffamily}]
+  % (a) the matrix in recorded order
+  \begin{scope}[shift={(0,0)}]
+    \foreach \row [count=\i] in {{1,0,0,0,0,1,0},{0,1,0,1,0,0,1},{1,0,1,0,0,1,0},{0,1,0,0,1,1,1},{0,0,1,0,0,1,0},{0,1,0,1,1,0,1}} {
+      \node[matlbl, anchor=east] at (0.2,-\i*0.42) {M\i};
+      \foreach \v [count=\j] in \row {
+        \ifnum\v=1 \node[cell1] at (\j*0.42,-\i*0.42) {}; \else \node[cell0] at (\j*0.42,-\i*0.42) {}; \fi
+      }
+    }
+    \foreach \j in {1,...,7} {\node[matlbl] at (\j*0.42,-0.05) {P\j};}
+    \node[font=\small\sffamily] at (1.68,-3.75) {(a) table};
+  \end{scope}
+  % (b) the bipartite graph in a free layout
+  \begin{scope}[shift={(4.0,-2.95)}, scale=0.62]
+    \foreach \n/\x/\y in {M1/5.0/2.9, M2/1.5/4.9, M3/4.9/1.5, M4/2.7/2.8, M5/3.6/0.9, M6/0.8/3.6} {\coordinate (\n) at (\x,\y);}
+    \foreach \n/\x/\y in {P1/6.0/2.2, P2/2.4/4.1, P3/4.7/0.3, P4/0.2/4.7, P5/1.3/2.4, P6/3.8/2.2, P7/1.7/3.4} {\coordinate (\n) at (\x,\y);}
+    \foreach \a/\b in {M1/P1, M1/P6, M2/P2, M2/P4, M2/P7, M3/P1, M3/P3, M3/P6, M4/P2, M4/P5, M4/P6, M4/P7, M5/P3, M5/P6, M6/P2, M6/P4, M6/P5, M6/P7} {\draw[lnk] (\a) -- (\b);}
+    \foreach \n in {M1,M2,M3,M4,M5,M6} {\node[rown] at (\n) {\n};}
+    \foreach \n in {P1,P2,P3,P4,P5,P6,P7} {\node[coln] at (\n) {\n};}
+    \node[font=\small\sffamily] at (3.1,-1.3) {(b) bipartite graph};
+  \end{scope}
+  % (c) the two-layer drawing in recorded order
+  \begin{scope}[shift={(9.0,0)}]
+    \foreach \i in {1,...,6} {\coordinate (r\i) at (0,-\i*0.5+0.1);}
+    \foreach \j in {1,...,7} {\coordinate (c\j) at (2.2,-\j*0.5+0.35);}
+    \foreach \a/\b in {1/1, 1/6, 2/2, 2/4, 2/7, 3/1, 3/3, 3/6, 4/2, 4/5, 4/6, 4/7, 5/3, 5/6, 6/2, 6/4, 6/5, 6/7} {\draw[lnk] (r\a) -- (c\b);}
+    \foreach \i in {1,...,6} {\node[rown] at (r\i) {M\i};}
+    \foreach \j in {1,...,7} {\node[coln] at (c\j) {P\j};}
+    \node[font=\small\sffamily] at (1.1,-3.75) {(c) two-layer drawing};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{The running example of \cref{ch:seeing} in three forms. The table (a) and the bipartite graph (b) hold the same \cx{ch02_rx_links} links; the graph is drawn with linked elements close together, as a force-directed layout would place them. The two-layer drawing (c) is the graph drawn with the rows on one line and the columns on another, in the recorded orders of the table.}\label{fig:schemas:tablegraph}
+\end{figure}
+
+The two views carry the same information but invite different questions, as \cref{fig:schemas:tablegraph} shows. In the table (a) the eye looks for rows that resemble each other, and it finds them only when similar rows happen to be neighbours. The graph in panel (b) is drawn as a force-directed layout would draw it, with linked nodes pulled together and the others pushed apart; it shows the two machine groups as two clumps, the left one around machines M2, M4 and M6 and the right one around M1, M3 and M5, with part P6 between them. Yet the graph has no rows and no columns to read: a reader cannot say which part comes after P2, and a second run of the layout would place the nodes elsewhere. The two-layer drawing (c) is the compromise that this book uses throughout. It keeps the graph, edge for edge, but lines its nodes up in two orders, so that a good order of the table and a good drawing of the graph become the same thing: when the order of the table is right, the edges of the drawing run nearly parallel and cross rarely.
+
+A table whose rows and columns are the same set is called \emph{one-mode}. A design structure matrix, which records which component of a product exchanges energy, material or information with which other component \cite{steward:1981,browning:2016}, is the classic example; a co-occurrence table of characters in a novel and an input--output table of industries are others. A one-mode table is the adjacency matrix of an ordinary graph. When the table is symmetric, as for components that share an interface, the graph is undirected; when it is not, as for one component that sends information to another, the graph is directed, and the entry in row $i$ and column $j$ says that $i$ sends to $j$. In both cases the rows and the columns must be listed in the same order, because they are the same elements: a one-mode table is ordered by \emph{one} order, not by two.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm, matlbl/.append style={font=\scriptsize\sffamily}]
+  % (a) symmetric matrix
+  \begin{scope}
+    \foreach \row [count=\i] in {{0,1,1,0,0},{1,0,1,0,0},{1,1,0,1,0},{0,0,1,0,1},{0,0,0,1,0}} {
+      \node[matlbl, anchor=east] at (0.2,-\i*0.42) {C\i};
+      \foreach \v [count=\j] in \row {
+        \ifnum\i=\j \node[cell0, fill=fcgray!30] at (\j*0.42,-\i*0.42) {};
+        \else\ifnum\v=1 \node[cell1] at (\j*0.42,-\i*0.42) {}; \else \node[cell0] at (\j*0.42,-\i*0.42) {}; \fi\fi
+      }
+    }
+    \foreach \j in {1,...,5} {\node[matlbl] at (\j*0.42,-0.05) {C\j};}
+    \begin{scope}[shift={(2.8,-1.25)}]
+      \node[rown] (s1) at (0,0.7) {C1}; \node[rown] (s2) at (0,-0.7) {C2}; \node[rown] (s3) at (1.0,0) {C3};
+      \node[rown] (s4) at (2.0,0) {C4}; \node[rown] (s5) at (3.0,0) {C5};
+      \draw[lnk] (s1) -- (s2); \draw[lnk] (s1) -- (s3); \draw[lnk] (s2) -- (s3); \draw[lnk] (s3) -- (s4); \draw[lnk] (s4) -- (s5);
+    \end{scope}
+    \node[font=\small\sffamily] at (3.2,-2.75) {(a) symmetric table, undirected graph};
+  \end{scope}
+  % (b) asymmetric matrix
+  \begin{scope}[shift={(7.6,0)}]
+    \foreach \row [count=\i] in {{0,1,0,0,0},{0,0,1,0,0},{1,0,0,1,0},{0,0,0,0,0},{0,0,0,1,0}} {
+      \node[matlbl, anchor=east] at (0.2,-\i*0.42) {C\i};
+      \foreach \v [count=\j] in \row {
+        \ifnum\i=\j \node[cell0, fill=fcgray!30] at (\j*0.42,-\i*0.42) {};
+        \else\ifnum\v=1 \node[cell1] at (\j*0.42,-\i*0.42) {}; \else \node[cell0] at (\j*0.42,-\i*0.42) {}; \fi\fi
+      }
+    }
+    \foreach \j in {1,...,5} {\node[matlbl] at (\j*0.42,-0.05) {C\j};}
+    \node[matlbl, rotate=90] at (-0.35,-1.26) {sends to};
+    \begin{scope}[shift={(2.8,-1.25)}]
+      \node[rown] (d1) at (0,0.7) {C1}; \node[rown] (d2) at (0,-0.7) {C2}; \node[rown] (d3) at (1.0,0) {C3};
+      \node[rown] (d4) at (2.0,0) {C4}; \node[rown] (d5) at (3.0,0) {C5};
+      \draw[lnk, -{Stealth[length=2mm]}] (d1) -- (d2); \draw[lnk, -{Stealth[length=2mm]}] (d2) -- (d3);
+      \draw[lnk, -{Stealth[length=2mm]}] (d3) -- (d1); \draw[lnk, -{Stealth[length=2mm]}] (d3) -- (d4);
+      \draw[lnk, -{Stealth[length=2mm]}] (d5) -- (d4);
+    \end{scope}
+    \node[font=\small\sffamily] at (3.2,-2.75) {(b) asymmetric table, directed graph};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{One-mode tables of five components. A symmetric table (a), such as shared interfaces, is an undirected graph; an asymmetric table (b), such as information sent from the row component to the column component, is a directed graph. The grey diagonal squares would hold self-links, which these tables do not have. Components C1, C2 and C3 of panel (b) form a directed cycle, a group that must be designed together.}\label{fig:schemas:onemode}
+\end{figure}
+
+\Cref{fig:schemas:onemode} pairs the two kinds of one-mode table with their graphs. In the symmetric table (a), the triangle of components C1, C2 and C3 is a block of ones in the upper left corner, and the chain from C3 to C5 is a band along the diagonal. In the asymmetric table (b) every arrow of the graph is one entry; the cycle C1~$\to$~C2~$\to$~C3~$\to$~C1 shows up as three entries that no order of the rows can bring all below the diagonal, which is how design structure matrices reveal coupled tasks \cite{steward:1981}. The diagonal squares are drawn grey because an element normally has no link to itself; when it does, the entry is a weight on the element rather than a link.
+
+\subsection{Link values: counts, signs and missing entries}\label{sec:schemas:values}
+
+The entries of a table need not be ones. \Cref{ch:seeing} distinguished binary links, counts, intensities and signed links; here we see what each becomes in the graph. A count or an intensity is an \emph{edge weight}, drawn as the width of the edge and as the shade of the square. A negative entry is a signed edge: it says that two elements repel rather than attract, as a conflict between a customer requirement and a design parameter, or a negative correlation between two indicators. A zero means that there is no link. A \emph{missing} entry is different from a zero: it says that nobody knows whether there is a link, because the pair was not observed, the questionnaire item was skipped, or the measurement failed. In a table a missing entry is written \code{NaN}; in a graph it is a pair whose edge is unknown, and in the package it is recorded in the \emph{mask} of the relation, which keeps the observed entries apart from the unobserved ones.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm, matlbl/.append style={font=\scriptsize\sffamily}]
+  \begin{scope}
+    \foreach \j/\l in {1/c1,2/c2,3/c3,4/c4} {\node[matlbl] at (\j*0.55,-0.05) {\l};}
+    \foreach \i/\l in {1/r1,2/r2,3/r3} {\node[matlbl, anchor=east] at (0.22,-\i*0.55) {\l};}
+    \tikzset{bc/.style={minimum size=5mm}}
+    \node[cellw=75, bc] at (0.55,-0.55) {}; \node[matlbl, text=white] at (0.55,-0.55) {3};
+    \node[cellw=25, bc] at (1.10,-0.55) {}; \node[matlbl] at (1.10,-0.55) {1};
+    \node[cell0, bc] at (1.65,-0.55) {}; \node[matlbl, text=fcgray] at (1.65,-0.55) {0};
+    \node[cell0, bc, fill=fcgray!25] at (2.20,-0.55) {}; \node[matlbl] at (2.20,-0.55) {?};
+    \node[cell0, bc] at (0.55,-1.10) {}; \node[matlbl, text=fcgray] at (0.55,-1.10) {0};
+    \node[cellw=50, bc] at (1.10,-1.10) {}; \node[matlbl, text=white] at (1.10,-1.10) {2};
+    \node[cellneg, bc] at (1.65,-1.10) {}; \node[matlbl, text=white] at (1.65,-1.10) {$-1$};
+    \node[cell0, bc] at (2.20,-1.10) {}; \node[matlbl, text=fcgray] at (2.20,-1.10) {0};
+    \node[cell0, bc, fill=fcgray!25] at (0.55,-1.65) {}; \node[matlbl] at (0.55,-1.65) {?};
+    \node[cell0, bc] at (1.10,-1.65) {}; \node[matlbl, text=fcgray] at (1.10,-1.65) {0};
+    \node[cellw=50, bc] at (1.65,-1.65) {}; \node[matlbl, text=white] at (1.65,-1.65) {2};
+    \node[cell1, bc] at (2.20,-1.65) {}; \node[matlbl, text=white] at (2.20,-1.65) {4};
+    \node[font=\small\sffamily] at (1.3,-2.45) {(a) table};
+  \end{scope}
+  \begin{scope}[shift={(4.2,0)}]
+    \node[rown] (r1) at (0,-0.55) {r1}; \node[rown] (r2) at (0,-1.10) {r2}; \node[rown] (r3) at (0,-1.65) {r3};
+    \node[coln] (c1) at (2.6,-0.40) {c1}; \node[coln] (c2) at (2.6,-0.90) {c2};
+    \node[coln] (c3) at (2.6,-1.40) {c3}; \node[coln] (c4) at (2.6,-1.90) {c4};
+    \draw[lnk=2.1pt] (r1) -- (c1); \draw[lnk=0.7pt] (r1) -- (c2); \draw[lnk=1.4pt] (r2) -- (c2);
+    \draw[neglnk=0.9pt] (r2) -- (c3); \draw[lnk=1.4pt] (r3) -- (c3); \draw[lnk=2.8pt] (r3) -- (c4);
+    \draw[fcgray, densely dotted, line width=0.7pt] (r1) -- (c4); \draw[fcgray, densely dotted, line width=0.7pt] (r3) -- (c1);
+    \node[font=\small\sffamily] at (1.3,-2.45) {(b) graph};
+  \end{scope}
+  \begin{scope}[shift={(8.0,-0.5)}]
+    \draw[lnk=2.1pt] (0,0) -- (0.7,0); \node[anchor=west, font=\footnotesize] at (0.8,0) {count or intensity (width)};
+    \draw[neglnk=0.9pt] (0,-0.45) -- (0.7,-0.45); \node[anchor=west, font=\footnotesize] at (0.8,-0.45) {negative link (repels)};
+    \draw[fcgray, densely dotted, line width=0.7pt] (0,-0.9) -- (0.7,-0.9); \node[anchor=west, font=\footnotesize] at (0.8,-0.9) {missing entry (masked)};
+    \node[anchor=west, font=\footnotesize, text=fcgray] at (0.8,-1.35) {zero: no edge at all};
+  \end{scope}
+\end{tikzpicture}
+\caption{Link values in the two views. Counts and intensities become shades of the squares and widths of the edges; the negative entry becomes a dashed vermilion edge; the two missing entries, marked with a question mark, become dotted grey pairs whose link is unknown; zeros are simply absent from the graph.}\label{fig:schemas:values}
+\end{figure}
+
+\Cref{fig:schemas:values} puts the four kinds of entry side by side. The strongest link, from r3 to c4 with value four, is the darkest square of the table (a) and the widest edge of the graph (b); the negative entry between r2 and c3 is the only vermilion element; the missing entries between r1 and c4 and between r3 and c1 are grey in both views. The figure makes one point that is easy to forget in practice: replacing the question marks by zeros would claim that r1 and c4 are \emph{known} not to be linked. For the crossing count the two are alike, since neither draws a link, but for the reading of the result they are not: an empty square inside a group is evidence of a missing link only if it is a true zero, and a gap made of unobserved pairs says nothing. \Cref{sec:weights:signed,sec:weights:missing} treat signed and missing entries in detail.
+
+\subsection{Parallel relations between the same two sets}\label{sec:schemas:parallel}
+
+Two tables may join the same two sets. A machine shop records which parts visit which machines and, separately, the set-up time that each part needs on each machine; a bibliographic database records which author wrote which paper and which author reviewed which paper. Such tables are \emph{parallel relations}, and together they form a \emph{multiplex} or multi-relational graph: one node set per side, but several kinds of edge between them. They are not merged into one table, because they measure different things in different units. They share, however, both orders, so a co-ordering method must find one machine order and one part order that serve both tables at once.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{width=0.86\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \foreach \j in {1,2,3} {\node[matlbl] at (\j*0.45,-0.05) {P\j};}
+    \foreach \i in {1,2,3} {\node[matlbl, anchor=east] at (0.22,-\i*0.45) {M\i};}
+    \foreach \row [count=\i] in {{1,1,0},{0,1,1},{1,0,1}} {\foreach \v [count=\j] in \row {
+        \ifnum\v=1 \node[cell1] at (\j*0.45,-\i*0.45) {}; \else \node[cell0] at (\j*0.45,-\i*0.45) {}; \fi}}
+    \node[font=\footnotesize\sffamily, text=fcbrand] at (0.9,-1.8) {uses};
+  \end{scope}
+  \begin{scope}[shift={(2.2,0)}]
+    \foreach \j in {1,2,3} {\node[matlbl] at (\j*0.45,-0.05) {P\j};}
+    \foreach \row [count=\i] in {{20,5,0},{0,10,30},{15,0,5}} {\foreach \v [count=\j] in \row {
+        \pgfmathtruncatemacro{\sh}{\v*3}
+        \ifnum\v=0 \node[cell0] at (\j*0.45,-\i*0.45) {}; \else
+        \node[rectangle, fill=fcorange!\sh, minimum size=3.6mm, inner sep=0pt, draw=white, line width=0.3pt] at (\j*0.45,-\i*0.45) {};
+        \node[matlbl] at (\j*0.45,-\i*0.45) {\v};\fi}}
+    \node[font=\footnotesize\sffamily, text=fcorange!80!black] at (0.9,-1.8) {set-up minutes};
+  \end{scope}
+  \node[font=\small\sffamily] at (2.1,-2.35) {(a) two tables, the same two sets};
+  \begin{scope}[shift={(6.0,0)}]
+    \node[rown] (m1) at (0,-0.45) {M1}; \node[rown] (m2) at (0,-0.95) {M2}; \node[rown] (m3) at (0,-1.45) {M3};
+    \node[coln] (p1) at (2.6,-0.45) {P1}; \node[coln] (p2) at (2.6,-0.95) {P2}; \node[coln] (p3) at (2.6,-1.45) {P3};
+    \foreach \a/\b in {m1/p1, m1/p2, m2/p2, m2/p3, m3/p1, m3/p3} {\draw[lnk] (\a) -- (\b);}
+    \draw[draw=fcorange, line width=1.6pt] (m1) to[bend left=14] (p1);
+    \draw[draw=fcorange, line width=0.6pt] (m1) to[bend left=14] (p2);
+    \draw[draw=fcorange, line width=1.0pt] (m2) to[bend left=14] (p2);
+    \draw[draw=fcorange, line width=2.2pt] (m2) to[bend left=14] (p3);
+    \draw[draw=fcorange, line width=1.3pt] (m3) to[bend left=14] (p1);
+    \draw[draw=fcorange, line width=0.6pt] (m3) to[bend left=14] (p3);
+    \node[font=\small\sffamily] at (1.3,-2.35) {(b) multiplex graph};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Parallel relations. The binary table of which machine processes which part and the table of set-up minutes join the same machines and parts (a). As a graph (b) every pair can carry two edges, a straight blue one for the first table and a curved orange one, as wide as the set-up time, for the second. Both tables are ordered by the same machine order and the same part order.}\label{fig:schemas:parallel}
+\end{figure}
+
+\Cref{fig:schemas:parallel} shows such a pair of tables. The set-up table has its non-zero entries exactly where the first table has ones, which is common, but its values differ: machine M2 needs thirty minutes to set up for part P3 and only ten for part P2. In the multiplex graph the two relations are distinguished by colour, and the reader sees at once which links are expensive. In a schema, parallel relations are simply two relations with the same source and target sets and different names; \cref{sec:schemas:shapes} draws them as a double edge of the schema graph.
+
+\section{Entity sets and relations in code}\label{sec:schemas:code}
+
+The package describes linked tables with three notions. An \emph{entity set} is a finite list of elements that receives one order: the machines, the parts, the components. A \emph{relation} is a table between two entity sets, or within one set, together with what the analyst knows about it: its name, its role, its weight, whether it is signed, and which entries are observed. The \emph{schema} is the collection of sets and relations. The running example becomes a schema in a few lines; the element weights are the machine capacities of \cref{ch:seeing}.
+\begin{lstlisting}
+import numpy as np
+from cocross import Schema
+
+uses = np.array([[1, 0, 0, 0, 0, 1, 0],
+                 [0, 1, 0, 1, 0, 0, 1],
+                 [1, 0, 1, 0, 0, 1, 0],
+                 [0, 1, 0, 0, 1, 1, 1],
+                 [0, 0, 1, 0, 0, 1, 0],
+                 [0, 1, 0, 1, 1, 0, 1]])
+s = Schema()
+s.add_set("machines", labels=[f"M{k}" for k in range(1, 7)],
+          weights=[2, 1, 3, 1, 2, 1])          # shifts per day
+s.add_set("parts", labels=[f"P{k}" for k in range(1, 8)])
+r = s.add_relation("machines", "parts", uses, name="uses")
+print(s)
+print(r.source, r.target, r.matrix.shape, r.role, r.weight,
+      r.signed, r.one_mode)
+print(s.sets["machines"].n, s.sets["machines"].weights)
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+Schema(sets=[machines(6), parts(7)], relations=[uses[core]], kind='pair')
+machines parts (6, 7) core 1.0 False False
+6 [2. 1. 3. 1. 2. 1.]
+\end{lstlisting}
+The printed schema lists every set with its size and every relation with its role, and it names the shape of the schema graph, here a single pair of sets. The relation remembers its source set (the rows) and its target set (the columns), keeps the matrix as a sparse array, and is a core relation with weight one; it is not signed, because no entry is negative, and it is not one-mode, because its two sets differ. Declaring a set with \code{add\_set} is optional: \code{add\_relation} creates missing sets with the size of the matrix and default labels, and a pandas data frame gives the labels of the sets it creates.
+
+\begin{apibox}{Schema.add\_relation(source, target, matrix, name=None, role="core", coupling=None, weight=1.0, signed=None, mask=None)}
+\code{source}, \code{target}: the row set and the column set; equal for a one-mode relation, whose matrix must be square. \code{matrix}: link values as a NumPy array, a SciPy sparse matrix or a data frame; \code{NaN} marks a missing entry. \code{name}: defaults to \code{"source-target"} and is made unique, so parallel relations need distinct names. \code{role}: \code{"core"}, \code{"context"} or \code{"supplementary"} (\cref{sec:schemas:roles}). \code{coupling}: strength of a context relation in $[0,1]$. \code{weight}: importance of the relation in the objective. \code{signed}: defaults to true when the matrix has negative entries. \code{mask}: the observed entries, by default the non-missing ones. Returns the \code{Relation}. The companion \code{add\_set(name, labels=None, n=None, weights=None)} declares a set with element labels and element weights and returns the \code{EntitySet}.
+\end{apibox}
+
+Several relations around one set make a larger schema. The star schema of \cref{ch:seeing} adds to the machine--part table a machine--operator table and a machine--tool table, so that the machines are shared by three relations; the methods \code{neighbours} and \code{incident} answer which sets and which relations touch a given set.
+\begin{lstlisting}
+rng = np.random.default_rng(1)
+s = Schema()
+s.add_relation("machines", "parts", rng.random((6, 7)) < 0.4,
+               name="uses")
+s.add_relation("machines", "operators", rng.random((6, 4)) < 0.5,
+               name="runs")
+s.add_relation("machines", "tools", rng.random((6, 5)) < 0.5,
+               name="needs")
+print(s)
+print(s.neighbours("machines"), s.kind())
+print([r.name for r, other in s.incident("parts")])
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+Schema(sets=[machines(6), parts(7), operators(4), tools(5)], relations=[uses[core], runs[core], needs[core]], kind='star')
+['parts', 'operators', 'tools'] star
+['uses']
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\cxfig[0.66\textwidth]{ch02_star_schema}
+\caption{The schema graph of the star schema of the machine shop, drawn by the package. Every box is an entity set with its number of elements, every line a relation with its name. The machines are the centre of the star because all three tables share them.}\label{fig:schemas:starschema}
+\end{figure}
+
+The schema of this example is itself a graph, the one drawn by hand in \cref{fig:seeing:star}, and the package draws it with \code{viz.schema\_graph}. In \cref{fig:schemas:starschema} the four boxes are the entity sets, \cx{ch02_star_elements} elements in all, and the three lines are the relations, which hold \cx{ch02_star_links} links between them in the running example. The picture says nothing about the content of the tables; it says which orders depend on which tables. Any change in the machine order affects all three tables, whereas a change in the tool order affects only the machine--tool table. \Cref{sec:schemas:shapes} studies such schema graphs systematically.
+
+\section{Labelled and typed graphs}\label{sec:schemas:typed}
+
+Many data sources do not store tables at all, but one large graph. A bibliographic database is a graph of authors, papers, venues and concepts; a product database is a graph of products, components, suppliers and standards. In such a graph every node carries a \emph{label}, its name, and a \emph{type}, the kind of thing it is; every edge carries a \emph{relation name} that says what the link means. Graphs of this kind are called labelled, typed or heterogeneous graphs, and the data-mining literature calls them heterogeneous information networks \cite{sun:2009b}. They are linked tables in disguise. Group the nodes by type and every type becomes an entity set; group the edges by relation name and the pair of types they join, and every group becomes a relation. When every edge joins nodes of two fixed types, the graph is a \emph{multipartite graph}, whose parts are the types, and the small graph of types and relation names is what Sun and co-authors \cite{sun:2009b} call its \emph{network schema}.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm, rl/.style={font=\scriptsize\itshape, text=fcgray, fill=white, inner sep=0.5pt},
+  wr/.style={draw=fcblue, line width=0.8pt}, pb/.style={draw=fcgreen, line width=0.8pt},
+  mn/.style={draw=fcorange, line width=0.8pt}, ct/.style={draw=fcpurple, line width=0.8pt, -{Stealth[length=1.8mm]}}]
+  % (a) heterogeneous graph in a free layout
+  \begin{scope}
+    \node[rown] (A1) at (0.2,2.4) {A1}; \node[rown] (A2) at (1.8,3.0) {A2}; \node[rown] (A3) at (3.4,2.6) {A3};
+    \node[coln] (W1) at (0.6,1.1) {W1}; \node[coln] (W2) at (2.0,1.6) {W2}; \node[coln] (W3) at (3.4,1.2) {W3};
+    \node[thirdn] (V1) at (1.2,-0.3) {V1}; \node[thirdn] (V2) at (3.9,-0.1) {V2};
+    \node[fourthn] (K1) at (-0.6,0.1) {K1}; \node[fourthn] (K2) at (2.5,-0.4) {K2};
+    \draw[wr] (A1) -- (W1); \draw[wr] (A1) -- (W2); \draw[wr] (A2) -- (W2); \draw[wr] (A2) -- (W3); \draw[wr] (A3) -- (W3);
+    \draw[pb] (W1) -- (V1); \draw[pb] (W2) -- (V1); \draw[pb] (W3) -- (V2);
+    \draw[mn] (W1) -- (K1); \draw[mn] (W2) -- (K1); \draw[mn] (W2) -- (K2); \draw[mn] (W3) -- (K2);
+    \draw[ct] (W3) -- (W2); \draw[ct] (W2) -- (W1);
+    \node[rl] at ($(A3)!0.5!(W3)$) {writes}; \node[rl] at ($(W3)!0.5!(V2)$) {publishedIn};
+    \node[rl] at ($(W1)!0.5!(K1)$) {mentions}; \node[rl] at ($(W2)!0.5!(W1)$) {cites};
+    \node[font=\small\sffamily] at (1.6,-1.25) {(a) a labelled, typed graph};
+  \end{scope}
+  % (b) typed view: layers
+  \begin{scope}[shift={(5.3,0)}]
+    \foreach \n/\y in {A1/2.6, A2/1.6, A3/0.6} {\node[rown] (b\n) at (0,\y) {\n};}
+    \foreach \n/\y in {W1/2.6, W2/1.6, W3/0.6} {\node[coln] (b\n) at (1.9,\y) {\n};}
+    \foreach \n/\y in {V1/2.9, V2/2.1} {\node[thirdn] (b\n) at (3.8,\y) {\n};}
+    \foreach \n/\y in {K1/1.0, K2/0.2} {\node[fourthn] (b\n) at (3.8,\y) {\n};}
+    \draw[wr] (bA1) -- (bW1); \draw[wr] (bA1) -- (bW2); \draw[wr] (bA2) -- (bW2); \draw[wr] (bA2) -- (bW3); \draw[wr] (bA3) -- (bW3);
+    \draw[pb] (bW1) -- (bV1); \draw[pb] (bW2) -- (bV1); \draw[pb] (bW3) -- (bV2);
+    \draw[mn] (bW1) -- (bK1); \draw[mn] (bW2) -- (bK1); \draw[mn] (bW2) -- (bK2); \draw[mn] (bW3) -- (bK2);
+    \draw[ct] (bW3) to[bend left=50] (bW2); \draw[ct] (bW2) to[bend left=50] (bW1);
+    \node[layerlbl] at (0,3.45) {authors}; \node[layerlbl] at (1.9,3.45) {papers};
+    \node[layerlbl] at (3.8,3.45) {venues}; \node[layerlbl] at (3.8,-0.55) {concepts};
+    \node[font=\small\sffamily] at (1.9,-1.25) {(b) typed view};
+  \end{scope}
+  % (c) network schema
+  \begin{scope}[shift={(10.9,0.2)}]
+    \node[setn, minimum width=13mm] (sa) at (0,2.8) {author};
+    \node[setn, minimum width=13mm] (sp) at (0,1.0) {paper};
+    \node[setn, minimum width=13mm] (sv) at (2.6,2.3) {venue};
+    \node[setn, minimum width=13mm] (sk) at (2.6,-0.3) {concept};
+    \draw[rel, draw=fcblue] (sa) -- node[rellbl, left]{writes} (sp);
+    \draw[rel, draw=fcgreen] (sp) -- node[rellbl, above, sloped]{publishedIn} (sv);
+    \draw[rel, draw=fcorange] (sp) -- node[rellbl, below, sloped]{mentions} (sk);
+    \draw[rel, draw=fcpurple] (sp) to[out=-115, in=-65, looseness=6] node[rellbl, below]{cites} (sp);
+    \node[font=\small\sffamily] at (1.2,-1.45) {(c) network schema};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{A small bibliographic graph. In the free drawing (a) nodes have four types (circles for authors, squares for papers, diamonds for venues, hexagons for concepts) and edges four relation names, written on one edge of each kind. The typed view (b) lines the nodes up by type, which turns the graph into four tables, and the network schema (c) keeps only the types and the relation names; the citation relation joins papers to papers and is a loop.}\label{fig:schemas:typed}
+\end{figure}
+
+\Cref{fig:schemas:typed} follows one small graph through the three views. The free drawing (a) is how a graph database or a graph visualisation tool would show it: ten nodes, fourteen edges, colours for the relation names. The typed view (b) groups the nodes into four columns. Read between two neighbouring columns it is a table: the blue edges between authors and papers are the authorship table, the green and orange edges are the paper--venue and paper--concept tables, and the purple arcs beside the paper column are the one-mode citation table. The network schema (c) is the schema graph of these tables. It has a loop, because citations join papers to papers, and it is a star around the papers, because every relation touches them.
+
+The package turns a schema into such a typed graph and back. \code{Schema.to\_multipartite} returns a \code{networkx} graph \cite{hagberg:2008} with one node per element, named \code{"set:label"}, and node attributes \code{set}, \code{label}, \code{index} and \code{subset}; the last one is what \code{networkx.multipartite\_layout} needs to draw the graph in layers. Every edge carries the name of its relation and its weight. In the other direction, \code{io.from\_networkx} builds a schema from any graph whose nodes carry a type attribute, and \code{io.to\_networkx} returns a graph with one node per element and one edge per link.
+\begin{lstlisting}
+import running_example as rx
+s = rx.chain_schema()     # operators - machines - parts - materials
+G = s.to_multipartite()
+print(G.number_of_nodes(), G.number_of_edges(), G.graph)
+print(list(G.nodes(data=True))[0])
+print(list(G.edges(data=True))[0])
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+20 37 {'sets': ['machines', 'parts', 'operators', 'materials'], 'kind': 'chain'}
+('machines:M1', {'set': 'machines', 'label': 'M1', 'index': 0, 'subset': 0})
+('machines:M1', 'parts:P1', {'relation': 'uses', 'relations': ['uses'], 'weight': 1.0})
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\cxfig[0.78\textwidth]{ch02_typed_graph}
+\caption{The chain schema of the running example (operators, machines, parts and materials) converted to a typed graph and drawn in layers with the multipartite layout of networkx. Node shapes give the set, edge colours the relation. The elements are in their recorded orders, so the drawing is still untidy: ordering the layers is the task of co-ordering.}\label{fig:schemas:typedgraph}
+\end{figure}
+
+\Cref{fig:schemas:typedgraph} draws this graph of \cx{ch02_typed_nodes} nodes and \cx{ch02_typed_edges} edges in four layers. Each layer is an entity set in its recorded order, and the edges between neighbouring layers are the three tables of the chain: the green \code{runs} edges between operators and machines, the blue \code{uses} edges between machines and parts, and the orange \code{madeof} edges between parts and materials. The layered drawing is exactly the multi-layer drawing of \cref{ch:seeing}, and its many crossings are the reason for the rest of the book: they are what co-ordering removes.
+
+\section{RDF: knowledge graphs as linked tables}\label{sec:schemas:rdf}
+
+The Resource Description Framework (RDF) is the standard way of publishing labelled, typed graphs on the web and in enterprise knowledge graphs \cite{cyganiak:2014}. An RDF graph is a set of \emph{triples} (subject, predicate, object). The subject is a resource, identified by an IRI such as \code{http://example.org/shop\#CityBike}; the predicate is a resource that names the relation, such as \code{ex:hasComponent}; the object is either another resource or a \emph{literal}, a number or a string such as \code{12000} or \code{"City bike"}. Prefixes abbreviate the IRIs: with \code{ex:} declared as \code{http://example.org/shop\#}, the name \code{ex:CityBike} stands for the full IRI. The predicate \code{rdf:type}, written \code{a} in the Turtle syntax, states that a resource belongs to a \emph{class}: \code{ex:CityBike a ex:Product}. Classes are what makes an RDF graph typed, and they are what turns it into linked tables.
+
+A small example shows all the ingredients. The Turtle text below describes three products, three components and two suppliers of an invented manufacturer. Each product has an annual volume, a literal, and a list of components; each component is bought from one supplier. A semicolon repeats the subject and a comma repeats the subject and the predicate, so that the twelve lines hold \cx{ch02_small_triples} triples: \cx{ch02_small_type_triples} type triples, \cx{ch02_small_literal_triples} literal triples and \cx{ch02_small_link_triples} links between resources.
+\begin{lstlisting}[language={}]
+@prefix ex: <http://example.org/shop#> .
+ex:CityBike  a ex:Product ; ex:annualVolume 12000 ;
+             ex:hasComponent ex:Frame, ex:Brake .
+ex:CargoBike a ex:Product ; ex:annualVolume 2500 ;
+             ex:hasComponent ex:Frame, ex:Motor .
+ex:Scooter   a ex:Product ; ex:annualVolume 15000 ;
+             ex:hasComponent ex:Motor .
+ex:Frame a ex:Component ; ex:suppliedBy ex:AlpineFrames .
+ex:Brake a ex:Component ; ex:suppliedBy ex:AlpineFrames .
+ex:Motor a ex:Component ; ex:suppliedBy ex:VoltDrive .
+ex:AlpineFrames a ex:Supplier .
+ex:VoltDrive    a ex:Supplier .
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  res/.style={rectangle, rounded corners=6pt, draw=fcbrand, fill=fcbrand!8, inner sep=2.5pt, font=\scriptsize\sffamily, minimum height=5mm},
+  cls/.style={rectangle, rounded corners=2pt, draw=fcbrand, fill=fcbrand!28, inner sep=3pt, font=\scriptsize\sffamily\bfseries},
+  lit/.style={rectangle, draw=fcgray, fill=white, inner sep=2.5pt, font=\scriptsize\ttfamily},
+  typ/.style={draw=fcgray, dashed, -{Stealth[length=1.8mm]}},
+  prd/.style={draw=fcbrand!80, line width=0.8pt, -{Stealth[length=2mm]}},
+  pl/.style={font=\scriptsize\ttfamily, text=fcink}]
+  % (a) type triples
+  \node[cls] (cP) at (2.2,1.3) {ex:Product};
+  \node[res] (tCity) at (0,0) {ex:CityBike}; \node[res] (tCargo) at (2.2,0) {ex:CargoBike}; \node[res] (tSc) at (4.3,0) {ex:Scooter};
+  \foreach \n in {tCity,tCargo,tSc} {\draw[typ] (\n) -- node[pl, fill=white, inner sep=0.5pt]{a} (cP);}
+  \node[cls] (cC) at (7.25,1.3) {ex:Component};
+  \node[res] (tF) at (5.9,0) {ex:Frame}; \node[res] (tB) at (7.25,0) {ex:Brake}; \node[res] (tM) at (8.6,0) {ex:Motor};
+  \foreach \n in {tF,tB,tM} {\draw[typ] (\n) -- node[pl, fill=white, inner sep=0.5pt]{a} (cC);}
+  \node[cls] (cS) at (12.1,1.3) {ex:Supplier};
+  \node[res] (tA) at (10.95,0) {ex:AlpineFrames}; \node[res] (tV) at (13.25,0) {ex:VoltDrive};
+  \foreach \n in {tA,tV} {\draw[typ] (\n) -- node[pl, fill=white, inner sep=0.5pt]{a} (cS);}
+  \node[font=\small\sffamily] at (6.6,-0.75) {(a) the eight type triples};
+  % (b) relation and literal triples
+  \begin{scope}[shift={(0,-4.6)}]
+    \node[lit] (l1) at (0,2.2) {12000}; \node[lit] (l2) at (0,1.1) {2500}; \node[lit] (l3) at (0,0) {15000};
+    \node[res] (City) at (2.6,2.2) {ex:CityBike}; \node[res] (Cargo) at (2.6,1.1) {ex:CargoBike}; \node[res] (Sc) at (2.6,0) {ex:Scooter};
+    \node[res] (F) at (6.6,2.2) {ex:Frame}; \node[res] (B) at (6.6,1.1) {ex:Brake}; \node[res] (M) at (6.6,0) {ex:Motor};
+    \node[res] (A) at (10.6,1.65) {ex:AlpineFrames}; \node[res] (V) at (10.6,0) {ex:VoltDrive};
+    \draw[prd, draw=fcgray] (City) -- (l1); \draw[prd, draw=fcgray] (Cargo) -- (l2); \draw[prd, draw=fcgray] (Sc) -- (l3);
+    \draw[prd] (City) -- (F); \draw[prd] (City) -- (B); \draw[prd] (Cargo) -- (F); \draw[prd] (Cargo) -- (M); \draw[prd] (Sc) -- (M);
+    \draw[prd, draw=fcgreen] (F) -- (A); \draw[prd, draw=fcgreen] (B) -- (A); \draw[prd, draw=fcgreen] (M) -- (V);
+    \node[pl, text=fcgray] at (1.25,2.85) {ex:annualVolume};
+    \node[pl, text=fcbrand] at (4.6,2.85) {ex:hasComponent};
+    \node[pl, text=fcgreen!70!black] at (8.6,2.85) {ex:suppliedBy};
+    \node[font=\small\sffamily] at (5.3,-0.75) {(b) the literal triples and the links};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{The \cx{ch02_small_triples} triples of the Turtle example drawn as an RDF graph. Rounded boxes are resources, shaded boxes are classes, white boxes are literals, and every arrow is one triple from its subject to its object. The type triples (a) attach each resource to its class; the remaining triples (b) are drawn with the predicate written once above each group of arrows.}\label{fig:schemas:rdfgraph}
+\end{figure}
+
+\Cref{fig:schemas:rdfgraph} draws the \cx{ch02_small_triples} triples as a graph, split into two panels so that the arrows stay readable. The upper panel holds the type triples: every resource points with an \code{a} arrow to its class, and the three classes partition the resources into three groups. The lower panel holds the rest. The grey arrows end in literals, which are values and not nodes of the network; the blue \code{ex:hasComponent} arrows join products to components, and the green \code{ex:suppliedBy} arrows join components to suppliers. Every arrow between two resources in panel (b) starts in one class and ends in another, which is the property that makes the graph a collection of tables.
+
+The conversion follows one rule, which \code{io.from\_triples} implements. Every class becomes an entity set whose elements are the resources typed with it; resources without a type go to a set named \code{Thing}. Every combination of subject class, predicate and object class that occurs becomes a relation named after the predicate, with a one wherever a triple links two resources; when a predicate joins several pairs of classes, the relations are named \code{"Class.predicate.Class"}. A predicate that links a class to itself gives a one-mode relation. Numeric literals of the predicates listed in \code{literal\_weights} become element weights, and the literals of the \code{label} predicate, if one is named, become element labels. Triples that describe the vocabulary itself, such as \code{rdfs:subClassOf}, \code{rdfs:domain} or the declaration of properties, are skipped.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm, matlbl/.append style={font=\scriptsize\sffamily}]
+  % hasComponent table
+  \begin{scope}
+    \foreach \l [count=\j] in {Frame,Brake,Motor} {\node[matlbl, rotate=60, anchor=south west] at (\j*0.45-0.1,0.0) {\l};}
+    \foreach \l [count=\i] in {CityBike,CargoBike,Scooter} {\node[matlbl, anchor=east] at (0.2,-\i*0.45) {\l};}
+    \foreach \row [count=\i] in {{1,1,0},{1,0,1},{0,0,1}} {\foreach \v [count=\j] in \row {
+        \ifnum\v=1 \node[cell1] at (\j*0.45,-\i*0.45) {}; \else \node[cell0] at (\j*0.45,-\i*0.45) {}; \fi}}
+    \foreach \v [count=\i] in {12000,2500,15000} {\node[matlbl, text=fcgray, anchor=west] at (1.75,-\i*0.45) {\v};}
+    \node[matlbl, text=fcgray, anchor=west, rotate=60] at (1.85,0.0) {annualVolume};
+    \node[font=\footnotesize\sffamily, text=fcbrand] at (0.9,-1.85) {hasComponent};
+  \end{scope}
+  % suppliedBy table
+  \begin{scope}[shift={(4.1,0)}]
+    \foreach \l [count=\j] in {AlpineFrames,VoltDrive} {\node[matlbl, rotate=60, anchor=south west] at (\j*0.45-0.1,0.0) {\l};}
+    \foreach \l [count=\i] in {Frame,Brake,Motor} {\node[matlbl, anchor=east] at (0.2,-\i*0.45) {\l};}
+    \foreach \row [count=\i] in {{1,0},{1,0},{0,1}} {\foreach \v [count=\j] in \row {
+        \ifnum\v=1 \node[cell1] at (\j*0.45,-\i*0.45) {}; \else \node[cell0] at (\j*0.45,-\i*0.45) {}; \fi}}
+    \node[font=\footnotesize\sffamily, text=fcgreen!70!black] at (0.7,-1.85) {suppliedBy};
+  \end{scope}
+  % schema
+  \begin{scope}[shift={(8.2,-0.9)}]
+    \node[setn, minimum width=14mm] (P) at (0,1.0) {Product\\[-2pt]\scriptsize 3, weighted};
+    \node[setn, minimum width=14mm] (C) at (0,-0.4) {Component\\[-2pt]\scriptsize 3};
+    \node[setn, minimum width=14mm] (S) at (0,-1.8) {Supplier\\[-2pt]\scriptsize 2};
+    \draw[rel] (P) -- node[rellbl, right=2pt]{hasComponent} (C);
+    \draw[rel] (C) -- node[rellbl, right=2pt]{suppliedBy} (S);
+  \end{scope}
+  \node[font=\small\sffamily] at (2.6,-2.45) {(a) two tables and a weight vector};
+  \node[font=\small\sffamily] at (8.6,-3.65) {(b) the schema};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{What the triples of \cref{fig:schemas:rdfgraph} become. The links give one table per pair of classes and predicate, and the volume literals become element weights of the products (a). The schema (b) has three entity sets and two relations.}\label{fig:schemas:rdftables}
+\end{figure}
+
+\Cref{fig:schemas:rdftables} shows the result of the rule on the example. The five \code{hasComponent} triples fill a three-by-three table of products and components, and the three \code{suppliedBy} triples fill a three-by-two table of components and suppliers; the volumes stand next to the product rows as element weights, so that the scooter, with fifteen thousand units a year, will pull harder on the orders than the cargo bike. The type triples have disappeared into the sets: they decided which rows and columns exist, but they are not links. The same conversion in code reads the Turtle text with the built-in reader \code{io.read\_turtle}, which returns the triples and the declared prefixes, and passes the triples to \code{io.from\_triples}.
+\begin{lstlisting}
+from cocross import io
+triples, prefixes = io.read_turtle(ttl)       # the Turtle text above
+print(len(triples), triples[:3])
+s = io.from_triples(triples, literal_weights=["ex:annualVolume"])
+print(s)
+print(s.relation("hasComponent").matrix.toarray())
+print(s.sets["Product"].labels, s.sets["Product"].weights)
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+19 [('ex:CityBike', 'rdf:type', 'ex:Product'), ('ex:CityBike', 'ex:annualVolume', '"12000"^^xsd:integer'), ('ex:CityBike', 'ex:hasComponent', 'ex:Frame')]
+Schema(sets=[Product(3), Component(3), Supplier(2)], relations=[hasComponent[core], suppliedBy[core]], kind='star')
+[[1. 1. 0.]
+ [1. 0. 1.]
+ [0. 0. 1.]]
+['CityBike', 'CargoBike', 'Scooter'] [12000.  2500. 15000.]
+\end{lstlisting}
+The schema has \cx{ch02_small_sets} sets and \cx{ch02_small_relations} relations, and the package calls its shape a star: a chain of three sets is a star whose centre is the middle set. The literal \code{12000} arrives typed as an integer, and the element labels are the local names of the IRIs, which the schema keeps in \code{meta["rdf"]} together with the full IRIs, so that nothing of the source is lost.
+
+\begin{apibox}{io.from\_triples(triples, *, type\_predicate="rdf:type", literal\_weights=None, min\_links=1, label=None, prefixes=None, symmetric=())}
+\code{triples}: tuples (subject, predicate, object) or (subject, predicate, object, weight), or a data frame with three or four columns; prefixed names, full IRIs, blank nodes and Turtle literals are understood. \code{type\_predicate}: the predicate that assigns classes (\code{a} is accepted too). \code{literal\_weights}: predicates whose numeric literals become element weights. \code{min\_links}: drop class--predicate--class combinations with fewer links. \code{label}: a predicate whose literals become element labels, such as \code{"rdfs:label"}. \code{prefixes}: extra prefix declarations. \code{symmetric}: predicates whose one-mode relation is made symmetric (also inferred from \code{owl:SymmetricProperty}). Returns a \code{Schema}; \code{schema.meta["rdf"]} keeps prefixes, IRIs, class and predicate IRIs and the dropped combinations. Related: \code{io.read\_turtle(source)} returns \code{(triples, prefixes)} for a plain Turtle file or string; \code{io.from\_rdf(path\_or\_graph, format=None, **kw)} reads any format that \code{rdflib} understands and passes the keywords on.
+\end{apibox}
+
+\subsection{A product knowledge graph}\label{sec:schemas:kg}
+
+The package ships a larger knowledge graph of the same invented manufacturer, \code{datasets.product\_knowledge\_graph}, with \cx{ch02_kg_triples} triples in a Turtle file. The manufacturer makes four product families, bicycles, electric scooters, kitchen appliances and garden tools; products are built from components, components are made of materials and bought from suppliers, products comply with standards and are sold in markets, and some components can substitute for others. Most links stay inside a family, but a few cross it: the cargo bike uses the hub motor and the battery of the scooters, the commuter scooter uses the disc brake of the bicycles, and the leaf blower the power cord of the kitchen appliances. The function reads the file with the built-in reader, so it needs no extra package, and it turns the annual volumes and unit costs into element weights.
+\begin{lstlisting}
+from cocross import CoCross, datasets
+kg = datasets.product_knowledge_graph()
+print(kg)
+for r in kg.relations:
+    print(f"{r.name:13s} {r.source:9s} -> {r.target:9s}",
+          r.matrix.shape, r.matrix.nnz)
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+Schema(sets=[Product(14), Component(20), Material(8), Supplier(10), Standard(5), Market(6)], relations=[hasComponent[core], compliesWith[core], soldIn[core], madeOf[core], suppliedBy[core], substitutes[core]], kind='tree')
+hasComponent  Product   -> Component (14, 20) 59
+compliesWith  Product   -> Standard  (14, 5) 20
+soldIn        Product   -> Market    (14, 6) 19
+madeOf        Component -> Material  (20, 8) 20
+suppliedBy    Component -> Supplier  (20, 10) 21
+substitutes   Component -> Component (20, 20) 8
+\end{lstlisting}
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[setn] (P) at (0,0) {Product\\[-2pt]\scriptsize \cx{ch02_kg_n_product} elements};
+  \node[setn] (C) at (4.6,0) {Component\\[-2pt]\scriptsize \cx{ch02_kg_n_component} elements};
+  \node[setn] (St) at (-3.3,2.0) {Standard\\[-2pt]\scriptsize \cx{ch02_kg_n_standard} elements};
+  \node[setn] (Mk) at (-3.3,-2.0) {Market\\[-2pt]\scriptsize \cx{ch02_kg_n_market} elements};
+  \node[setn] (Ma) at (7.9,2.0) {Material\\[-2pt]\scriptsize \cx{ch02_kg_n_material} elements};
+  \node[setn] (Su) at (7.9,-2.0) {Supplier\\[-2pt]\scriptsize \cx{ch02_kg_n_supplier} elements};
+  \draw[rel] (P) -- node[rellbl, above=2pt]{hasComponent (\cx{ch02_kg_links_hascomponent})} (C);
+  \draw[rel] (P) -- node[rellbl, sloped, above=1pt]{compliesWith (\cx{ch02_kg_links_complieswith})} (St);
+  \draw[rel] (P) -- node[rellbl, sloped, below=1pt]{soldIn (\cx{ch02_kg_links_soldin})} (Mk);
+  \draw[rel] (C) -- node[rellbl, sloped, above=1pt]{madeOf (\cx{ch02_kg_links_madeof})} (Ma);
+  \draw[rel] (C) -- node[rellbl, sloped, below=1pt]{suppliedBy (\cx{ch02_kg_links_suppliedby})} (Su);
+  \draw[rel] (C) to[out=110, in=70, looseness=5] node[rellbl, above]{substitutes (\cx{ch02_kg_links_substitutes})} (C);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{The schema graph of the product knowledge graph: six classes become six entity sets and six predicates six relations, with the number of links in brackets. Without the substitution loop the schema is a tree with two hubs, the products and the components.}\label{fig:schemas:kgschema}
+\end{figure}
+
+The knowledge graph becomes a schema of \cx{ch02_kg_sets} entity sets, \cx{ch02_kg_elements} elements and \cx{ch02_kg_relations} relations with \cx{ch02_kg_links} links. \Cref{fig:schemas:kgschema} draws its schema graph. The products and the components are hubs, each with two further relations, and they are joined by the largest table, \code{hasComponent}; the substitution relation is a loop on the components. The package calls the shape a tree: one-mode relations are loops, which do not change the shape of the graph of sets.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.91\textwidth]{ch02_kg_heatmaps}
+\caption{The product--component table of the knowledge graph in alphabetical order, as the \code{rdflib} route returns it, and after co-ordering the whole schema. Labels are coloured by the product family recorded in the data set; grey components are shared by two families. Co-ordering lines the families up into blocks along the diagonal.}\label{fig:schemas:kgheat}
+\end{figure}
+
+Ordering the knowledge graph makes its families visible. Read through \code{rdflib} with \code{io.from\_rdf}, the resources come sorted by IRI, which is alphabetical order, and in that order the product--component table of \cref{fig:schemas:kgheat} has \cx{ch02_kg_cross_has_alpha} crossings and no visible structure: the blender sits next to the cargo bike, and the hub motor between the heating element and the mixing blade. After co-ordering all six relations at once, the same table has \cx{ch02_kg_cross_has_fit} crossings and a crossing ratio of \cx{ch02_kg_ratio_has_fit}, and the families appear as four blocks along the diagonal. The label colours, taken from the family membership recorded in the data set and not used by the method, confirm it: every family is contiguous in both orders, and the \cx{ch02_kg_shared_components} shared components stand in the garden block, which the method placed between the families that share them: the battery pack is used by the scooters and the garden tools, the power cord by the garden tools and the kitchen appliances. The remaining crossings come from these bridges and from components such as the disc brake that serve two families.
+
+\begin{figure}[tbp]\centering
+\cxfig{ch02_kg_multipartite}
+\caption{The co-ordered knowledge graph as a three-layer drawing of products, components and suppliers. Every set is in the order found by co-ordering, node size follows the annual volume of a product; dots mark crossings, the numbers above the gaps count them, and the green arcs beside the component layer are substitution links.}\label{fig:schemas:kgmulti}
+\end{figure}
+
+The multipartite drawing of \cref{fig:schemas:kgmulti} shows three of the six sets as layers: products, components and suppliers. Read from left to right it tells the supply story of each family. Each family uses its own block of components, and each block of components is bought from its own suppliers, with VoltDrive serving the motors, controllers and batteries of the scooters, the cargo bike and the garden tools, and CellPower as a second source of the shared battery pack. The product--component gap carries almost all the crossings, \cx{ch02_kg_cross_has_fit}, because it is the densest table and holds the cross-family links; the supply gap carries only \cx{ch02_kg_cross_supplied_fit}. The three relations that are not between neighbouring layers, standards, markets and materials, are drawn by the next view, and the worked example of \cref{sec:worked:ch02a} draws markets and standards as layers of their own.
+
+\begin{figure}[tbp]\centering
+\cxfig[0.93\textwidth]{ch02_kg_block}
+\caption{The co-ordered knowledge graph as a block matrix. Every set appears on both axes in its found order; each relation fills its block and the transposed block, the substitution relation sits on the diagonal block of the components, and grey blocks hold no relation.}\label{fig:schemas:kgblock}
+\end{figure}
+
+The block matrix of \cref{fig:schemas:kgblock} shows all six relations at once. Each set occupies a band of rows and the same band of columns, so every table appears twice, once as it is and once transposed; the empty grey blocks are pairs of sets without a relation. Because every set has one order, the families form a staircase in every block: the product--component block and the component--material and component--supplier blocks all descend from the upper left to the lower right. \Cref{ch:multipartite} explains how the pattern of filled blocks reflects the shape of the schema; here it is enough to see that one picture holds the whole knowledge graph and that its structure is readable only because all six relations share one order per set.
+
+Results go back to RDF as easily as data came in. \code{io.to\_triples} writes the type triples, the labels that differ from the local names, the element weights and every link, and, for a fitted model, one \code{ex:position} literal per element with its place in the found order; \code{io.write\_turtle} groups the triples by subject and declares the prefixes. Because the schema remembers the IRIs it was read from, the round trip is exact, and the positions can be loaded into the original knowledge graph and queried like any other property.
+\begin{lstlisting}
+model = CoCross(random_state=0).fit(kg)
+triples = io.to_triples(model)
+print(len(triples), triples[0], triples[2])
+io.write_turtle(triples, "kg_ordered.ttl",
+                prefixes=kg.meta["rdf"]["prefixes"])
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+313 ('ex:CityBike', 'rdf:type', 'ex:Product') ('ex:CityBike', 'ex:annualVolume', '"12000.0"^^xsd:double')
+\end{lstlisting}
+
+\section{The schema graph and its shapes}\label{sec:schemas:shapes}
+
+The examples so far suggest a general notion. The \emph{schema graph} $G_S$ of a collection of linked tables has one node for every entity set and one edge for every relation; a one-mode relation is a loop, and parallel relations are parallel edges. The schema graph is small, a handful of nodes even when the tables hold thousands of elements, and it decides how the orders of the sets depend on each other. Its shape matters for the algorithm of \cref{ch:coorder}: on a pair or a star a sweep can visit every set in turn and reach a stable state quickly, on a chain the sweep runs back and forth, and on a cycle the orders can chase each other around the loop, which the algorithm damps.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm, sn/.style={circle, draw=fcbrand, fill=fcbrand!10, thick, minimum size=6.5mm, inner sep=0pt, font=\scriptsize\sffamily}, capt/.style={font=\small\sffamily}]
+  % pair
+  \node[sn] (a) at (0,0.6) {A}; \node[sn] (b) at (1.4,0.6) {B}; \draw[rel] (a) -- (b);
+  \node[capt] at (0.7,-0.6) {pair};
+  % star
+  \begin{scope}[shift={(3.3,0)}]
+    \node[sn] (c) at (0.8,0.6) {A}; \node[sn] (x1) at (0,1.4) {B}; \node[sn] (x2) at (1.6,1.4) {C}; \node[sn] (x3) at (0.8,-0.3) {D};
+    \draw[rel] (c) -- (x1); \draw[rel] (c) -- (x2); \draw[rel] (c) -- (x3);
+    \node[capt] at (0.8,-0.9) {star};
+  \end{scope}
+  % chain
+  \begin{scope}[shift={(6.3,0)}]
+    \node[sn] (c1) at (0,0.6) {A}; \node[sn] (c2) at (1.1,0.6) {B}; \node[sn] (c3) at (2.2,0.6) {C}; \node[sn] (c4) at (3.3,0.6) {D};
+    \draw[rel] (c1) -- (c2) -- (c3) -- (c4);
+    \node[capt] at (1.65,-0.6) {chain};
+  \end{scope}
+  % tree
+  \begin{scope}[shift={(11.0,0)}]
+    \node[sn] (t1) at (0,1.2) {A}; \node[sn] (t2) at (1.2,1.2) {B}; \node[sn] (t3) at (2.4,1.7) {C}; \node[sn] (t4) at (2.4,0.6) {D}; \node[sn] (t5) at (0,0.0) {E};
+    \draw[rel] (t1) -- (t2); \draw[rel] (t2) -- (t3); \draw[rel] (t2) -- (t4); \draw[rel] (t1) -- (t5);
+    \node[capt] at (1.2,-0.6) {tree};
+  \end{scope}
+  % cycle
+  \begin{scope}[shift={(0,-3.2)}]
+    \node[sn] (y1) at (0,1.6) {A}; \node[sn] (y2) at (1.6,1.6) {B}; \node[sn] (y3) at (0.8,0.3) {C};
+    \draw[rel] (y1) -- (y2) -- (y3) -- (y1);
+    \node[capt] at (0.8,-0.45) {cycle};
+  \end{scope}
+  % self-loop
+  \begin{scope}[shift={(3.3,-3.2)}]
+    \node[sn] (s1) at (0,0.8) {A}; \node[sn] (s2) at (1.5,0.8) {B}; \draw[rel] (s1) -- (s2);
+    \draw[rel] (s1) to[out=120, in=60, looseness=7] (s1);
+    \node[capt] at (0.75,-0.45) {one-mode loop};
+  \end{scope}
+  % parallel
+  \begin{scope}[shift={(6.6,-3.2)}]
+    \node[sn] (p1) at (0,0.8) {A}; \node[sn] (p2) at (1.6,0.8) {B};
+    \draw[rel] (p1) to[bend left=25] node[rellbl, above]{count} (p2); \draw[rel] (p1) to[bend right=25] node[rellbl, below]{cost} (p2);
+    \node[capt] at (0.8,-0.45) {parallel relations};
+  \end{scope}
+  % general
+  \begin{scope}[shift={(10.6,-3.2)}]
+    \node[sn] (g1) at (0,1.6) {A}; \node[sn] (g2) at (1.4,1.7) {B}; \node[sn] (g3) at (2.3,0.7) {C}; \node[sn] (g4) at (1.0,0.1) {D};
+    \draw[rel] (g1) -- (g2) -- (g3) -- (g1); \draw[rel] (g3) -- (g4) -- (g1);
+    \node[capt] at (1.15,-0.45) {general};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Eight shapes of a schema graph. Circles are entity sets, lines are relations. A loop is a one-mode relation such as a design structure matrix, and a double edge marks two relations between the same sets. A general schema contains several cycles.}\label{fig:schemas:shapes}
+\end{figure}
+
+\Cref{fig:schemas:shapes} collects the shapes that occur in practice. A \emph{pair} is a single table, the subject of classical seriation. A \emph{star} has one central set and attribute tables around it; it is the shape of the machine shop seen from the machines, of a decision matrix seen from the alternatives, and of the 2016 algorithm \cite{pigler:2016}. A \emph{chain} links sets one after the other: requirements to functions to components to tests, or the houses of quality function deployment. A \emph{tree} is a chain that branches, such as a bill of materials or an analytic hierarchy. A \emph{cycle} closes a chain, and a \emph{general} schema contains several cycles, as in the supermatrix of the analytic network process, where every cluster is linked to every other. A loop is a one-mode relation: a design structure matrix of components, an input--output table of industries, the roof of a house of quality. Parallel relations, finally, are two tables between the same sets, as in \cref{fig:schemas:parallel}.
+
+The method \code{Schema.kind} names the shape of the active part of a schema, the relations that take part in the ordering. It looks only at the graph of distinct pairs of sets: loops and parallel edges do not change the shape, because they do not change which orders depend on which. \Cref{tab:schemas:kinds} applies it to one schema of each shape in \cref{fig:schemas:shapes}, built with random tables.
+
+\begin{table}[tbp]\centering
+\caption{The shape reported by \code{Schema.kind} for one schema of each shape of \cref{fig:schemas:shapes}. Loops (one-mode relations) and parallel relations leave the shape of the remaining graph unchanged.}\label{tab:schemas:kinds}
+\small\cxtable{ch02_kinds}
+\end{table}
+
+The table holds two lessons. A schema with a one-mode loop beside a pair is still a pair, and two parallel relations between the same sets are still a pair; the loop and the second relation change the objective, not the schedule. And the names are nested: a chain of three sets is reported as a star, because its middle set touches both others, and a star is a special tree. The algorithm of \cref{ch:coorder} uses the most specific name to choose its sweep schedule, and \cref{ch:multipartite} shows that each shape gives the structured block matrix of its tables a characteristic pattern.
+
+\section{Roles of relations}\label{sec:schemas:roles}
+
+Not every table should influence the orders equally. The analyst who orders machines and parts to find manufacturing cells wants the routing table to decide, the operator table to refine the result, and the cost table merely to be shown next to the result. The package expresses this by a \emph{role} for every relation. A \emph{core} relation shapes the orders with its full weight. A \emph{context} relation shapes them with a smaller weight, its coupling $\kappa$ between zero and one, so that it refines the picture without dominating it. A \emph{supplementary} relation does not shape the orders at all; it is drawn in the orders the other relations produced, as supplementary points are added to a correspondence analysis after the fact. An \emph{anchor}, finally, is not a relation but a wish about one set: it pulls the set towards a given order, softly with a strength $\mu$, or fixes it completely.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[setn] (M) at (0,0) {machines};
+  \node[setn] (P) at (-3.6,0) {parts};
+  \node[setn] (O) at (5.2,1.5) {operators};
+  \node[setn] (C) at (5.2,-1.5) {costs};
+  \draw[rel] (M) -- node[rellbl, above=2pt]{uses (core)} (P);
+  \draw[ctxrel] (M) -- node[rellbl, sloped, above=1pt]{runs (context, $\kappa=0.3$)} (O);
+  \draw[suprel] (M) -- node[rellbl, sloped, below=1pt]{cost (supplementary)} (C);
+  \node[draw=fcverm, fill=fcverm!10, rounded corners=2pt, font=\scriptsize\sffamily, align=center, inner sep=3pt] (anc) at (-3.6,1.5) {anchor: wished order\\strength $\mu$ or fixed};
+  \draw[fcverm, thick, -{Stealth[length=2mm]}] (anc) -- (P);
+\end{tikzpicture}
+\caption{The roles of relations on one schema. The routing table is core and decides the orders; the operator table is a context relation whose pull is scaled by its coupling; the cost table is supplementary and is only drawn in the found orders; an anchor pulls the parts towards a wished order.}\label{fig:schemas:roles}
+\end{figure}
+
+\Cref{fig:schemas:roles} shows the four devices on one schema, with the line styles that the views of the package use: solid for core, dashed for context, dotted for supplementary. In code the role is an argument of \code{add\_relation}, and the anchor a method of the schema:
+\begin{lstlisting}
+rng = np.random.default_rng(2)
+s = Schema()
+s.add_relation("machines", "parts", rng.random((6, 7)) < 0.4,
+               name="uses")
+s.add_relation("machines", "operators", rng.random((6, 4)) < 0.5,
+               name="runs", role="context", coupling=0.3)
+s.add_relation("machines", "costs", rng.random((6, 3)),
+               name="cost", role="supplementary")
+s.anchor("parts", order=[6, 5, 4, 3, 2, 1, 0], strength=1.0)
+print(s)
+print([(r.name, r.role, r.strength) for r in s.relations])
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+Schema(sets=[machines(6), parts(7), operators(4), costs(3)], relations=[uses[core], runs[context], cost[supplementary]], kind='star')
+[('uses', 'core', 1.0), ('runs', 'context', 0.3), ('cost', 'supplementary', 0.0)]
+\end{lstlisting}
+The \code{strength} of a relation is the product of its weight and its coupling, and it is what the algorithm uses: the context relation pulls with strength 0.3 and the supplementary one with strength zero, so it does not count in the shape of the active schema either. A context relation with coupling 0.3 therefore acts like a core relation with weight 0.3; the difference lies in what the analyst states and in how the views draw it. \Cref{ch:weights} discusses relation weights and \cref{ch:context} uses context relations, supplementary tables and anchors in full.
+
+\section{Getting data in and out}\label{sec:schemas:io}
+
+Data rarely arrive as matrices. A routing sheet, a bill of materials or a traceability database is a list of records, one link per line, and \code{Schema.from\_long} turns such a \emph{long table} into a relation. The two columns named in the call become the sets, with their labels sorted, and the value of a link is the number of its records or, with \code{value=}, the sum of a value column; repeated records of the same pair add up. Passing \code{schema=} adds the relation to an existing schema, so that several long tables build one schema.
+\begin{lstlisting}
+import pandas as pd
+routes = pd.DataFrame({
+    "part":    ["P1", "P1", "P2", "P2", "P2", "P3", "P3", "P1"],
+    "machine": ["M1", "M3", "M2", "M4", "M6", "M3", "M5", "M1"],
+    "minutes": [12, 30, 8, 15, 20, 25, 10, 6]})
+s = Schema.from_long(routes, source="part", target="machine",
+                     value="minutes")
+print(s)
+print(s.relations[0].matrix.toarray())
+\end{lstlisting}
+\begin{lstlisting}[language={},backgroundcolor=\color{white}]
+Schema(sets=[part(3), machine(6)], relations=[part-machine[core]], kind='pair')
+[[18.  0. 30.  0.  0.  0.]
+ [ 0.  8.  0. 15.  0. 20.]
+ [ 0.  0. 25.  0. 10.  0.]]
+\end{lstlisting}
+The two records of part P1 on machine M1, six and twelve minutes, became one link of eighteen minutes. When the data are already matrices, \code{Schema.from\_matrices} takes a dictionary from pairs of set names to matrices and builds the whole schema in one call.
+
+\begin{figure}[tbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm, node distance=4mm]
+  \foreach \t [count=\i] in {arrays and data frames, long tables (pandas), Excel MDM workbook, networkx graph, object-centric event log, RDF triples and Turtle, blockclust blocks} {
+    \node[data, minimum width=40mm, minimum height=6mm, font=\footnotesize] (in\i) at (0,-\i*0.8) {\t};
+    \draw[thick, fcgray!80!black] (in\i.east) -- (2.6,-\i*0.8);
+  }
+  \draw[thick, fcgray!80!black] (2.6,-0.8) -- (2.6,-5.6);
+  \node[block] (S) at (4.6,-3.2) {Schema\\[-1pt]\footnotesize sets, relations};
+  \node[block] (F) at (8.0,-3.2) {CoCross\\[-1pt]\footnotesize orders, cells};
+  \draw[arrow] (2.6,-3.2) -- (S.west);
+  \draw[arrow] (S) -- (F);
+  \draw[thick, fcgray!80!black] (F.east) -- (10.0,-3.2);
+  \draw[thick, fcgray!80!black] (10.0,-1.2) -- (10.0,-5.2);
+  \foreach \t [count=\i] in {Excel MDM in found orders, networkx and GraphML, RDF triples with positions, hatvis hypergraph, interactive HTML and figures} {
+    \node[result, minimum width=42mm, minimum height=6mm, font=\footnotesize] (out\i) at (12.4,-0.2-\i*1.0) {\t};
+    \draw[arrow] (10.0,-0.2-\i*1.0) -- (out\i.west);
+  }
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Ways in and out of the package. Every source on the left becomes a schema; a fitted model goes out again in the formats on the right, with every set in its found order.}\label{fig:schemas:io}
+\end{figure}
+
+\Cref{fig:schemas:io} summarises the routes, and \cref{tab:schemas:formats} names the functions. Engineers who work with multiple-domain matrices \cite{lindemann:2009,danilovic:2007} keep them in a spreadsheet with one sheet per matrix; \code{io.from\_excel\_mdm} reads such a workbook, with the set names in the sheet names, and \code{io.to\_excel\_mdm} writes a fitted model back with every matrix in its found orders, ready to be formatted and shared. Graphs with typed nodes enter through \code{io.from\_networkx}, and leave through \code{io.to\_networkx} and \code{io.to\_graphml}, which graph tools such as Gephi or yEd open directly. Object-centric event logs, in which every event touches several objects of several types \cite{aalst:2019}, enter through \code{io.from\_ocel}; the overlapping blocks of the multi-block clustering of Kosztyán, Telcs and Abonyi \cite{kosztyan:2022} enter through \code{io.from\_blockclust}, which \cref{ch:cells} uses, and \code{io.to\_hatvis} exports a schema as a hypergraph.
+
+\begin{table}[tbp]\centering
+\caption{Formats that a schema is read from and written to.}\label{tab:schemas:formats}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}}
+\toprule
+format & in & out \\
+\midrule
+arrays, sparse matrices, data frames & \code{Schema.add\_relation}, \code{Schema.from\_matrices} & \code{model.reordered()} \\
+long table of records & \code{Schema.from\_long} & --- \\
+multiple-domain matrix workbook & \code{io.from\_excel\_mdm} & \code{io.to\_excel\_mdm} \\
+networkx graph with node types & \code{io.from\_networkx} & \code{io.to\_networkx}, \code{Schema.to\_multipartite} \\
+GraphML file & via networkx & \code{io.to\_graphml} \\
+object-centric event log (OCEL) & \code{io.from\_ocel} & --- \\
+RDF triples, Turtle, other RDF syntaxes & \code{io.from\_triples}, \code{io.read\_turtle}, \code{io.from\_rdf} & \code{io.to\_triples}, \code{io.write\_turtle} \\
+multi-block clustering result & \code{io.from\_blockclust} & --- \\
+hypergraph for hatvis & --- & \code{io.to\_hatvis} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]\centering
+\cxfig[0.81\textwidth]{ch02_ocel_schema}
+\caption{The schema graph of a generated object-centric event log of an online shop. Customers, orders, items and packages are object types, the activities form a further set, and every pair of types that occur in one event gives a relation; the loop links items to items.}\label{fig:schemas:ocel}
+\end{figure}
+
+An event log shows how quickly a schema becomes general. The generator \code{datasets.make\_ocel\_log} simulates the log of an online shop with \cx{ch02_ocel_events} events on \cx{ch02_ocel_objects} objects of four types; \code{io.from\_ocel} counts how often two objects, or an object and an activity, occur in the same event, and produces the schema of \cref{fig:schemas:ocel} with \cx{ch02_ocel_sets} sets and \cx{ch02_ocel_relations} relations. Unlike the tidy star of the machine shop, this schema contains several cycles: orders are linked to customers and to items, items to packages, and the activities to every object type. The package handles such general schemas, and \cref{ch:multipartite} shows the event log again as a block matrix.
+
+\input{worked/ch02a}
+
+\input{worked/ch02b}
+
+\begin{summarybox}{Linked tables, labelled graphs and schemas}
+\begin{itemize}
+\item A two-mode table is a bipartite graph and a one-mode table an ordinary graph, directed when the table is not symmetric; counts become edge widths, negative entries repelling edges, and missing entries are kept in a mask, apart from the zeros.
+\item An entity set receives one order; a relation is a table between two sets or within one set; parallel relations join the same two sets; the schema collects them, and \code{Schema.add\_set} and \code{add\_relation} build it.
+\item A labelled, typed graph becomes linked tables by grouping nodes by type and edges by relation name; its network schema is the schema graph.
+\item An RDF graph becomes a schema by one rule: classes become sets, every (class, predicate, class) combination a relation, numeric literals element weights (\code{io.from\_triples}, \code{io.read\_turtle}, \code{io.from\_rdf}); \code{io.to\_triples} writes orders back as positions.
+\item The schema graph is a pair, star, chain, tree, cycle or general graph, with loops and parallel edges; \code{Schema.kind} names it, and relations are core, context or supplementary, with anchors on sets.
+\item Data enter from arrays, long tables, MDM workbooks, networkx graphs, event logs, RDF and blockclust, and leave as workbooks, graphs, triples, hypergraphs and views.
+\end{itemize}
+\end{summarybox}

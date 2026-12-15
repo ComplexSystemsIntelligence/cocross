@@ -1,0 +1,18 @@
+coupling  routing ratio  qualification ratio  cells contiguity  type contiguity
+     0.0          0.190                0.777              1.00             0.09
+     0.1          0.195                0.727              1.00             0.09
+     0.3          0.205                0.668              1.00             0.14
+     0.6          0.210                0.655              0.60             0.11
+     1.0          0.324                0.519              0.43             0.33
+
+tension at coupling 0.3: {'routing': 0.66, 'qualification': 2.14, 'maintenance cost': 3.08}
+
+anchor strength  Kendall tau with age  routing ratio
+            0.0                  0.16          0.190
+            0.5                  0.57          0.268
+            1.0                  0.77          0.454
+            2.0                  0.86          0.532
+            5.0                  0.97          0.638
+          fixed                  1.00          0.664
+coupling 0.2: bending of the machine order {'routing': 0.09, 'qualification': 0.11}
+coupling 0.8: bending of the machine order {'routing': 0.0, 'qualification': 0.0}

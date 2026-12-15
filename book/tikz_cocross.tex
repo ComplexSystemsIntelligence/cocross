@@ -1,0 +1,61 @@
+% cocross book v2 -- shared TikZ styles for the didactic figures (input by preamble.tex)
+% Use these styles in every hand-drawn figure so that all chapters look alike.
+%
+% Two-layer (bipartite) drawings
+%   \node[rown] (r1) at (0,0) {M1};     element of the row set (left/top layer)
+%   \node[coln] (c1) at (3,0) {P1};     element of the column set (right/bottom layer)
+%   \node[thirdn] ...  \node[fourthn] ...   elements of a third / fourth set
+%   \draw[lnk] (r1) -- (c1);            a link;  lnk={2pt} sets the width (weight)
+%   \draw[neglnk] (r1) -- (c1);         a negative (repelling) link
+%   \draw[ctxlnk] ...                   a link of a context relation
+%   \node[xdot] at (intersection) {};   a crossing (small vermilion dot)
+%   \node[bary, right=2pt of c1] {2.5}; a barycentre or position label
+%   \node[layerlbl] at (0,4) {machines}; a layer caption
+% Schema graphs
+%   \node[setn] (A) {machines};  \draw[rel] (A) -- node[rellbl]{uses} (B);
+%   rel (core), ctxrel (context, dashed), suprel (supplementary, dotted), selfrel (loop)
+% Matrices drawn cell by cell
+%   \node[cell1] at (x,y) {};  filled cell;  cellw={0.4} filled with 40 % intensity
+%   \node[cell0] at (x,y) {};  empty cell;   \node[cellneg] ... negative entry
+%   \draw[cellframe] (x0,y0) rectangle (x1,y1);  frame of a cell (group)
+% Flow diagrams (workflow): block, data, result, arrow (from preamble.tex); arrows strictly
+% horizontal or vertical (use -| and |- paths).
+
+\tikzset{
+  rown/.style={circle, fill=fcink, draw=white, line width=0.5pt, minimum size=5.4mm, inner sep=0pt,
+               font=\scriptsize\sffamily\bfseries, text=white},
+  coln/.style={rectangle, rounded corners=1pt, fill=fcink, draw=white, line width=0.5pt,
+               minimum size=5.0mm, inner sep=0pt, font=\scriptsize\sffamily\bfseries, text=white},
+  thirdn/.style={diamond, fill=fcink!80, draw=white, line width=0.5pt, minimum size=6.2mm, inner sep=0pt,
+               font=\scriptsize\sffamily\bfseries, text=white},
+  fourthn/.style={regular polygon, regular polygon sides=6, fill=fcink!80, draw=white, line width=0.5pt,
+               minimum size=6.2mm, inner sep=0pt, font=\scriptsize\sffamily\bfseries, text=white},
+  heavyn/.style={minimum size=7.4mm},
+  lightn/.style={minimum size=4.2mm},
+  lnk/.style={draw=fcbrand!75, line width=#1, line cap=round},
+  lnk/.default=0.8pt,
+  neglnk/.style={draw=fcverm, line width=#1, dashed, line cap=round},
+  neglnk/.default=0.8pt,
+  ctxlnk/.style={draw=fcgray!80, line width=#1, densely dotted},
+  ctxlnk/.default=0.8pt,
+  hilnk/.style={draw=fcverm, line width=1.2pt, line cap=round},
+  xdot/.style={circle, fill=fcverm, inner sep=0pt, minimum size=3.2pt},
+  bary/.style={font=\scriptsize\sffamily, text=fcbrand, inner sep=1pt},
+  posl/.style={font=\tiny\sffamily, text=fcgray, inner sep=1pt},
+  layerlbl/.style={font=\footnotesize\sffamily\bfseries, text=fcink},
+  setn/.style={draw=fcbrand, fill=fcbrand!8, rounded corners=3pt, thick, minimum height=7mm,
+               minimum width=16mm, align=center, font=\small\sffamily},
+  rel/.style={draw=fcbrand, line width=1.2pt},
+  ctxrel/.style={draw=fcgray, line width=1.0pt, dashed},
+  suprel/.style={draw=fcgray, line width=1.0pt, dotted},
+  selfrel/.style={draw=fcbrand, line width=1.2pt, loop above, looseness=6},
+  rellbl/.style={font=\scriptsize\itshape, text=fcgray, fill=white, inner sep=1pt},
+  cell1/.style={rectangle, fill=fcbrand, minimum size=3.6mm, inner sep=0pt, draw=white, line width=0.3pt},
+  cellw/.style={rectangle, fill=fcbrand!#1, minimum size=3.6mm, inner sep=0pt, draw=white, line width=0.3pt},
+  cell0/.style={rectangle, fill=fcpaper, minimum size=3.6mm, inner sep=0pt, draw=white, line width=0.3pt},
+  cellneg/.style={rectangle, fill=fcverm, minimum size=3.6mm, inner sep=0pt, draw=white, line width=0.3pt},
+  cellframe/.style={draw=fcverm, line width=0.9pt},
+  matlbl/.style={font=\tiny\sffamily, text=fcink, inner sep=1pt},
+}
+% movedn: a node of the layer that has just been re-sorted (green, as in viz.sweep_steps)
+\tikzset{movedn/.style={fill=fcgreen}}

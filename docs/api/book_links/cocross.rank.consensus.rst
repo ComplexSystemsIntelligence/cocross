@@ -1,0 +1,4 @@
+.. admonition:: In the book
+   :class: seealso
+
+   Explained in `Chapter 8, Context, anchors and time <../../book/08-context-anchors-and-time.html>`__; also used in `Chapter 4 <../../book/04-crossings-and-barycentric-coordinates.html>`__, `Chapter 5 <../../book/05-ordering-a-single-table.html>`__, `Chapter 10 <../../book/10-orders-as-rankings.html>`__, `Chapter 11 <../../book/11-crossings-as-conflicts-in-decisions.html>`__, `Chapter 14 <../../book/14-case-studies.html>`__, `Chapter 15 <../../book/15-evaluation-limits-and-software-design.html>`__. Worked examples with parameter studies: :ref:`sphx_glr_auto_examples_book_ch08a_context_anchor.py`, :ref:`sphx_glr_auto_examples_book_ch10a_aggregation.py`, :ref:`sphx_glr_auto_examples_book_ch10b_intervals_srd.py`, :ref:`sphx_glr_auto_examples_book_ch14c_ranking.py`. All parameters are tabulated in Appendix D, *Parameter reference*, of the `PDF <../../cocross-book.pdf>`__.

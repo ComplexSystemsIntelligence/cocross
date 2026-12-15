@@ -1,0 +1,196 @@
+"""Turn the worked examples of the book into LaTeX sections.
+
+Usage:  python book/build_worked.py [chNN ...]
+
+The worked examples live in examples/book/chNN_*.py, written as sphinx-gallery
+scripts: a docstring with a title and an introduction, then cells that start
+with ``# %%`` and a block of comments.  The documentation shows them in its
+gallery; this script runs them cell by cell and writes book/worked/chNN.tex with
+the same prose, the code, the printed output and the figures, so the book and
+the gallery cannot drift apart.  ``{book:N}`` in the prose becomes a reference
+to chapter N; a comment line that starts with ``Figure:`` is the caption of the
+figure the cell draws.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import pathlib
+import re
+import sys
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "src"))
+SOURCE = HERE.parent / "examples" / "book"
+OUT = HERE / "worked"
+FIGURES = HERE / "figures"
+CHAPTERS = {c["n"]: c for c in json.loads((HERE / "chapters.json").read_text())}
+GALLERY = "https://complexsystemsintelligence.github.io/cocross/auto_examples/book"
+MAX_LINES, MAX_WIDTH = 46, 84
+
+
+CURRENT_CHAPTER = 0  # chapter of the worked example being converted
+
+
+def tex(text: str) -> str:
+    """Convert the small RST subset of the prose to LaTeX."""
+    parts = re.split(r"(``[^`]+``|:math:`[^`]+`|\{book:\d+\})", text)
+    out = []
+    for part in parts:
+        if part.startswith("``"):
+            out.append(r"\code{" + part[2:-2].replace("_", r"\_").replace("%", r"\%")
+                       .replace("#", r"\#").replace("&", r"\&") + "}")
+        elif part.startswith(":math:"):
+            out.append("$" + part[7:-1] + "$")
+        elif part.startswith("{book:"):
+            # "chapter {book:9}" would print "chapter chapter 9": drop the word before the reference
+            if out and re.search(r"[Cc]hapters? $", out[-1]):
+                out[-1] = re.sub(r"[Cc]hapters? $", "", out[-1])
+            before = "".join(out).rstrip()
+            start = not before or before[-1] in ".!?"
+            n = int(part[6:-1])
+            if n == CURRENT_CHAPTER:
+                out.append("This chapter" if start else "this chapter")
+            else:
+                out.append((r"\Cref" if start else r"\cref") + "{" + CHAPTERS[n]["label"] + "}")
+        else:
+            for a, b in (("&", r"\&"), ("%", r"\%"), ("#", r"\#"), ("_", r"\_")):
+                part = part.replace(a, b)
+            part = re.sub(r"\*([^*\n]+)\*", r"\\emph{\1}", part)
+            part = re.sub(r'"([^"\n]+)"', r"``\1''", part)
+            out.append(part)
+    return "".join(out)
+
+
+def split_cells(source: str) -> tuple[str, str, list[dict]]:
+    doc = re.match(r'\s*r?"""(.*?)"""', source, flags=re.S)
+    assert doc, "the script must start with a docstring"
+    lines = doc.group(1).strip().splitlines()
+    title = lines[0].strip()
+    intro = "\n".join(lines[2:]).strip()
+    cells = []
+    for block in re.split(r"^# %%.*$", source[doc.end():], flags=re.M):
+        rows = block.strip("\n").splitlines()
+        prose = []
+        while rows and rows[0].startswith("#"):
+            prose.append(rows.pop(0)[1:].removeprefix(" "))
+        code = "\n".join(rows).strip("\n")
+        heading = None
+        if len(prose) >= 2 and set(prose[1].strip()) <= {"-", "^", "~"} and prose[1].strip():
+            heading, prose = prose[0].strip(), prose[2:]
+        caption = None
+        in_caption = False
+        kept = []
+        for row in prose:
+            if row.startswith("Figure:"):
+                caption, in_caption = row[7:].strip(), True
+            elif in_caption and row.strip():
+                caption += " " + row.strip()
+            else:
+                in_caption = False
+                kept.append(row)
+        cells.append({"heading": heading, "prose": "\n".join(kept).strip(), "code": code,
+                      "caption": caption})
+    return title, intro, [c for c in cells if c["prose"] or c["code"] or c["heading"]]
+
+
+def ascii_only(text: str) -> str:
+    """Listings are typeset in a monospaced font without these characters."""
+    for a, b in (("°C", "deg C"), ("°", " deg"), ("²", "2"), ("–", "-"), ("—", "-")):
+        text = text.replace(a, b)
+    return text
+
+
+def clip(text: str) -> str:
+    rows = [r if len(r) <= MAX_WIDTH else r[: MAX_WIDTH - 4] + " ..." for r in text.rstrip().splitlines()]
+    if len(rows) > MAX_LINES:
+        rows = [*rows[: MAX_LINES - 1], "..."]
+    return "\n".join(rows)
+
+
+def build(path: pathlib.Path) -> None:
+    stem = path.stem
+    key = stem.split("_")[0]  # chNN or chNNa, chNNb ... for several examples in one chapter
+    global CURRENT_CHAPTER
+    CURRENT_CHAPTER = int(key[2:4])
+    title, intro, cells = split_cells(path.read_text(encoding="utf-8"))
+    out = [f"% generated by book/build_worked.py from examples/book/{path.name} -- do not edit",
+           rf"\section{{Worked example: {tex(title[0].lower() + title[1:])}}}\label{{sec:worked:{key}}}", "",
+           tex(intro), "",
+           rf"The example is the script \code{{examples/book/{stem.replace('_', chr(92) + '_')}.py}} of the "
+           rf"repository; the \href{{{GALLERY}/{stem}.html}}{{example gallery of the documentation}} "
+           r"shows it with its outputs and offers it as a notebook.", ""]
+    namespace: dict = {"__name__": "__main__"}
+    n_fig = 0
+    for cell in cells:
+        if cell["heading"]:
+            out += [rf"\subsection{{{tex(cell['heading'])}}}", ""]
+        if cell["prose"]:
+            out += [tex(cell["prose"]), ""]
+        if not cell["code"]:
+            continue
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer):
+            exec(compile(cell["code"], f"{path.name}", "exec"), namespace)  # noqa: S102
+        out += [r"\begin{lstlisting}[basicstyle=\ttfamily\fontsize{7.2}{9.2}\selectfont]", ascii_only(cell["code"]),
+                    r"\end{lstlisting}"]
+        printed = buffer.getvalue()
+        if printed.strip():
+            out += [r"\begin{lstlisting}[language={},backgroundcolor=\color{white},"
+                    r"basicstyle=\ttfamily\fontsize{7.2}{9.2}\selectfont]", ascii_only(clip(printed)),
+                    r"\end{lstlisting}"]
+        for num in plt.get_fignums():
+            fig = plt.figure(num)
+            n_fig += 1
+            name = f"worked_{key}_{n_fig}"
+            fig.savefig(FIGURES / f"{name}.pdf")
+            width = min(1.0, fig.get_size_inches()[0] / 4.98)
+            caption = tex(cell["caption"] or "Output of the cell above.")
+            out += [r"\begin{figure}[tbp]\centering",
+                    rf"\includegraphics[width={width:.2f}\textwidth]{{{name}}}",
+                    rf"\caption{{{caption}}}\label{{fig:{name}}}", r"\end{figure}"]
+        plt.close("all")
+        out.append("")
+    OUT.mkdir(exist_ok=True)
+    (OUT / f"{key}.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
+    print(f"{path.name}: {len(cells)} cells, {n_fig} figures")
+
+
+def placeholder(key: str) -> None:
+    """A one-sentence stand-in so that the book compiles while a script is missing."""
+    OUT.mkdir(exist_ok=True)
+    number = int(key[2:4])
+    text = (f"% placeholder written by book/build_worked.py: examples/book/{key}_*.py is missing\n"
+            rf"\section{{Worked example}}\label{{sec:worked:{key}}}" "\n\n"
+            rf"The worked example of \cref{{{CHAPTERS[number]['label']}}} is the script "
+            rf"\code{{examples/book/{key}\_*.py}} of the repository; it is not part of this build." "\n")
+    (OUT / f"{key}.tex").write_text(text, encoding="utf-8")
+    print(f"{key}: placeholder")
+
+
+if __name__ == "__main__":
+    wanted = sys.argv[1:]
+    done = set()
+    for script in sorted(SOURCE.glob("ch*.py")):
+        key = script.stem.split("_")[0]
+        if not wanted or key in wanted:
+            try:
+                build(script)
+                done.add(key)
+            except Exception as exc:  # a failing script must not stop the book
+                print(f"{script.name}: FAILED ({type(exc).__name__}: {exc})")
+                plt.close("all")
+    # placeholders for every worked example that a chapter inputs but no script provides
+    needed = set()
+    for chapter in sorted((HERE / "chapters").glob("*.tex")):
+        needed |= set(re.findall(r"\\input\{worked/(ch\d\d[a-z]?)\}", chapter.read_text(encoding="utf-8")))
+    for key in sorted(needed):
+        if (not wanted or key in wanted) and key not in done:
+            placeholder(key)
