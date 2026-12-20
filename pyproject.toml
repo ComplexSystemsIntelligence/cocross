@@ -61,6 +61,10 @@ Repository = "https://github.com/ComplexSystemsIntelligence/cocross"
 Issues = "https://github.com/ComplexSystemsIntelligence/cocross/issues"
 Changelog = "https://github.com/ComplexSystemsIntelligence/cocross/blob/main/CHANGELOG.md"
 Book = "https://complexsystemsintelligence.github.io/cocross/book.html"
+"Book (online)" = "https://complexsystemsintelligence.github.io/cocross/book/"
+Citation = "https://complexsystemsintelligence.github.io/cocross/citing.html"
+DOI = "https://doi.org/10.5281/zenodo.25237855"
+"Choosing a package" = "https://complexsystemsintelligence.github.io/cocross/choosing.html"
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.8"]

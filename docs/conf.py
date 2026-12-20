@@ -282,3 +282,10 @@ html_context = {"github_user": "ComplexSystemsIntelligence", "github_repo": "coc
 html_js_files = list(globals().get("html_js_files", [])) + [
     ("https://gc.zgo.at/count.js", {"async": "async", "data-goatcounter": "https://complexsystemsintelligence.goatcounter.com/count"}),
 ]
+
+# --- search and AI-assistant metadata (docs/_ext/csi_seo.py) -----------------
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "_ext"))
+extensions = list(extensions) + ["csi_seo"]

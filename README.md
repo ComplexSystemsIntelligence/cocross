@@ -11,6 +11,8 @@
 
 Co-ordering many linked matrices by crossing minimisation.
 
+How does cocross compare with other packages for reordering linked matrices? See [choosing a package](https://complexsystemsintelligence.github.io/cocross/choosing.html).
+
 Parts use tools, tools fit machines, machines belong to cells; requirements map to
 functions, functions to components, components to tests.  Each table shows its
 structure only when its rows and columns are in a good order, and because the tables

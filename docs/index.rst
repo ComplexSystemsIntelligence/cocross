@@ -142,5 +142,6 @@ tested, and drawn as linked views.
    auto_examples/index
    api/index
    book
+   choosing
    citing
    changelog
