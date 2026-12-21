@@ -1,0 +1,15 @@
+﻿cocross.viz.bipartite\_compare
+==============================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: bipartite_compare
+
+.. include:: /api/book_links/cocross.viz.bipartite_compare.rst
+
+.. minigallery:: cocross.viz.bipartite_compare cocross.bipartite_compare
+   :add-heading: Examples that use bipartite_compare
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.mcdm.ahp\_priorities
+============================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: ahp_priorities
+
+.. include:: /api/book_links/cocross.mcdm.ahp_priorities.rst
+
+.. minigallery:: cocross.mcdm.ahp_priorities cocross.ahp_priorities
+   :add-heading: Examples that use ahp_priorities
+
+.. raw:: html
+
+    <div class="clearer"></div>

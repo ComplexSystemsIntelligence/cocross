@@ -1,0 +1,15 @@
+﻿cocross.viz.sweep\_steps
+========================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: sweep_steps
+
+.. include:: /api/book_links/cocross.viz.sweep_steps.rst
+
+.. minigallery:: cocross.viz.sweep_steps cocross.sweep_steps
+   :add-heading: Examples that use sweep_steps
+
+.. raw:: html
+
+    <div class="clearer"></div>

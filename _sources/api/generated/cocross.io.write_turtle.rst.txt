@@ -1,0 +1,15 @@
+﻿cocross.io.write\_turtle
+========================
+
+.. currentmodule:: cocross.io
+
+.. autofunction:: write_turtle
+
+.. include:: /api/book_links/cocross.io.write_turtle.rst
+
+.. minigallery:: cocross.io.write_turtle cocross.write_turtle
+   :add-heading: Examples that use write_turtle
+
+.. raw:: html
+
+    <div class="clearer"></div>

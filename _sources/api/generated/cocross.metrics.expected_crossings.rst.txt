@@ -1,0 +1,15 @@
+﻿cocross.metrics.expected\_crossings
+===================================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: expected_crossings
+
+.. include:: /api/book_links/cocross.metrics.expected_crossings.rst
+
+.. minigallery:: cocross.metrics.expected_crossings cocross.expected_crossings
+   :add-heading: Examples that use expected_crossings
+
+.. raw:: html
+
+    <div class="clearer"></div>

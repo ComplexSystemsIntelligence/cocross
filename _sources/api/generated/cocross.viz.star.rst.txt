@@ -1,0 +1,15 @@
+﻿cocross.viz.star
+================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: star
+
+.. include:: /api/book_links/cocross.viz.star.rst
+
+.. minigallery:: cocross.viz.star cocross.star
+   :add-heading: Examples that use star
+
+.. raw:: html
+
+    <div class="clearer"></div>

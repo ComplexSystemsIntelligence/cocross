@@ -1,0 +1,15 @@
+﻿cocross.viz.convergence
+=======================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: convergence
+
+.. include:: /api/book_links/cocross.viz.convergence.rst
+
+.. minigallery:: cocross.viz.convergence cocross.convergence
+   :add-heading: Examples that use convergence
+
+.. raw:: html
+
+    <div class="clearer"></div>

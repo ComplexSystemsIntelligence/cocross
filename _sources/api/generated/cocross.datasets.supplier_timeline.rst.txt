@@ -1,0 +1,15 @@
+﻿cocross.datasets.supplier\_timeline
+===================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: supplier_timeline
+
+.. include:: /api/book_links/cocross.datasets.supplier_timeline.rst
+
+.. minigallery:: cocross.datasets.supplier_timeline cocross.supplier_timeline
+   :add-heading: Examples that use supplier_timeline
+
+.. raw:: html
+
+    <div class="clearer"></div>

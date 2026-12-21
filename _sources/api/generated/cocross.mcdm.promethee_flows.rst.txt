@@ -1,0 +1,15 @@
+﻿cocross.mcdm.promethee\_flows
+=============================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: promethee_flows
+
+.. include:: /api/book_links/cocross.mcdm.promethee_flows.rst
+
+.. minigallery:: cocross.mcdm.promethee_flows cocross.promethee_flows
+   :add-heading: Examples that use promethee_flows
+
+.. raw:: html
+
+    <div class="clearer"></div>

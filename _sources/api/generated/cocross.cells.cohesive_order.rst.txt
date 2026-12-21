@@ -1,0 +1,15 @@
+﻿cocross.cells.cohesive\_order
+=============================
+
+.. currentmodule:: cocross.cells
+
+.. autofunction:: cohesive_order
+
+.. include:: /api/book_links/cocross.cells.cohesive_order.rst
+
+.. minigallery:: cocross.cells.cohesive_order cocross.cohesive_order
+   :add-heading: Examples that use cohesive_order
+
+.. raw:: html
+
+    <div class="clearer"></div>

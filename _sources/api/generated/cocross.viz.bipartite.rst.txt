@@ -1,0 +1,15 @@
+﻿cocross.viz.bipartite
+=====================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: bipartite
+
+.. include:: /api/book_links/cocross.viz.bipartite.rst
+
+.. minigallery:: cocross.viz.bipartite cocross.bipartite
+   :add-heading: Examples that use bipartite
+
+.. raw:: html
+
+    <div class="clearer"></div>

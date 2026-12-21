@@ -1,0 +1,15 @@
+﻿cocross.viz.before\_after
+=========================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: before_after
+
+.. include:: /api/book_links/cocross.viz.before_after.rst
+
+.. minigallery:: cocross.viz.before_after cocross.before_after
+   :add-heading: Examples that use before_after
+
+.. raw:: html
+
+    <div class="clearer"></div>

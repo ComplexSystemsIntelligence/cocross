@@ -1,0 +1,15 @@
+﻿cocross.viz.block\_matrix
+=========================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: block_matrix
+
+.. include:: /api/book_links/cocross.viz.block_matrix.rst
+
+.. minigallery:: cocross.viz.block_matrix cocross.block_matrix
+   :add-heading: Examples that use block_matrix
+
+.. raw:: html
+
+    <div class="clearer"></div>

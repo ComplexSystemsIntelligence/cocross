@@ -1,0 +1,15 @@
+﻿cocross.metrics.msr
+===================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: msr
+
+.. include:: /api/book_links/cocross.metrics.msr.rst
+
+.. minigallery:: cocross.metrics.msr cocross.msr
+   :add-heading: Examples that use msr
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.datasets.davis\_southern\_women
+=======================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: davis_southern_women
+
+.. include:: /api/book_links/cocross.datasets.davis_southern_women.rst
+
+.. minigallery:: cocross.datasets.davis_southern_women cocross.davis_southern_women
+   :add-heading: Examples that use davis_southern_women
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.viz.parallel\_lists
+===========================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: parallel_lists
+
+.. include:: /api/book_links/cocross.viz.parallel_lists.rst
+
+.. minigallery:: cocross.viz.parallel_lists cocross.parallel_lists
+   :add-heading: Examples that use parallel_lists
+
+.. raw:: html
+
+    <div class="clearer"></div>

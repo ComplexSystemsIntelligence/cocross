@@ -1,0 +1,15 @@
+﻿cocross.datasets.traceability\_qfd
+==================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: traceability_qfd
+
+.. include:: /api/book_links/cocross.datasets.traceability_qfd.rst
+
+.. minigallery:: cocross.datasets.traceability_qfd cocross.traceability_qfd
+   :add-heading: Examples that use traceability_qfd
+
+.. raw:: html
+
+    <div class="clearer"></div>

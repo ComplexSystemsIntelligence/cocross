@@ -1,0 +1,15 @@
+﻿cocross.datasets.tool\_assignment
+=================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: tool_assignment
+
+.. include:: /api/book_links/cocross.datasets.tool_assignment.rst
+
+.. minigallery:: cocross.datasets.tool_assignment cocross.tool_assignment
+   :add-heading: Examples that use tool_assignment
+
+.. raw:: html
+
+    <div class="clearer"></div>

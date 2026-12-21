@@ -1,0 +1,151 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**03:30.659** total execution time for 39 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_book_ch07b_signed_uncertain.py` (``_gallery_src/book/ch07b_signed_uncertain.py``)
+     - 00:25.594
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch15a_benchmark.py` (``_gallery_src/book/ch15a_benchmark.py``)
+     - 00:17.571
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch06b_chain_cycle.py` (``_gallery_src/book/ch06b_chain_cycle.py``)
+     - 00:16.534
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch04a_counting.py` (``_gallery_src/book/ch04a_counting.py``)
+     - 00:13.426
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch03a_structured_matrices.py` (``_gallery_src/book/ch03a_structured_matrices.py``)
+     - 00:12.555
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_ranking_and_consensus.py` (``_gallery_src/08_ranking_and_consensus.py``)
+     - 00:09.268
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch06c_dsm_modules.py` (``_gallery_src/book/ch06c_dsm_modules.py``)
+     - 00:09.241
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_11_anomalies.py` (``_gallery_src/11_anomalies.py``)
+     - 00:08.397
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch10b_intervals_srd.py` (``_gallery_src/book/ch10b_intervals_srd.py``)
+     - 00:07.043
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch07a_relation_weights.py` (``_gallery_src/book/ch07a_relation_weights.py``)
+     - 00:06.964
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch13a_anomalies.py` (``_gallery_src/book/ch13a_anomalies.py``)
+     - 00:06.848
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_weighted_links.py` (``_gallery_src/02_weighted_links.py``)
+     - 00:06.368
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch08a_context_anchor.py` (``_gallery_src/book/ch08a_context_anchor.py``)
+     - 00:05.643
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch14c_ranking.py` (``_gallery_src/book/ch14c_ranking.py``)
+     - 00:05.515
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch08b_time.py` (``_gallery_src/book/ch08b_time.py``)
+     - 00:05.490
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_12_temporal_orders.py` (``_gallery_src/12_temporal_orders.py``)
+     - 00:05.040
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch14b_traceability.py` (``_gallery_src/book/ch14b_traceability.py``)
+     - 00:04.664
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch06a_star.py` (``_gallery_src/book/ch06a_star.py``)
+     - 00:04.452
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_dsm_mdm.py` (``_gallery_src/06_dsm_mdm.py``)
+     - 00:04.005
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch05a_methods.py` (``_gallery_src/book/ch05a_methods.py``)
+     - 00:03.899
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch12a_views.py` (``_gallery_src/book/ch12a_views.py``)
+     - 00:03.482
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_context_and_anchors.py` (``_gallery_src/04_context_and_anchors.py``)
+     - 00:03.277
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_10_component_maps.py` (``_gallery_src/10_component_maps.py``)
+     - 00:03.146
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch02a_knowledge_graph.py` (``_gallery_src/book/ch02a_knowledge_graph.py``)
+     - 00:03.092
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_signed_relations.py` (``_gallery_src/03_signed_relations.py``)
+     - 00:02.473
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_cyclic_schema.py` (``_gallery_src/05_cyclic_schema.py``)
+     - 00:02.210
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_quickstart.py` (``_gallery_src/01_quickstart.py``)
+     - 00:01.949
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch04b_beyond.py` (``_gallery_src/book/ch04b_beyond.py``)
+     - 00:01.866
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch05b_weighting.py` (``_gallery_src/book/ch05b_weighting.py``)
+     - 00:01.865
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch10a_aggregation.py` (``_gallery_src/book/ch10a_aggregation.py``)
+     - 00:01.742
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_cells_and_capacity.py` (``_gallery_src/07_cells_and_capacity.py``)
+     - 00:01.737
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_mcdm_conflict_map.py` (``_gallery_src/09_mcdm_conflict_map.py``)
+     - 00:01.179
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch14a_tools.py` (``_gallery_src/book/ch14a_tools.py``)
+     - 00:00.893
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch11b_conflicts.py` (``_gallery_src/book/ch11b_conflicts.py``)
+     - 00:00.845
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch01a_first_look.py` (``_gallery_src/book/ch01a_first_look.py``)
+     - 00:00.788
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch09b_capacity.py` (``_gallery_src/book/ch09b_capacity.py``)
+     - 00:00.499
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch09a_metrics.py` (``_gallery_src/book/ch09a_metrics.py``)
+     - 00:00.467
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch02b_long_tables.py` (``_gallery_src/book/ch02b_long_tables.py``)
+     - 00:00.384
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch11a_methods.py` (``_gallery_src/book/ch11a_methods.py``)
+     - 00:00.248
+     - 0.0

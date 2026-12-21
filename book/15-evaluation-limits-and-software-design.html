@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>15 Evaluation, limits and software design · Seeing Structure in Linked Tables</title>
+<meta name="description" content="The fourteen chapters before this one built a method and showed it at work. This last chapter steps back and asks how good the method is, where it fails and how the software is put together." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/cocross/book/15-evaluation-limits-and-software-design.html" />
+<meta property="og:title" content="15 Evaluation, limits and software design · Seeing Structure in Linked Tables" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/cocross/book/15-evaluation-limits-and-software-design.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/cocross/book/cover.png" />
+<meta property="og:description" content="The fourteen chapters before this one built a method and showed it at work. This last chapter steps back and asks how good the method is, where it fails and how the software is put together." />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/cocross/book/15-evaluation-limits-and-software-design.html#chapter","name":"15 Evaluation, limits and software design","url":"https://complexsystemsintelligence.github.io/cocross/book/15-evaluation-limits-and-software-design.html","description":"The fourteen chapters before this one built a method and showed it at work. This last chapter steps back and asks how good the method is, where it fails and how the software is put together.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/cocross/book/#book","name":"Seeing Structure in Linked Tables","url":"https://complexsystemsintelligence.github.io/cocross/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/cocross/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/cocross/book/15-evaluation-limits-and-software-design.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='25' height='34' /><span><b>Seeing Structure in Linked Tables</b><small>Co-Ordering Many Matrices by Crossing Minimisation</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../cocross-book.pdf'>PDF</a><a href='../cocross-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/cocross' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-seeing-structure-by-ordering.html'><span class='num'>1</span>Seeing structure by ordering</a></li><li><a href='02-linked-tables-labelled-graphs-and.html'><span class='num'>2</span>Linked tables, labelled graphs and schemas</a></li><li><a href='03-bipartite-and-multipartite-graphs.html'><span class='num'>3</span>Bipartite and multipartite graphs</a></li><li><a href='04-crossings-and-barycentric-coordinates.html'><span class='num'>4</span>Crossings and barycentric coordinates</a></li><li><a href='05-ordering-a-single-table.html'><span class='num'>5</span>Ordering a single table</a></li><li><a href='06-co-ordering-many-tables.html'><span class='num'>6</span>Co-ordering many tables</a></li><li><a href='07-weights-signs-and-uncertainty-in.html'><span class='num'>7</span>Weights, signs and uncertainty in multipartite networks</a></li><li><a href='08-context-anchors-and-time.html'><span class='num'>8</span>Context, anchors and time</a></li><li><a href='09-from-orders-to-cells.html'><span class='num'>9</span>From orders to cells</a></li><li><a href='10-orders-as-rankings.html'><span class='num'>10</span>Orders as rankings</a></li><li><a href='11-crossings-as-conflicts-in-decisions.html'><span class='num'>11</span>Crossings as conflicts in decisions</a></li><li><a href='12-a-catalogue-of-views.html'><span class='num'>12</span>A catalogue of views</a></li><li><a href='13-anomalies-and-statistical-tests.html'><span class='num'>13</span>Anomalies and statistical tests</a></li><li><a href='14-case-studies.html'><span class='num'>14</span>Case studies</a></li><li class='current'><a href='15-evaluation-limits-and-software-design.html'><span class='num'>15</span>Evaluation, limits and software design</a></li><li><a href='a-software-overview.html'><span class='num'>A</span>Software overview</a></li><li><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-and-generators.html'><span class='num'>C</span>Data and generators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='e-proofs.html'><span class='num'>E</span>Proofs</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 15</span><br/><a id="x17-47500015"></a>Evaluation, limits and software design</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   The fourteen chapters before this one built a method and showed it at work.
+This last chapter steps back and asks how good the method is, where it fails and
+how the software is put together. After reading it you will be able to judge a
+co-ordered picture by three yardsticks (the exact optimum, a planted
+truth and chance), to read the two benchmark reports that come with
+the package, to estimate how long a fit of your data will take and how
+much memory it needs, to recognise the four kinds of data on which
+co-ordering misleads (modules that must stay whole, very dense tables,
+overlapping groups and consecutive-ones tables) together with the remedy for
+each, to extend the package with your own orders, start points and local
+searches, and to choose between <span class="ec-lmtt-10x-x-109">cocross</span> and the other software for ordering
+tables.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">15.1   </span> <a id="x17-47600015.1"></a>Three yardsticks for an order</h3>
+<!-- l. 9 --><p class="noindent">An order of a table cannot be checked against a single right answer, because most
+tables have none. Three yardsticks are nevertheless available, and each answers a
+different question. The first is the exact optimum of the crossing objective,
+which tells how far a heuristic is from the best possible order; it can be
+computed only for small problems, but for those it is unambiguous. The
+second is a planted truth: a generator from chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> hides blocks, bands
+or modules in a table, shuffles the rows and columns, and the method
+is asked to find them again. The third is chance: a table of the same
+size and density without any structure, which shows how good an order
+looks when there is nothing to find. A method is trustworthy when it
+comes close to the exact optimum on small problems, recovers planted
+structure when there is some, and does not invent structure when there is
+none.
+</p><!-- l. 11 --><p class="indent">   The three yardsticks can be read on the running example of Part I, the table
+of six machines and seven parts of chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a>, which is small enough for the exact
+solver of <a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference"><span class="ec-lmtt-10x-x-109">seriate</span></a> to prove its optimum. The listing enters the table in its
+recorded order, orders it exactly and by the barycentre, and prints the
+                                                                     
+
+                                                                     
+crossings of the orders together with their expectation under random
+orders.
+</p>
+<!-- l. 13 -->
+<pre class="lstlisting" id="listing-539"><span class="label"><a id="x17-476001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">numpy as np</span> 
+</span><span class="label"><a id="x17-476002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">metrics, seriate</span> 
+</span><span class="label"><a id="x17-476003r3"></a></span> 
+<span class="label"><a id="x17-476004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">W</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([[1, 0, 0, 0, 0, 1, 0],</span>    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">M1   (columns P1 ... P7)</span> 
+</span><span class="label"><a id="x17-476005r5"></a></span><span style="color:#000000">              <span class="ec-lmtt-9">[0, 1, 0, 1, 0, 0, 1],</span>    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">M2</span> 
+</span><span class="label"><a id="x17-476006r6"></a></span><span style="color:#000000">              <span class="ec-lmtt-9">[1, 0, 1, 0, 0, 1, 0],</span>    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">M3</span> 
+</span><span class="label"><a id="x17-476007r7"></a></span><span style="color:#000000">              <span class="ec-lmtt-9">[0, 1, 0, 0, 1, 1, 1],</span>    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">M4</span> 
+</span><span class="label"><a id="x17-476008r8"></a></span><span style="color:#000000">              <span class="ec-lmtt-9">[0, 0, 1, 0, 0, 1, 0],</span>    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">M5</span> 
+</span><span class="label"><a id="x17-476009r9"></a></span><span style="color:#000000">              <span class="ec-lmtt-9">[0, 1, 0, 1, 1, 0, 1]])</span>   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">M6</span> 
+</span><span class="label"><a id="x17-476010r10"></a></span><span style="color:#000000"><span class="ec-lmtt-9">exact</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= seriate.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a>(W,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">exact</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x17-476011r11"></a></span><span style="color:#000000"><span class="ec-lmtt-9">bary</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= seriate.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a>(W,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">barycenter</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">random_state=0)</span> 
+</span><span class="label"><a id="x17-476012r12"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">recorded</span></span><span style="color:#008662"> <span class="ec-lmtt-9">order:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">metrics.<a class="api" href="../api/generated/cocross.metrics.crossings.html" title="cocross.metrics.crossings in the API reference">crossings</a>(W))</span> 
+</span><span class="label"><a id="x17-476013r13"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">exact</span></span><span style="color:#008662"> <span class="ec-lmtt-9">optimum: "</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">exact.<a class="api" href="../api/generated/cocross.metrics.crossings.html" title="cocross.metrics.crossings in the API reference">crossings</a>, exact.info[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">optimal</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x17-476014r14"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">barycentre</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662">    <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">bary.crossings)</span> 
+</span><span class="label"><a id="x17-476015r15"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">expected</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662">      <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">metrics.<a class="api" href="../api/generated/cocross.metrics.expected_crossings.html" title="cocross.metrics.expected_crossings in the API reference">expected_crossings</a>(W))</span></span></pre>
+<!-- l. 30 -->
+<pre class="lstlisting" id="listing-540"><span class="label"><a id="x17-476016r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">recorded</span></span><span style="color:#000000"> <span class="ec-lmtt-9">order: 51.0</span> 
+</span><span class="label"><a id="x17-476017r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">exact</span></span><span style="color:#000000"> <span class="ec-lmtt-9">optimum:  11.0 True</span> 
+</span><span class="label"><a id="x17-476018r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">barycentre</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000">     <span class="ec-lmtt-9">11.0</span> 
+</span><span class="label"><a id="x17-476019r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">expected</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000">       <span class="ec-lmtt-9">58.5</span></span></pre>
+<!-- l. 37 --><p class="indent">   Figure <a href="#x17-476020r1">15.1</a> places these numbers on one axis of crossings. On the right is
+chance: random orders give 58.5 crossings on average, with a standard deviation
+of 10.3 (the band), and the recorded order, with 51 crossings, lies inside the
+band, so it carries no information for the reader. On the left are the
+planted order, with 13 crossings, and the proved optimum, 11, which the
+barycentre reaches. The optimum lies below the planted truth, an effect that
+returns on every benchmark of this chapter, and both lie far outside
+anything chance produces. Their crossing ratios, the crossings divided
+by the expectation, are 0.188 and 0.222, against 0.872 for the recorded
+order.
+</p>
+<figure class="figure">
+<!-- l. 40 --><p class="noindent"><img alt="Figure 15.1" src="main_web107x.svg"/>
+<a id="x17-476020r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.1. </span></span><span class="content"><span class="ec-lmr-10">The three yardsticks on the running example: the proved optimum,
+reached by the barycentre, and the planted order on the left; the recorded order
+and the expectation under random orders on the right, where the grey band spans
+one standard deviation of the crossings of random orders on either side of their
+mean.</span>
+</span></figcaption><!-- tex4ht:label?: x17-476020r1  -->
+</figure>
+<!-- l. 57 --><p class="indent">   The package carries two benchmark scripts that apply these yardsticks to
+many instances, and the figures of the next four sections are drawn from their
+output. <span class="ec-lmtt-10x-x-109">benchmarks/run.py</span> evaluates the co-ordering of whole schemas: stars,
+chains, cycles, twisted cycles and design structure matrices with planted blocks,
+the one-sided problem against its exact optimum, the runtime of counting and
+fitting as the data grow, and the multilevel scheme. <span class="ec-lmtt-10x-x-109">benchmarks/seriation.py</span>
+evaluates the single-table methods of chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a> on the pattern gallery of
+chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> and on two real tables. Both write their raw results as CSV files
+and a report in Markdown to <span class="ec-lmtt-10x-x-109">benchmarks/results</span> (<span class="ec-lmtt-10x-x-109">benchmark.md</span> and
+<span class="ec-lmtt-10x-x-109">seriation.md</span>); the figure script of this chapter reads the CSV files, so the book
+always quotes the last run. Figure <a href="#x17-476021r2">15.2</a> shows the plan that both scripts
+follow.
+</p>
+<figure class="figure">
+<!-- l. 60 --><p class="noindent"><img alt="Figure 15.2" src="main_web108x.svg"/>
+<a id="x17-476021r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.2.  </span></span><span class="content"><span class="ec-lmr-10">The  plan  of  the  two  benchmark  scripts.  Instances  come  from
+generators with a planted truth, from real tables and from random tables without
+structure; every method orders every instance, and the orders are scored by the
+yardsticks before the results are written as CSV files and Markdown reports.</span>
+</span></figcaption><!-- tex4ht:label?: x17-476021r2  -->
+</figure>
+<!-- l. 78 --><p class="indent">   The yardsticks are measured in units that were introduced earlier
+in the book. The crossing ratio of chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> divides the weighted
+crossings of an order by their expectation under random orders, so that
+<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>
+means no better than chance and values far below
+<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> mean
+many links run in parallel. For a whole schema the objective is the sum of
+the crossing ratios of the core relations, and the benchmark of schemas
+reports it relative to the objective of the planted orders: a value below
+<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>
+means that the method found orders with fewer crossings than those used to
+generate the data. This is not a paradox. Within a planted block the order of the
+elements is arbitrary, and noise links make the planted orders sub-optimal for the
+table that was actually drawn, so a good optimiser beats the truth on its own
+objective. Whether it also keeps the planted blocks together is a separate
+question, and the second half of the chapter shows that the answer is not always
+yes.
+</p>
+<h3 class="sectionHead"><span class="titlemark">15.2   </span> <a id="x17-47700015.2"></a>How close the heuristics come to the optimum</h3>
+<!-- l. 82 --><p class="noindent">The cleanest test of a heuristic is the one-sided problem of chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>: one
+side of a table fixed, the other free, and the exact optimum computable
+as a linear ordering problem. The benchmark draws tables with
+<!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn></mrow></math> to
+<!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>25</mn></mrow></math> free rows and a fixed
+column order, with noise <!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.05</mn></mrow></math>
+or <!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.2</mn></mrow></math>,
+five seeds each, and solves every instance exactly with the
+mixed-integer solver of <span class="ec-lmtt-10x-x-109">exact.<a class="api" href="../api/generated/cocross.exact.solve_lop.html" title="cocross.exact.solve_lop in the API reference">solve_lop</a></span>. Optimality was proved
+in 100 % of the runs, and the solver needed on average 0.074 s for
+<!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>25</mn></mrow></math> free
+elements, so these instances are large enough to be non-trivial and small enough
+to be certain.
+</p><!-- l. 84 --><p class="indent">   Figure <a href="#x17-477001r3">15.3</a> shows the excess of five heuristics over the optimum. Each dot is
+one instance, and the short bar marks the mean of a method for one size. The
+plain barycentre is on average 1.68 % above the optimum, with a worst case of
+                                                                     
+
+                                                                     
+7.04 %; the median is on average 1.61 % above it but has the worst single
+instance, 11.54 %. A pass of adjacent exchanges after the barycentre leaves at
+most 1.22 %, and sifting after the barycentre reaches the optimum in every run
+(worst case 0 %), as does sifting from a random start. Two lessons follow.
+The barycentre is a very good first step but rarely the last one, and
+the cheap local searches of chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> close almost the whole remaining
+gap. Noise does not make the problem harder for the heuristics: with
+<!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>20</mn></mrow></math> %
+noise the barycentre is closer to the optimum than with
+<!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>5</mn></math> %,
+presumably because noisy rows have more links, and the barycentre of a row with
+many links depends less on the position of any one of them.
+</p>
+<figure class="figure">
+<!-- l. 87 --><p class="noindent"><img alt="Figure 15.3" class="exfig" src="figures/ch15_onesided.png"/> <a id="x17-477001r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.3. </span></span><span class="content"><span class="ec-lmr-10">Excess crossings of five one-sided heuristics over the exact optimum,
+for tables with 10 to 25 free rows and two noise levels. Each dot is one instance
+and each bar the mean of a method; sifting after the barycentre and sifting from a
+random start reach the optimum in every instance.</span> </span></figcaption><!-- tex4ht:label?: x17-477001r3  -->
+</figure>
+<!-- l. 91 --><p class="indent">   The one-sided result does not carry over to whole schemas without a caveat.
+In a schema every set is free, the objective couples many relations, and no exact
+solver is practical beyond small cases (chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> explains why the problem is
+NP-hard). The proved optimality of the one-sided steps therefore guarantees only
+that each step of a sweep is close to the best response to the other orders, not
+that the sweep ends at the global optimum. For whole schemas the planted
+truth has to stand in for the optimum, which is the subject of the next
+section.
+</p>
+<h3 class="sectionHead"><span class="titlemark">15.3   </span> <a id="x17-47800015.3"></a>Co-ordering planted schemas</h3>
+<!-- l. 95 --><p class="noindent">The benchmark of schemas generates five kinds of instance
+with the generators of chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a>: a star with a centre of
+<!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>60</mn></mrow></math> elements
+and three leaves, a chain of four sets, a cycle of four sets, a twisted cycle in which
+the blocks of the last relation do not match those of the first, and a design structure
+matrix of <!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>60</mn></mrow></math>
+components with buses. Each is drawn with noise
+<!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.02</mn></mrow></math>,
+<!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.05</mn></mrow></math> and
+<!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.1</mn></mrow></math> and
+two seeds, 30 instances in all. Seven methods order every instance: random
+orders, one spectral seriation of the union graph with raw weights, the balanced
+spectral start of <span class="ec-lmtt-10x-x-109">order.<a class="api" href="../api/generated/cocross.order.spectral_orders.html" title="cocross.order.spectral_orders in the API reference">spectral_orders</a></span> alone, one barycentre run from a
+random start, the median and the barycentre with the default eight starts, and
+the barycentre followed by sifting.
+</p><!-- l. 97 --><p class="indent">   Figure <a href="#x17-478001r4">15.4</a> plots the objective of each method relative to the planted objective,
+one panel per kind of schema and one line per method. Random orders lie far above
+the plot (on average 1.94 times the planted objective) and are left out. The dashed
+line at <!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> is
+the planted truth. On the star the two spectral methods are no better than the
+truth, at about 1 with little noise, while every sweep-based method is
+well below it; on the chain and the cycle the spectral methods are below
+<!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> but
+clearly above the sweeps. The twisted cycle and the design structure matrix
+give the lowest relative values, because their planted orders are far from
+                                                                     
+
+                                                                     
+crossing-optimal: the twist makes one relation disagree with the others, and the
+buses of a DSM, which the generator puts at the end, cross almost everything
+there. Barycentre with sifting is the best method in 15 of the 15 combinations of
+kind and noise.
+</p>
+<figure class="figure">
+<!-- l. 100 --><p class="noindent"><img alt="Figure 15.4" class="exfig" src="figures/ch15_planted.png"/> <a id="x17-478001r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.4. </span></span><span class="content"><span class="ec-lmr-10">Objective of six methods relative to the objective of the planted
+orders on planted schemas, by kind of schema and noise (mean of two seeds). Values
+below the dashed line mean fewer crossings than the planted truth; sweeps with
+several starts and a final sifting are the best in every panel.</span> </span></figcaption><!-- tex4ht:label?: x17-478001r4  -->
+</figure>
+<!-- l. 104 --><p class="indent">   Averaged over all instances, the union-graph seriation reaches 0.82 of the
+planted objective and the balanced spectral start 0.82; one barycentre run from a
+random start reaches 0.77, the median and the barycentre with eight
+starts 0.75 and 0.75, and the barycentre with sifting 0.73. The differences
+between the last four are small next to the gap between them and the
+spectral methods. A single run from a random start is cheap, 0.036 s per
+instance against 0.29 s for eight starts and 0.42 s with sifting, but on 3
+combinations it ends worse than the spectral start alone; restarts and the
+spectral start are insurance against bad local optima rather than a source of
+large average gains. The median beats the barycentre on 6 of the fifteen
+combinations, which agrees with its robustness to stray links (chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>). The
+spectral start itself takes about 3.4 ms, so there is no reason ever to skip
+it.
+</p><!-- l. 106 --><p class="indent">   The relative objective says nothing about whether the planted blocks were found.
+All sweep-based methods reach fewer crossings than the planted orders, and on a star
+with noise <!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.1</mn></mrow></math>
+barycentre with sifting stands at 0.86 of the planted objective; the price of
+these savings is paid in contiguity of the blocks, as section <a href="#x17-48400015.7">15.7</a> shows.
+A benchmark of crossings alone would call every one of these orders a
+success.
+</p>
+<h3 class="sectionHead"><span class="titlemark">15.4   </span> <a id="x17-47900015.4"></a>Single-table methods side by side</h3>
+<!-- l. 110 --><p class="noindent">The benchmark of single-table methods runs the fifteen methods of
+<span class="ec-lmtt-10x-x-109">seriate.METHODS</span> on the eight patterns of <span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.bipartite_pattern.html" title="cocross.datasets.bipartite_pattern in the API reference">bipartite_pattern</a></span>
+(blocks, bicliques, checkerboard, nested, banded, staircase, power-law and
+random), each with four groups and 5 % of the entries flipped, at two sizes
+(<!-- l. 110 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>30</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>40</mn></mrow></math> and
+<!-- l. 110 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>200</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>300</mn></mrow></math>) and
+with 3 seeds. Rows and columns are shuffled before ordering. The six patterns
+from blocks to staircase are called structured below; the power-law table has a
+degree structure but no groups, and the random table has nothing to
+find.
+</p><!-- l. 112 --><p class="indent">   Figure <a href="#x17-479001r5">15.5</a> is the main result: one row per method, one column
+per pattern, and the mean crossing ratio in each cell, with light cells
+for low ratios. The crossing heuristics (barycentre, median, greedy
+                                                                     
+
+                                                                     
+insertion, adjacent exchange, sifting, the exact one-sided alternation and
+simulated annealing) form a nearly uniform light band. On the structured
+<!-- l. 112 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>30</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>40</mn></mrow></math>
+tables their mean ratios range from 0.395 for annealing and sifting to
+0.402 for the plain barycentre, while the planted orders have 0.61. At
+<!-- l. 112 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>200</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>300</mn></mrow></math> the
+same methods reach 0.463 to 0.468 against 0.627 for the planted orders.
+Reciprocal averaging is the best method that does not count crossings, at 0.428
+and 0.491; spectral seriation follows at 0.492 and 0.535.
+</p>
+<figure class="figure">
+<!-- l. 115 --><p class="noindent"><img alt="Figure 15.5" class="exfig" src="figures/ch15_seriation_heat.png"/> <a id="x17-479001r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.5. </span></span><span class="content"><span class="ec-lmr-10">Mean crossing ratio of fifteen single-table methods on eight patterns
+with 5 % noise, for small and large tables (three seeds). Light cells are good orders;
+the crossing heuristics form a uniform light band, rank order clustering, bond energy
+and optimal leaf ordering fall behind, and the exact method refuses the large tables.</span></span></figcaption><!-- tex4ht:label?: x17-479001r5  -->
+</figure>
+<!-- l. 119 --><p class="indent">   The darker rows of the figure are the classical methods of combinatorial data
+analysis, and each has a clear reason for its place. Rank order clustering sorts rows
+and columns by their binary patterns read as numbers, so a single stray entry in a
+leading column moves a row far away; its mean ratios are 0.76 and 0.843, and on the
+nested <!-- l. 119 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>30</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>40</mn></mrow></math>
+tables it is worse than random, at 1.09. Bond energy (0.574 and 0.769) and
+optimal leaf ordering (0.542 and 0.588) order the rows and the columns
+separately: each puts the rows of a block together and the columns of a block
+together, but nothing makes the sequence of row blocks follow the sequence of
+column blocks, and a misaligned sequence costs many crossings. The nested
+column shows a different effect. The planted nested order, with the staircase in
+the upper left corner as ecologists draw it, has a ratio of 1.3, and so does
+the order by degree; crossing minimisers turn the staircase to the other
+diagonal by reversing one side. For this convention, crossings are the wrong
+yardstick.
+</p><!-- l. 121 --><p class="indent">   The random column calibrates the scale. On random
+<!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>30</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>40</mn></mrow></math>
+tables the best method reaches a ratio of 0.58, on random
+<!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>200</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>300</mn></mrow></math>
+tables 0.85. A ratio around these values on real data of the same size and density
+means no structure beyond chance; section <a href="#x17-48300015.6">15.6</a> returns to this point, because
+the value depends strongly on size and density.
+</p>
+<h4 class="subsectionHead"><span class="titlemark">15.4.1   </span> <a id="x17-48000015.4.1"></a>Two criteria that disagree</h4>
+<!-- l. 125 --><p class="noindent">Crossings are one criterion among several, and the classical methods were
+designed for others. Figure <a href="#x17-480001r6">15.6</a> places every method by its mean crossing ratio
+on the structured tables (horizontal axis) and its bond energy relative to the best
+bond energy any method reached on the same table (vertical axis); open circles
+are the small tables, filled circles the large ones, and a thin line joins the two
+points of a method. Bond energy, the sum of products of neighbouring entries of
+chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a>, rewards neighbouring rows and columns that look alike, whatever
+happens elsewhere in the table. The two criteria pull apart. Bond energy
+ordering reaches 0.999 of the best bond energy on the small tables, as it
+should, but ranks 11th of 14 by crossings; annealing on crossings is first
+by crossings and reaches 0.934 of the best bond energy. Optimal leaf
+                                                                     
+
+                                                                     
+ordering sits near bond energy, high on the vertical axis and far to the
+right.
+</p>
+<figure class="figure">
+<!-- l. 128 --><p class="noindent"><img alt="Figure 15.6" class="exfig" src="figures/ch15_criteria.png"/> <a id="x17-480001r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.6. </span></span><span class="content"><span class="ec-lmr-10">Every single-table method placed by its mean crossing ratio and its
+relative bond energy on the structured tables, small (open circles) and large (filled
+circles). Crossing heuristics are in the upper left, classical seriation methods high
+but far to the right: the two criteria reward different orders.</span> </span></figcaption><!-- tex4ht:label?: x17-480001r6  -->
+</figure>
+<!-- l. 132 --><p class="indent">   The disagreement is not a defect of either criterion but a difference in what
+they reward. Bond energy and leaf ordering look only at neighbours, so they
+produce tight local similarity and do not care about the sequence of blocks;
+crossings look at every pair of links, so they care about the global arrangement
+and tolerate some local roughness. For a single table whose rows and columns
+may be read separately, as in a dendrogram-ordered heat map, the local criteria
+are fine. For linked tables, where the order of a set must serve several relations
+and the reader follows links from one table to the next, the global criterion is the
+one that matters, which is why <span class="ec-lmtt-10x-x-109">cocross</span> is built on crossings. The package
+reports both (<span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.bond_energy.html" title="cocross.metrics.bond_energy in the API reference">bond_energy</a></span> and <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.crossing_ratio.html" title="cocross.metrics.crossing_ratio in the API reference">crossing_ratio</a></span>), and
+<span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.compare.html" title="cocross.seriate.compare in the API reference">compare</a></span> prints them side by side, so that the choice can be made with
+the numbers in view.
+</p>
+<h4 class="subsectionHead"><span class="titlemark">15.4.2   </span> <a id="x17-48100015.4.2"></a>Time against quality</h4>
+<!-- l. 136 --><p class="noindent">The last view of the single-table benchmark weighs quality against
+time. Figure <a href="#x17-481001r7">15.7</a> plots, on logarithmic axes, the mean time per
+<!-- l. 136 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>200</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>300</mn></mrow></math> table
+against the crossings above the fewest any method found on the same table. On
+the large tables the plain barycentre needs 1.08 s and stays 1.18 % above the best
+order found; the median needs 0.81 s for a gap of 0.32 %, sifting 1.24 s and greedy
+insertion 2.72 s. Reciprocal averaging needs only about 10 ms but leaves 7.2 %.
+The exact method is the slowest on the small tables (0.6 s per table)
+and is not run on the large ones, because it refuses sides of more than
+<!-- l. 136 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>60</mn></mrow></math>
+elements.
+</p>
+<figure class="figure">
+<!-- l. 139 --><p class="noindent"><img alt="Figure 15.7" class="exfig" src="figures/ch15_time_quality.png"/> <a id="x17-481001r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.7. </span></span><span class="content"><span class="ec-lmr-10">Mean time per table against the crossings above the best order found
+on the same table, for the structured patterns of 200 by 300 (gaps below 0.03 %
+are drawn at 0.03 %). Blue: crossing heuristics; green: spectral and correspondence
+methods; vermilion: classical seriation; grey: random order and order by degree.</span> </span></figcaption><!-- tex4ht:label?: x17-481001r7  -->
+</figure>
+<!-- l. 143 --><p class="indent">   The two real tables of the benchmark tell the same story at a smaller scale.
+On the Southern Women table of chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a> the barycentre and the local searches
+reach a crossing ratio of 0.358, bond energy 0.527 and optimal leaf ordering
+0.697. On the Les Misérables co-appearance table, which is one-mode,
+annealing reaches 0.254, the barycentre 0.26 and reciprocal averaging 0.263,
+while rank order clustering stays at 0.691. In practice the barycentre
+with a local search is the default for one table, reciprocal averaging is a
+fast and respectable alternative when time matters more than the last
+per cent, and annealing is worth its time only when the last per cent
+matters.
+</p>
+<h3 class="sectionHead"><span class="titlemark">15.5   </span> <a id="x17-48200015.5"></a>Runtime, memory and scale</h3>
+<!-- l. 147 --><p class="noindent">The cost of co-ordering is dominated by two operations, and both grow with
+the number of links rather than with the number of elements. Counting
+the weighted crossings of a relation sorts its links and counts the
+inversions of their column positions by merging (chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>), which needs
+<!-- l. 147 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>E</mi><mtext class="qopname">log</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>E</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> operations for
+<!-- l. 147 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>E</mi></math> links in the
+classical form and <!-- l. 147 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>E</mi><msup><mrow><mtext class="qopname">log</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msup><mi>E</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+array operations in the vectorised form of the package. One barycentre update of
+a set visits every link incident to it once, so a sweep over a schema costs
+<!-- l. 147 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>E</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> plus
+the sorting of the sets. A fit repeats sweeps until the objective stops improving
+and keeps the best of several starts, so its cost is the cost of a sweep times the
+number of sweeps and starts.
+</p><!-- l. 149 --><p class="indent">   The scaling benchmark measures both operations on sparse planted chains of
+two relations and stars of three, from about six hundred to a million links.
+Figure <a href="#x17-482001r8">15.8</a>, left, plots the time of one fit (one start, at most eight sweeps) and of
+one crossing count against the number of links, on logarithmic axes. Both
+curves are nearly straight lines of slope one: a least-squares fit of the
+chain times from ten thousand links upwards gives a slope of 1.16, the
+star 1.14, so doubling the data a little more than doubles the time. The
+largest instance, a chain with 1 062 743 links and 11 382 elements, needed
+0.68 s for one crossing count and 19.8 s for one fit on a shared two-core
+machine. The default fit with eight starts costs about eight times as
+                                                                     
+
+                                                                     
+much.
+</p>
+<figure class="figure">
+<!-- l. 152 --><p class="noindent"><img alt="Figure 15.8" class="exfig" src="figures/ch15_scaling.png"/> <a id="x17-482001r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.8. </span></span><span class="content"><span class="ec-lmr-10">Left: time of one fit and of one crossing count against the number of
+links, for sparse chains and stars; the dotted line has slope one. Right: the default
+eight starts on the full schema against the multilevel scheme on a chain and a star of
+more than a hundred thousand links; the numbers above the bars are the objectives
+reached.</span> </span></figcaption><!-- tex4ht:label?: x17-482001r8  -->
+</figure>
+<!-- l. 156 --><p class="indent">   The multilevel scheme of chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> attacks the factor of eight. It cuts every
+large set into runs of its spectral order, runs the restarts on the coarse schema,
+expands the best coarse orders and finishes with sweeps on the full schema. The
+right panel of fig. <a href="#x17-482001r8">15.8</a> compares it with the default on a chain of 132 388 links
+and a star of 117 505 links. On the chain the multilevel fit took 5.9 s instead of
+24.8 s and reached the same objective, 1.028; on the star it took 5.5 s instead of
+18 s, with objectives that agree to three decimals (1.822). For sets of
+thousands of elements, <span class="ec-lmtt-10x-x-109">CoCross(multilevel=True)</span> is therefore the setting of
+choice.
+</p><!-- l. 158 --><p class="indent">   Memory grows linearly with the links as well, because every relation is kept as
+a sparse matrix and the sweeps work on its index arrays. The figure script
+measures the peak memory of one fit with Python’s <span class="ec-lmtt-10x-x-109">tracemalloc</span>: 6 MB for a
+chain with 40 000 links and 26.1 MB for 216 000 links, about 120 bytes per
+additional link. A table with ten million links therefore fits in the memory of a
+laptop. Three parts of the package do not follow this rule and are meant for
+moderate sizes: the exact solvers, which are exponential or solve integer
+programmes; the cell-preserving order and the classical seriation methods, which
+work on dense copies of the tables; and the static views, which draw
+every cell and every link and bin the elements of sets with more than
+<!-- l. 158 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1200</mn></mrow></math>
+elements by default (chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a>). What does not scale at all is the eye.
+A co-ordered table of a hundred thousand rows has to be aggregated
+before it can be seen, and the aggregation decides what is shown; for such
+data the cells and the measures of the package are more useful than any
+picture.
+</p>
+<h3 class="sectionHead"><span class="titlemark">15.6   </span> <a id="x17-48300015.6"></a>When there is nothing to see</h3>
+<!-- l. 162 --><p class="noindent">The most common misuse of any reordering method is to interpret a picture that
+would have looked the same for random data. An optimiser always finds some
+accidental concentration of links, so a co-ordered random table has a crossing ratio
+well below one, and how far below depends on the size and the density of the
+table. Figure <a href="#x17-483001r9">15.9</a> measures this dependence. Each blue line shows the crossing
+ratio that the barycentre reaches on random tables of one density, for sizes from
+<!-- l. 162 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>13</mn></mrow></math> to
+<!-- l. 162 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>320</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>426</mn></mrow></math>;
+                                                                     
+
+                                                                     
+the band around each line spans three seeds. The vermilion line
+shows tables of the same sizes with four planted blocks and
+<!-- l. 162 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>5</mn></math> %
+noise.
+</p>
+<figure class="figure">
+<!-- l. 165 --><p class="noindent"><img alt="Figure 15.9" class="exfig" src="figures/ch15_null.png"/> <a id="x17-483001r9"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.9. </span></span><span class="content"><span class="ec-lmr-10">Crossing ratio of the barycentre order on random tables of three
+densities and on tables with four planted blocks, against the size of the table (three
+seeds; bands from the smallest to the largest value). Small and sparse random tables
+reach ratios that would look like strong structure on large tables.</span> </span></figcaption><!-- tex4ht:label?: x17-483001r9  -->
+</figure>
+<!-- l. 169 --><p class="indent">   The figure contains the most important warning of this chapter. A random
+<!-- l. 169 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>80</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>106</mn></mrow></math> table reaches a ratio
+of 0.39 with density <!-- l. 169 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.05</mn></mrow></math>,
+0.73 with density <!-- l. 169 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.2</mn></mrow></math> and
+0.86 with density <!-- l. 169 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.5</mn></mrow></math>.
+A random <!-- l. 169 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>20</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>26</mn></mrow></math> table
+with density <!-- l. 169 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.05</mn></mrow></math>
+reaches 0.02: on so small and sparse a table almost every set of links
+can be drawn without crossings, structure or not. As the tables
+grow the random ratios rise towards one (0.71 and 0.93 for the
+largest tables), while the planted tables stay near 0.42. Below about
+<!-- l. 169 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>40</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>53</mn></mrow></math>
+the planted blocks and a random table of density
+<!-- l. 169 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.05</mn></mrow></math>
+cannot be told apart by their ratios at all. A crossing ratio is therefore
+meaningful only against the ratio of random tables of the same size and
+density.
+</p><!-- l. 171 --><p class="indent">   The remedy is cheap and should be routine. The permutation test of
+chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a> shuffles the entries of every row of a relation, co-orders the shuffled
+tables with the same settings, and compares the observed crossing ratio with
+theirs; it answers exactly the question of the figure for the table at hand. For a
+schema with several tables the test should be run per relation, because one
+strongly structured table can make the whole objective look good while another
+contributes only noise. The same caution applies to small differences between
+orders. Two orders with nearly equal objectives can look quite different,
+because blocks can be listed in any order and the order inside a block is
+arbitrary; the rank intervals of chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> show how much of an order is
+determined by the data. A finding that rests on the exact position of an
+element inside a block says more about the optimiser than about the
+data.
+</p>
+<h3 class="sectionHead"><span class="titlemark">15.7   </span> <a id="x17-48400015.7"></a>When modules must stay whole</h3>
+<!-- l. 175 --><p class="noindent">Fewer crossings do not always mean better blocks, and the design structure
+matrix is where this matters most. Engineers read a DSM as a set of modules,
+dense diagonal blocks of components that interact strongly, and expect every
+                                                                     
+
+                                                                     
+module to be one run of consecutive components [<a id="x17-484001"></a><a href="bibliography.html#cite.0@steward:1981">16</a>, <a id="x17-484002"></a><a href="bibliography.html#cite.0@eppinger:2012">25</a>]. The crossing objective
+does not insist on this. Figure <a href="#x17-484003r10">15.10</a> shows a generated DSM of 40 components
+with 4 modules and 2 bus components that interface with every module, in three
+orders; the coloured strips along the edges give the planted module of
+every component, with the buses in black. The planted order on the left
+keeps every module whole (contiguity 1) at a crossing ratio of 0.762. The
+CoCross order in the middle has far fewer crossings, a ratio of 0.458, but
+its strips are broken: two modules are interleaved and a bus sits inside
+a module, and the contiguity of <span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.block_contiguity.html" title="cocross.datasets.block_contiguity in the API reference">block_contiguity</a></span> falls to
+0.44.
+</p>
+<figure class="figure">
+<!-- l. 178 --><p class="noindent"><img alt="Figure 15.10" class="exfig" src="figures/ch15_dsm_heat.png"/> <a id="x17-484003r10"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.10.  </span></span><span class="content"><span class="ec-lmr-10">A  design  structure  matrix  with  four  modules  and  two  bus
+components in the planted order, the CoCross order and the cohesive order of the
+cell-preserving co-ordering. The coloured strips give the planted module of every
+component (buses in black); the cohesive order keeps every module whole at a
+crossing ratio slightly below that of CoCross.</span> </span></figcaption><!-- tex4ht:label?: x17-484003r10  -->
+</figure>
+<!-- l. 182 --><p class="indent">   The decomposition of the crossings in table <a href="#x17-484004r1">15.1</a> explains the breakup, here
+for the same generator without buses. Each crossing is a pair of links,
+and a pair is of one of three kinds: two links inside the same module,
+links inside two different modules, or a pair in which at least one link is
+a noise link between modules (the column headed noise link). In the
+planted order the second kind cannot occur, because the modules occupy
+disjoint runs of rows and columns. The table shows that the planted order
+nevertheless pays for 3084 of its 4987 crossings with the 18 noise links among
+113: a noise link from one module to another spans the whole distance
+between them and crosses most of the links it passes. CoCross cuts the
+crossings with noise links to 1396 by moving the components that carry
+them towards their partners, and pays 506 crossings between modules
+that now overlap. The trade is good for the objective and bad for the
+reader.
+</p>
+<div class="table">
+<!-- l. 184 --><p class="indent"> </p><figure class="float">
+<a id="x17-484004r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 15.1. </span></span><span class="content"><span class="ec-lmr-10">Crossings of a DSM with four modules and no buses, split by the
+kind of link pair, in three orders. Interleaving modules creates crossings between
+modules but removes more crossings with noise links; the cohesive order removes
+both.</span> </span></figcaption><!-- tex4ht:label?: x17-484004r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-69"><colgroup id="TBL-69-1g"><col id="TBL-69-1"/><col id="TBL-69-2"/><col id="TBL-69-3"/><col id="TBL-69-4"/><col id="TBL-69-5"/><col id="TBL-69-6"/></colgroup><tr id="TBL-69-1-"><td class="td11" id="TBL-69-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">order            </span></td><td class="td11" id="TBL-69-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">same module  </span></td><td class="td11" id="TBL-69-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">two modules  </span></td><td class="td11" id="TBL-69-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">noise link  </span></td><td class="td11" id="TBL-69-1-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">total  </span></td><td class="td11" id="TBL-69-1-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">contiguity  </span></td>
+</tr><tr id="TBL-69-2-"><td class="td11" id="TBL-69-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">planted          </span></td><td class="td11" id="TBL-69-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1903  </span></td><td class="td11" id="TBL-69-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0  </span></td><td class="td11" id="TBL-69-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">3084  </span></td><td class="td11" id="TBL-69-2-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">4987  </span></td><td class="td11" id="TBL-69-2-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td>
+</tr><tr id="TBL-69-3-"><td class="td11" id="TBL-69-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">CoCross         </span></td><td class="td11" id="TBL-69-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1757  </span></td><td class="td11" id="TBL-69-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">506  </span></td><td class="td11" id="TBL-69-3-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1396  </span></td><td class="td11" id="TBL-69-3-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">3659  </span></td><td class="td11" id="TBL-69-3-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.25  </span></td>
+</tr><tr id="TBL-69-4-"><td class="td11" id="TBL-69-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">cohesive order  </span></td><td class="td11" id="TBL-69-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1595  </span></td><td class="td11" id="TBL-69-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0  </span></td><td class="td11" id="TBL-69-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1780  </span></td><td class="td11" id="TBL-69-4-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">3375  </span></td><td class="td11" id="TBL-69-4-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 189 --><p class="indent">   The reason lies in what a crossing count can see. The crossings between two
+links of the same module depend only on the relative order of that module’s
+components, so they are the same whether the module is one run or spread over
+the whole order. The only force that keeps a module together is the crossings it
+would create with links of other modules if it were spread out, and when modules
+are sparse this force is weak next to the pull of noise links and buses. A bus is the
+extreme case: it interfaces with every module, so no position is good for it, and
+the optimiser puts it wherever its crossings are cheapest, often in the middle of a
+module.
+</p><!-- l. 191 --><p class="indent">   The remedy, introduced in chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> and detailed in chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>, is to make
+the modules part of the search. <span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference">cohesive_order</a></span> alternates an exact
+segmentation of the current order into cells, moves of single components between
+cells, an ordering of the cells as units by block-level barycentres, and an
+ordering of the members inside each cell; it returns the best round whose
+crossing objective is within a tolerance of the start. The right panel of
+fig. <a href="#x17-484003r10">15.10</a> shows its result with the modularity objective: every module whole
+(contiguity 1), the buses found and put together as a cell of their own, and a
+crossing ratio of 0.446, slightly below that of CoCross. The last row of
+table <a href="#x17-484004r1">15.1</a> shows why the ratio can fall: with whole modules there are
+no crossings between modules, and ordering the members inside each
+cell lowers the crossings within the modules, for a total of 3375 against
+3659.
+</p><!-- l. 193 --><p class="indent">   Figure <a href="#x17-484005r11">15.11</a> repeats the experiment on ten generated DSMs, with two buses
+(left) and without (right), and places every order by its crossing ratio and its
+contiguity. The planted orders (stars) are whole but have high ratios.
+CoCross (circles) has a mean contiguity of 0.55 with buses and 0.61 without,
+down to 0.33 and 0.25 on the worst seeds. The cohesive order with the
+grouping-efficacy objective (triangles) raises the means to 0.78 and 0.73; with the
+modularity objective (squares) to 0.91 and 0.86, at mean ratios of 0.467
+and 0.257 against 0.467 and 0.267 for CoCross. The grey segments join
+the CoCross and modularity orders of the same seed; they are nearly
+vertical, which means that contiguity is bought at almost no cost in
+crossings.
+</p>
+<figure class="figure">
+<!-- l. 196 --><p class="noindent"><img alt="Figure 15.11" class="exfig" src="figures/ch15_dsm_seeds.png"/> <a id="x17-484005r11"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.11. </span></span><span class="content"><span class="ec-lmr-10">Module contiguity against crossing ratio for ten generated DSMs,
+with and without bus components, in the planted order, the CoCross order and
+the cohesive orders with two cell objectives. Grey segments join the CoCross and
+modularity orders of one DSM.</span> </span></figcaption><!-- tex4ht:label?: x17-484005r11  -->
+</figure>
+<!-- l. 200 --><p class="indent">   The two cell objectives behave differently, and the difference decided
+the default. Grouping efficacy prefers small dense cells and cuts sparse
+modules into pieces, while modularity compares the links inside a cell
+with their expectation and keeps the modules whole; modularity was
+better or equal in every family of schemas tried during the development
+of the function, and it is the default objective of <a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference"><span class="ec-lmtt-10x-x-109">cohesive_order</span></a>. For
+design structure matrices, and for any table whose groups must stay
+together, the recommendation is therefore to fit CoCross first and then call
+<span class="ec-lmtt-10x-x-109">cohesive_order(model)</span>. On noisy chains the same effect appears in a milder
+form, and there the median update of chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> is a second remedy,
+because a single stray link moves the median of a component less than its
+barycentre.
+</p>
+<h3 class="sectionHead"><span class="titlemark">15.8   </span> <a id="x17-48500015.8"></a>When the table is very dense</h3>
+<!-- l. 204 --><p class="noindent">Crossings measure order in tables whose links are a minority of
+the possible entries. When most entries are links, every pair of
+rows has links to most columns, and the crossing count becomes
+dominated by the background. Figure <a href="#x17-485001r12">15.12</a> shows what happens on
+<!-- l. 204 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>60</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>80</mn></mrow></math> tables with
+three planted blocks whose contrast stays the same while the fill grows: the probability
+of a link is <!-- l. 204 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.3</mn></mrow></math>
+higher inside a block than outside it, and the outside probability runs from
+<!-- l. 204 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> to
+<!-- l. 204 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.7</mn></mrow></math>. The
+left panel plots the crossing ratio of the planted order, of the barycentre
+order, and of the barycentre order of a random table with the same fill.
+The right panel plots how well the barycentre and optimal leaf ordering
+recover the row blocks, measured by the adjusted Rand index between the
+planted blocks and a cut of each order into three equal runs; the index is
+<!-- l. 204 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> for identical
+groupings and close to <!-- l. 204 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math>
+for groupings that agree only by chance.
+</p>
+<figure class="figure">
+<!-- l. 207 --><p class="noindent"><img alt="Figure 15.12" class="exfig" src="figures/ch15_dense.png"/> <a id="x17-485001r12"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.12. </span></span><span class="content"><span class="ec-lmr-10">Block tables with constant contrast and growing fill. Left: crossing
+ratio of the planted order, of the barycentre order and of the barycentre order of
+a random table of the same fill. Right: recovery of the planted row blocks by the
+barycentre and by optimal leaf ordering (adjusted Rand index; five seeds).</span> </span></figcaption><!-- tex4ht:label?: x17-485001r12  -->
+</figure>
+<!-- l. 211 --><p class="indent">   Both panels say that a dense table is a weak signal for crossings. At the
+lowest fill the planted order has a ratio of 0.32 and the barycentre recovers the
+blocks perfectly (adjusted Rand index 1). At a fill of 0.2 the planted order
+already has 0.69, practically the same as the barycentre order of a random table,
+0.7; the barycentre order of the structured table is lower, 0.57, and the recovery
+falls to 0.77. At a fill of 0.8 all three ratios are crowded near one (0.92,
+0.89 and 0.92), and the recovery stays around one half (0.52 at a fill of
+<!-- l. 211 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.5</mn></mrow></math>).
+Optimal leaf ordering, which works on cosine similarities of rows, is better at low
+fill (0.85 against 0.77) and worse in the middle (0.42 against 0.52); no method
+recovers the blocks reliably once the background fills.
+</p><!-- l. 213 --><p class="indent">   Three practical rules follow. First, a crossing ratio near one on a dense table
+does not mean that the table has no structure; it means that the ratio is the
+wrong scale, and the comparison must be made with a random table of the same
+fill, as in the left panel. Second, transforms that remove the background are no
+cure on their own. On the tables of the figure the <span class="ec-lmtt-10x-x-109">chi2</span> transform of
+<span class="ec-lmtt-10x-x-109">weights.<a class="api" href="../api/generated/cocross.weights.transform_matrix.html" title="cocross.weights.transform_matrix in the API reference">transform_matrix</a></span> (chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>) gives a recovery of 0.74 at a fill of 0.2,
+against 0.77 without it, and the <span class="ec-lmtt-10x-x-109">residual</span> transform 0.59, falling to 0.1 at a fill of
+<!-- l. 213 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.5</mn></mrow></math>,
+because the signed residuals of a dense binary table are dominated by noise.
+What helps is information that the dense table does not hold by itself: a
+threshold on link strengths that a domain expert can defend, or a second, sparser
+table that carries the same groups and can enter as a context relation
+(chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>). Third, dense real-valued tables, such as performance scores or
+correlations, are often better served by methods made for dissimilarity
+matrices, collected in the R package <span class="ec-lmtt-10x-x-109">seriation</span> [<a id="x17-485002"></a><a href="bibliography.html#cite.0@hahsler:2008">52</a>, <a id="x17-485003"></a><a href="bibliography.html#cite.0@hahsler:2017">53</a>]; co-ordering still
+works on them, as the university ranking of chapter <a href="14-case-studies.html#x16-44200014">14</a> shows, but its
+result is then often close to sorting by the first axis of correspondence
+analysis.
+</p>
+<h3 class="sectionHead"><span class="titlemark">15.9   </span> <a id="x17-48600015.9"></a>When groups overlap</h3>
+<!-- l. 217 --><p class="noindent">A cell along an order is a run of consecutive elements, so an element that belongs
+to two groups can sit between them but cannot be inside both runs. Whether this
+matters depends on the pattern of the overlaps. Figure <a href="#x17-486001r13">15.13</a> shows two tables
+with four row groups, co-ordered by CoCross, with the group memberships
+                                                                     
+
+                                                                     
+of the rows drawn as coloured marks to the left of each heat map; a
+row with two memberships has two marks. On the left, generated by
+<span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.make_overlapping.html" title="cocross.datasets.make_overlapping in the API reference">make_overlapping</a></span>, each group shares rows only with the next one, so
+the overlaps form a chain; the co-ordered table shows four runs that
+overlap like roof tiles, and the largest spread of a group, the length of
+the stretch of the order between its first and last member divided by
+its size, is only 1.11. On the right, one group shares rows with each of
+the three others. A line can give a group at most two neighbours, so no
+order can show this pattern: the hub group is split, with a spread of
+1.68.
+</p>
+<figure class="figure">
+<!-- l. 220 --><p class="noindent"><img alt="Figure 15.13" class="exfig" src="figures/ch15_overlap.png"/> <a id="x17-486001r13"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.13. </span></span><span class="content"><span class="ec-lmr-10">Two tables with four overlapping row groups after co-ordering; the
+marks to the left of each heat map give the groups of every row, one column of marks
+per group. Overlaps that form a chain fit on a line (left); a group that overlaps
+three others is split (right).</span> </span></figcaption><!-- tex4ht:label?: x17-486001r13  -->
+</figure>
+<!-- l. 224 --><p class="indent">   Cutting such an order into cells loses the overlap entirely. A segmentation
+into four cells assigns each of the 9 shared rows of the right-hand table to exactly
+one cell, so the analyst who reads only the cells never learns that these rows
+belong to two groups. When overlap is the point of the analysis, as with modules
+that share components or customers in several segments, a method that
+finds overlapping blocks should find the groups, and co-ordering should
+only draw them. The multi-block clustering of Kosztyán, Telcs and
+Abonyi [<a id="x17-486002"></a><a href="bibliography.html#cite.0@kosztyan:2022">2</a>], Boolean matrix factorisation [<a id="x17-486003"></a><a href="bibliography.html#cite.0@marette:2023">100</a>] and biclustering by greedy
+deletion [<a id="x17-486004"></a><a href="bibliography.html#cite.0@cheng:2000">71</a>] or by crossing minimisation in bipartite graphs [<a id="x17-486005"></a><a href="bibliography.html#cite.0@erten:2009">101</a>] are such
+methods.
+</p><!-- l. 226 --><p class="indent">   The package connects to them through <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.from_blockclust.html" title="cocross.io.from_blockclust in the API reference">from_blockclust</a></span>, which turns
+the blocks found by any of these methods into a new hub set of a star: every
+block becomes an element of the hub, linked to its members in every mode, and
+every mode gets a context relation that counts how often two elements share a
+block. For the right-hand table this gives a schema of 3 sets and 5 relations.
+Co-ordering it cannot change the geometry of the line (the hub group still
+spreads by 1.62), but the hub set is now drawn as a layer of its own, and every
+membership is visible as a link to a block element instead of being hidden by the
+cut into runs. A picture in the style of the hub layer, of set-based views such as
+Parallel Sets [<a id="x17-486006"></a><a href="bibliography.html#cite.0@kosara:2006">46</a>] or of bicluster views [<a id="x17-486007"></a><a href="bibliography.html#cite.0@sun:2016">88</a>, <a id="x17-486008"></a><a href="bibliography.html#cite.0@sun:2022">89</a>], is the honest way to show
+overlap.
+</p>
+<h3 class="sectionHead"><span class="titlemark">15.10   </span> <a id="x17-48700015.10"></a>When the pattern is a band</h3>
+<!-- l. 230 --><p class="noindent">A table has the consecutive-ones property when its columns can be ordered so
+that the ones of every row are consecutive; banded and staircase tables are the
+typical examples, and Robinson matrices are their one-mode relatives. Such
+tables have a known exact solution without noise: spectral seriation recovers the
+consecutive-ones order from the Fiedler vector [<a id="x17-487001"></a><a href="bibliography.html#cite.0@atkins:1998">24</a>]. One might expect the joint
+spectral start of CoCross, which works on all relations at once, to be weaker on
+such tables than Atkins’ method, which looks at one table only. It is not:
+on noise-free banded and staircase tables the joint spectral start and
+<span class="ec-lmtt-10x-x-109">seriate(method="spectral")</span> both recover a consecutive-ones order
+in every instance tried (chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>), and so do the barycentre, sifting,
+reciprocal averaging and optimal leaf ordering in every one of the 10 seeds of
+fig. <a href="#x17-487002r14">15.14</a>.
+                                                                     
+
+                                                                     
+</p>
+<figure class="figure">
+<!-- l. 233 --><p class="noindent"><img alt="Figure 15.14" class="exfig" src="figures/ch15_c1p.png"/> <a id="x17-487002r14"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.14. </span></span><span class="content"><span class="ec-lmr-10">Agreement of five methods with the planted order of banded and
+staircase tables of 30 by 40 as the share of flipped entries grows (ten seeds). Without
+noise every method recovers the band; with noise the spectral methods fall behind
+and optimal leaf ordering and sifting stay closest to the band.</span> </span></figcaption><!-- tex4ht:label?: x17-487002r14  -->
+</figure>
+<!-- l. 237 --><p class="indent">   The figure shows what happens when entries are flipped. The vertical axis
+is the agreement of the found order with the planted order, the mean
+absolute Kendall correlation of the row and column positions, so that
+<!-- l. 237 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>
+means the band was found exactly up to reversal. With
+<!-- l. 237 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>5</mn></math> %
+noise, spectral seriation keeps an agreement of 0.75 on banded tables, sifting 0.92
+and optimal leaf ordering 0.96. One eigenvector of a noisy similarity matrix is a
+fragile summary, because flipped entries make the similarities of distant rows
+non-zero, while the crossing heuristics and leaf ordering use the whole table and
+degrade gracefully.
+</p><!-- l. 239 --><p class="indent">   At <!-- l. 239 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn></mrow></math> %
+noise a quieter point appears: fewer crossings no longer mean a better band. On
+banded tables sifting reaches a crossing ratio of 0.44, below the planted order’s
+0.47, with an agreement of 0.67; optimal leaf ordering has more crossings (0.57)
+and a better agreement (0.72). On staircase tables sifting is the best on both
+counts. A band is a one-dimensional structure whose natural criterion is the
+distance of the ones from the diagonal, and when that is what the reader
+wants to see, the agreement of the band itself, or for one-mode tables
+<span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.bandwidth.html" title="cocross.metrics.bandwidth in the API reference">bandwidth</a></span>, should guide the choice between the orders, with crossings
+as a second opinion.
+</p>
+<div class="box hintbox">
+<!-- l. 241 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Before reading a co-ordered picture</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Compare the crossing ratio of every relation with that of random tables
+     of the same size and density, or run <span class="ec-lmtt-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.structure_test.html" title="cocross.anomaly.structure_test in the API reference">structure_test</a></span> on it.
+     </li>
+<li class="itemize">When groups must stay whole, measure them along the order and call
+     <span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference">cohesive_order</a></span>; try <span class="ec-lmtt-10x-x-109">method="median"</span> on noisy data.
+     </li>
+<li class="itemize">Make dense tables sparse before ordering them, with a threshold that
+     can be defended, and judge their ratios against a random table of the
+                                                                     
+
+                                                                     
+     same fill.
+     </li>
+<li class="itemize">When groups overlap, find them with a block method and draw them
+     as a hub set with <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.from_blockclust.html" title="cocross.io.from_blockclust in the API reference">from_blockclust</a></span>.
+     </li>
+<li class="itemize">For bands and gradients, check the agreement of the band itself, not
+     only the crossings.
+     </li>
+<li class="itemize">Report the relation weights, couplings, transforms and settings with
+     every figure.</li></ul>
+</div>
+<h3 class="sectionHead"><span class="titlemark">15.11   </span> <a id="x17-48800015.11"></a>Other limits in brief</h3>
+<!-- l. 254 --><p class="noindent">Four further limits are more conceptual than numerical and were discussed
+where they arise; they are collected here so that the list is complete. The
+first is structure that is not a line. An order places every element on
+a line, and data whose structure is two-dimensional or cyclic, such as
+cities that vary with latitude and longitude or a process whose last state
+leads back to the first, cannot be drawn on a line without cutting it
+somewhere. The co-ordered table then shows a band that folds back on itself or
+two gradients interleaved. Correspondence analysis with two or more
+axes, or a two-dimensional layout of the elements, is the better tool, and
+comparing the first correspondence axis with the order (chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>) detects the
+case.
+</p><!-- l. 256 --><p class="indent">   The second is tables that disagree. Co-ordering finds a compromise between
+tables, and a compromise between tables that group the same set differently
+shows each grouping only in part. The tension of the relations and the bending of
+contextual orders (chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>) diagnose the situation; the remedy is a decision
+about which table leads, expressed by roles and couplings, or a separate order for
+each table. Relation weights, couplings and transforms are choices of
+the analyst, and the package cannot tell which is right; they should be
+reported with every published figure, like the parameters of any statistical
+model.
+</p><!-- l. 258 --><p class="indent">   The third is a claim of optimality. The algorithms of chapters <a href="05-ordering-a-single-table.html#x7-1110005">5</a> and <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> are
+                                                                     
+
+                                                                     
+heuristics for an NP-hard problem, and a claim that an order is the best possible
+needs an exact solver, which is available only for one-sided problems and small
+tables. Where optimality matters, as in a consensus ranking that decides a
+prize, the exact Kemeny ranking of chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a> or the one-sided exact
+solution should be computed, with the heuristic order as a start. The
+fourth is prediction. Co-ordering describes the tables at hand and says
+nothing about new data: a cell found in last year’s routing sheets is a
+hypothesis about next year’s production, and a link with a high crossing
+score in chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a> is a suspect that someone has to check. Prediction,
+classification and causal questions need models of their own; co-ordering
+helps to choose their variables, to group their inputs and to show their
+results.
+</p><!-- l. 260 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">15.12   </span> <a id="x17-48900015.12"></a>The design of the programming interface</h3>
+<!-- l. 262 --><p class="noindent">The package is organised around three ideas, and each of them was chosen so
+that the rest of the book could be written with a small vocabulary. The first is
+that the data model is a schema: a set of named entity sets and a set of relations
+between them, each relation a sparse matrix with a role, a coupling and
+a weight (chapter <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a>). Every input format of <span class="ec-lmtt-10x-x-109">cocross.io</span> produces a
+schema and every analysis consumes one, so a reader of RDF triples, a
+reader of event logs and a hand-built table meet in the same object.
+The second is that an order is a dictionary from set names to arrays of
+element indices, listed from first to last; positions are their inverse, and
+<span class="ec-lmtt-10x-x-109">order_to_pos</span> and <span class="ec-lmtt-10x-x-109">pos_to_order</span> convert between the two. The third is that the
+estimator follows the conventions of scikit-learn: its parameters are set in the
+constructor and returned by <span class="ec-lmtt-10x-x-109">get_params</span>, <span class="ec-lmtt-10x-x-109">fit</span> returns the estimator, results are
+attributes with a trailing underscore, and a fit is deterministic for a given
+<span class="ec-lmtt-10x-x-109">random_state</span>. The module map and the full list of functions are in chapters <a href="a-software-overview.html#x18-500000A">A</a>
+and <a href="b-every-function-at-a-glance.html#x19-506000B">B</a>.
+</p><!-- l. 264 --><p class="indent">   These three choices make the package open at well-defined points, which
+fig. <a href="#x17-489001r15">15.15</a> draws along the life of a fit. A schema can be built by hand, by
+any reader, or by a user’s own code; relation roles, couplings, weights,
+element weights and anchors of chapters <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> and <a href="08-context-anchors-and-time.html#x10-2490008">8</a> change what the fit
+optimises without changing the algorithm. A fit can start from any orders
+through <span class="ec-lmtt-10x-x-109">CoCross(init=orders)</span>. The default start is available on its own
+                                                                     
+
+                                                                     
+as well: <span class="ec-lmtt-10x-x-109">order.<a class="api" href="../api/generated/cocross.order.spectral_orders.html" title="cocross.order.spectral_orders in the API reference">spectral_orders</a></span> returns the spectral start orders and
+<span class="ec-lmtt-10x-x-109">order.<a class="api" href="../api/generated/cocross.order.spectral_coordinates.html" title="cocross.order.spectral_coordinates in the API reference">spectral_coordinates</a></span> the values they sort, the joint Fiedler vector of all
+sets scaled to the unit interval, which is a one-dimensional embedding of every
+element that can be plotted, perturbed or blended with domain knowledge into a
+start of one’s own. The fitted orders can be polished by <a class="api" href="../api/generated/cocross.refine.refine_orders.html" title="cocross.refine.refine_orders in the API reference"><span class="ec-lmtt-10x-x-109">refine_orders</span></a>, with the
+sum or the maximum of the crossings as objective and with groups that must
+stay runs; <span class="ec-lmtt-10x-x-109">CoCross(refine="max")</span> applies sifting and then the min–max
+refinement inside the fit. Above all, every function downstream of the fit, from
+<span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.segment.html" title="cocross.cells.segment in the API reference">segment</a></span> and <a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference"><span class="ec-lmtt-10x-x-109">cohesive_order</span></a> to the ranking functions and every view,
+accepts any object that has two attributes, <span class="ec-lmtt-10x-x-109">orders_</span> and <span class="ec-lmtt-10x-x-109">schema_</span>. A result of
+<span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference">cohesive_order</a></span> is such an object, and so is any order computed
+elsewhere once it is wrapped with its schema. Results that hold their orders
+under another name are wrapped in the same way: the <a class="api" href="../api/generated/cocross.context.ContextualOrders.html" title="cocross.context.ContextualOrders in the API reference"><span class="ec-lmtt-10x-x-109">ContextualOrders</span></a>
+returned by <span class="ec-lmtt-10x-x-109">context.<a class="api" href="../api/generated/cocross.context.contextual_orders.html" title="cocross.context.contextual_orders in the API reference">contextual_orders</a></span> (chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>) keeps a consensus order of
+every set in <a class="api" href="../api/generated/cocross.rank.consensus.html" title="cocross.rank.consensus in the API reference"><span class="ec-lmtt-10x-x-109">consensus</span></a> and the local orders of every relation in <span class="ec-lmtt-10x-x-109">local</span>, and a
+namespace with <span class="ec-lmtt-10x-x-109">orders_=result.consensus</span> and the schema passes the
+consensus to the cells and the views.
+</p>
+<figure class="figure">
+<!-- l. 267 --><p class="noindent"><img alt="Figure 15.15" src="main_web109x.svg"/>
+<a id="x17-489001r15"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.15. </span></span><span class="content"><span class="ec-lmr-10">The life of a fit (solid boxes, left to right) and the points at which
+a user can plug in (dashed boxes): data and settings enter the schema, start orders
+and algorithmic options enter the fit, local searches and the cell-preserving order
+act on the fitted orders, and every downstream function accepts any object that
+carries orders and a schema.</span>
+</span></figcaption><!-- tex4ht:label?: x17-489001r15  -->
+</figure>
+<!-- l. 290 --><p class="indent">   The listing below uses three of these points at once on a planted chain of four
+sets, <span class="ec-lmtt-10x-x-109">A</span> to <span class="ec-lmtt-10x-x-109">D</span>. It fits CoCross, wraps the planted orders in a plain namespace
+object, polishes them with sifting, uses the polished orders as the start of a
+single new run, and passes all four results to the same two functions: the
+objective of <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.total_objective.html" title="cocross.metrics.total_objective in the API reference">total_objective</a></span> and a segmentation into four
+cells.
+</p><!-- l. 292 --><p class="noindent"></p><div class="minipage"><!-- l. 293 -->
+<pre class="lstlisting" id="listing-541"><span class="label"><a id="x17-489002r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">types</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">SimpleNamespace as Model</span> 
+</span><span class="label"><a id="x17-489003r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">CoCross, cells, datasets, metrics, refine_orders</span> 
+</span><span class="label"><a id="x17-489004r3"></a></span> 
+<span class="label"><a id="x17-489005r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">truth = datasets.<a class="api" href="../api/generated/cocross.datasets.make_chain.html" title="cocross.datasets.make_chain in the API reference">make_chain</a>(noise=0.05, random_state=1)</span> 
+</span><span class="label"><a id="x17-489006r5"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fitted</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= CoCross(random_state=0).fit(s)</span> 
+</span><span class="label"><a id="x17-489007r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">planted</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= Model(orders_=truth[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">orders</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">schema_=s)</span> 
+</span><span class="label"><a id="x17-489008r7"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sifted</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= refine_orders(s, planted.orders_, method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sifting</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x17-489009r8"></a></span><span style="color:#000000"><span class="ec-lmtt-9">polished</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= Model(orders_=sifted, schema_=s)</span> 
+</span><span class="label"><a id="x17-489010r9"></a></span><span style="color:#000000"><span class="ec-lmtt-9">warm</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= CoCross(init=sifted, n_init=1, random_state=0).fit(s)</span> 
+</span><span class="label"><a id="x17-489011r10"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CoCross</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">fitted), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">planted</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">planted),</span> 
+</span><span class="label"><a id="x17-489012r11"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">planted</span></span><span style="color:#008662"> <span class="ec-lmtt-9">+ sifting"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">polished), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">warm</span></span><span style="color:#008662"> <span class="ec-lmtt-9">start"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">warm)]:</span> 
+</span><span class="label"><a id="x17-489013r12"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">obj = metrics.<a class="api" href="../api/generated/cocross.metrics.total_objective.html" title="cocross.metrics.total_objective in the API reference">total_objective</a>(s, m.orders_)</span> 
+</span><span class="label"><a id="x17-489014r13"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">eff = cells.<a class="api" href="../api/generated/cocross.cells.segment.html" title="cocross.cells.segment in the API reference">segment</a>(m, on=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">A</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_cells=4).efficacy</span> 
+</span><span class="label"><a id="x17-489015r14"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:18</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">objective {obj:.3f}  efficacy {eff:.3f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
+<!-- l. 309 -->
+<pre class="lstlisting" id="listing-542"><span class="label"><a id="x17-489016r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">CoCross</span></span><span style="color:#000000">            <span class="ec-lmtt-9">objective 1.117  efficacy 0.484</span> 
+</span><span class="label"><a id="x17-489017r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">planted</span></span><span style="color:#000000">            <span class="ec-lmtt-9">objective 1.325  efficacy 0.510</span> 
+</span><span class="label"><a id="x17-489018r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">planted</span></span><span style="color:#000000"> <span class="ec-lmtt-9">+ sifting  objective 1.104  efficacy 0.510</span> 
+</span><span class="label"><a id="x17-489019r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">warm</span></span><span style="color:#000000"> <span class="ec-lmtt-9">start         objective 1.104  efficacy 0.510</span></span></pre>
+</div>
+<!-- l. 317 --><p class="indent">   The output makes two points. The interface is uniform: a plain object with
+two attributes is accepted wherever a fitted model is. The extension points also
+pay off in practice: sifting from the planted orders reaches a lower objective than
+CoCross from its own start, while keeping the better cells of the planted orders,
+so on this instance the sweeps ended in a local optimum that a different start
+avoids. A warm start from the polished orders keeps them, because the
+sweeps never accept a worse objective. Domain knowledge that comes as
+an order, such as the sequence of process steps, a published ranking or
+the result of another method, can therefore enter the analysis at the
+start, be improved by the local search and be read with every tool of the
+book.
+</p><!-- l. 319 --><p class="indent">   Some extensions are deliberately not offered. The update rules, the relation
+weightings and the cell objectives are fixed lists checked by name rather than
+plug-in registries, because a new rule changes the meaning of every result
+downstream and should come with tests and documentation in the package itself.
+The views are matplotlib functions that return a figure, so a reader who wants
+another look takes the orders and draws it; the interactive page is a single
+self-contained HTML file without network access, so that it can be archived with
+the analysis. New readers, generators and measures need no registration at all: a
+function that returns a schema or takes a model is part of the ecosystem by
+construction.
+</p>
+<h3 class="sectionHead"><span class="titlemark">15.13   </span> <a id="x17-49000015.13"></a>How cocross relates to other software</h3>
+<!-- l. 323 --><p class="noindent">Ordering tables is an old problem with a large literature [<a id="x17-490001"></a><a href="bibliography.html#cite.0@liiv:2010">9</a>, <a id="x17-490002"></a><a href="bibliography.html#cite.0@behrisch:2016">10</a>], and several kinds
+of software address parts of what <span class="ec-lmtt-10x-x-109">cocross</span> does. Table <a href="#x17-490003r2">15.2</a> compares them by
+what they take as input, what they produce and what they optimise. The
+comparison concerns the scope of each tool, and each of them is the better choice
+for the problem it was made for.
+</p>
+<div class="table">
+<!-- l. 325 --><p class="indent"> </p><figure class="float">
+<a id="x17-490003r2"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 15.2.  </span></span><span class="content"><span class="ec-lmr-10">Software  for  ordering  and  grouping  tables,  by  input,  output  and
+objective.</span> </span></figcaption><!-- tex4ht:label?: x17-490003r2  -->
+<table class="tabular" id="TBL-72"><colgroup id="TBL-72-1g"><col id="TBL-72-1"/><col id="TBL-72-2"/><col id="TBL-72-3"/><col id="TBL-72-4"/></colgroup><tr id="TBL-72-1-"><td class="td01" id="TBL-72-1-1" style="text-align:left;"><!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">Tool</span> </p></td><td class="td11" id="TBL-72-1-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">Input</span> </p></td><td class="td11" id="TBL-72-1-3" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">Output</span> </p></td><td class="td10" id="TBL-72-1-4" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">Objective
+ and
+ scope</span> </p></td>
+</tr><tr id="TBL-72-2-"><td class="td01" id="TBL-72-2-1" style="text-align:left;"><!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">R
+package
+</span><span class="ec-lmtt-10">seriation
+</span><span class="ec-lmr-10">[</span><a href="bibliography.html#cite.0@hahsler:2008"><span class="ec-lmr-10">52</span></a><span class="ec-lmr-10">,</span>
+<a href="bibliography.html#cite.0@hahsler:2017"><span class="ec-lmr-10">53</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-2-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">one
+ dissimilarity
+ matrix
+ or
+ one
+ two-mode
+ table</span> </p></td><td class="td11" id="TBL-72-2-3" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">one
+ order
+ per
+ mode</span> </p></td><td class="td10" id="TBL-72-2-4" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">many
+ seriation
+ methods
+ and
+ criteria
+ (bond
+ energy,
+ leaf
+ ordering,
+ travelling
+ salesman,
+ spectral,
+ anti-Robinson);
+ single
+ tables</span> </p></td>
+</tr><tr id="TBL-72-3-"><td class="td01" id="TBL-72-3-1" style="text-align:left;"><!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">ReorderBench
+[</span><a href="bibliography.html#cite.0@zhu:2025"><span class="ec-lmr-10">57</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-3-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">benchmark
+ matrices
+ with
+ labelled
+ patterns</span> </p></td><td class="td11" id="TBL-72-3-3" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">scores
+ of
+ reordering
+ methods</span> </p></td><td class="td10" id="TBL-72-3-4" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">evaluation
+ of
+ matrix
+ reordering
+ for
+ visualisation;
+ not
+ an
+ ordering
+ tool</span> </p></td>
+</tr><tr id="TBL-72-4-"><td class="td01" id="TBL-72-4-1" style="text-align:left;"><!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">Multi-block
+clustering
+[</span><a href="bibliography.html#cite.0@kosztyan:2022"><span class="ec-lmr-10">2</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-4-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">high-dimensional
+ binarised
+ sparse
+ data</span> </p></td><td class="td11" id="TBL-72-4-3" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">overlapping
+ blocks</span> </p></td><td class="td10" id="TBL-72-4-4" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">finds
+ significant
+ blocks
+ across
+ modes;
+ no
+ order</span> </p></td>
+</tr><tr id="TBL-72-5-"><td class="td01" id="TBL-72-5-1" style="text-align:left;"><!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">DSM
+and
+MDM
+tools
+[</span><a href="bibliography.html#cite.0@browning:2016"><span class="ec-lmr-10">17</span></a><span class="ec-lmr-10">,</span>
+<a href="bibliography.html#cite.0@lindemann:2009"><span class="ec-lmr-10">21</span></a><span class="ec-lmr-10">,</span>
+<a href="bibliography.html#cite.0@eppinger:2012"><span class="ec-lmr-10">25</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-5-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">design
+ structure
+ and
+ multiple-domain
+ matrices</span> </p></td><td class="td11" id="TBL-72-5-3" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">modules,
+ sequences</span> </p></td><td class="td10" id="TBL-72-5-4" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">clustering
+ of
+ components
+ into
+ modules,
+ sequencing
+ of
+ tasks
+ to
+ reduce
+ feedback;
+ engineering
+ matrices</span> </p></td>
+</tr><tr id="TBL-72-6-"><td class="td01" id="TBL-72-6-1" style="text-align:left;"><!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">Layered
+graph
+drawing
+[</span><a href="bibliography.html#cite.0@sugiyama:1981"><span class="ec-lmr-10">34</span></a><span class="ec-lmr-10">,</span>
+<a href="bibliography.html#cite.0@junger:1997"><span class="ec-lmr-10">37</span></a><span class="ec-lmr-10">,</span>
+<a href="bibliography.html#cite.0@matuszewski:1999"><span class="ec-lmr-10">49</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-6-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">layered
+ (directed)
+ graphs</span> </p></td><td class="td11" id="TBL-72-6-3" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">coordinates
+ of
+ a
+ drawing</span> </p></td><td class="td10" id="TBL-72-6-4" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">crossing
+ minimisation
+ layer
+ by
+ layer;
+ drawings,
+ not
+ tables</span> </p></td>
+</tr><tr id="TBL-72-7-"><td class="td01" id="TBL-72-7-1" style="text-align:left;"><!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">Matrix
+and
+multi-table
+views
+[</span><a href="bibliography.html#cite.0@lex:2012"><span class="ec-lmr-10">90</span></a><span class="ec-lmr-10">,</span>
+<a href="bibliography.html#cite.0@gratzl:2014"><span class="ec-lmr-10">91</span></a><span class="ec-lmr-10">,</span>
+<a href="bibliography.html#cite.0@henry:2006"><span class="ec-lmr-10">95</span></a><span class="ec-lmr-10">,</span>
+<a href="bibliography.html#cite.0@henry:2007"><span class="ec-lmr-10">96</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-7-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">networks,
+ linked
+ tabular
+ data
+ sets</span> </p></td><td class="td11" id="TBL-72-7-3" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">interactive
+ views</span> </p></td><td class="td10" id="TBL-72-7-4" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">reordering
+ and
+ linking
+ in
+ the
+ interface;
+ analysis
+ left
+ to
+ the
+ user</span> </p></td>
+</tr><tr id="TBL-72-8-"><td class="td01" id="TBL-72-8-1" style="text-align:left;"><!-- l. 340 --><p class="noindent"><span class="ec-lmtt-10">cocross</span> </p></td><td class="td11" id="TBL-72-8-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">any
+ schema
+ of
+ linked
+ tables,
+ one-
+ and
+ two-mode,
+ signed,
+ weighted</span> </p></td><td class="td11" id="TBL-72-8-3" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">one
+ order
+ per
+ set,
+ cells,
+ rankings,
+ conflicts,
+ views</span> </p></td><td class="td10" id="TBL-72-8-4" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">weighted
+ crossings
+ of
+ all
+ relations
+ together,
+ with
+ roles,
+ anchors
+ and
+ time</span> </p></td>
+</tr><tr id="TBL-72-9-"><td class="td01" id="TBL-72-9-1" style="text-align:left;"><!-- l. 340 --><p class="noindent"> </p></td></tr></table>
+</figure>
+</div>
+<!-- l. 343 --><p class="indent">   The closest relative for a single table is the R package <span class="ec-lmtt-10x-x-109">seriation</span>. It
+offers far more methods and criteria for one dissimilarity matrix than
+<span class="ec-lmtt-10x-x-109">cocross.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a></span>, and for a single dense table whose rows and columns may
+be read separately it is the more complete tool. <span class="ec-lmtt-10x-x-109">cocross</span> reimplements
+a representative subset (rank order clustering, bond energy, spectral
+seriation, reciprocal averaging, optimal leaf ordering, annealing and the
+crossing heuristics) so that single-table results can be compared with
+co-ordered ones in the same units, and it adds the crossing criteria and the
+one-sided exact solver. ReorderBench plays the role of a common test set for
+reordering methods in visualisation and complements the pattern gallery of
+<span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.bipartite_pattern.html" title="cocross.datasets.bipartite_pattern in the API reference">bipartite_pattern</a></span>.
+</p><!-- l. 345 --><p class="indent">   The multi-block clustering of Kosztyán, Telcs and Abonyi finds what an
+order cannot: overlapping blocks in sparse data with many modes. The two tools
+are complementary, and <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.from_blockclust.html" title="cocross.io.from_blockclust in the API reference">from_blockclust</a></span> turns its blocks into a hub set
+that co-ordering can draw (section <a href="#x17-48600015.9">15.9</a>). DSM and MDM tools address
+the engineering matrices of chapter <a href="14-case-studies.html#x16-44200014">14</a> with objectives made for them,
+clustering components into modules with interface costs and sequencing
+tasks so that as few marks as possible remain on the feedback side of the
+diagonal; <span class="ec-lmtt-10x-x-109">cocross</span> reads and writes multiple-domain matrices as spreadsheets
+(<span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.from_excel_mdm.html" title="cocross.io.from_excel_mdm in the API reference">from_excel_mdm</a></span>, <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.to_excel_mdm.html" title="cocross.io.to_excel_mdm in the API reference">to_excel_mdm</a></span>) and adds the co-ordering of all
+domains at once, while <a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference"><span class="ec-lmtt-10x-x-109">cohesive_order</span></a> gives it a module-preserving mode.
+Layered graph drawing is where the barycentre heuristic comes from [<a id="x17-490018"></a><a href="bibliography.html#cite.0@sugiyama:1981">34</a>, <a id="x17-490019"></a><a href="bibliography.html#cite.0@eades:1994">40</a>]; its
+software draws graphs rather than tables and takes the layers as given,
+whereas <span class="ec-lmtt-10x-x-109">cocross</span> treats each table as a pair of layers and the schema as
+the graph of layers. Interactive systems for matrices and linked tables
+put the reordering into the hands of the analyst; the interactive page of
+chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a>, with its pinning and re-sorting in the browser, borrows that
+idea.
+</p><!-- l. 347 --><p class="indent">   What none of these tools does, and what <span class="ec-lmtt-10x-x-109">cocross</span> was written for, is to order
+every set of a schema of many linked tables at once by one objective,
+so that the shared sets have one order everywhere, and to carry those
+orders on into cells, rankings, conflicts, anomalies and views. The limits
+described in this chapter mark where it should hand over to one of its
+neighbours.
+                                                                     
+
+                                                                     
+</p>
+<h3 class="sectionHead" id="worked-ch15a"><span class="titlemark">15.14   </span> <a id="x17-49100015.14"></a>Worked example: a benchmark of your own</h3><p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/cocross/blob/gh-pages/notebooks/auto_examples/book/ch15a_benchmark.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/book/ch15a_benchmark.html" target="_blank" rel="noopener">This example in the gallery, with its notebook and script: <code>ch15a_benchmark.py</code></a></p>
+<!-- l. 4 --><p class="noindent">The benchmark reports of the package answer general questions on generated
+data. Before trusting co-ordering on a new kind of data it is worth running a
+small benchmark that looks like that data: the same schema shape, similar sizes
+and a plausible amount of noise. This example builds such a benchmark for
+chains of four sets, applies the three yardsticks of the chapter (chance, the
+planted truth and the blocks), compares four settings of the estimator, repairs
+the blocks with the cell-preserving order, studies the number of restarts, and ends
+with the settings to use.
+</p><!-- l. 14 --><p class="indent">   The example is the script <span class="ec-lmtt-10x-x-109">examples/book/ch15a_benchmark.py</span> of the
+repository; the  <a href="https://complexsystemsintelligence.github.io/cocross/auto_examples/book/ch15a_benchmark.html" target="_blank" rel="noopener">example gallery of the documentation</a> shows it with its outputs
+and offers it as a notebook.
+</p><!-- l. 16 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">15.14.1   </span> <a id="x17-49200015.14.1"></a>Instances that look like the data</h4>
+<!-- l. 18 --><p class="noindent">Suppose the real data are a chain of four sets with a few dozen elements each and
+an unknown, moderate amount of noise. <span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.make_chain.html" title="cocross.datasets.make_chain in the API reference">make_chain</a></span> plants four
+aligned blocks in such a chain; three noise levels and three seeds give nine
+instances, each with its planted orders and block labels.
+</p>
+<!-- l. 24 -->
+<pre class="lstlisting" id="listing-543"><span class="label"><a id="x17-492001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">time</span> 
+</span><span class="label"><a id="x17-492002r2"></a></span> 
+<span class="label"><a id="x17-492003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">matplotlib.pyplot as plt</span> 
+</span><span class="label"><a id="x17-492004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">numpy as np</span> 
+</span><span class="label"><a id="x17-492005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">pandas as pd</span> 
+</span><span class="label"><a id="x17-492006r6"></a></span> 
+<span class="label"><a id="x17-492007r7"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">CoCross, anomaly, cells, datasets, metrics, seriate</span> 
+</span><span class="label"><a id="x17-492008r8"></a></span> 
+<span class="label"><a id="x17-492009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">instances</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= []</span> 
+</span><span class="label"><a id="x17-492010r10"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">noise</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(0.02, 0.05, 0.10):</span> 
+</span><span class="label"><a id="x17-492011r11"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">seed</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">range</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x17-492012r12"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">s, truth = datasets.<a class="api" href="../api/generated/cocross.datasets.make_chain.html" title="cocross.datasets.make_chain in the API reference">make_chain</a>(</span> 
+</span><span class="label"><a id="x17-492013r13"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">(40, 50, 30, 40), noise=noise, random_state=seed</span> 
+</span><span class="label"><a id="x17-492014r14"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x17-492015r15"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">instances.append((noise, seed, s, truth))</span> 
+</span><span class="label"><a id="x17-492016r16"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">s0</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= instances[0][2]</span> 
+</span><span class="label"><a id="x17-492017r17"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">s0</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x17-492018r18"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x17-492019r19"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">links</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">per instance:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x17-492020r20"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">[</span> 
+</span><span class="label"><a id="x17-492021r21"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">sum</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">r</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">matrix</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">nnz</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">r</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">inst[2].relations)</span> 
+</span><span class="label"><a id="x17-492022r22"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">inst</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">instances</span> 
+</span><span class="label"><a id="x17-492023r23"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">],</span> 
+</span><span class="label"><a id="x17-492024r24"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 50 -->
+<pre class="lstlisting" id="listing-544"><span class="label"><a id="x17-492025r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">Schema</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sets</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=[</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">A</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(40)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">B(50), C(30), D(40)], relations=[A-B[core], B-C[core], C-D[c ...</span> 
+</span><span class="label"><a id="x17-492026r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">links</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">per instance: [794, 778, 756, 894, 898, 836, 1076, 1070, 1013]</span></span></pre>
+<!-- l. 55 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">15.14.2   </span> <a id="x17-49300015.14.2"></a>The first yardstick: chance</h4>
+<!-- l. 57 --><p class="noindent">A crossing ratio means something only against random tables of the same size
+                                                                     
+
+                                                                     
+and density. <span class="ec-lmtt-10x-x-109">anomaly.<a class="api" href="../api/generated/cocross.anomaly.structure_test.html" title="cocross.anomaly.structure_test in the API reference">structure_test</a></span> shuffles the entries of every row and
+refits; <span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a></span> on a random table of the same density gives a
+second reference. Both are computed for the first relation of the noisiest
+instance.
+</p>
+<!-- l. 63 -->
+<pre class="lstlisting" id="listing-545"><span class="label"><a id="x17-493001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">seed, s, truth = instances[-1]</span> 
+</span><span class="label"><a id="x17-493002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">rel</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= s.relations[0]</span> 
+</span><span class="label"><a id="x17-493003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">test</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= anomaly.<a class="api" href="../api/generated/cocross.anomaly.structure_test.html" title="cocross.anomaly.structure_test in the API reference">structure_test</a>(rel, n_perm=19, random_state=0)</span> 
+</span><span class="label"><a id="x17-493004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">test</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x17-493005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">a</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= rel.matrix.toarray()</span> 
+</span><span class="label"><a id="x17-493006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">rng</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.random.default_rng(0)</span> 
+</span><span class="label"><a id="x17-493007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">rand</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= (rng.random(a.shape) &lt; (a != 0).mean()).astype(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">float</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x17-493008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">ref</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= seriate.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a>(rand,</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">barycenter</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">random_state=0)</span> 
+</span><span class="label"><a id="x17-493009r9"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x17-493010r10"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">random</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">table of the same density: ratio"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x17-493011r11"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">ref</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/cocross.metrics.crossing_ratio.html" title="cocross.metrics.crossing_ratio in the API reference"><span class="ec-lmtt-8x-x-90">crossing_ratio</span></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">3),</span> 
+</span><span class="label"><a id="x17-493012r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 77 -->
+<pre class="lstlisting" id="listing-546"><span class="label"><a id="x17-493013r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">StructureTest</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">statistic</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=0.4928,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">p_value=0.0500, z=12.50, effect=0.787, n_perm=19)</span> 
+</span><span class="label"><a id="x17-493014r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">random</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">table of the same density: ratio 0.639</span></span></pre>
+<!-- l. 82 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">15.14.3   </span> <a id="x17-49400015.14.3"></a>Four settings of the estimator</h4>
+<!-- l. 84 --><p class="noindent">The settings differ in the update rule, the number of starts and the local search
+after the sweeps. Every fit is scored by its objective relative to the planted orders
+(below 1 means fewer crossings than the truth), by the mean block contiguity
+over the four sets and by its time.
+</p>
+<!-- l. 90 -->
+<pre class="lstlisting" id="listing-547"><span class="label"><a id="x17-494001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">settings</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= {</span> 
+</span><span class="label"><a id="x17-494002r2"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">default</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">{},</span> 
+</span><span class="label"><a id="x17-494003r3"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">median</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">method</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">median</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">},</span></span> 
+<span class="label"><a id="x17-494004r4"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">one</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">random start"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">init</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">random</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">n_init</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">1},</span> 
+</span><span class="label"><a id="x17-494005r5"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">sifting</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">refine</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">sifting</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">},</span></span> 
+<span class="label"><a id="x17-494006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">}</span></span> 
+<span class="label"><a id="x17-494007r7"></a></span> 
+<span class="label"><a id="x17-494008r8"></a></span> 
+<span class="label"><a id="x17-494009r9"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">def</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">contiguity(orders, truth):</span> 
+</span><span class="label"><a id="x17-494010r10"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">return</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">np.mean(</span> 
+</span><span class="label"><a id="x17-494011r11"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">[</span> 
+</span><span class="label"><a id="x17-494012r12"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">datasets.<a class="api" href="../api/generated/cocross.datasets.block_contiguity.html" title="cocross.datasets.block_contiguity in the API reference">block_contiguity</a>(orders[k], truth[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">labels</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">][</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">k</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span> 
+<span class="label"><a id="x17-494013r13"></a></span><span style="color:#000000">            </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">orders</span> 
+</span><span class="label"><a id="x17-494014r14"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">]</span> 
+</span><span class="label"><a id="x17-494015r15"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x17-494016r16"></a></span> 
+<span class="label"><a id="x17-494017r17"></a></span> 
+<span class="label"><a id="x17-494018r18"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">rows</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">models = [], {}</span> 
+</span><span class="label"><a id="x17-494019r19"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">noise, seed, s, truth</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">instances:</span> 
+</span><span class="label"><a id="x17-494020r20"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">planted = metrics.<a class="api" href="../api/generated/cocross.metrics.total_objective.html" title="cocross.metrics.total_objective in the API reference">total_objective</a>(s, truth[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">orders</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span> 
+<span class="label"><a id="x17-494021r21"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">name, kw</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">settings.items():</span> 
+</span><span class="label"><a id="x17-494022r22"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">t0 = time.perf_counter()</span> 
+</span><span class="label"><a id="x17-494023r23"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">m = CoCross(random_state=seed, **kw).fit(s)</span> 
+</span><span class="label"><a id="x17-494024r24"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">dt = time.perf_counter() - t0</span> 
+</span><span class="label"><a id="x17-494025r25"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">obj = metrics.<a class="api" href="../api/generated/cocross.metrics.total_objective.html" title="cocross.metrics.total_objective in the API reference">total_objective</a>(s, m.orders_)</span> 
+</span><span class="label"><a id="x17-494026r26"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">rows.append(</span> 
+</span><span class="label"><a id="x17-494027r27"></a></span><span style="color:#000000">            </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">dict</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x17-494028r28"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">noise=noise,</span> 
+</span><span class="label"><a id="x17-494029r29"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">seed=seed,</span> 
+</span><span class="label"><a id="x17-494030r30"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">setting=name,</span> 
+</span><span class="label"><a id="x17-494031r31"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">rel=obj / planted,</span> 
+</span><span class="label"><a id="x17-494032r32"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">contiguity=contiguity(m.orders_, truth),</span> 
+</span><span class="label"><a id="x17-494033r33"></a></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">seconds=dt,</span> 
+</span><span class="label"><a id="x17-494034r34"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x17-494035r35"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x17-494036r36"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">models[(noise, seed, name)] = m</span> 
+</span><span class="label"><a id="x17-494037r37"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">res</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= pd.DataFrame(rows)</span> 
+</span><span class="label"><a id="x17-494038r38"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">table</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= res.pivot_table(</span> 
+</span><span class="label"><a id="x17-494039r39"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">index=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">setting</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">columns=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">values=[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">rel</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">contiguity</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span> 
+<span class="label"><a id="x17-494040r40"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(3)</span></span> 
+<span class="label"><a id="x17-494041r41"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">table</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x17-494042r42"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">res</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">groupby</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">setting</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">seconds</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">mean</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 134 -->
+<pre class="lstlisting" id="listing-548"><span class="label"><a id="x17-494043r1"></a></span><span style="color:#000000">                 <span class="ec-lmtt-8x-x-90">contiguity                  rel</span> 
+</span><span class="label"><a id="x17-494044r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#000000">                  <span class="ec-lmtt-8x-x-90">0.02   0.05   0.10   0.02   0.05   0.10</span> 
+</span><span class="label"><a id="x17-494045r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">setting</span></span> 
+<span class="label"><a id="x17-494046r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">default</span></span><span style="color:#000000">               <span class="ec-lmtt-8x-x-90">0.919  0.670  0.383  0.769  0.828  0.847</span> 
+</span><span class="label"><a id="x17-494047r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">median</span></span><span style="color:#000000">                <span class="ec-lmtt-8x-x-90">1.000  0.924  0.749  0.772  0.829  0.844</span> 
+</span><span class="label"><a id="x17-494048r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">one</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">random start      0.892  0.616  0.295  0.795  0.853  0.880</span> 
+</span><span class="label"><a id="x17-494049r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sifting</span></span><span style="color:#000000">               <span class="ec-lmtt-8x-x-90">1.000  0.856  0.666  0.749  0.809  0.833</span> 
+</span><span class="label"><a id="x17-494050r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">setting</span></span> 
+<span class="label"><a id="x17-494051r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">default</span></span><span style="color:#000000">             <span class="ec-lmtt-8x-x-90">0.143</span> 
+</span><span class="label"><a id="x17-494052r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">median</span></span><span style="color:#000000">              <span class="ec-lmtt-8x-x-90">0.130</span> 
+</span><span class="label"><a id="x17-494053r11"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">one</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">random start    0.021</span> 
+</span><span class="label"><a id="x17-494054r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sifting</span></span><span style="color:#000000">             <span class="ec-lmtt-8x-x-90">0.167</span> 
+</span><span class="label"><a id="x17-494055r13"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">Name</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">seconds, dtype: float64</span></span></pre>
+<!-- l. 150 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">15.14.4   </span> <a id="x17-49500015.14.4"></a>Reading the table</h4>
+<!-- l. 152 --><p class="noindent">Every setting reaches fewer crossings than the planted orders, and sifting reaches
+the fewest at every noise level. The contiguity columns tell the other half of the
+story: with the default barycentre the blocks stay one run only at low noise and
+                                                                     
+
+                                                                     
+break up as the noise grows. The median update, whose positions a stray link
+moves less, keeps the blocks best at almost the same objective, and sifting also
+helps. The single random start is the cheapest and the worst on both
+counts.
+</p>
+<!-- l. 161 -->
+<pre class="lstlisting" id="listing-549"><span class="label"><a id="x17-495001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">best</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= res.groupby([</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">setting</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">rel</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">mean</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">unstack</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span> 
+<span class="label"><a id="x17-495002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">lowest</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">objective per noise:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">best.idxmin(axis=1).to_dict())</span> 
+</span><span class="label"><a id="x17-495003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">cont</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= res.groupby([</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">setting</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">contiguity</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">mean</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">unstack</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span> 
+<span class="label"><a id="x17-495004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">best</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">contiguity per noise:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cont.idxmax(axis=1).to_dict())</span></span></pre>
+<!-- l. 167 -->
+<pre class="lstlisting" id="listing-550"><span class="label"><a id="x17-495005r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">lowest</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">objective per noise: {0.02: ’sifting’, 0.05: ’sifting’, 0.1: ’sifting’}</span> 
+</span><span class="label"><a id="x17-495006r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">best</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">contiguity per noise: {0.02: ’median’, 0.05: ’median’, 0.1: ’median’}</span></span></pre>
+<!-- l. 172 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">15.14.5   </span> <a id="x17-49600015.14.5"></a>The third yardstick: the blocks</h4>
+<!-- l. 174 --><p class="noindent"><span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference">cohesive_order</a></span> makes the blocks part of the search: it cuts every set
+into cells, orders the cells as units and the members within them, and keeps a
+round only if the crossings stay within five per cent of the start. It is applied to
+the default fit of every instance.
+</p>
+<!-- l. 179 -->
+<pre class="lstlisting" id="listing-551"><span class="label"><a id="x17-496001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= []</span> 
+</span><span class="label"><a id="x17-496002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">noise, seed, s, truth</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">instances:</span> 
+</span><span class="label"><a id="x17-496003r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">m = models[(noise, seed,</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">default</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span> 
+<span class="label"><a id="x17-496004r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">planted = metrics.<a class="api" href="../api/generated/cocross.metrics.total_objective.html" title="cocross.metrics.total_objective in the API reference">total_objective</a>(s, truth[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">orders</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span> 
+<span class="label"><a id="x17-496005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">coh = cells.<a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference">cohesive_order</a>(m, random_state=0)</span> 
+</span><span class="label"><a id="x17-496006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">rows.append(</span> 
+</span><span class="label"><a id="x17-496007r7"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">dict</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x17-496008r8"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">noise=noise,</span> 
+</span><span class="label"><a id="x17-496009r9"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">seed=seed,</span> 
+</span><span class="label"><a id="x17-496010r10"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">rel_before=m.objective_ / planted,</span> 
+</span><span class="label"><a id="x17-496011r11"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">rel_after=coh.objective_ / planted,</span> 
+</span><span class="label"><a id="x17-496012r12"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">contiguity_before=contiguity(m.orders_, truth),</span> 
+</span><span class="label"><a id="x17-496013r13"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">contiguity_after=contiguity(coh.orders_, truth),</span> 
+</span><span class="label"><a id="x17-496014r14"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x17-496015r15"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x17-496016r16"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">coh_res</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= pd.DataFrame(rows)</span> 
+</span><span class="label"><a id="x17-496017r17"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">coh_res</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">groupby</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">mean</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">drop</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">columns</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">seed</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 198 -->
+<pre class="lstlisting" id="listing-552"><span class="label"><a id="x17-496018r1"></a></span><span style="color:#000000">       <span class="ec-lmtt-8x-x-90">rel_before  rel_after  contiguity_before  contiguity_after</span> 
+</span><span class="label"><a id="x17-496019r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">noise</span></span> 
+<span class="label"><a id="x17-496020r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">0.02</span></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">0.769      0.749              0.919             1.000</span> 
+</span><span class="label"><a id="x17-496021r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">0.05</span></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">0.828      0.811              0.670             0.967</span> 
+</span><span class="label"><a id="x17-496022r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">0.10</span></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">0.847      0.838              0.383             0.944</span></span></pre>
+<!-- l. 206 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">15.14.6   </span> <a id="x17-49700015.14.6"></a>How many restarts</h4>
+<!-- l. 208 --><p class="noindent">The default of eight starts is a compromise. On the noisiest instance the objective
+and the time are recorded for one to sixteen starts. The first start is the spectral
+one, and on this instance it is already as good as the best of many: the
+                                                                     
+
+                                                                     
+time grows with the starts and the objective hardly moves. The restarts
+are insurance against the rare instance on which the spectral start is
+poor.
+</p>
+<!-- l. 215 -->
+<pre class="lstlisting" id="listing-553"><span class="label"><a id="x17-497001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">seed, s, truth = instances[-1]</span> 
+</span><span class="label"><a id="x17-497002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">planted</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= metrics.<a class="api" href="../api/generated/cocross.metrics.total_objective.html" title="cocross.metrics.total_objective in the API reference">total_objective</a>(s, truth[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">orders</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span> 
+<span class="label"><a id="x17-497003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">n_init</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(1, 2, 4, 8, 16):</span> 
+</span><span class="label"><a id="x17-497004r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">t0 = time.perf_counter()</span> 
+</span><span class="label"><a id="x17-497005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">m = CoCross(n_init=n_init, random_state=0).fit(s)</span> 
+</span><span class="label"><a id="x17-497006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">dt = time.perf_counter() - t0</span> 
+</span><span class="label"><a id="x17-497007r7"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x17-497008r8"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">n_init</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">={</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">n_init</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:2</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">d</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">rel={m.objective_ / planted:.4f}"</span> 
+</span><span class="label"><a id="x17-497009r9"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">seconds={dt:.2f}"</span> 
+</span><span class="label"><a id="x17-497010r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 227 -->
+<pre class="lstlisting" id="listing-554"><span class="label"><a id="x17-497011r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">n_init</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">1  rel=0.8397  seconds=0.02</span> 
+</span><span class="label"><a id="x17-497012r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">n_init</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">2  rel=0.8397  seconds=0.04</span> 
+</span><span class="label"><a id="x17-497013r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">n_init</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">4  rel=0.8397  seconds=0.07</span> 
+</span><span class="label"><a id="x17-497014r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">n_init</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">8  rel=0.8397  seconds=0.14</span> 
+</span><span class="label"><a id="x17-497015r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">n_init</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=16</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">rel=0.8396  seconds=0.30</span></span></pre>
+<!-- l. 235 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">15.14.7   </span> <a id="x17-49800015.14.7"></a>The trade-off in one picture</h4>
+<!-- l. 237 --><p class="noindent">Each point is one setting at one noise level: its objective relative to the truth
+against its block contiguity. The cohesive order is added as a fifth setting; it
+moves up, towards whole blocks, and slightly to the left, towards fewer crossings,
+at every noise level.
+</p>
+<!-- l. 242 -->
+<pre class="lstlisting" id="listing-555"><span class="label"><a id="x17-498001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fig</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">ax = plt.subplots(figsize=(7.2, 4.2))</span> 
+</span><span class="label"><a id="x17-498002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">colours</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">dict</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x17-498003r3"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">zip</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x17-498004r4"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">list</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">settings</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">+ [</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">cohesive</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">order"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span> 
+<span class="label"><a id="x17-498005r5"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">#0072</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">B2</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">#</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">E69F00</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">#6</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">B7785</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">#009</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">E73</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">#</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">D55E00</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span> 
+<span class="label"><a id="x17-498006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x17-498007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x17-498008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">marks</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= {0.02:</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">o</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.05:</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.10:</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">^</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">}</span></span> 
+<span class="label"><a id="x17-498009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">g</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= res.groupby([</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">setting</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">rel</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">contiguity</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]].</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">mean</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span> 
+<span class="label"><a id="x17-498010r10"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(name, noise), row</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">g.iterrows():</span> 
+</span><span class="label"><a id="x17-498011r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">ax.scatter(</span> 
+</span><span class="label"><a id="x17-498012r12"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">row.rel,</span> 
+</span><span class="label"><a id="x17-498013r13"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">row.contiguity,</span> 
+</span><span class="label"><a id="x17-498014r14"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">color=colours[name],</span> 
+</span><span class="label"><a id="x17-498015r15"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">marker=marks[noise],</span> 
+</span><span class="label"><a id="x17-498016r16"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">s=60,</span> 
+</span><span class="label"><a id="x17-498017r17"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x17-498018r18"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">c</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= coh_res.groupby(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">rel_after</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">contiguity_after</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]].</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">mean</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span> 
+<span class="label"><a id="x17-498019r19"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">noise, row</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">c.iterrows():</span> 
+</span><span class="label"><a id="x17-498020r20"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">ax.scatter(</span> 
+</span><span class="label"><a id="x17-498021r21"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">row.rel_after,</span> 
+</span><span class="label"><a id="x17-498022r22"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">row.contiguity_after,</span> 
+</span><span class="label"><a id="x17-498023r23"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">color=colours[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">cohesive</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">order"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span> 
+<span class="label"><a id="x17-498024r24"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">marker=marks[noise],</span> 
+</span><span class="label"><a id="x17-498025r25"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">s=60,</span> 
+</span><span class="label"><a id="x17-498026r26"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x17-498027r27"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">name, col</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">colours.items():</span> 
+</span><span class="label"><a id="x17-498028r28"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">ax.scatter([], [], color=col, label=name, s=50)</span> 
+</span><span class="label"><a id="x17-498029r29"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">ax</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">set_xlabel</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">objective</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">/ planted objective"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">fontsize=11)</span> 
+</span><span class="label"><a id="x17-498030r30"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">ax</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">set_ylabel</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">mean</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">block contiguity"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">fontsize=11)</span> 
+</span><span class="label"><a id="x17-498031r31"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">ax</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">tick_params</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">labelsize</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=10)</span></span> 
+<span class="label"><a id="x17-498032r32"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">ax</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">legend</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">frameon</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">False</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">fontsize=10, loc=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">lower</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">left"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">ncol=2)</span> 
+</span><span class="label"><a id="x17-498033r33"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fig</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">tight_layout</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span></pre>
+<figure class="figure">
+<!-- l. 278 --><p class="noindent"><img alt="Figure 15.16" class="exfig" src="figures/worked_ch15a_1.png"/> <a id="x17-498034r16"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.16. </span></span><span class="content"><span class="ec-lmr-10">Objective relative to the planted orders against block contiguity
+for four settings of the estimator and the cohesive order, at noise 0.02 (circles), 0.05
+(squares) and 0.10 (triangles).</span> </span></figcaption><!-- tex4ht:label?: x17-498034r16  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">15.14.8   </span> <a id="x17-49900015.14.8"></a>What to do next</h4>
+<!-- l. 284 --><p class="noindent">For data like these the default fit followed by the cohesive order is the
+setting to use: its crossings are close to those of sifting and its blocks
+are nearly whole at every noise level. Where the cohesive order is too
+slow, the median update is the next best choice. The structure test says
+that the structure is real, so the cells may be read. On the real data
+the same script is run with the generator replaced by the data and the
+planted orders dropped; the chance yardstick and the cohesive order still
+apply.
+</p>
+<!-- l. 293 -->
+<pre class="lstlisting" id="listing-556"><span class="label"><a id="x17-499001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">summary</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= pd.DataFrame(</span> 
+</span><span class="label"><a id="x17-499002r2"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">{</span> 
+</span><span class="label"><a id="x17-499003r3"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">default</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cont[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">default</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span> 
+<span class="label"><a id="x17-499004r4"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">cohesive</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">coh_res.groupby(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">contiguity_after</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">mean</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x17-499005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">}</span> 
+</span><span class="label"><a id="x17-499006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">round</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(3)</span></span> 
+<span class="label"><a id="x17-499007r7"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">summary</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 302 -->
+<pre class="lstlisting" id="listing-557"><span class="label"><a id="x17-499008r1"></a></span><span style="color:#000000">       <span class="ec-lmtt-8x-x-90">default  cohesive</span> 
+</span><span class="label"><a id="x17-499009r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">noise</span></span> 
+<span class="label"><a id="x17-499010r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">0.02</span></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">0.919     1.000</span> 
+</span><span class="label"><a id="x17-499011r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">0.05</span></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">0.670     0.967</span> 
+</span><span class="label"><a id="x17-499012r5"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">0.10</span></span><span style="color:#000000">     <span class="ec-lmtt-8x-x-90">0.383     0.944</span></span></pre>
+<div class="box summarybox">
+<!-- l. 351 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Evaluation, limits and software design</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Three yardsticks judge an order: the exact optimum (small problems),
+     a planted truth (generated data) and chance (random tables of the
+     same size and density); the benchmark scripts <span class="ec-lmtt-10x-x-109">benchmarks/run.py</span>
+     and <span class="ec-lmtt-10x-x-109">benchmarks/seriation.py</span> apply them.
+     </li>
+<li class="itemize">The barycentre comes within a few per cent of the one-sided optimum,
+     and sifting closes the gap; on planted schemas sweeps with restarts
+     and sifting beat every spectral method and reach fewer crossings than
+     the truth.
+     </li>
+<li class="itemize">Crossings and bond energy reward different orders; classical seriation
+     methods order rows and columns separately and lose on crossings,
+     crossing heuristics lose on bond energy.
+     </li>
+<li class="itemize">Time and memory grow linearly with the number of links; a million
+     links take seconds to count and tens of seconds to fit, and the multilevel
+     scheme cuts the cost of restarts.
+     </li>
+<li class="itemize">A crossing ratio means something only against random tables of the
+     same  size  and  density:  small  sparse  random  tables  reach  very  low
+     ratios.
+     </li>
+<li class="itemize">Fewer crossings can break modules; <span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference">cohesive_order</a></span> with the
+     modularity objective keeps them whole at almost no cost in crossings.
+     </li>
+<li class="itemize">Dense tables, overlapping groups and noisy bands are weak spots: make
+     dense tables sparse, find overlapping groups with a block method and
+     draw them as a hub set, and judge bands by their bandwidth as well.
+     </li>
+<li class="itemize">The  interface  rests  on  a  schema,  orders  as  dictionaries  and  a
+     scikit-learn estimator; any object with <span class="ec-lmtt-10x-x-109">orders_</span> and <span class="ec-lmtt-10x-x-109">schema_</span> works
+     with every downstream function.</li></ul>
+</div>
+<!-- l. 43 -->
+<!-- l. 43 --><p class="indent"> <a id="tailmain_webch15.html"></a> </p>
+<nav class='pager'><a class='prev' href='14-case-studies.html'><small>Previous</small>Case studies</a><a class='next' href='a-software-overview.html'><small>Next</small>Software overview</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x17-47600015.1'>15.1 Three yardsticks for an order</a></li><li><a href='#x17-47700015.2'>15.2 How close the heuristics come to the optimum</a></li><li><a href='#x17-47800015.3'>15.3 Co-ordering planted schemas</a></li><li><a href='#x17-47900015.4'>15.4 Single-table methods side by side</a></li><li><a href='#x17-48200015.5'>15.5 Runtime, memory and scale</a></li><li><a href='#x17-48300015.6'>15.6 When there is nothing to see</a></li><li><a href='#x17-48400015.7'>15.7 When modules must stay whole</a></li><li><a href='#x17-48500015.8'>15.8 When the table is very dense</a></li><li><a href='#x17-48600015.9'>15.9 When groups overlap</a></li><li><a href='#x17-48700015.10'>15.10 When the pattern is a band</a></li><li><a href='#x17-48800015.11'>15.11 Other limits in brief</a></li><li><a href='#x17-48900015.12'>15.12 The design of the programming interface</a></li><li><a href='#x17-49000015.13'>15.13 How cocross relates to other software</a></li><li><a href='#x17-49100015.14'>15.14 Worked example: a benchmark of your own</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../cocross-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/cocross' target="_blank" rel="noopener">cocross</a> (MIT) · <code>pip install cocross</code></footer>
+</body>
+</html>

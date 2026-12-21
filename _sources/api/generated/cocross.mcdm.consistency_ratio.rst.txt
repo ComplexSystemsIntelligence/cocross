@@ -1,0 +1,15 @@
+﻿cocross.mcdm.consistency\_ratio
+===============================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: consistency_ratio
+
+.. include:: /api/book_links/cocross.mcdm.consistency_ratio.rst
+
+.. minigallery:: cocross.mcdm.consistency_ratio cocross.consistency_ratio
+   :add-heading: Examples that use consistency_ratio
+
+.. raw:: html
+
+    <div class="clearer"></div>

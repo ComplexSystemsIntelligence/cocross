@@ -1,0 +1,15 @@
+﻿cocross.weights.split\_signed
+=============================
+
+.. currentmodule:: cocross.weights
+
+.. autofunction:: split_signed
+
+.. include:: /api/book_links/cocross.weights.split_signed.rst
+
+.. minigallery:: cocross.weights.split_signed cocross.split_signed
+   :add-heading: Examples that use split_signed
+
+.. raw:: html
+
+    <div class="clearer"></div>

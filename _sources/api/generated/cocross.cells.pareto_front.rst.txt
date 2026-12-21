@@ -1,0 +1,15 @@
+﻿cocross.cells.pareto\_front
+===========================
+
+.. currentmodule:: cocross.cells
+
+.. autofunction:: pareto_front
+
+.. include:: /api/book_links/cocross.cells.pareto_front.rst
+
+.. minigallery:: cocross.cells.pareto_front cocross.pareto_front
+   :add-heading: Examples that use pareto_front
+
+.. raw:: html
+
+    <div class="clearer"></div>

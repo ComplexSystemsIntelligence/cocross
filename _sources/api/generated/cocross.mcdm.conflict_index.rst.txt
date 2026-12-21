@@ -1,0 +1,15 @@
+﻿cocross.mcdm.conflict\_index
+============================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: conflict_index
+
+.. include:: /api/book_links/cocross.mcdm.conflict_index.rst
+
+.. minigallery:: cocross.mcdm.conflict_index cocross.conflict_index
+   :add-heading: Examples that use conflict_index
+
+.. raw:: html
+
+    <div class="clearer"></div>

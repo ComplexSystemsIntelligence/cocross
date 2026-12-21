@@ -1,0 +1,15 @@
+﻿cocross.datasets.bipartite\_pattern
+===================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: bipartite_pattern
+
+.. include:: /api/book_links/cocross.datasets.bipartite_pattern.rst
+
+.. minigallery:: cocross.datasets.bipartite_pattern cocross.bipartite_pattern
+   :add-heading: Examples that use bipartite_pattern
+
+.. raw:: html
+
+    <div class="clearer"></div>

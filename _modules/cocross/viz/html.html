@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cocross.viz.html &#8212; cocross</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=fff36ec1" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/cocross/viz/html';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://complexsystemsintelligence.github.io/cocross/_modules/cocross/viz/html.html" />
+    <link rel="icon" href="../../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">cocross</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../choosing.html">
+    Reordering linked matrices in Python: choosing a package
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/cocross/book/">
+    The book
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/cocross" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/cocross/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../choosing.html">
+    Reordering linked matrices in Python: choosing a package
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/cocross/book/">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/cocross" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/cocross/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">cocross.viz.html</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for cocross.viz.html</h1><div class="highlight"><pre>
+<span></span><span class="c1"># ruff: noqa: E501</span>
+<span class="sd">"""Self-contained interactive HTML view of a co-ordered schema.</span>
+
+<span class="sd">:func:`to_html` writes one HTML file with the data embedded as JSON, the</span>
+<span class="sd">views drawn as inline SVG by a short plain JavaScript program, and no</span>
+<span class="sd">external resources (no CDN, no network), so the page opens offline and can</span>
+<span class="sd">be mailed or archived.  The page has two linked views: the tables (every</span>
+<span class="sd">relation in its block of the mosaic) and the layers (every set as a vertical</span>
+<span class="sd">list, links between neighbouring layers).  Hovering over an element</span>
+<span class="sd">highlights its links and partners in both views; tooltips give labels and</span>
+<span class="sd">weights.  Clicking an element pins it to the front of its set and re-runs a</span>
+<span class="sd">small barycentre sweep in the browser, so the other elements follow (a human</span>
+<span class="sd">in the loop); the table of crossings is updated after every pin.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">html</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_html</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._style</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_theme</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"to_html"</span><span class="p">]</span>
+
+<span class="n">_PIN_LIMIT</span> <span class="o">=</span> <span class="mi">2000</span>  <span class="c1"># elements: above this the page does not re-order in the browser</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_payload</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">cells</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">sets</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">max_elements</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">max_links</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+             <span class="n">theme</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">expected_crossings</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.layered</span><span class="w"> </span><span class="kn">import</span> <span class="n">_layer_path</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.static</span><span class="w"> </span><span class="kn">import</span> <span class="n">_bin_map</span><span class="p">,</span> <span class="n">_cell_ids</span><span class="p">,</span> <span class="n">_labels</span><span class="p">,</span> <span class="n">_oriented</span><span class="p">,</span> <span class="n">_resolve</span>
+
+    <span class="n">schema</span><span class="p">,</span> <span class="n">orders</span><span class="p">,</span> <span class="n">ratios</span> <span class="o">=</span> <span class="n">_resolve</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="n">crossings</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"crossings_"</span><span class="p">,</span> <span class="p">{})</span> <span class="ow">or</span> <span class="p">{})</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">crossings</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">schema</span><span class="o">.</span><span class="n">relations</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">relation_crossings</span>
+
+        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">schema</span><span class="o">.</span><span class="n">relations</span><span class="p">:</span>
+            <span class="n">crossings</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">relation_crossings</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">orders</span><span class="p">)))</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">sets</span><span class="p">)</span> <span class="k">if</span> <span class="n">sets</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">schema</span><span class="o">.</span><span class="n">sets</span><span class="p">)</span>
+    <span class="n">sizes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">schema</span><span class="o">.</span><span class="n">sets</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">n</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">names</span><span class="p">])</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">sizes</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="n">binned</span> <span class="o">=</span> <span class="n">total</span> <span class="o">&gt;</span> <span class="n">max_elements</span>
+    <span class="n">nb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">sizes</span> <span class="o">*</span> <span class="n">max_elements</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">total</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span> <span class="k">if</span> <span class="n">binned</span> <span class="k">else</span> <span class="n">sizes</span>
+    <span class="n">nb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">nb</span><span class="p">,</span> <span class="n">sizes</span><span class="p">)</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="n">_cell_ids</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span> <span class="n">schema</span><span class="p">,</span> <span class="n">orders</span><span class="p">)</span>
+    <span class="n">out_sets</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">n_s</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">sizes</span><span class="p">,</span> <span class="n">nb</span><span class="p">):</span>
+        <span class="n">lab</span> <span class="o">=</span> <span class="n">_labels</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">orders</span><span class="p">[</span><span class="n">s</span><span class="p">])</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">schema</span><span class="o">.</span><span class="n">sets</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">weights</span>
+        <span class="n">wv</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">w</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="nb">float</span><span class="p">)[</span><span class="n">orders</span><span class="p">[</span><span class="n">s</span><span class="p">]]</span>
+        <span class="k">if</span> <span class="n">binned</span> <span class="ow">and</span> <span class="n">b</span> <span class="o">&lt;</span> <span class="n">n_s</span><span class="p">:</span>
+            <span class="n">bins</span> <span class="o">=</span> <span class="n">_bin_map</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n_s</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">bins</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="n">last</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">first</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n_s</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="n">lab</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lab</span><span class="p">[</span><span class="n">a</span><span class="p">]</span><span class="si">}</span><span class="s2"> … </span><span class="si">{</span><span class="n">lab</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">c</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">)"</span> <span class="k">if</span> <span class="n">c</span> <span class="o">&gt;</span> <span class="n">a</span> <span class="k">else</span> <span class="n">lab</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">last</span><span class="p">)]</span>
+            <span class="k">if</span> <span class="n">wv</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">wv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">bins</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">wv</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+        <span class="n">cid</span> <span class="o">=</span> <span class="n">ids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">cid</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">binned</span> <span class="ow">and</span> <span class="n">b</span> <span class="o">&lt;</span> <span class="n">n_s</span><span class="p">:</span>
+            <span class="n">bins</span> <span class="o">=</span> <span class="n">_bin_map</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n_s</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+            <span class="n">cid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">cid</span><span class="p">[</span><span class="n">bins</span> <span class="o">==</span> <span class="n">k</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">))])</span>
+        <span class="n">out_sets</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">s</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_s</span><span class="p">),</span> <span class="s2">"m"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="s2">"labels"</span><span class="p">:</span> <span class="n">lab</span><span class="p">,</span>
+                         <span class="s2">"cells"</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">cid</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">cid</span><span class="p">],</span>
+                         <span class="s2">"weights"</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">wv</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">wv</span><span class="p">]})</span>
+    <span class="n">rels</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">per</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="n">max_links</span> <span class="o">//</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">schema</span><span class="o">.</span><span class="n">relations</span><span class="p">)))</span>
+    <span class="n">dropped</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">schema</span><span class="o">.</span><span class="n">relations</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">source</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">names</span> <span class="ow">or</span> <span class="n">r</span><span class="o">.</span><span class="n">target</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">target</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_matrix</span><span class="p">(</span><span class="n">_oriented</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">a</span><span class="p">))</span>
+        <span class="n">pa</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">int</span><span class="p">)</span>
+        <span class="n">pa</span><span class="p">[</span><span class="n">orders</span><span class="p">[</span><span class="n">a</span><span class="p">]]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">pb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="nb">int</span><span class="p">)</span>
+        <span class="n">pb</span><span class="p">[</span><span class="n">orders</span><span class="p">[</span><span class="n">b</span><span class="p">]]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">ra</span><span class="p">,</span> <span class="n">rb</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">pa</span><span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">row</span><span class="p">],</span> <span class="n">pb</span><span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">col</span><span class="p">],</span> <span class="n">m</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">binned</span><span class="p">:</span>
+            <span class="n">ia</span><span class="p">,</span> <span class="n">ib</span> <span class="o">=</span> <span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+            <span class="n">ra</span> <span class="o">=</span> <span class="n">_bin_map</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">nb</span><span class="p">[</span><span class="n">ia</span><span class="p">]))[</span><span class="n">ra</span><span class="p">]</span>
+            <span class="n">rb</span> <span class="o">=</span> <span class="n">_bin_map</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">nb</span><span class="p">[</span><span class="n">ib</span><span class="p">]))[</span><span class="n">rb</span><span class="p">]</span>
+            <span class="n">agg</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_matrix</span><span class="p">((</span><span class="n">w</span><span class="p">,</span> <span class="p">(</span><span class="n">ra</span><span class="p">,</span> <span class="n">rb</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">nb</span><span class="p">[</span><span class="n">ia</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">nb</span><span class="p">[</span><span class="n">ib</span><span class="p">])))</span>
+            <span class="n">agg</span><span class="o">.</span><span class="n">sum_duplicates</span><span class="p">()</span>
+            <span class="n">ra</span><span class="p">,</span> <span class="n">rb</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">agg</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="n">agg</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">agg</span><span class="o">.</span><span class="n">data</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">w</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">complete</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">keep</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">per</span><span class="p">:</span>
+            <span class="n">keep</span> <span class="o">=</span> <span class="n">keep</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">keep</span><span class="p">]),</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)[:</span><span class="n">per</span><span class="p">]]</span>
+            <span class="n">dropped</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">-</span> <span class="n">per</span>
+            <span class="n">complete</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">aw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+        <span class="n">wmax</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">aw</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">)</span> <span class="k">if</span> <span class="n">binned</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">aw</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">20</span> <span class="k">else</span> <span class="n">aw</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">aw</span><span class="p">)</span> <span class="k">else</span> <span class="mf">1.0</span>
+        <span class="n">links</span> <span class="o">=</span> <span class="p">[[</span><span class="nb">int</span><span class="p">(</span><span class="n">ra</span><span class="p">[</span><span class="n">e</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">rb</span><span class="p">[</span><span class="n">e</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">e</span><span class="p">],</span> <span class="mi">6</span><span class="p">))]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">keep</span><span class="p">]</span>
+        <span class="n">rels</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">:</span> <span class="n">a</span><span class="p">,</span> <span class="s2">"target"</span><span class="p">:</span> <span class="n">b</span><span class="p">,</span> <span class="s2">"role"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">role</span><span class="p">,</span> <span class="s2">"signed"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">signed</span><span class="p">),</span>
+            <span class="s2">"oneMode"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">one_mode</span><span class="p">),</span> <span class="s2">"ratio"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ratios</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">))),</span>
+            <span class="s2">"crossings"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">crossings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">))),</span> <span class="s2">"nnz"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">nnz</span><span class="p">),</span>
+            <span class="s2">"expected"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">expected_crossings</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">matrix</span><span class="p">)),</span> <span class="s2">"strength"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">strength</span><span class="p">),</span>
+            <span class="s2">"complete"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">complete</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">binned</span><span class="p">),</span>
+            <span class="s2">"binary"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">aw</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">aw</span><span class="p">,</span> <span class="n">aw</span><span class="p">[</span><span class="mi">0</span><span class="p">])),</span>
+            <span class="s2">"shape"</span><span class="p">:</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])],</span> <span class="s2">"wmax"</span><span class="p">:</span> <span class="n">wmax</span><span class="p">,</span> <span class="s2">"links"</span><span class="p">:</span> <span class="n">links</span><span class="p">,</span>
+        <span class="p">})</span>
+    <span class="n">th</span> <span class="o">=</span> <span class="n">get_theme</span><span class="p">(</span><span class="n">theme</span><span class="p">)</span>
+    <span class="n">linked</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"target"</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rels</span><span class="p">)]</span>
+    <span class="n">layers</span> <span class="o">=</span> <span class="n">_layer_path</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">linked</span><span class="p">)</span> <span class="k">if</span> <span class="n">linked</span> <span class="k">else</span> <span class="p">[]</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"sets"</span><span class="p">:</span> <span class="n">out_sets</span><span class="p">,</span> <span class="s2">"relations"</span><span class="p">:</span> <span class="n">rels</span><span class="p">,</span> <span class="s2">"binned"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">binned</span><span class="p">),</span> <span class="s2">"dropped"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">dropped</span><span class="p">),</span>
+        <span class="s2">"kind"</span><span class="p">:</span> <span class="n">schema</span><span class="o">.</span><span class="n">kind</span><span class="p">(),</span> <span class="s2">"objective"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"objective_"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">))),</span>
+        <span class="s2">"layers"</span><span class="p">:</span> <span class="n">layers</span><span class="p">,</span> <span class="s2">"canPin"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="ow">not</span> <span class="n">binned</span> <span class="ow">and</span> <span class="n">total</span> <span class="o">&lt;=</span> <span class="n">_PIN_LIMIT</span><span class="p">),</span>
+        <span class="s2">"theme"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"seq"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">th</span><span class="o">.</span><span class="n">seq</span><span class="p">),</span> <span class="s2">"pos"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">pos</span><span class="p">,</span> <span class="s2">"neg"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">neg</span><span class="p">,</span> <span class="s2">"mid"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">mid</span><span class="p">,</span> <span class="s2">"paper"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">paper</span><span class="p">,</span>
+                  <span class="s2">"ink"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">ink</span><span class="p">,</span> <span class="s2">"muted"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">muted</span><span class="p">,</span> <span class="s2">"brand"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">brand</span><span class="p">,</span> <span class="s2">"accent"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">accent</span><span class="p">,</span> <span class="s2">"grid"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+                  <span class="s2">"cat"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">th</span><span class="o">.</span><span class="n">categorical</span><span class="p">)},</span>
+    <span class="p">}</span>
+
+
+<span class="n">_CSS</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">:root{--ink:</span><span class="si">%(ink)s</span><span class="s2">;--muted:</span><span class="si">%(muted)s</span><span class="s2">;--brand:</span><span class="si">%(brand)s</span><span class="s2">;--accent:</span><span class="si">%(accent)s</span><span class="s2">;--paper:</span><span class="si">%(paper)s</span><span class="s2">;</span>
+<span class="s2">--grid:</span><span class="si">%(grid)s</span><span class="s2">;--neg:</span><span class="si">%(neg)s</span><span class="s2">;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}</span>
+<span class="s2">body{margin:0;background:#fff}</span>
+<span class="s2">header{padding:14px 20px 6px;border-bottom:3px solid var(--brand)}</span>
+<span class="s2">h1{font-size:19px;margin:0 0 4px;color:var(--brand)}</span>
+<span class="s2">h3{font-size:14px;margin:4px 0 6px;color:var(--brand)}</span>
+<span class="s2">.sub{color:var(--muted);font-size:13px}</span>
+<span class="s2">.bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:8px 20px;border-bottom:1px solid var(--grid);</span>
+<span class="s2">font-size:13px;background:var(--paper)}</span>
+<span class="s2">.bar label{cursor:pointer;white-space:nowrap}</span>
+<span class="s2">.bar input[type=search]{padding:3px 6px;border:1px solid #c9d0d6;border-radius:4px;font-size:13px}</span>
+<span class="s2">.bar button{padding:3px 10px;border:1px solid var(--brand);border-radius:4px;background:#fff;color:var(--brand);</span>
+<span class="s2">cursor:pointer}</span>
+<span class="s2">.bar button:disabled{opacity:.4;cursor:default}</span>
+<span class="s2">main{display:flex;flex-wrap:wrap;gap:22px;padding:14px 20px;align-items:flex-start}</span>
+<span class="s2">.panel{max-width:100</span><span class="si">%%</span><span class="s2">}</span>
+<span class="s2">.scroll{overflow:auto;max-width:100</span><span class="si">%%</span><span class="s2">;border:1px solid var(--grid);border-radius:6px}</span>
+<span class="s2">#info{flex:1 1 100</span><span class="si">%%</span><span class="s2">;font-size:13px}</span>
+<span class="s2">table{border-collapse:collapse;width:100</span><span class="si">%%</span><span class="s2">;max-width:980px;font-size:12.5px}</span>
+<span class="s2">th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid #c9d0d6;padding:4px 6px}</span>
+<span class="s2">td{padding:4px 6px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}</span>
+<span class="s2">td.num{text-align:right;white-space:nowrap}</span>
+<span class="s2">td.better{color:#007a52;font-weight:600} td.worse{color:var(--neg);font-weight:600}</span>
+<span class="s2">.rbar{height:8px;border-radius:2px;background:var(--brand);display:inline-block;vertical-align:middle}</span>
+<span class="s2">#tip{position:fixed;pointer-events:none;background:#fff;border:1px solid #c9d0d6;border-radius:5px;</span>
+<span class="s2">padding:6px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;max-width:320px;z-index:9}</span>
+<span class="s2">#tip b{color:var(--brand)}</span>
+<span class="s2">svg text{font-size:10px;fill:var(--ink)}</span>
+<span class="s2">svg .lab{cursor:pointer}</span>
+<span class="s2">svg .lab:hover{fill:var(--accent)}</span>
+<span class="s2">svg .setname{font-weight:700;fill:var(--brand);font-size:12px}</span>
+<span class="s2">svg rect.lk,svg line.ln,svg path.ln{cursor:pointer}</span>
+<span class="s2">svg line.deco,svg .deco{pointer-events:none}</span>
+<span class="s2">svg.focus rect.lk</span><span class="si">{opacity:.12}</span>
+<span class="s2">svg.focus rect.lk.hl{opacity:1;stroke:var(--ink);stroke-width:.6}</span>
+<span class="s2">svg.focus .ln{stroke-opacity:.07}</span>
+<span class="s2">svg.focus .ln.hl{stroke-opacity:1;stroke-width:2.2}</span>
+<span class="s2">svg.focus .lab</span><span class="si">{opacity:.35}</span>
+<span class="s2">svg.focus .lab.hl{opacity:1;fill:var(--accent);font-weight:700}</span>
+<span class="s2">svg.focus .lab.self{opacity:1;fill:var(--brand);font-weight:700}</span>
+<span class="s2">svg .lab.pin{fill:var(--brand);font-weight:700;text-decoration:underline}</span>
+<span class="s2">svg .node.pin{stroke:var(--brand);stroke-width:2}</span>
+<span class="s2">svg.focus .node</span><span class="si">{opacity:.35}</span><span class="s2"> svg.focus .node.hl,svg.focus .node.self</span><span class="si">{opacity:1}</span>
+<span class="s2">.legend{display:flex;gap:6px;align-items:center;margin:8px 0;color:var(--muted);font-size:12px}</span>
+<span class="s2">.sw{width:90px;height:10px;border-radius:2px}</span>
+<span class="s2">.note{color:var(--muted);font-size:12px;margin:6px 0}</span>
+<span class="s2">#status{min-height:1.3em;color:var(--ink)}</span>
+<span class="s2">footer{padding:8px 20px 18px;color:var(--muted);font-size:11.5px}</span>
+<span class="s2">"""</span>
+
+<span class="n">_JS</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"""</span>
+<span class="s2">const D = JSON.parse(document.getElementById('cocross-data').textContent);</span>
+<span class="s2">const T = D.theme;</span>
+<span class="s2">const hex = h =&gt; [1,3,5].map(i =&gt; parseInt(h.slice(i, i + 2), 16));</span>
+<span class="s2">const mixc = (a, b, t) =&gt; { const x = hex(a), y = hex(b);</span>
+<span class="s2">  return 'rgb(' + x.map((v, i) =&gt; Math.round(v + (y[i] - v) * t)).join(',') + ')'; };</span>
+<span class="s2">function ramp(stops, t) { t = Math.max(0, Math.min(1, t)); const k = (stops.length - 1) * t;</span>
+<span class="s2">  const i = Math.min(Math.floor(k), stops.length - 2); return mixc(stops[i], stops[i + 1], k - i); }</span>
+<span class="s2">function colour(w, wmax, signed, shade = 1) { const t = shade * (0.18 + 0.82 * Math.min(1, Math.abs(w) / (wmax || 1)));</span>
+<span class="s2">  if (signed) return w &lt; 0 ? mixc(T.mid, T.neg, t) : mixc(T.mid, T.pos, t); return ramp(T.seq, t); }</span>
+<span class="s2">const NS = 'http://www.w3.org/2000/svg';</span>
+<span class="s2">function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag);</span>
+<span class="s2">  for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }</span>
+<span class="s2">const tip = document.getElementById('tip');</span>
+<span class="s2">function showTip(ev, html) { tip.innerHTML = html; tip.style.display = 'block';</span>
+<span class="s2">  tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - 330) + 'px'; tip.style.top = (ev.clientY + 12) + 'px'; }</span>
+<span class="s2">function hideTip() { tip.style.display = 'none'; }</span>
+<span class="s2">const esc = s =&gt; String(s).replace(/[&amp;&lt;&gt;"]/g, c =&gt; ({'&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;', '"': '&amp;quot;'}[c]));</span>
+<span class="s2">const fmt = x =&gt; (x === null || x === undefined || !isFinite(x)) ? 'n/a' : (Math.abs(x) &gt;= 1000 ? Math.round(x).toLocaleString('en-GB')</span>
+<span class="s2">  : (+(+x).toPrecision(3)).toString());</span>
+<span class="s2">const short = (s, n) =&gt; { s = String(s); return s.length &gt; n ? s.slice(0, n - 1) + '…' : s; };</span>
+<span class="s2">// ------------------------------------------------------------------ state</span>
+<span class="s2">const SI = </span><span class="si">{}</span><span class="s2">; D.sets.forEach((s, i) =&gt; SI[s.name] = i);</span>
+<span class="s2">const active = new Set(D.sets.map(s =&gt; s.name));</span>
+<span class="s2">const ident = () =&gt; D.sets.map(s =&gt; Array.from({length: s.m}, (_, i) =&gt; i));</span>
+<span class="s2">let order = ident(), pos = ident();</span>
+<span class="s2">const pins = D.sets.map(() =&gt; []);</span>
+<span class="s2">let hoverKey = null, sticky = null, zoom = 1;</span>
+<span class="s2">const key = (si, e) =&gt; si + ':' + e;</span>
+<span class="s2">const unkey = k =&gt; k.split(':').map(Number);</span>
+<span class="s2">function setPos(si) { const p = new Array(order[si].length); order[si].forEach((e, i) =&gt; p[e] = i); pos[si] = p; }</span>
+<span class="s2">const isModel = () =&gt; order.every(o =&gt; o.every((e, i) =&gt; e === i));</span>
+<span class="s2">const degree = D.sets.map(s =&gt; new Float64Array(s.m)), nlinks = D.sets.map(s =&gt; new Int32Array(s.m));</span>
+<span class="s2">for (const r of D.relations) { const a = SI[r.source], b = SI[r.target];</span>
+<span class="s2">  for (const [i, j, w] of r.links) { degree[a][i] += Math.abs(w); nlinks[a][i]++; if (!(r.oneMode &amp;&amp; i === j)) { degree[b][j] += Math.abs(w); nlinks[b][j]++; } } }</span>
+<span class="s2">// ---------------------------------------------------- crossings in the browser</span>
+<span class="s2">function relCrossings(r) {</span>
+<span class="s2">  const ps = pos[SI[r.source]], pt = pos[SI[r.target]], nt = pt.length;</span>
+<span class="s2">  const L = r.links.map(([i, j, w]) =&gt; { let c = pt[j]; if (r.signed &amp;&amp; w &lt; 0) c = nt - 1 - c; return [ps[i], c, Math.abs(w)]; });</span>
+<span class="s2">  L.sort((a, b) =&gt; a[0] - b[0] || a[1] - b[1]);</span>
+<span class="s2">  const tree = new Float64Array(nt + 1); let tot = 0, totalW = 0;</span>
+<span class="s2">  const add = (c, w) =&gt; { for (let k = c + 1; k &lt;= nt; k += k &amp; -k) tree[k] += w; };</span>
+<span class="s2">  const upto = c =&gt; { let s = 0; for (let k = c + 1; k &gt; 0; k -= k &amp; -k) s += tree[k]; return s; };</span>
+<span class="s2">  for (let g = 0; g &lt; L.length;) { let h = g; while (h &lt; L.length &amp;&amp; L[h][0] === L[g][0]) h++;</span>
+<span class="s2">    for (let q = g; q &lt; h; q++) tot += L[q][2] * (totalW - upto(L[q][1]));</span>
+<span class="s2">    for (let q = g; q &lt; h; q++) { add(L[q][1], L[q][2]); totalW += L[q][2]; }</span>
+<span class="s2">    g = h; }</span>
+<span class="s2">  return tot;</span>
+<span class="s2">}</span>
+<span class="s2">const nowCrossings = () =&gt; D.relations.map(r =&gt; (r.complete ? relCrossings(r) : r.crossings));</span>
+<span class="s2">// ------------------------------------------------- barycentre sweep with pins</span>
+<span class="s2">function sweep(maxIt = 40) {</span>
+<span class="s2">  const x = D.sets.map((s, si) =&gt; pos[si].map(p =&gt; s.m &gt; 1 ? p / (s.m - 1) : 0.5));</span>
+<span class="s2">  for (let it = 0; it &lt; maxIt; it++) {</span>
+<span class="s2">    let moved = false;</span>
+<span class="s2">    D.sets.forEach((s, si) =&gt; {</span>
+<span class="s2">      const n = s.m, num = new Float64Array(n), den = new Float64Array(n);</span>
+<span class="s2">      for (const r of D.relations) { const st = r.strength; if (!(st &gt; 0)) continue;</span>
+<span class="s2">        const a = SI[r.source], b = SI[r.target];</span>
+<span class="s2">        if (a === si) for (const [i, j, w] of r.links) { const xp = x[b][j]; const v = (r.signed &amp;&amp; w &lt; 0) ? 1 - xp : xp;</span>
+<span class="s2">          const q = Math.abs(w) * st; num[i] += q * v; den[i] += q; }</span>
+<span class="s2">        if (b === si) for (const [i, j, w] of r.links) { const xp = x[a][i]; const v = (r.signed &amp;&amp; w &lt; 0) ? 1 - xp : xp;</span>
+<span class="s2">          const q = Math.abs(w) * st; num[j] += q * v; den[j] += q; } }</span>
+<span class="s2">      const cur = order[si], p = pos[si], pin = new Set(pins[si]);</span>
+<span class="s2">      const k = e =&gt; den[e] &gt; 0 ? num[e] / den[e] : x[si][e];</span>
+<span class="s2">      const rest = cur.filter(e =&gt; !pin.has(e)).sort((u, v) =&gt; (k(u) - k(v)) || (p[u] - p[v]));</span>
+<span class="s2">      const next = pins[si].concat(rest);</span>
+<span class="s2">      if (next.some((e, i) =&gt; e !== cur[i])) moved = true;</span>
+<span class="s2">      order[si] = next; setPos(si);</span>
+<span class="s2">      x[si] = pos[si].map(q =&gt; n &gt; 1 ? q / (n - 1) : 0.5);</span>
+<span class="s2">    });</span>
+<span class="s2">    if (!moved) break;</span>
+<span class="s2">  }</span>
+<span class="s2">}</span>
+<span class="s2">// ------------------------------------------------------------ registry</span>
+<span class="s2">let reg = new Map(), partners = new Map(), labs = new Map();</span>
+<span class="s2">const push = (m, k, v) =&gt; { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };</span>
+<span class="s2">function addPartner(a, b) { if (!partners.has(a)) partners.set(a, new Set()); partners.get(a).add(b); }</span>
+<span class="s2">function elementTip(k) { const [si, e] = unkey(k); const s = D.sets[si];</span>
+<span class="s2">  const w = s.weights ? `&lt;br&gt;element weight ${fmt(s.weights[e])}` : '';</span>
+<span class="s2">  const pinned = pins[si].includes(e) ? '&lt;br&gt;&lt;b&gt;pinned to the front&lt;/b&gt;' : '';</span>
+<span class="s2">  const act = D.canPin &amp;&amp; document.getElementById('reorder').checked ? (pins[si].includes(e) ? 'click to unpin' : 'click to pin it to the front and re-order')</span>
+<span class="s2">    : 'click to keep its links highlighted';</span>
+<span class="s2">  return `&lt;b&gt;${esc(s.labels[e])}&lt;/b&gt;&lt;br&gt;${esc(s.name)}, position ${pos[si][e] + 1} of $</span><span class="si">{s.m}</span><span class="s2">` +</span>
+<span class="s2">    `&lt;br&gt;$</span><span class="si">{nlinks[si][e]}</span><span class="s2"> link${nlinks[si][e] === 1 ? '' : 's'}, total weight ${fmt(degree[si][e])}$</span><span class="si">{w}</span><span class="s2">$</span><span class="si">{pinned}</span><span class="s2">&lt;br&gt;&lt;i&gt;$</span><span class="si">{act}</span><span class="s2">&lt;/i&gt;`; }</span>
+<span class="s2">function linkTip(r, i, j, w) { const a = D.sets[SI[r.source]], b = D.sets[SI[r.target]];</span>
+<span class="s2">  return `&lt;b&gt;${esc(r.name)}&lt;/b&gt;&lt;br&gt;${esc(a.labels[i])} (${esc(a.name)})&lt;br&gt;→ ${esc(b.labels[j])} (${esc(b.name)})&lt;br&gt;weight ${fmt(w)}`; }</span>
+<span class="s2">function bindElement(node, k) {</span>
+<span class="s2">  node.addEventListener('mouseenter', ev =&gt; { hoverKey = k; highlight(); showTip(ev, elementTip(k)); });</span>
+<span class="s2">  node.addEventListener('mousemove', ev =&gt; showTip(ev, elementTip(k)));</span>
+<span class="s2">  node.addEventListener('mouseleave', () =&gt; { hoverKey = null; highlight(); hideTip(); });</span>
+<span class="s2">  node.addEventListener('click', () =&gt; clickElement(k)); }</span>
+<span class="s2">function bindLink(node, r, i, j, w) {</span>
+<span class="s2">  const ka = key(SI[r.source], i);</span>
+<span class="s2">  node.addEventListener('mousemove', ev =&gt; showTip(ev, linkTip(r, i, j, w)));</span>
+<span class="s2">  node.addEventListener('mouseleave', hideTip);</span>
+<span class="s2">  node.addEventListener('click', () =&gt; { sticky = sticky === ka ? null : ka; highlight(); }); }</span>
+<span class="s2">function highlight() {</span>
+<span class="s2">  const k = hoverKey || sticky;</span>
+<span class="s2">  for (const e of document.querySelectorAll('.hl, .self')) e.classList.remove('hl', 'self');</span>
+<span class="s2">  const views = document.querySelectorAll('svg.view');</span>
+<span class="s2">  if (!k) { views.forEach(v =&gt; v.classList.remove('focus')); return; }</span>
+<span class="s2">  views.forEach(v =&gt; v.classList.add('focus'));</span>
+<span class="s2">  for (const e of reg.get(k) || []) e.classList.add('hl');</span>
+<span class="s2">  for (const q of partners.get(k) || []) for (const e of labs.get(q) || []) e.classList.add('hl');</span>
+<span class="s2">  for (const e of labs.get(k) || []) e.classList.add('self');</span>
+<span class="s2">}</span>
+<span class="s2">// ------------------------------------------------------------- the tables</span>
+<span class="s2">const mirror = document.getElementById('mirror');</span>
+<span class="s2">function renderTables() {</span>
+<span class="s2">  const holder = document.getElementById('wrap'); holder.innerHTML = '';</span>
+<span class="s2">  const S = D.sets.filter(s =&gt; active.has(s.name));</span>
+<span class="s2">  const off = </span><span class="si">{}</span><span class="s2">; let N = 0; for (const s of S) { off[s.name] = N; N += s.m; }</span>
+<span class="s2">  if (!N) { holder.textContent = 'Select at least one set.'; return; }</span>
+<span class="s2">  const cs = Math.max(1, Math.min(18, N &gt; 250 ? 640 / N : Math.floor(640 / N)));</span>
+<span class="s2">  const showLab = cs &gt;= 8; const fs = Math.min(11, cs - 1.5);</span>
+<span class="s2">  const maxLen = Math.max(...S.flatMap(s =&gt; s.labels.map(l =&gt; Math.min(String(l).length, 22))));</span>
+<span class="s2">  const mL = showLab ? Math.min(170, 12 + maxLen * fs * 0.58) : 12, mT = mL;</span>
+<span class="s2">  const W = mL + N * cs + 40, H = mT + N * cs + 40;</span>
+<span class="s2">  const svg = el('svg', {width: W * zoom, height: H * zoom, viewBox: `0 0 $</span><span class="si">{W}</span><span class="s2"> $</span><span class="si">{H}</span><span class="s2">`, role: 'img', class: 'view', id: 'tables'}, holder);</span>
+<span class="s2">  el('title', </span><span class="si">{}</span><span class="s2">, svg).textContent = 'Every relation in its block, every set in its current order';</span>
+<span class="s2">  const g = el('g', {transform: `translate($</span><span class="si">{mL}</span><span class="s2">,$</span><span class="si">{mT}</span><span class="s2">)`}, svg);</span>
+<span class="s2">  const owned = new Set(); for (const r of D.relations) { owned.add(r.source + '|' + r.target);</span>
+<span class="s2">    if (r.oneMode) owned.add(r.target + '|' + r.source); }</span>
+<span class="s2">  for (const a of S) for (const b of S) {</span>
+<span class="s2">    const has = owned.has(a.name + '|' + b.name) || (mirror.checked &amp;&amp; owned.has(b.name + '|' + a.name));</span>
+<span class="s2">    el('rect', {x: off[b.name] * cs, y: off[a.name] * cs, width: b.m * cs, height: a.m * cs, fill: has ? '#fff' : T.paper, class: 'deco'}, g); }</span>
+<span class="s2">  for (const r of D.relations) {</span>
+<span class="s2">    if (!active.has(r.source) || !active.has(r.target)) continue;</span>
+<span class="s2">    const sa = SI[r.source], sb = SI[r.target];</span>
+<span class="s2">    const views = [[r.source, r.target, false]];</span>
+<span class="s2">    if (!r.oneMode &amp;&amp; mirror.checked &amp;&amp; !owned.has(r.target + '|' + r.source)) views.push([r.target, r.source, true]);</span>
+<span class="s2">    for (const [a, b, light] of views) {</span>
+<span class="s2">      const lg = el('g', </span><span class="si">{}</span><span class="s2">, g);</span>
+<span class="s2">      for (const [i, j, w] of r.links) {</span>
+<span class="s2">        const ia = light ? j : i, jb = light ? i : j, A = light ? sb : sa, B = light ? sa : sb;</span>
+<span class="s2">        const rc = el('rect', {x: (off[b] + pos[B][jb]) * cs, y: (off[a] + pos[A][ia]) * cs, width: cs, height: cs,</span>
+<span class="s2">          fill: colour(w, r.wmax, r.signed, (light ? 0.4 : 1) * (r.binary &amp;&amp; !r.signed ? 0.72 : 1)), class: 'lk'}, lg);</span>
+<span class="s2">        push(reg, key(sa, i), rc); push(reg, key(sb, j), rc); addPartner(key(sa, i), key(sb, j)); addPartner(key(sb, j), key(sa, i));</span>
+<span class="s2">        bindLink(rc, r, i, j, w);</span>
+<span class="s2">      }</span>
+<span class="s2">    }</span>
+<span class="s2">  }</span>
+<span class="s2">  if (isModel()) for (const a of S) for (const b of S) {   // cell outlines only for the model orders</span>
+<span class="s2">    if (!(owned.has(a.name + '|' + b.name) || owned.has(b.name + '|' + a.name))) continue;</span>
+<span class="s2">    const ca = a.cells, cb = b.cells; if (!ca &amp;&amp; !cb) continue;</span>
+<span class="s2">    if (ca) for (let k = 1; k &lt; a.m; k++) if (ca[k] !== ca[k - 1]) el('line', {x1: off[b.name] * cs,</span>
+<span class="s2">      x2: (off[b.name] + b.m) * cs, y1: (off[a.name] + k) * cs, y2: (off[a.name] + k) * cs, stroke: T.accent,</span>
+<span class="s2">      'stroke-width': 0.8, opacity: 0.7, class: 'deco'}, g);</span>
+<span class="s2">    if (cb) for (let k = 1; k &lt; b.m; k++) if (cb[k] !== cb[k - 1]) el('line', {y1: off[a.name] * cs,</span>
+<span class="s2">      y2: (off[a.name] + a.m) * cs, x1: (off[b.name] + k) * cs, x2: (off[b.name] + k) * cs, stroke: T.accent,</span>
+<span class="s2">      'stroke-width': 0.8, opacity: 0.7, class: 'deco'}, g);</span>
+<span class="s2">    if (ca &amp;&amp; cb) { const runs = c =&gt; { const o = []; let s = 0; for (let k = 1; k &lt;= c.length; k++)</span>
+<span class="s2">        if (k === c.length || c[k] !== c[s]) { o.push([s, k, c[s]]); s = k; } return o; };</span>
+<span class="s2">      const rb = runs(cb); for (const [s0, s1, id] of runs(ca)) { if (id &lt; 0) continue;</span>
+<span class="s2">        for (const [t0, t1, id2] of rb) if (id2 === id) el('rect', {x: (off[b.name] + t0) * cs,</span>
+<span class="s2">          y: (off[a.name] + s0) * cs, width: (t1 - t0) * cs, height: (s1 - s0) * cs, fill: 'none',</span>
+<span class="s2">          stroke: T.accent, 'stroke-width': 1.8, class: 'deco'}, g); } }</span>
+<span class="s2">  }</span>
+<span class="s2">  for (const s of S.slice(1)) { el('line', {x1: off[s.name] * cs, x2: off[s.name] * cs, y1: 0, y2: N * cs,</span>
+<span class="s2">    stroke: T.ink, 'stroke-width': 1.2, class: 'deco'}, g); el('line', {y1: off[s.name] * cs, y2: off[s.name] * cs, x1: 0,</span>
+<span class="s2">    x2: N * cs, stroke: T.ink, 'stroke-width': 1.2, class: 'deco'}, g); }</span>
+<span class="s2">  el('rect', {x: 0, y: 0, width: N * cs, height: N * cs, fill: 'none', stroke: T.ink, 'stroke-width': 1.2, class: 'deco'}, g);</span>
+<span class="s2">  for (const r of D.relations) { if (r.role === 'core' || !active.has(r.source) || !active.has(r.target)) continue;</span>
+<span class="s2">    for (const [a, b] of [[r.source, r.target], [r.target, r.source]]) el('rect', {x: off[b] * cs, y: off[a] * cs,</span>
+<span class="s2">      width: D.sets[SI[b]].m * cs, height: D.sets[SI[a]].m * cs, fill: 'none', stroke: T.brand, 'stroke-width': 1.5,</span>
+<span class="s2">      'stroke-dasharray': r.role === 'context' ? '6 3' : '1.5 3', class: 'deco'}, g); }</span>
+<span class="s2">  for (const s of S) {</span>
+<span class="s2">    const si = SI[s.name];</span>
+<span class="s2">    for (let e = 0; e &lt; s.m; e++) {</span>
+<span class="s2">      const k = key(si, e), p = pos[si][e], pinned = pins[si].includes(e);</span>
+<span class="s2">      const items = [];</span>
+<span class="s2">      if (showLab) {</span>
+<span class="s2">        const t1 = el('text', {x: -4, y: (off[s.name] + p + 0.5) * cs, 'text-anchor': 'end', 'dominant-baseline': 'middle',</span>
+<span class="s2">          class: 'lab' + (pinned ? ' pin' : ''), 'font-size': fs}, g); t1.textContent = short(s.labels[e], 22);</span>
+<span class="s2">        const t2 = el('text', {transform: `translate(${(off[s.name] + p + 0.5) * cs},-4) rotate(-90)`, 'dominant-baseline': 'middle',</span>
+<span class="s2">          class: 'lab' + (pinned ? ' pin' : ''), 'font-size': fs}, g); t2.textContent = short(s.labels[e], 22);</span>
+<span class="s2">        items.push(t1, t2);</span>
+<span class="s2">      } else {</span>
+<span class="s2">        items.push(el('rect', {x: -10, y: (off[s.name] + p) * cs, width: 9, height: cs, fill: pinned ? T.brand : T.grid, class: 'lab'}, g));</span>
+<span class="s2">        items.push(el('rect', {y: -10, x: (off[s.name] + p) * cs, height: 9, width: cs, fill: pinned ? T.brand : T.grid, class: 'lab'}, g));</span>
+<span class="s2">      }</span>
+<span class="s2">      for (const it of items) { bindElement(it, k); push(labs, k, it); }</span>
+<span class="s2">    }</span>
+<span class="s2">    const c = (off[s.name] + s.m / 2) * cs;</span>
+<span class="s2">    el('text', {x: c, y: N * cs + 16, 'text-anchor': 'middle', class: 'setname'}, g).textContent = `$</span><span class="si">{s.name}</span><span class="s2"> ($</span><span class="si">{s.n}</span><span class="s2">)`;</span>
+<span class="s2">    el('text', {transform: `translate(${N * cs + 16},$</span><span class="si">{c}</span><span class="s2">) rotate(90)`, 'text-anchor': 'middle', class: 'setname'}, g).textContent = `$</span><span class="si">{s.name}</span><span class="s2"> ($</span><span class="si">{s.n}</span><span class="s2">)`;</span>
+<span class="s2">  }</span>
+<span class="s2">}</span>
+<span class="s2">// ------------------------------------------------------------- the layers</span>
+<span class="s2">function renderLayers() {</span>
+<span class="s2">  const holder = document.getElementById('layers'); holder.innerHTML = '';</span>
+<span class="s2">  const L = D.layers.filter(s =&gt; active.has(s));</span>
+<span class="s2">  if (!L.length) { holder.textContent = 'No linked set selected.'; return; }</span>
+<span class="s2">  const sizes = L.map(s =&gt; D.sets[SI[s]].m), maxN = Math.max(...sizes);</span>
+<span class="s2">  const rowH = Math.max(2, Math.min(16, 620 / maxN)); const showLab = rowH &gt;= 8; const fs = Math.min(11, rowH - 1.5);</span>
+<span class="s2">  const lens = L.map(s =&gt; Math.max(...D.sets[SI[s]].labels.map(l =&gt; Math.min(String(l).length, 18))));</span>
+<span class="s2">  const head = s =&gt; (String(s).length + 6) * 12 * 0.62 / 2 + 4;</span>
+<span class="s2">  const labL = Math.max(showLab ? 10 + lens[0] * fs * 0.58 : 10, head(L[0])),</span>
+<span class="s2">    labR = Math.max(showLab ? 10 + lens[L.length - 1] * fs * 0.58 : 10, head(L[L.length - 1]), 70);</span>
+<span class="s2">  const nl = D.relations.reduce((a, r) =&gt; a + r.links.length, 0), fade = Math.min(1, Math.sqrt(800 / Math.max(nl, 1)));</span>
+<span class="s2">  const gap = L.length &gt; 1 ? Math.max(130, Math.min(230, 760 / (L.length - 1))) : 120;</span>
+<span class="s2">  const top = 64, span = maxN * rowH;</span>
+<span class="s2">  const W = labL + labR + gap * Math.max(L.length - 1, 0) + 30 + (L.length === 1 ? 80 : 0), H = top + span + 24;</span>
+<span class="s2">  const svg = el('svg', {width: W * zoom, height: H * zoom, viewBox: `0 0 $</span><span class="si">{W}</span><span class="s2"> $</span><span class="si">{H}</span><span class="s2">`, role: 'img', class: 'view', id: 'layerview'}, holder);</span>
+<span class="s2">  el('title', </span><span class="si">{}</span><span class="s2">, svg).textContent = 'Every set as a layer in its current order';</span>
+<span class="s2">  const X = li =&gt; labL + 10 + li * gap;</span>
+<span class="s2">  const Y = (si, e) =&gt; top + (pos[si][e] + 0.5) * span / D.sets[si].m;</span>
+<span class="s2">  const g = el('g', </span><span class="si">{}</span><span class="s2">, svg);</span>
+<span class="s2">  const crossTxt = [];</span>
+<span class="s2">  for (let li = 0; li + 1 &lt; L.length; li++) {</span>
+<span class="s2">    const a = L[li], b = L[li + 1];</span>
+<span class="s2">    const rels = D.relations.filter(r =&gt; !r.oneMode &amp;&amp; ((r.source === a &amp;&amp; r.target === b) || (r.source === b &amp;&amp; r.target === a)));</span>
+<span class="s2">    rels.forEach((r, ri) =&gt; {</span>
+<span class="s2">      const flip = r.source !== a; const sa = SI[r.source], sb = SI[r.target];</span>
+<span class="s2">      const base = rels.length &gt; 1 ? T.cat[ri % T.cat.length] : T.pos;</span>
+<span class="s2">      const lg = el('g', </span><span class="si">{}</span><span class="s2">, g);</span>
+<span class="s2">      for (const [i, j, w] of r.links) {</span>
+<span class="s2">        const t = Math.min(1, Math.abs(w) / (r.wmax || 1));</span>
+<span class="s2">        const x1 = X(flip ? li + 1 : li), x2 = X(flip ? li : li + 1);</span>
+<span class="s2">        const ln = el('line', {x1, x2, y1: Y(sa, i), y2: Y(sb, j), stroke: w &lt; 0 ? T.neg : base,</span>
+<span class="s2">          'stroke-opacity': (fade * (0.25 + 0.6 * t)).toFixed(3), 'stroke-width': (0.6 + 1.6 * t).toFixed(2), class: 'ln',</span>
+<span class="s2">          'stroke-dasharray': w &lt; 0 ? '4 3' : 'none'}, lg);</span>
+<span class="s2">        push(reg, key(sa, i), ln); push(reg, key(sb, j), ln); addPartner(key(sa, i), key(sb, j)); addPartner(key(sb, j), key(sa, i));</span>
+<span class="s2">        bindLink(ln, r, i, j, w);</span>
+<span class="s2">      }</span>
+<span class="s2">      crossTxt.push([li, ri, r]);</span>
+<span class="s2">    });</span>
+<span class="s2">  }</span>
+<span class="s2">  L.forEach((s, li) =&gt; {   // one-mode relations as arcs beside the layer</span>
+<span class="s2">    for (const r of D.relations.filter(r =&gt; r.oneMode &amp;&amp; r.source === s)) {</span>
+<span class="s2">      const si = SI[s], side = (li === L.length - 1 &amp;&amp; L.length &gt; 1) ? -1 : 1, lg = el('g', </span><span class="si">{}</span><span class="s2">, g);</span>
+<span class="s2">      const seen = new Set(r.links.map(([i, j]) =&gt; i + ',' + j));</span>
+<span class="s2">      for (const [i, j, w] of r.links) { if (i === j || (i &gt; j &amp;&amp; seen.has(j + ',' + i))) continue;</span>
+<span class="s2">        const y1 = Y(si, i), y2 = Y(si, j), d = side * Math.min(gap * 0.42, 6 + Math.abs(y2 - y1) * 0.5), x = X(li);</span>
+<span class="s2">        const t = Math.min(1, Math.abs(w) / (r.wmax || 1));</span>
+<span class="s2">        const pth = el('path', {d: `M$</span><span class="si">{x}</span><span class="s2">,$</span><span class="si">{y1}</span><span class="s2"> C${x + d},$</span><span class="si">{y1}</span><span class="s2"> ${x + d},$</span><span class="si">{y2}</span><span class="s2"> $</span><span class="si">{x}</span><span class="s2">,$</span><span class="si">{y2}</span><span class="s2">`, fill: 'none',</span>
+<span class="s2">          stroke: w &lt; 0 ? T.neg : T.cat[2], 'stroke-opacity': (0.3 + 0.6 * t).toFixed(2), 'stroke-width': (0.6 + 1.2 * t).toFixed(2),</span>
+<span class="s2">          class: 'ln', 'stroke-dasharray': w &lt; 0 ? '4 3' : 'none'}, lg);</span>
+<span class="s2">        push(reg, key(si, i), pth); push(reg, key(si, j), pth); addPartner(key(si, i), key(si, j)); addPartner(key(si, j), key(si, i));</span>
+<span class="s2">        bindLink(pth, r, i, j, w);</span>
+<span class="s2">      }</span>
+<span class="s2">      crossTxt.push([li, -1, r]);</span>
+<span class="s2">    }</span>
+<span class="s2">  });</span>
+<span class="s2">  L.forEach((s, li) =&gt; {</span>
+<span class="s2">    const si = SI[s], set = D.sets[si], x = X(li);</span>
+<span class="s2">    el('line', {x1: x, x2: x, y1: top - 4, y2: top + span + 4, stroke: T.grid, 'stroke-width': 1, class: 'deco'}, g);</span>
+<span class="s2">    const wmax = set.weights ? Math.max(...set.weights.map(Math.abs)) || 1 : 0;</span>
+<span class="s2">    for (let e = 0; e &lt; set.m; e++) {</span>
+<span class="s2">      const k = key(si, e), y = Y(si, e), pinned = pins[si].includes(e);</span>
+<span class="s2">      const rad = Math.max(1.5, Math.min(5.5, rowH * 0.32)) * (set.weights ? 0.6 + 0.8 * Math.sqrt(Math.abs(set.weights[e]) / wmax) : 1);</span>
+<span class="s2">      const nd = el('circle', {cx: x, cy: y, r: rad.toFixed(2), fill: set.cells &amp;&amp; isModel() &amp;&amp; set.cells[e] &gt;= 0 ? T.cat[set.cells[e] % T.cat.length] : T.ink,</span>
+<span class="s2">        class: 'node lab' + (pinned ? ' pin' : '')}, g);</span>
+<span class="s2">      bindElement(nd, k); push(labs, k, nd);</span>
+<span class="s2">      if (showLab) {</span>
+<span class="s2">        const first = li === 0, last = li === L.length - 1 &amp;&amp; L.length &gt; 1;</span>
+<span class="s2">        const tx = first ? x - rad - 4 : (last ? x + rad + 4 : x);</span>
+<span class="s2">        const t = el('text', {x: tx, y, 'text-anchor': first ? 'end' : (last ? 'start' : 'middle'), 'dominant-baseline': 'middle',</span>
+<span class="s2">          class: 'lab' + (pinned ? ' pin' : ''), 'font-size': fs,</span>
+<span class="s2">          style: (!first &amp;&amp; !last) ? 'paint-order:stroke;stroke:#fff;stroke-width:3px' : ''}, g);</span>
+<span class="s2">        t.textContent = short(set.labels[e], 18); bindElement(t, k); push(labs, k, t);</span>
+<span class="s2">      }</span>
+<span class="s2">    }</span>
+<span class="s2">    el('text', {x, y: top - 12, 'text-anchor': 'middle', class: 'setname'}, g).textContent = `$</span><span class="si">{s}</span><span class="s2"> ($</span><span class="si">{set.n}</span><span class="s2">)`;</span>
+<span class="s2">  });</span>
+<span class="s2">  const now = nowCrossings();</span>
+<span class="s2">  const byGap = </span><span class="si">{}</span><span class="s2">;</span>
+<span class="s2">  for (const [li, ri, r] of crossTxt) { const idx = D.relations.indexOf(r);</span>
+<span class="s2">    const txt = `${short(r.name, 20)}: ${fmt(now[idx])}`; (byGap[li + (ri &lt; 0 ? 0 : 0.5)] = byGap[li + (ri &lt; 0 ? 0 : 0.5)] || []).push(txt); }</span>
+<span class="s2">  for (const p in byGap) { const xx = L.length === 1 ? X(0) : labL + 10 + (+p) * gap, onLayer = Number.isInteger(+p);</span>
+<span class="s2">    const anchor = onLayer &amp;&amp; +p === L.length - 1 &amp;&amp; L.length &gt; 1 ? 'end' : (onLayer &amp;&amp; +p === 0 ? 'start' : 'middle');</span>
+<span class="s2">    byGap[p].forEach((txt, q) =&gt; el('text', {x: anchor === 'end' ? xx + labR - 6 : (anchor === 'start' ? xx - labL : xx),</span>
+<span class="s2">      y: (onLayer ? 28 : 14) + q * 12, 'text-anchor': anchor, fill: onLayer ? T.cat[2] : T.muted, 'font-size': 10.5}, g).textContent = txt + ' crossings'); }</span>
+<span class="s2">}</span>
+<span class="s2">// ------------------------------------------------------------- interaction</span>
+<span class="s2">function renderAll() { reg = new Map(); partners = new Map(); labs = new Map(); renderTables(); renderLayers(); table(); highlight();</span>
+<span class="s2">  document.getElementById('reset').disabled = !pins.some(p =&gt; p.length) &amp;&amp; isModel(); }</span>
+<span class="s2">function status(h) { document.getElementById('status').innerHTML = h; }</span>
+<span class="s2">const total = arr =&gt; arr.reduce((a, b) =&gt; a + (isFinite(b) ? b : 0), 0);</span>
+<span class="s2">function clickElement(k) {</span>
+<span class="s2">  const [si, e] = unkey(k);</span>
+<span class="s2">  if (D.canPin &amp;&amp; document.getElementById('reorder').checked) {</span>
+<span class="s2">    const before = total(nowCrossings());</span>
+<span class="s2">    const p = pins[si], at = p.indexOf(e);</span>
+<span class="s2">    if (at &gt;= 0) p.splice(at, 1); else p.push(e);</span>
+<span class="s2">    sweep(); hoverKey = null; renderAll();</span>
+<span class="s2">    const after = total(nowCrossings());</span>
+<span class="s2">    const names = pins.flatMap((q, s) =&gt; q.map(x =&gt; `&lt;b&gt;${esc(D.sets[s].labels[x])}&lt;/b&gt;`));</span>
+<span class="s2">    status(names.length ? `Pinned to the front: ${names.join(', ')}. The other elements followed by a barycentre sweep; ` +</span>
+<span class="s2">      `crossings ${fmt(before)} → ${fmt(after)} (model orders: ${fmt(total(D.relations.map(r =&gt; r.crossings)))}).`</span>
+<span class="s2">      : `No pins left; crossings now ${fmt(after)}. Press “reset orders” to return to the model orders.`);</span>
+<span class="s2">  } else {</span>
+<span class="s2">    sticky = sticky === k ? null : k; highlight();</span>
+<span class="s2">    status(sticky ? `Highlighted: &lt;b&gt;${esc(D.sets[si].labels[e])}&lt;/b&gt; (${esc(D.sets[si].name)}) with $</span><span class="si">{nlinks[si][e]}</span><span class="s2"> links. Click again or press Esc to clear.` : '');</span>
+<span class="s2">  }</span>
+<span class="s2">}</span>
+<span class="s2">function table() {</span>
+<span class="s2">  const tb = document.querySelector('#xt tbody'); tb.innerHTML = '';</span>
+<span class="s2">  const now = nowCrossings();</span>
+<span class="s2">  D.relations.forEach((r, i) =&gt; {</span>
+<span class="s2">    const tr = document.createElement('tr'); const q = r.expected &gt; 0 ? now[i] / r.expected : 0;</span>
+<span class="s2">    const w = isFinite(q) ? Math.round(70 * Math.min(q, 1.4) / 1.4) : 0;</span>
+<span class="s2">    const cls = now[i] &lt; r.crossings - 1e-9 ? 'better' : (now[i] &gt; r.crossings + 1e-9 ? 'worse' : '');</span>
+<span class="s2">    tr.innerHTML = `&lt;td&gt;${esc(r.name)}&lt;/td&gt;&lt;td&gt;${esc(r.source)} × ${esc(r.target)}&lt;/td&gt;&lt;td&gt;${esc(r.role)}&lt;/td&gt;` +</span>
+<span class="s2">      `&lt;td class="num"&gt;${r.nnz.toLocaleString('en-GB')}&lt;/td&gt;&lt;td class="num"&gt;${fmt(r.crossings)}&lt;/td&gt;` +</span>
+<span class="s2">      `&lt;td class="num $</span><span class="si">{cls}</span><span class="s2">"&gt;${r.complete ? fmt(now[i]) : 'n/a'}&lt;/td&gt;` +</span>
+<span class="s2">      `&lt;td class="num"&gt;${fmt(q)} &lt;span class="rbar" style="width:$</span><span class="si">{w}</span><span class="s2">px;background:${ramp([T.pos, '#A9B1BA', T.neg], Math.min(1, q))}"&gt;&lt;/span&gt;&lt;/td&gt;`;</span>
+<span class="s2">    tb.appendChild(tr);</span>
+<span class="s2">  });</span>
+<span class="s2">}</span>
+<span class="s2">function selector() {</span>
+<span class="s2">  const box = document.getElementById('sets');</span>
+<span class="s2">  for (const s of D.sets) { const l = document.createElement('label'); const c = document.createElement('input');</span>
+<span class="s2">    c.type = 'checkbox'; c.checked = true; c.addEventListener('change', () =&gt; { c.checked ? active.add(s.name)</span>
+<span class="s2">      : active.delete(s.name); renderAll(); }); l.appendChild(c); l.append(' ' + s.name + ' (' + s.n + ')'); box.appendChild(l); }</span>
+<span class="s2">}</span>
+<span class="s2">document.getElementById('zoom').addEventListener('input', ev =&gt; { zoom = +ev.target.value; renderAll(); });</span>
+<span class="s2">mirror.addEventListener('change', renderAll);</span>
+<span class="s2">document.getElementById('clear').addEventListener('click', () =&gt; { sticky = null; hoverKey = null; highlight(); status(''); });</span>
+<span class="s2">document.getElementById('reset').addEventListener('click', () =&gt; { order = ident(); pos = ident(); pins.forEach(p =&gt; p.length = 0);</span>
+<span class="s2">  sticky = null; renderAll(); status('Back to the model orders.'); });</span>
+<span class="s2">document.addEventListener('keydown', ev =&gt; { if (ev.key === 'Escape') { sticky = null; hoverKey = null; highlight(); status(''); } });</span>
+<span class="s2">document.getElementById('find').addEventListener('change', ev =&gt; { const q = ev.target.value.trim().toLowerCase();</span>
+<span class="s2">  if (!q) return; for (const s of D.sets) { if (!active.has(s.name)) continue; const k = s.labels.findIndex(l =&gt;</span>
+<span class="s2">    String(l).toLowerCase().includes(q)); if (k &gt;= 0) { sticky = key(SI[s.name], k); highlight();</span>
+<span class="s2">      status(`Found &lt;b&gt;${esc(s.labels[k])}&lt;/b&gt; (${esc(s.name)}).`); return; } }</span>
+<span class="s2">  status('No label contains “' + esc(q) + '”.'); });</span>
+<span class="s2">if (!D.canPin) { const rb = document.getElementById('reorder'); rb.checked = false; rb.disabled = true;</span>
+<span class="s2">  document.getElementById('reorderlab').title = 'Re-ordering in the page needs unbinned data with at most 2000 elements.'; }</span>
+<span class="s2">const lg = document.getElementById('legend');</span>
+<span class="s2">lg.innerHTML = `&lt;span&gt;weight&lt;/span&gt;&lt;span class="sw" style="background:linear-gradient(90deg,${T.seq.join(',')})"&gt;&lt;/span&gt;` +</span>
+<span class="s2">  (D.relations.some(r =&gt; r.signed) ? `&lt;span&gt;signed&lt;/span&gt;&lt;span class="sw" style="background:linear-gradient(90deg,` +</span>
+<span class="s2">  `$</span><span class="si">{T.neg}</span><span class="s2">,$</span><span class="si">{T.mid}</span><span class="s2">,$</span><span class="si">{T.pos}</span><span class="s2">)"&gt;&lt;/span&gt;&lt;span&gt;negative – positive&lt;/span&gt;` : '');</span>
+<span class="s2">window.cocross = {D, sweep, relCrossings, nowCrossings, clickElement, order: () =&gt; order, pins};</span>
+<span class="s2">selector(); renderAll();</span>
+<span class="s2">"""</span>
+
+
+<div class="viewcode-block" id="to_html">
+<a class="viewcode-back" href="../../../api/generated/cocross.viz.to_html.html#cocross.viz.to_html">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_html</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">cells</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">sets</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">max_elements</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">600</span><span class="p">,</span>
+    <span class="n">max_links</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60000</span><span class="p">,</span>
+    <span class="n">theme</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write a self-contained interactive HTML page of a co-ordered schema.</span>
+
+<span class="sd">    The page has two linked views.  The tables view is the mosaic: every set</span>
+<span class="sd">    on both axes in its order, every relation in its block.  The layers view</span>
+<span class="sd">    draws every set as a vertical list (the multipartite drawing) with the</span>
+<span class="sd">    links between neighbouring layers and one-mode relations as arcs.</span>
+<span class="sd">    Hovering over an element highlights its links and partners in both views;</span>
+<span class="sd">    tooltips give labels, positions, link counts and weights.  Clicking an</span>
+<span class="sd">    element pins it to the front of its set and re-runs a barycentre sweep in</span>
+<span class="sd">    the browser for all other elements (pinned elements keep the front</span>
+<span class="sd">    positions in the order they were clicked), so the reader can impose a</span>
+<span class="sd">    goal and see how the rest of the schema follows; the table of crossings</span>
+<span class="sd">    shows the model value and the current value after every pin, and "reset</span>
+<span class="sd">    orders" returns to the model.  Re-ordering is offered for unbinned</span>
+<span class="sd">    schemas of at most 2000 elements; otherwise a click keeps the</span>
+<span class="sd">    highlighting.  Nothing is loaded from the network.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    model : CoCross or (Schema, dict) or Schema</span>
+<span class="sd">        Fitted model or schema with orders.</span>
+<span class="sd">    path : str or Path</span>
+<span class="sd">        File to write (``.html``).</span>
+<span class="sd">    cells : Cells or dict, optional</span>
+<span class="sd">        Cells outlined in every block (shown for the model orders).</span>
+<span class="sd">    title : str, optional</span>
+<span class="sd">        Page title.</span>
+<span class="sd">    sets : sequence of str, optional</span>
+<span class="sd">        Sets to include and their order; default all.</span>
+<span class="sd">    max_elements : int, default 600</span>
+<span class="sd">        Above this many elements in total, elements are merged into bins</span>
+<span class="sd">        (labels then name the first and last element of a bin).</span>
+<span class="sd">    max_links : int, default 60000</span>
+<span class="sd">        Keep at most about this many links (the heaviest per relation).</span>
+<span class="sd">    theme : {"default", "pe"} or Theme, optional</span>
+<span class="sd">        Colour theme.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        The path of the written file.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; to_html(model, "mosaic.html")  # doctest: +SKIP</span>
+<span class="sd">    'mosaic.html'</span>
+<span class="sd">    """</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">_payload</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">cells</span><span class="p">,</span> <span class="n">sets</span><span class="p">,</span> <span class="n">max_elements</span><span class="p">,</span> <span class="n">max_links</span><span class="p">,</span> <span class="n">theme</span><span class="p">)</span>
+    <span class="n">th</span> <span class="o">=</span> <span class="n">get_theme</span><span class="p">(</span><span class="n">theme</span><span class="p">)</span>
+    <span class="n">css</span> <span class="o">=</span> <span class="n">_CSS</span> <span class="o">%</span> <span class="p">{</span><span class="s2">"ink"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">ink</span><span class="p">,</span> <span class="s2">"muted"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">muted</span><span class="p">,</span> <span class="s2">"brand"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">brand</span><span class="p">,</span> <span class="s2">"accent"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">accent</span><span class="p">,</span> <span class="s2">"paper"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">paper</span><span class="p">,</span>
+                  <span class="s2">"grid"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"neg"</span><span class="p">:</span> <span class="n">th</span><span class="o">.</span><span class="n">neg</span><span class="p">}</span>
+    <span class="n">n_sets</span><span class="p">,</span> <span class="n">n_rel</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"sets"</span><span class="p">]),</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"relations"</span><span class="p">])</span>
+    <span class="n">ttl</span> <span class="o">=</span> <span class="n">title</span> <span class="k">if</span> <span class="n">title</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"Co-ordered schema: </span><span class="si">{</span><span class="n">n_sets</span><span class="si">}</span><span class="s2"> sets, </span><span class="si">{</span><span class="n">n_rel</span><span class="si">}</span><span class="s2"> relations"</span>
+    <span class="n">sub</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"Schema shape: </span><span class="si">{</span><span class="n">data</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">]</span><span class="si">}</span><span class="s2">. Tables: every set on both axes in its order, each relation in its "</span>
+           <span class="s2">"block (pale blocks repeat a relation transposed). Layers: every set as a list, links between neighbours."</span><span class="p">)</span>
+    <span class="n">notes</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="s2">"binned"</span><span class="p">]:</span>
+        <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"More than </span><span class="si">{</span><span class="n">max_elements</span><span class="si">}</span><span class="s2"> elements: neighbouring elements are merged into bins."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="s2">"dropped"</span><span class="p">]:</span>
+        <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">data</span><span class="p">[</span><span class="s1">'dropped'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> of the weakest links are not drawn (their relations show no current "</span>
+                     <span class="s2">"crossings)."</span><span class="p">)</span>
+    <span class="n">blob</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">_finite</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">":"</span><span class="p">))</span>
+    <span class="n">blob</span> <span class="o">=</span> <span class="n">blob</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"&lt;/"</span><span class="p">,</span> <span class="s2">"&lt;</span><span class="se">\\</span><span class="s2">/"</span><span class="p">)</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""&lt;!DOCTYPE html&gt;</span>
+<span class="s2">&lt;html lang="en"&gt;</span>
+<span class="s2">&lt;head&gt;</span>
+<span class="s2">&lt;meta charset="utf-8"&gt;</span>
+<span class="s2">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</span>
+<span class="s2">&lt;meta name="generator" content="cocross"&gt;</span>
+<span class="s2">&lt;title&gt;</span><span class="si">{</span><span class="n">_html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">ttl</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/title&gt;</span>
+<span class="s2">&lt;style&gt;</span><span class="si">{</span><span class="n">css</span><span class="si">}</span><span class="s2">&lt;/style&gt;</span>
+<span class="s2">&lt;/head&gt;</span>
+<span class="s2">&lt;body&gt;</span>
+<span class="s2">&lt;header&gt;&lt;h1&gt;</span><span class="si">{</span><span class="n">_html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">ttl</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/h1&gt;&lt;div class="sub"&gt;</span><span class="si">{</span><span class="n">_html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">sub</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/div&gt;&lt;/header&gt;</span>
+<span class="s2">&lt;div class="bar"&gt;</span>
+<span class="s2">&lt;span&gt;&lt;b&gt;Sets:&lt;/b&gt; &lt;span id="sets"&gt;&lt;/span&gt;&lt;/span&gt;</span>
+<span class="s2">&lt;label&gt;&lt;input type="checkbox" id="mirror" checked&gt; transposed copies&lt;/label&gt;</span>
+<span class="s2">&lt;label id="reorderlab"&gt;&lt;input type="checkbox" id="reorder" checked&gt; click pins to the front and re-orders&lt;/label&gt;</span>
+<span class="s2">&lt;button id="reset" type="button"&gt;reset orders&lt;/button&gt;</span>
+<span class="s2">&lt;label&gt;zoom &lt;input type="range" id="zoom" min="0.5" max="3" step="0.1" value="1"&gt;&lt;/label&gt;</span>
+<span class="s2">&lt;input type="search" id="find" placeholder="find a label, press Enter"&gt;</span>
+<span class="s2">&lt;button id="clear" type="button"&gt;clear highlight&lt;/button&gt;</span>
+<span class="s2">&lt;/div&gt;</span>
+<span class="s2">&lt;main&gt;</span>
+<span class="s2">&lt;div class="panel"&gt;&lt;h3&gt;Tables&lt;/h3&gt;&lt;div id="wrap" class="scroll"&gt;&lt;/div&gt;&lt;/div&gt;</span>
+<span class="s2">&lt;div class="panel"&gt;&lt;h3&gt;Layers&lt;/h3&gt;&lt;div id="layers" class="scroll"&gt;&lt;/div&gt;&lt;/div&gt;</span>
+<span class="s2">&lt;div id="info"&gt;</span>
+<span class="s2">&lt;div id="status" class="note"&gt;Hover over an element for its links in both views; click an element to pin it to the</span>
+<span class="s2">front of its set (the other elements follow), or a link to keep its row element highlighted.&lt;/div&gt;</span>
+<span class="s2">&lt;div class="legend" id="legend"&gt;&lt;/div&gt;</span>
+<span class="s2">&lt;h3&gt;Crossings per relation&lt;/h3&gt;</span>
+<span class="s2">&lt;table id="xt"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;relation&lt;/th&gt;&lt;th&gt;rows × columns&lt;/th&gt;&lt;th&gt;role&lt;/th&gt;&lt;th&gt;links&lt;/th&gt;</span>
+<span class="s2">&lt;th&gt;crossings (model)&lt;/th&gt;&lt;th&gt;crossings (now)&lt;/th&gt;&lt;th&gt;ratio (now)&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt;</span>
+<span class="s2">&lt;p class="note"&gt;The crossing ratio is the number of crossings over its expected value for random orders:</span>
+<span class="s2">near 0 means clean blocks, near 1 no more structure than chance.&lt;/p&gt;</span>
+<span class="si">{</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'&lt;p class="note"&gt;</span><span class="si">{</span><span class="n">_html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s1">&lt;/p&gt;'</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">notes</span><span class="p">)</span><span class="si">}</span>
+<span class="s2">&lt;/div&gt;</span>
+<span class="s2">&lt;/main&gt;</span>
+<span class="s2">&lt;footer&gt;Made with cocross. Self-contained page: no data leaves this file.&lt;/footer&gt;</span>
+<span class="s2">&lt;div id="tip"&gt;&lt;/div&gt;</span>
+<span class="s2">&lt;script type="application/json" id="cocross-data"&gt;</span><span class="si">{</span><span class="n">blob</span><span class="si">}</span><span class="s2">&lt;/script&gt;</span>
+<span class="s2">&lt;script&gt;</span><span class="si">{</span><span class="n">_JS</span><span class="si">}</span><span class="s2">&lt;/script&gt;</span>
+<span class="s2">&lt;/body&gt;</span>
+<span class="s2">&lt;/html&gt;</span>
+<span class="s2">"""</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_finite</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Replace NaN and infinities by None so the JSON is strict."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="nb">float</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">obj</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">_finite</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">obj</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">_finite</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">obj</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">obj</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

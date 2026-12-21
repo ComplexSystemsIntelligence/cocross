@@ -1,0 +1,15 @@
+﻿cocross.mcdm.topsis
+===================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: topsis
+
+.. include:: /api/book_links/cocross.mcdm.topsis.rst
+
+.. minigallery:: cocross.mcdm.topsis cocross.topsis
+   :add-heading: Examples that use topsis
+
+.. raw:: html
+
+    <div class="clearer"></div>

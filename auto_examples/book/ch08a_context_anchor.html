@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="description" content="The product knowledge graph of Chapter 2 of the book links fourteen products of four families to their components, standards and markets, and the components to materials, suppliers and substitutes.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="cocross · Complex Systems Intelligence">
+<meta property="og:title" content="Roles, a supplementary test and a goal in a product knowledge graph — cocross">
+<meta property="og:description" content="The product knowledge graph of Chapter 2 of the book links fourteen products of four families to their components, standards and markets, and the components to materials, suppliers and substitutes.">
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/cocross/auto_examples/book/ch08a_context_anchor.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/cocross/auto_examples/book/ch08a_context_anchor.md">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/cocross/_static/banner.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://complexsystemsintelligence.github.io/cocross/auto_examples/book/ch08a_context_anchor.html#page","url":"https://complexsystemsintelligence.github.io/cocross/auto_examples/book/ch08a_context_anchor.html","headline":"Roles, a supplementary test and a goal in a product knowledge graph","description":"The product knowledge graph of Chapter 2 of the book links fourteen products of four families to their components, standards and markets, and the components to materials, suppliers and substitutes.","inLanguage":"en","isPartOf":{"@id":"https://complexsystemsintelligence.github.io/cocross/#website"},"about":{"@id":"https://complexsystemsintelligence.github.io/cocross/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}},"isAccessibleForFree":true},{"@id":"https://complexsystemsintelligence.github.io/cocross/#software","@type":["SoftwareSourceCode","SoftwareApplication"],"name":"cocross","url":"https://complexsystemsintelligence.github.io/cocross/"}]}</script>
+    <title>Roles, a supplementary test and a goal in a product knowledge graph &#8212; cocross</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=fff36ec1" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/book/ch08a_context_anchor';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://complexsystemsintelligence.github.io/cocross/auto_examples/book/ch08a_context_anchor.html" />
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Finding the elements that move" href="ch08b_time.html" />
+    <link rel="prev" title="A signed roof and uncertain ratings in a QFD chain" href="ch07b_signed_uncertain.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">cocross</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../choosing.html">
+    Reordering linked matrices in Python: choosing a package
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/cocross/book/">
+    The book
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/cocross" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/cocross/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../choosing.html">
+    Reordering linked matrices in Python: choosing a package
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/cocross/book/">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/cocross" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/cocross/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../01_quickstart.html">Quickstart: one order per set, blocks in every table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02_weighted_links.html">Weighted links: transforms, heavy tails and relation weights</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03_signed_relations.html">Signed relations: attraction, repulsion and the mirror rule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04_context_and_anchors.html">Context tables and anchors: who shapes the order</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05_cyclic_schema.html">Cyclic schemas: when the tables close a loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06_dsm_mdm.html">Design structure matrices and multi-domain matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07_cells_and_capacity.html">Cells under a capacity limit: assigning tools to machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08_ranking_and_consensus.html">Orders as rankings: leagues, intervals and consensus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09_mcdm_conflict_map.html">Crossings as conflicts: a decision chain and its conflict map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10_component_maps.html">Goal-oriented component maps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11_anomalies.html">Anomalies and tests: which links do not fit, is there structure at all</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../12_temporal_orders.html">Orders over time: stable pictures of drifting blocks</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Worked examples of the book</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ch01a_first_look.html">A first look at the Southern Women</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch02a_knowledge_graph.html">From a Turtle file to a co-ordered knowledge graph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch02b_long_tables.html">Long tables and a spreadsheet round trip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch03a_structured_matrices.html">Structured block matrices of generated schemas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04a_counting.html">Counting crossings and checking the heuristics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch04b_beyond.html">Crossings of chains, records and uncertain links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05a_methods.html">Comparing ordering methods on the Southern Women</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch05b_weighting.html">Weighting a count table before ordering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06a_star.html">Co-ordering a star, from the 2016 rule to the defaults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06b_chain_cycle.html">Co-ordering chains and cycles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch06c_dsm_modules.html">Keeping the modules of a DSM whole</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07a_relation_weights.html">Relation weights in a star with a dominant table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch07b_signed_uncertain.html">A signed roof and uncertain ratings in a QFD chain</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Roles, a supplementary test and a goal in a product knowledge graph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch08b_time.html">Finding the elements that move</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09a_metrics.html">Cell measures and objectives, weighted and binarised</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch09b_capacity.html">Tool magazines: capacity, Pareto front and tool switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10a_aggregation.html">Aggregating rankings: six rules compared</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch10b_intervals_srd.html">Rank intervals, leagues and SRD for a university ranking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11a_methods.html">Six decision methods on one supplier selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch11b_conflicts.html">Conflicts, decision chains and the least contradictory ranking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch12a_views.html">One model, every family of view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch13a_anomalies.html">Auditing a supplier-part table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14a_tools.html">Tool magazines: groups, Pareto front and switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14b_traceability.html">Traceability with a house of quality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch14c_ranking.html">A university ranking: conflicts, consensus and leagues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch15a_benchmark.html">A benchmark of your own</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Examples</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Worked examples of the book</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Roles, a supplementary test and a goal in a product knowledge graph</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-auto-examples-book-ch08a-context-anchor-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="roles-a-supplementary-test-and-a-goal-in-a-product-knowledge-graph">
+<span id="sphx-glr-auto-examples-book-ch08a-context-anchor-py"></span><h1>Roles, a supplementary test and a goal in a product knowledge graph<a class="headerlink" href="#roles-a-supplementary-test-and-a-goal-in-a-product-knowledge-graph" title="Link to this heading">#</a></h1>
+<p>The product knowledge graph of <a class="reference external" href="../../book/02-linked-tables-labelled-graphs-and.html">Chapter 2 of the book</a> links fourteen products of four
+families to their components, standards and markets, and the components
+to materials, suppliers and substitutes. This example gives the tables
+the roles of <a class="reference external" href="../../book/08-context-anchors-and-time.html">Chapter 8 of the book</a>: the bill of materials is core, the standards are
+context, the markets are only shown. It tests whether the markets agree
+with the order, anchors the products to their annual volume and reads
+which products resist the goal.</p>
+<div class="admonition-in-the-book admonition">
+<p class="admonition-title">In the book</p>
+<p>This page is a worked example of <a class="reference external" href="../../book/08-context-anchors-and-time.html">Chapter 8 of the book</a>, <em>Context, anchors and time</em>, which gives the theory, the algorithms and the parameters behind it. The same code and output are printed in the chapter, in the <a class="reference external" href="../../book/08-context-anchors-and-time.html#worked-ch08a">web edition</a> and in the <a class="reference external" href="../../cocross-book.pdf">PDF</a>. The chapter’s other worked example: <a class="reference internal" href="ch08b_time.html#sphx-glr-auto-examples-book-ch08b-time-py"><span class="std std-ref">Finding the elements that move</span></a>. Every function used below links to its page in the API reference.</p>
+</div>
+<section id="the-data">
+<h2>The data<a class="headerlink" href="#the-data" title="Link to this heading">#</a></h2>
+<p>Six sets and six relations, read from the Turtle file that ships with
+the package. The families of the products and components are stored in
+the schema metadata; annual volumes are element weights of the products.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">textwrap</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="nn">.</span><span class="nn">stats</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-scipy-stats sphx-glr-backref-type-py-function reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.kendalltau.html#scipy.stats.kendalltau" title="scipy.stats.kendalltau"><span class="n">kendalltau</span></a><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">cocross</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class reference internal" href="../../api/generated/cocross.estimator.CoCross.html#cocross.estimator.CoCross" title="cocross.CoCross"><span class="n">CoCross</span></a><span class="p">,</span> <span class="n">context</span><span class="p">,</span> <span class="n">datasets</span><span class="p">,</span> <span class="n">metrics</span><span class="p">,</span> <span class="n">seriate</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema" title="cocross.Schema"><span class="n">kg</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-function reference internal" href="../../api/generated/cocross.datasets.product_knowledge_graph.html#cocross.datasets.product_knowledge_graph" title="cocross.product_knowledge_graph"><span class="n">datasets</span><span class="o">.</span><span class="n">product_knowledge_graph</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">r</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">kg</span><span class="o">.</span><span class="n">relations</span></a><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">r</span><span class="o">.</span><span class="n">name</span></a><span class="si">:</span><span class="s2">13s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">r</span><span class="o">.</span><span class="n">source</span></a><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">r</span><span class="o">.</span><span class="n">target</span></a><span class="si">:</span><span class="s2">&lt;9s</span><span class="si">}</span><span class="s2"> links </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">r</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">nnz</span></a><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">family</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.asarray.html#numpy.asarray" title="numpy.asarray"><span class="n">np</span><span class="o">.</span><span class="n">asarray</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">kg</span><span class="o">.</span><span class="n">meta</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">families</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Product</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">names</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">kg</span><span class="o">.</span><span class="n">meta</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">family_names</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">products</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">kg</span><span class="o">.</span><span class="n">sets</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Product</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">labels</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">volume</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.asarray.html#numpy.asarray" title="numpy.asarray"><span class="n">np</span><span class="o">.</span><span class="n">asarray</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">kg</span><span class="o">.</span><span class="n">sets</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Product</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>hasComponent    Product - Component links 59
+compliesWith    Product - Standard  links 20
+soldIn          Product - Market    links 19
+madeOf        Component - Material  links 20
+suppliedBy    Component - Supplier  links 21
+substitutes   Component - Component links 8
+</pre></div>
+</div>
+</section>
+<section id="giving-the-tables-their-roles">
+<h2>Giving the tables their roles<a class="headerlink" href="#giving-the-tables-their-roles" title="Link to this heading">#</a></h2>
+<p>The question is about the bill of materials (products, components and
+what the components are made of and supplied by). Standards are
+background and become context; markets are only drawn. The function
+<code class="docutils literal notranslate"><span class="pre">roles</span></code> returns a copy of the graph with the standards at a given
+coupling.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">roles</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">kappa</span></a><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema" title="cocross.Schema"><span class="n">s</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-method reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema.copy" title="cocross.Schema.copy"><span class="n">kg</span><span class="o">.</span><span class="n">copy</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-method reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema.relation" title="cocross.Schema.relation"><span class="n">s</span><span class="o">.</span><span class="n">relation</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">soldIn</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">role</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">supplementary</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="n">std</span> <span class="o">=</span> <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-method reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema.relation" title="cocross.Schema.relation"><span class="n">s</span><span class="o">.</span><span class="n">relation</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">compliesWith</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">kappa</span></a> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span><span class="w">
+</span>        <span class="n">std</span><span class="o">.</span><span class="n">role</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">supplementary</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="k">elif</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">kappa</span></a> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span><span class="w">
+</span>        <span class="n">std</span><span class="o">.</span><span class="n">role</span><span class="p">,</span> <span class="n">std</span><span class="o">.</span><span class="n">coupling</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">context</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">kappa</span></a><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema" title="cocross.Schema"><span class="n">s</span></a><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">family_runs</span><span class="p">(</span><span class="n">order</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-cocross-datasets sphx-glr-backref-type-py-function reference internal" href="../../api/generated/cocross.datasets.block_contiguity.html#cocross.datasets.block_contiguity" title="cocross.datasets.block_contiguity"><span class="n">datasets</span><span class="o">.</span><span class="n">block_contiguity</span></a><span class="p">(</span><span class="n">order</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">family</span></a><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">kappa  hasComponent  compliesWith  soldIn  product families</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">kappa</span></a> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.estimator.CoCross.html#cocross.estimator.CoCross" title="cocross.CoCross"><span class="n">m</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class reference internal" href="../../api/generated/cocross.estimator.CoCross.html#cocross.estimator.CoCross" title="cocross.CoCross"><span class="n">CoCross</span></a><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">roles</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">kappa</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">r</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">m</span><span class="o">.</span><span class="n">crossing_ratios_</span></a><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">kappa</span></a><span class="si">:</span><span class="s2">5.2f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">r</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">hasComponent</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">12.3f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">r</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">compliesWith</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">12.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">  </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">r</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">soldIn</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">6.3f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">family_runs</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">m</span><span class="o">.</span><span class="n">orders_</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">Product</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>kappa  hasComponent  compliesWith  soldIn  product families
+ 0.00         0.278         0.252   0.263  0.75
+ 0.25         0.232         0.093   0.088  1.00
+ 0.50         0.234         0.093   0.088  1.00
+ 1.00         0.234         0.093   0.088  1.00
+</pre></div>
+</div>
+</section>
+<section id="reading-the-coupling-study">
+<h2>Reading the coupling study<a class="headerlink" href="#reading-the-coupling-study" title="Link to this heading">#</a></h2>
+<p>The standards are an ally of the bill of materials: as soon as they
+pull, even weakly, the component table becomes cleaner and the four
+product families come out whole. Beyond a coupling of 0.25 nothing
+changes, so the choice is easy; 0.5 is kept. The markets, never
+fitted, are nevertheless almost free of crossings in the finished
+order, and the products run family by family.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.estimator.CoCross.html#cocross.estimator.CoCross" title="cocross.CoCross"><span class="n">model</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class reference internal" href="../../api/generated/cocross.estimator.CoCross.html#cocross.estimator.CoCross" title="cocross.CoCross"><span class="n">CoCross</span></a><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">roles</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-textwrap sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/textwrap.html#textwrap.fill" title="textwrap.fill"><span class="n">textwrap</span><span class="o">.</span><span class="n">fill</span></a><span class="p">(</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">, </span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">products</span></a><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.int64" title="numpy.int64"><span class="n">i</span></a><span class="p">]</span> <span class="k">for</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.int64" title="numpy.int64"><span class="n">i</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">model</span><span class="o">.</span><span class="n">orders_</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Product</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">width</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Blender, CoffeeMaker, Toaster, Kettle, LeafBlower, HedgeTrimmer,
+Lawnmower, KickScooter, SeatedScooter, CommuterScooter, CargoBike,
+CityBike, FoldingBike, TrekkingBike
+</pre></div>
+</div>
+</section>
+<section id="testing-the-supplementary-market-table">
+<h2>Testing the supplementary market table<a class="headerlink" href="#testing-the-supplementary-market-table" title="Link to this heading">#</a></h2>
+<p>Does the order explain the markets? The crossing ratio of the market
+table in the fitted product order is compared with 500 random product
+orders, each with the markets placed by one barycentre step.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">M</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-method reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema.relation" title="cocross.Schema.relation"><span class="n">kg</span><span class="o">.</span><span class="n">relation</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">soldIn</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">toarray</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">observed</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-function reference internal" href="../../api/generated/cocross.metrics.crossing_ratio.html#cocross.metrics.crossing_ratio" title="cocross.crossing_ratio"><span class="n">metrics</span><span class="o">.</span><span class="n">crossing_ratio</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">M</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">model</span><span class="o">.</span><span class="n">orders_</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Product</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">model</span><span class="o">.</span><span class="n">orders_</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Market</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="numpy.random.Generator"><span class="n">rng</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.default_rng" title="numpy.random.default_rng"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span></a><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rand</span></a> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">_</span></a> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">p</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-method reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.permutation.html#numpy.random.Generator.permutation" title="numpy.random.Generator.permutation"><span class="n">rng</span><span class="o">.</span><span class="n">permutation</span></a><span class="p">(</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">products</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rand</span><span class="o">.</span><span class="n">append</span></a><span class="p">(</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-function reference internal" href="../../api/generated/cocross.metrics.crossing_ratio.html#cocross.metrics.crossing_ratio" title="cocross.crossing_ratio"><span class="n">metrics</span><span class="o">.</span><span class="n">crossing_ratio</span></a><span class="p">(</span><span class="w">
+</span>            <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">M</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">p</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-cocross-seriate sphx-glr-backref-type-py-function reference internal" href="../../api/generated/cocross.seriate.one_sided.html#cocross.seriate.one_sided" title="cocross.seriate.one_sided"><span class="n">seriate</span><span class="o">.</span><span class="n">one_sided</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">M</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">p</span></a><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">col</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rand</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.asarray.html#numpy.asarray" title="numpy.asarray"><span class="n">np</span><span class="o">.</span><span class="n">asarray</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rand</span></a><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">observed </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">observed</span></a><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  random mean </span><span class="si">{</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rand</span></a><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">  share of random orders as good: </span><span class="si">{</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.mean.html#numpy.mean" title="numpy.mean"><span class="n">np</span><span class="o">.</span><span class="n">mean</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">rand</span></a><span class="w"> </span><span class="o">&lt;</span><span class="o">=</span><span class="w"> </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">observed</span></a><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>observed 0.088  random mean 0.615  share of random orders as good: 0.000
+</pre></div>
+</div>
+</section>
+<section id="a-goal-high-volume-first">
+<h2>A goal: high volume first<a class="headerlink" href="#a-goal-high-volume-first" title="Link to this heading">#</a></h2>
+<p>The product manager wants the products ordered by annual volume, the
+biggest first, but not at any price. The anchor strength is swept; the
+table gives the agreement with the volume order, whether the families
+stay whole, the ratio of the component table and the anchor cost. Up
+to strength 0.5 the families move as blocks, so the agreement depends
+on which block comes first and need not grow; from strength 1 on the
+families break up and the component table pays.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">strength  tau  families  hasComponent  anchor cost</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">mu</span></a> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">fixed</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema" title="cocross.Schema"><span class="n">s</span></a> <span class="o">=</span> <span class="n">roles</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">mu</span></a> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">fixed</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-method reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema.anchor" title="cocross.Schema.anchor"><span class="n">s</span><span class="o">.</span><span class="n">anchor</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Product</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="o">-</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">volume</span></a><span class="p">,</span> <span class="n">fixed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span>    <span class="k">elif</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">mu</span></a> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-method reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema.anchor" title="cocross.Schema.anchor"><span class="n">s</span><span class="o">.</span><span class="n">anchor</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Product</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="o">-</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">volume</span></a><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">mu</span></a><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.estimator.CoCross.html#cocross.estimator.CoCross" title="cocross.CoCross"><span class="n">m</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class reference internal" href="../../api/generated/cocross.estimator.CoCross.html#cocross.estimator.CoCross" title="cocross.CoCross"><span class="n">CoCross</span></a><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema" title="cocross.Schema"><span class="n">s</span></a><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">tau</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-scipy-stats sphx-glr-backref-type-py-function reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.kendalltau.html#scipy.stats.kendalltau" title="scipy.stats.kendalltau"><span class="n">kendalltau</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">m</span><span class="o">.</span><span class="n">positions_</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Product</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="o">-</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">volume</span></a><span class="p">)</span><span class="o">.</span><span class="n">statistic</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">cost</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-cocross-metrics sphx-glr-backref-type-py-function reference internal" href="../../api/generated/cocross.metrics.anchor_cost.html#cocross.metrics.anchor_cost" title="cocross.metrics.anchor_cost"><span class="n">metrics</span><span class="o">.</span><span class="n">anchor_cost</span></a><span class="p">(</span><a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema" title="cocross.Schema"><span class="n">s</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">m</span><span class="o">.</span><span class="n">orders_</span></a><span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">mu</span></a><span class="si">!s:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">tau</span></a><span class="si">:</span><span class="s2">4.2f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">family_runs</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">m</span><span class="o">.</span><span class="n">orders_</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">Product</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="si">:</span><span class="s2">8.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">  </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">m</span><span class="o">.</span><span class="n">crossing_ratios_</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">hasComponent</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">12.3f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">cost</span></a><span class="si">:</span><span class="s2">11.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>strength  tau  families  hasComponent  anchor cost
+     0.0  0.52      1.00         0.234        0.000
+    0.25  0.65      1.00         0.266        0.088
+     0.5  0.54      1.00         0.237        0.231
+     1.0  0.85      0.38         0.378        0.154
+     2.0  0.91      0.38         0.450        0.176
+   fixed  1.00      0.33         0.502        0.000
+</pre></div>
+</div>
+</section>
+<section id="which-products-resist-the-goal">
+<h2>Which products resist the goal?<a class="headerlink" href="#which-products-resist-the-goal" title="Link to this heading">#</a></h2>
+<p>At strength 1 the products are listed with their volume rank and their
+position. A product far from its volume rank is held back by its
+components: it shares them with products of quite different volume.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema" title="cocross.Schema"><span class="n">s1</span></a> <span class="o">=</span> <span class="n">roles</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-method reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema.anchor" title="cocross.Schema.anchor"><span class="n">s1</span><span class="o">.</span><span class="n">anchor</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Product</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="o">-</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">volume</span></a><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.estimator.CoCross.html#cocross.estimator.CoCross" title="cocross.CoCross"><span class="n">m1</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class reference internal" href="../../api/generated/cocross.estimator.CoCross.html#cocross.estimator.CoCross" title="cocross.CoCross"><span class="n">CoCross</span></a><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema" title="cocross.Schema"><span class="n">s1</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">vrank</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.argsort.html#numpy.argsort" title="numpy.argsort"><span class="n">np</span><span class="o">.</span><span class="n">argsort</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.argsort.html#numpy.argsort" title="numpy.argsort"><span class="n">np</span><span class="o">.</span><span class="n">argsort</span></a><span class="p">(</span><span class="o">-</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">volume</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">pos</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.int64" title="numpy.int64"><span class="n">i</span></a> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">m1</span><span class="o">.</span><span class="n">orders_</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Product</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">pos</span></a><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">products</span></a><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.int64" title="numpy.int64"><span class="n">i</span></a><span class="p">]</span><span class="si">:</span><span class="s2">16s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">names</span></a><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">family</span></a><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.int64" title="numpy.int64"><span class="n">i</span></a><span class="p">]</span><span class="p">]</span><span class="si">:</span><span class="s2">10s</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="s2"> volume rank </span><span class="si">{</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">vrank</span></a><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.int64" title="numpy.int64"><span class="n">i</span></a><span class="p">]</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span> 0  Kettle           kitchen    volume rank  0
+ 1  Blender          kitchen    volume rank  1
+ 2  Toaster          kitchen    volume rank  2
+ 3  CoffeeMaker      kitchen    volume rank  3
+ 4  HedgeTrimmer     garden     volume rank  6
+ 5  KickScooter      e-scooter  volume rank  4
+ 6  LeafBlower       garden     volume rank  7
+ 7  CommuterScooter  e-scooter  volume rank  8
+ 8  Lawnmower        garden     volume rank 10
+ 9  CityBike         bicycle    volume rank  5
+10  TrekkingBike     bicycle    volume rank  9
+11  SeatedScooter    e-scooter  volume rank 12
+12  FoldingBike      bicycle    volume rank 11
+13  CargoBike        bicycle    volume rank 13
+</pre></div>
+</div>
+</section>
+<section id="one-order-for-all-tables">
+<h2>One order for all tables?<a class="headerlink" href="#one-order-for-all-tables" title="Link to this heading">#</a></h2>
+<p>Contextual orders let every table keep its own product order, tied to
+a consensus. The bending of the product order shows which table would
+like a different picture; the tension tells the same in crossings.
+Even when every table is ordered on its own (coupling 0) the component
+and standard tables give exactly the consensus order of the products:
+one order for all tables loses nothing here. The tension is highest for
+the substitutes, a sparse one-mode table that links components across
+families, and for the component table, which carries most links.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-cocross-context sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.context.ContextualOrders.html#cocross.context.ContextualOrders" title="cocross.context.ContextualOrders"><span class="n">co</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-function reference internal" href="../../api/generated/cocross.context.contextual_orders.html#cocross.context.contextual_orders" title="cocross.contextual_orders"><span class="n">context</span><span class="o">.</span><span class="n">contextual_orders</span></a><span class="p">(</span><span class="n">roles</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span><span class="p">,</span> <span class="n">coupling</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">rel</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">bend</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-cocross-context sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.context.ContextualOrders.html#cocross.context.ContextualOrders" title="cocross.context.ContextualOrders"><span class="n">co</span></a><span class="o">.</span><span class="n">bending</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">if</span> <span class="s2">&quot;</span><span class="s2">Product</span><span class="s2">&quot;</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">bend</span></a><span class="p">:</span><span class="w">
+</span>        <span class="nb">print</span><span class="p">(</span><span class="w">
+</span>            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">rel</span></a><span class="si">:</span><span class="s2">13s</span><span class="si">}</span><span class="s2"> bending of the product order </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">bend</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">Product</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">t</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-function reference internal" href="../../api/generated/cocross.context.tension.html#cocross.context.tension" title="cocross.tension"><span class="n">context</span><span class="o">.</span><span class="n">tension</span></a><span class="p">(</span><a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.schema.Schema.html#cocross.schema.Schema" title="cocross.Schema"><span class="n">model</span><span class="o">.</span><span class="n">schema_</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">model</span><span class="o">.</span><span class="n">orders_</span></a><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">tension:</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-textwrap sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/textwrap.html#textwrap.fill" title="textwrap.fill"><span class="n">textwrap</span><span class="o">.</span><span class="n">fill</span></a><span class="p">(</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">, </span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">t</span></a><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>        <span class="n">width</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span><span class="w">
+</span>        <span class="n">subsequent_indent</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">  </span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>hasComponent  bending of the product order 0.000
+compliesWith  bending of the product order 0.000
+tension: hasComponent 1.69, compliesWith 0.67, soldIn 0.64, madeOf
+  0.17, suppliedBy 0.22, substitutes 2.07
+</pre></div>
+</div>
+</section>
+<section id="the-picture">
+<h2>The picture<a class="headerlink" href="#the-picture" title="Link to this heading">#</a></h2>
+<p>The products anchored to their volume (strength 1) are drawn with
+their components and their markets. The component table shows where
+the families were broken up to follow the goal; the market table, still
+supplementary, shows that markets follow the families, not the volume.</p>
+<p>Products anchored to their annual volume (strength 1), with
+their components (left) and their markets (right) in the fitted orders.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">cocross</span><span class="w"> </span><span class="kn">import</span> <span class="n">viz</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="matplotlib.figure.Figure"><span class="n">fig</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots" title="matplotlib.pyplot.subplots"><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span></a><span class="p">(</span><span class="w">
+</span>    <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">4.98</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">)</span><span class="p">,</span> <span class="n">gridspec_kw</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;</span><span class="s2">width_ratios</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span><span class="p">}</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-cocross-viz sphx-glr-backref-type-py-function reference internal" href="../../api/generated/cocross.viz.heatmap.html#cocross.viz.heatmap" title="cocross.viz.heatmap"><span class="n">viz</span><span class="o">.</span><span class="n">heatmap</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.estimator.CoCross.html#cocross.estimator.CoCross" title="cocross.CoCross"><span class="n">m1</span></a><span class="p">,</span> <span class="n">relation</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">hasComponent</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">colorbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">&quot;</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-cocross-viz sphx-glr-backref-type-py-function reference internal" href="../../api/generated/cocross.viz.heatmap.html#cocross.viz.heatmap" title="cocross.viz.heatmap"><span class="n">viz</span><span class="o">.</span><span class="n">heatmap</span></a><span class="p">(</span><a class="sphx-glr-backref-module-cocross sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/generated/cocross.estimator.CoCross.html#cocross.estimator.CoCross" title="cocross.CoCross"><span class="n">m1</span></a><span class="p">,</span> <span class="n">relation</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">soldIn</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">colorbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axs</span></a><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">(</span><span class="p">[</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.tight_layout.html#matplotlib.figure.Figure.tight_layout" title="matplotlib.figure.Figure.tight_layout"><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_ch08a_context_anchor_001.png" srcset="../../_images/sphx_glr_ch08a_context_anchor_001.png" alt="ch08a context anchor" class = "sphx-glr-single-img"/></section>
+<section id="what-to-do-next">
+<h2>What to do next<a class="headerlink" href="#what-to-do-next" title="Link to this heading">#</a></h2>
+<p>The anchored view answers the product manager’s question and shows the
+exceptions in one picture. To follow the products over several years,
+fit one graph per year with <code class="docutils literal notranslate"><span class="pre">dynamic.fit_sequence</span></code> (<a class="reference external" href="../../book/08-context-anchors-and-time.html">Chapter 8 of the book</a>); to
+decide which components to standardise, cut the component order into
+cells (<a class="reference external" href="../../book/09-from-orders-to-cells.html">Chapter 9 of the book</a>).</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 5.643 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-book-ch08a-context-anchor-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/962e0383300566432df00d35a2aa942f/ch08a_context_anchor.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">ch08a_context_anchor.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/4e9d3cc8df35d8631d53e759cf7da057/ch08a_context_anchor.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">ch08a_context_anchor.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/68c6e251abbcee55a14f5cad857214f1/ch08a_context_anchor.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">ch08a_context_anchor.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="ch07b_signed_uncertain.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">A signed roof and uncertain ratings in a QFD chain</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ch08b_time.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Finding the elements that move</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-data">The data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#giving-the-tables-their-roles">Giving the tables their roles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-the-coupling-study">Reading the coupling study</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-the-supplementary-market-table">Testing the supplementary market table</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-goal-high-volume-first">A goal: high volume first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-products-resist-the-goal">Which products resist the goal?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-order-for-all-tables">One order for all tables?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-picture">The picture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-do-next">What to do next</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/auto_examples/book/ch08a_context_anchor.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

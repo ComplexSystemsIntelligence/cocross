@@ -1,0 +1,115 @@
+
+:orphan:
+
+.. _sphx_glr_auto_examples_book_sg_execution_times:
+
+
+Computation times
+=================
+**02:41.611** total execution time for 27 files **from auto_examples/book**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_book_ch07b_signed_uncertain.py` (``ch07b_signed_uncertain.py``)
+     - 00:25.594
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch15a_benchmark.py` (``ch15a_benchmark.py``)
+     - 00:17.571
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch06b_chain_cycle.py` (``ch06b_chain_cycle.py``)
+     - 00:16.534
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch04a_counting.py` (``ch04a_counting.py``)
+     - 00:13.426
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch03a_structured_matrices.py` (``ch03a_structured_matrices.py``)
+     - 00:12.555
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch06c_dsm_modules.py` (``ch06c_dsm_modules.py``)
+     - 00:09.241
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch10b_intervals_srd.py` (``ch10b_intervals_srd.py``)
+     - 00:07.043
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch07a_relation_weights.py` (``ch07a_relation_weights.py``)
+     - 00:06.964
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch13a_anomalies.py` (``ch13a_anomalies.py``)
+     - 00:06.848
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch08a_context_anchor.py` (``ch08a_context_anchor.py``)
+     - 00:05.643
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch14c_ranking.py` (``ch14c_ranking.py``)
+     - 00:05.515
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch08b_time.py` (``ch08b_time.py``)
+     - 00:05.490
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch14b_traceability.py` (``ch14b_traceability.py``)
+     - 00:04.664
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch06a_star.py` (``ch06a_star.py``)
+     - 00:04.452
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch05a_methods.py` (``ch05a_methods.py``)
+     - 00:03.899
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch12a_views.py` (``ch12a_views.py``)
+     - 00:03.482
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch02a_knowledge_graph.py` (``ch02a_knowledge_graph.py``)
+     - 00:03.092
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch04b_beyond.py` (``ch04b_beyond.py``)
+     - 00:01.866
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch05b_weighting.py` (``ch05b_weighting.py``)
+     - 00:01.865
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch10a_aggregation.py` (``ch10a_aggregation.py``)
+     - 00:01.742
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch14a_tools.py` (``ch14a_tools.py``)
+     - 00:00.893
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch11b_conflicts.py` (``ch11b_conflicts.py``)
+     - 00:00.845
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch01a_first_look.py` (``ch01a_first_look.py``)
+     - 00:00.788
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch09b_capacity.py` (``ch09b_capacity.py``)
+     - 00:00.499
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch09a_metrics.py` (``ch09a_metrics.py``)
+     - 00:00.467
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch02b_long_tables.py` (``ch02b_long_tables.py``)
+     - 00:00.384
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_book_ch11a_methods.py` (``ch11a_methods.py``)
+     - 00:00.248
+     - 0.0

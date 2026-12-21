@@ -1,0 +1,15 @@
+﻿cocross.metrics.stability
+=========================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: stability
+
+.. include:: /api/book_links/cocross.metrics.stability.rst
+
+.. minigallery:: cocross.metrics.stability cocross.stability
+   :add-heading: Examples that use stability
+
+.. raw:: html
+
+    <div class="clearer"></div>

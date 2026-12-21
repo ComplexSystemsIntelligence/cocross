@@ -1,0 +1,15 @@
+﻿cocross.viz.get\_theme
+======================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: get_theme
+
+.. include:: /api/book_links/cocross.viz.get_theme.rst
+
+.. minigallery:: cocross.viz.get_theme cocross.get_theme
+   :add-heading: Examples that use get_theme
+
+.. raw:: html
+
+    <div class="clearer"></div>

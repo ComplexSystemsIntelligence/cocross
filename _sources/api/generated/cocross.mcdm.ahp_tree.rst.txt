@@ -1,0 +1,15 @@
+﻿cocross.mcdm.ahp\_tree
+======================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: ahp_tree
+
+.. include:: /api/book_links/cocross.mcdm.ahp_tree.rst
+
+.. minigallery:: cocross.mcdm.ahp_tree cocross.ahp_tree
+   :add-heading: Examples that use ahp_tree
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.refine.refine\_orders
+=============================
+
+.. currentmodule:: cocross.refine
+
+.. autofunction:: refine_orders
+
+.. include:: /api/book_links/cocross.refine.refine_orders.rst
+
+.. minigallery:: cocross.refine.refine_orders cocross.refine_orders
+   :add-heading: Examples that use refine_orders
+
+.. raw:: html
+
+    <div class="clearer"></div>

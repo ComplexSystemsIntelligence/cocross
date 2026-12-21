@@ -1,0 +1,15 @@
+﻿cocross.mcdm.axis\_order
+========================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: axis_order
+
+.. include:: /api/book_links/cocross.mcdm.axis_order.rst
+
+.. minigallery:: cocross.mcdm.axis_order cocross.axis_order
+   :add-heading: Examples that use axis_order
+
+.. raw:: html
+
+    <div class="clearer"></div>

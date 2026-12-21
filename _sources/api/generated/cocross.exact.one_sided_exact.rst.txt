@@ -1,0 +1,15 @@
+﻿cocross.exact.one\_sided\_exact
+===============================
+
+.. currentmodule:: cocross.exact
+
+.. autofunction:: one_sided_exact
+
+.. include:: /api/book_links/cocross.exact.one_sided_exact.rst
+
+.. minigallery:: cocross.exact.one_sided_exact cocross.one_sided_exact
+   :add-heading: Examples that use one_sided_exact
+
+.. raw:: html
+
+    <div class="clearer"></div>

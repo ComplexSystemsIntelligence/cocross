@@ -1,0 +1,15 @@
+﻿cocross.exact.one\_sided\_bruteforce
+====================================
+
+.. currentmodule:: cocross.exact
+
+.. autofunction:: one_sided_bruteforce
+
+.. include:: /api/book_links/cocross.exact.one_sided_bruteforce.rst
+
+.. minigallery:: cocross.exact.one_sided_bruteforce cocross.one_sided_bruteforce
+   :add-heading: Examples that use one_sided_bruteforce
+
+.. raw:: html
+
+    <div class="clearer"></div>

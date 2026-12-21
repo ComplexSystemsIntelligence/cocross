@@ -1,0 +1,15 @@
+﻿cocross.datasets.product\_knowledge\_graph
+==========================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: product_knowledge_graph
+
+.. include:: /api/book_links/cocross.datasets.product_knowledge_graph.rst
+
+.. minigallery:: cocross.datasets.product_knowledge_graph cocross.product_knowledge_graph
+   :add-heading: Examples that use product_knowledge_graph
+
+.. raw:: html
+
+    <div class="clearer"></div>

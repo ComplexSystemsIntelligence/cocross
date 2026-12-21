@@ -1,0 +1,15 @@
+﻿cocross.weights.transform\_matrix
+=================================
+
+.. currentmodule:: cocross.weights
+
+.. autofunction:: transform_matrix
+
+.. include:: /api/book_links/cocross.weights.transform_matrix.rst
+
+.. minigallery:: cocross.weights.transform_matrix cocross.transform_matrix
+   :add-heading: Examples that use transform_matrix
+
+.. raw:: html
+
+    <div class="clearer"></div>

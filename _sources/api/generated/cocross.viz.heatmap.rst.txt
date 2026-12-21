@@ -1,0 +1,15 @@
+﻿cocross.viz.heatmap
+===================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: heatmap
+
+.. include:: /api/book_links/cocross.viz.heatmap.rst
+
+.. minigallery:: cocross.viz.heatmap cocross.heatmap
+   :add-heading: Examples that use heatmap
+
+.. raw:: html
+
+    <div class="clearer"></div>

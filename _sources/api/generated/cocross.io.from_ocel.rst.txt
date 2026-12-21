@@ -1,0 +1,15 @@
+﻿cocross.io.from\_ocel
+=====================
+
+.. currentmodule:: cocross.io
+
+.. autofunction:: from_ocel
+
+.. include:: /api/book_links/cocross.io.from_ocel.rst
+
+.. minigallery:: cocross.io.from_ocel cocross.from_ocel
+   :add-heading: Examples that use from_ocel
+
+.. raw:: html
+
+    <div class="clearer"></div>

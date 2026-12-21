@@ -1,0 +1,15 @@
+﻿cocross.datasets.make\_dsm
+==========================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: make_dsm
+
+.. include:: /api/book_links/cocross.datasets.make_dsm.rst
+
+.. minigallery:: cocross.datasets.make_dsm cocross.make_dsm
+   :add-heading: Examples that use make_dsm
+
+.. raw:: html
+
+    <div class="clearer"></div>

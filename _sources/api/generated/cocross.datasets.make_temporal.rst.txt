@@ -1,0 +1,15 @@
+﻿cocross.datasets.make\_temporal
+===============================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: make_temporal
+
+.. include:: /api/book_links/cocross.datasets.make_temporal.rst
+
+.. minigallery:: cocross.datasets.make_temporal cocross.make_temporal
+   :add-heading: Examples that use make_temporal
+
+.. raw:: html
+
+    <div class="clearer"></div>

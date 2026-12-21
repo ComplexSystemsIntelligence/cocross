@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3 Bipartite and multipartite graphs · Seeing Structure in Linked Tables</title>
+<meta name="description" content="Chapter 2 described linked tables as entity sets, relations and a schema. This chapter looks at the graphs behind them." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/cocross/book/03-bipartite-and-multipartite-graphs.html" />
+<meta property="og:title" content="3 Bipartite and multipartite graphs · Seeing Structure in Linked Tables" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/cocross/book/03-bipartite-and-multipartite-graphs.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/cocross/book/cover.png" />
+<meta property="og:description" content="Chapter 2 described linked tables as entity sets, relations and a schema. This chapter looks at the graphs behind them." />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/cocross/book/03-bipartite-and-multipartite-graphs.html#chapter","name":"3 Bipartite and multipartite graphs","url":"https://complexsystemsintelligence.github.io/cocross/book/03-bipartite-and-multipartite-graphs.html","description":"Chapter 2 described linked tables as entity sets, relations and a schema. This chapter looks at the graphs behind them.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/cocross/book/#book","name":"Seeing Structure in Linked Tables","url":"https://complexsystemsintelligence.github.io/cocross/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/cocross/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/cocross/book/03-bipartite-and-multipartite-graphs.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='25' height='34' /><span><b>Seeing Structure in Linked Tables</b><small>Co-Ordering Many Matrices by Crossing Minimisation</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../cocross-book.pdf'>PDF</a><a href='../cocross-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/cocross' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-seeing-structure-by-ordering.html'><span class='num'>1</span>Seeing structure by ordering</a></li><li><a href='02-linked-tables-labelled-graphs-and.html'><span class='num'>2</span>Linked tables, labelled graphs and schemas</a></li><li class='current'><a href='03-bipartite-and-multipartite-graphs.html'><span class='num'>3</span>Bipartite and multipartite graphs</a></li><li><a href='04-crossings-and-barycentric-coordinates.html'><span class='num'>4</span>Crossings and barycentric coordinates</a></li><li><a href='05-ordering-a-single-table.html'><span class='num'>5</span>Ordering a single table</a></li><li><a href='06-co-ordering-many-tables.html'><span class='num'>6</span>Co-ordering many tables</a></li><li><a href='07-weights-signs-and-uncertainty-in.html'><span class='num'>7</span>Weights, signs and uncertainty in multipartite networks</a></li><li><a href='08-context-anchors-and-time.html'><span class='num'>8</span>Context, anchors and time</a></li><li><a href='09-from-orders-to-cells.html'><span class='num'>9</span>From orders to cells</a></li><li><a href='10-orders-as-rankings.html'><span class='num'>10</span>Orders as rankings</a></li><li><a href='11-crossings-as-conflicts-in-decisions.html'><span class='num'>11</span>Crossings as conflicts in decisions</a></li><li><a href='12-a-catalogue-of-views.html'><span class='num'>12</span>A catalogue of views</a></li><li><a href='13-anomalies-and-statistical-tests.html'><span class='num'>13</span>Anomalies and statistical tests</a></li><li><a href='14-case-studies.html'><span class='num'>14</span>Case studies</a></li><li><a href='15-evaluation-limits-and-software-design.html'><span class='num'>15</span>Evaluation, limits and software design</a></li><li><a href='a-software-overview.html'><span class='num'>A</span>Software overview</a></li><li><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-and-generators.html'><span class='num'>C</span>Data and generators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='e-proofs.html'><span class='num'>E</span>Proofs</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 3</span><br/><a id="x5-600003"></a>Bipartite and multipartite graphs</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   Chapter <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a> described linked tables as entity sets, relations and a schema. This
+chapter looks at the graphs behind them. After reading it you will be able to
+name the typical structures of a single two-mode table (complete, blocks,
+bicliques, nested, banded, staircase, checkerboard, random, power law) and of a
+one-mode table (Robinson, modular), and say how many crossings each leaves in
+its best order; to see how tables that share sets merge into one multipartite
+graph; to draw such a graph in three ways, as layers, as a schema graph and as a
+structured block matrix; to predict the block pattern of the matrix from the
+shape of the schema; to recognise the multipartite graphs behind bills of
+materials, traceability chains, quality function deployment, bibliographic data,
+event logs, knowledge graphs and ecological tables; and to generate test data for
+all of them.
+</p>
+</div>
+<!-- l. 7 --><p class="indent">   A single table can hide many different structures, and a collection of tables
+can be arranged in many different shapes. Both questions matter before any
+algorithm is run. The structure of a table decides what a good order can show at
+all: a table made of separate groups becomes a staircase of blocks, a
+table whose rows are nested inside each other becomes a triangle, and a
+random table stays a cloud however it is ordered. The shape of a collection
+decides how the orders of the sets depend on each other and what a
+picture of the whole collection looks like. The kinds of two-mode and
+one-mode tables come first; collections of tables then merge into multipartite
+graphs, represented by the structured block matrix, and the families of
+applications and the generators that plant every pattern for testing close the
+chapter.
+</p>
+<h3 class="sectionHead"><span class="titlemark">3.1   </span> <a id="x5-610003.1"></a>Kinds of bipartite graphs</h3>
+<!-- l. 11 --><p class="noindent">A two-mode table is a bipartite graph (section <a href="02-linked-tables-labelled-graphs-and.html#x4-300002.1">2.1</a>), and bipartite graphs come in
+a small number of recurring kinds. The kinds are best seen on tiny examples that
+can be checked by hand. Figure <a href="#x5-61001r1">3.1</a> draws six tables of six rows and six
+columns, each in the order that shows its structure, and writes under each
+                                                                     
+
+                                                                     
+the number of crossings of its two-layer drawing in that order and the
+smallest number that any order achieves, computed by the exact method of
+chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a>.
+</p>
+<figure class="figure">
+<!-- l. 14 --><p class="noindent"><img alt="Figure 3.1" src="main_web21x.svg"/>
+<a id="x5-61001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.1. </span></span><span class="content"><span class="ec-lmr-10">Six kinds of bipartite graph as six-by-six tables, each in the order
+that shows its structure. Under each table: the crossings of its two-layer drawing
+in the order shown, and the smallest number of crossings over all orders. Only the
+checkerboard is drawn in an order that is far from the best; reordering turns it into
+two blocks.</span>
+</span></figcaption><!-- tex4ht:label?: x5-61001r1  -->
+</figure>
+<!-- l. 36 --><p class="indent">   The <span class="ec-lmri-10x-x-109">complete </span>bipartite graph links every row to every column. It has no structure
+to reveal, and every order gives the same picture and the same number of crossings:
+every pair of rows and every pair of columns cross exactly once, so a table of
+<!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>n</mi></mrow><mrow><mi>A</mi></mrow></msub></math> rows and
+<!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>n</mi></mrow><mrow><mi>B</mi></mrow></msub></math> columns
+has <!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>A</mi></mrow></msub></mrow>
+<mrow><mn>2</mn></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow> <msub><mrow><mi>n</mi></mrow><mrow><mi>B</mi></mrow></msub></mrow>
+<mrow><mn>2</mn></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow> </mrow></math>
+crossings, 225 for the six-by-six table. A complete table is the worst case of
+the crossing count and the reason why the crossing ratio of chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>,
+which divides by the expected count, is a better yardstick than the raw
+number.
+</p><!-- l. 38 --><p class="indent">   A table of <span class="ec-lmri-10x-x-109">blocks </span>consists of groups of rows that link only to their own group
+of columns; within a block, links may be dense or sparse. When every block is
+complete, the groups are <span class="ec-lmri-10x-x-109">bicliques</span>, complete bipartite subgraphs, and the graph
+falls apart into separate components. In the right order the blocks line up along
+the diagonal, and the only crossings left are those inside the blocks, 18 for the
+two complete three-by-three blocks. Blocks are what the cell formation
+problem of the machine shop looks for, and they are the main target of
+co-ordering.
+</p><!-- l. 40 --><p class="indent">   A <span class="ec-lmri-10x-x-109">nested </span>table has rows whose sets of columns are contained in each other:
+the row with the fewest links uses a subset of the columns of the next
+row, and so on. Ecologists know the pattern from species that occur on
+islands, where poor islands hold subsets of the species of rich ones. In a
+good order the ones form a triangle. The triangle can be drawn with its
+right angle in any corner, and the crossing count is not indifferent to the
+choice: the lower-left triangle of fig. <a href="#x5-61001r1">3.1</a> has 35 crossings, the same table
+with its rows reversed, an upper-left triangle, 105. Crossing minimisation
+prefers the orientation in which the links lie close to the main diagonal; a
+nested order that puts the richest row first is not a crossing-minimal
+one.
+</p><!-- l. 42 --><p class="indent">   A <span class="ec-lmri-10x-x-109">banded </span>table has its ones in a band along the diagonal: each row links to a
+run of consecutive columns, and the runs move steadily from left to right. The
+general form, in which every row is one run of ones but the runs may have
+different lengths, is a table with the <span class="ec-lmri-10x-x-109">consecutive ones </span>property, and a <span class="ec-lmri-10x-x-109">staircase </span>is
+a band whose steps are wide. Banded tables arise wherever rows and columns
+follow one hidden scale: archaeological graves and artefact types ordered by time,
+or genes and probes ordered along a chromosome [<a id="x5-61002"></a><a href="bibliography.html#cite.0@atkins:1998">24</a>]. In the right order the
+band has very few crossings, 5 in the example, all between neighbouring
+rows.
+                                                                     
+
+                                                                     
+</p><!-- l. 44 --><p class="indent">   A <span class="ec-lmri-10x-x-109">checkerboard </span>interleaves two groups: odd rows link to odd columns and
+even rows to even columns. Drawn in that order it has 54 crossings; sorted by
+group it becomes two complete blocks with 18. The checkerboard is the standard
+example of a table that looks structured to a human eye but hides blocks in
+disguise.
+</p><!-- l. 46 --><p class="indent">   A <span class="ec-lmri-10x-x-109">random </span>table, finally, places its links without any pattern. Even a random
+table has a best order, and for a small table the best order looks deceptively tidy:
+the six-by-six table of the figure has 8 crossings in its best order, against 35.5
+expected in a random order. With many rows and columns the effect fades, and
+the crossing ratio of a large random table stays well above that of any structured
+one. A <span class="ec-lmri-10x-x-109">power-law </span>table, in which a few rows and columns hold most of
+the links, is a random table with very unequal degrees; it is common
+in real data, from customer purchases to citations, and its best order
+puts the heavy elements in the middle, where their many links cross
+least.
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.1.1   </span> <a id="x5-620003.1.1"></a>The kinds on realistic tables</h4>
+<!-- l. 50 --><p class="noindent">The generator <span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.bipartite_pattern.html" title="cocross.datasets.bipartite_pattern in the API reference">bipartite_pattern</a></span> draws tables of every kind at any
+size, with optional noise, and returns the planted structure with them. It hides
+the structure by shuffling the rows and columns and returns the planted orders in
+<span class="ec-lmtt-10x-x-109">truth</span>, so that a method can be judged by how well it recovers them.
+</p><!-- l. 51 -->
+<pre class="lstlisting" id="listing-78"><span class="label"><a id="x5-62001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">datasets</span> 
+</span><span class="label"><a id="x5-62002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross.metrics</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">crossing_ratio</span> 
+</span><span class="label"><a id="x5-62003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">w</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">truth = datasets.<a class="api" href="../api/generated/cocross.datasets.bipartite_pattern.html" title="cocross.datasets.bipartite_pattern in the API reference">bipartite_pattern</a>(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">banded</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">20, 24, noise=0.05)</span> 
+</span><span class="label"><a id="x5-62004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">w</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">shape</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">w</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">truth[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kind</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">truth[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">one_mode</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x5-62005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sorted</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">truth</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-62006r6"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">crossing_ratio</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">w</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">crossing_ratio(w, truth[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">row_order</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x5-62007r7"></a></span><span style="color:#000000">                                        <span class="ec-lmtt-9">truth[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">col_order</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
+<!-- l. 60 -->
+<pre class="lstlisting" id="listing-79"><span class="label"><a id="x5-62008r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">(20,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">24) 122 banded False</span> 
+</span><span class="label"><a id="x5-62009r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">[’</span></span><span style="color:#000000"><span class="ec-lmtt-9">col_labels</span></span><span style="color:#000000"><span class="ec-lmtt-9">’,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">’col_order’, ’kind’, ’labels’, ’one_mode’, ’orders’, ’params’, ’planted_crossings’, ’row_labels’, ’row_order’]</span> 
+</span><span class="label"><a id="x5-62010r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">0.9081542537533117</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.29496614659994114</span></span></pre>
+<!-- l. 65 --><p class="indent">   The shuffled table has a crossing ratio close to one, as a random order should;
+in the planted order the ratio falls to below a third. The five per cent of flipped
+entries keep it from falling further.
+</p>
+<figure class="figure">
+<!-- l. 68 --><p class="noindent"><img alt="Figure 3.2" class="exfig" src="figures/ch03_gallery_blocks.png"/> <a id="x5-62011r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.2.  </span></span><span class="content"><span class="ec-lmr-10">Block-like  kinds  of  bipartite  graph,  twenty  rows  by  twenty-four
+columns. Top row: the table shuffled; middle row: in the planted order; bottom row:
+co-ordered. The number under each panel is the crossing ratio of the order shown
+(zero for a perfect order, one for a random one).</span> </span></figcaption><!-- tex4ht:label?: x5-62011r2  -->
+</figure>
+<!-- l. 72 --><p class="indent">   Figure <a href="#x5-62011r2">3.2</a> shows the block-like kinds at a realistic size. Read it column by
+column. The complete table is the same in all three rows and keeps a
+ratio of one: it has nothing to reveal. Blocks and bicliques are invisible in
+the shuffled table and clear in the planted order; co-ordering recovers
+them, and for the blocks it even finds fewer crossings than the planted
+order, because it also sorts the rows inside each block. With eight per
+cent noise the blocks are still found, but the scattered noise links keep
+the ratio at 0.28. The checkerboard shows why the planted order is not
+always the best one: its planted order is the interleaved checkerboard, with
+a ratio of 0.89, while co-ordering sorts it into two blocks with a ratio
+of 0.34. The random table has no planted order at all, yet co-ordering
+pushes its ratio down to 0.43; this is the residual tidiness of the previous
+paragraph, and a warning that a moderately low ratio alone does not prove
+structure.
+</p>
+<figure class="figure">
+<!-- l. 75 --><p class="noindent"><img alt="Figure 3.3" class="exfig" src="figures/ch03_gallery_orders.png"/> <a id="x5-62012r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.3.  </span></span><span class="content"><span class="ec-lmr-10">Order-like  kinds  of  bipartite  graph:  nested,  power  law,  banded,
+staircase, a band with eight per cent noise, and a one-mode Robinson table. The
+rows are as in the previous figure: shuffled, planted order, co-ordered; the numbers
+are crossing ratios.</span> </span></figcaption><!-- tex4ht:label?: x5-62012r3  -->
+</figure>
+<!-- l. 79 --><p class="indent">   The order-like kinds of fig. <a href="#x5-62012r3">3.3</a> tell a different story. Banded and staircase
+tables are recovered exactly, with the same crossings as the planted order, and
+the noisy band nearly so. The nested table is turned from the planted upper
+triangle, with a ratio of 1.38, above one, into a lower triangle with 0.62; this is
+the orientation effect of the six-by-six example at full size. The power-law
+table is planted in the order of decreasing degree, which is no better than
+random; co-ordering brings the ratio down to 0.34 by gathering the light
+elements around the heavy ones. The Robinson table, a one-mode kind
+discussed in section <a href="#x5-630003.2">3.2</a>, is recovered with its band of similarities along the
+diagonal.
+</p>
+<div class="table">
+<!-- l. 81 --><p class="indent"> </p><figure class="float">
+<a id="x5-62013r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 3.1. </span></span><span class="content"><span class="ec-lmr-10">The kinds of bipartite graph of figs. </span><a href="#x5-62011r2"><span class="ec-lmr-10">3.2</span></a> <span class="ec-lmr-10">and </span><a href="#x5-62012r3"><span class="ec-lmr-10">3.3</span></a><span class="ec-lmr-10">: number of links,
+expected crossings in a random order, and crossings and crossing ratio in the planted
+order and in the co-ordered order.</span> </span></figcaption><!-- tex4ht:label?: x5-62013r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-7"><colgroup id="TBL-7-1g"><col id="TBL-7-1"/><col id="TBL-7-2"/><col id="TBL-7-3"/><col id="TBL-7-4"/><col id="TBL-7-5"/><col id="TBL-7-6"/><col id="TBL-7-7"/><col id="TBL-7-8"/></colgroup><tr id="TBL-7-1-"><td class="td11" id="TBL-7-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">kind            </span></td><td class="td11" id="TBL-7-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">size  </span></td><td class="td11" id="TBL-7-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">links  </span></td><td class="td11" id="TBL-7-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">expected  </span></td><td class="td11" id="TBL-7-1-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">planted  </span></td><td class="td11" id="TBL-7-1-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">ratio  </span></td><td class="td11" id="TBL-7-1-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">found  </span></td><td class="td11" id="TBL-7-1-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">ratio  </span></td>
+</tr><tr id="TBL-7-2-"><td class="td11" id="TBL-7-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">complete       </span></td><td class="td11" id="TBL-7-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">20</span><!-- l. 5 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math><span class="ec-lmr-10">24  </span></td><td class="td11" id="TBL-7-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">480  </span></td><td class="td11" id="TBL-7-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">52440  </span></td><td class="td11" id="TBL-7-2-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">52440  </span></td><td class="td11" id="TBL-7-2-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td><td class="td11" id="TBL-7-2-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">52440  </span></td><td class="td11" id="TBL-7-2-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td>
+</tr><tr id="TBL-7-3-"><td class="td11" id="TBL-7-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">blocks           </span></td><td class="td11" id="TBL-7-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">20</span><!-- l. 6 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math><span class="ec-lmr-10">24  </span></td><td class="td11" id="TBL-7-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">79  </span></td><td class="td11" id="TBL-7-3-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1426  </span></td><td class="td11" id="TBL-7-3-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">228  </span></td><td class="td11" id="TBL-7-3-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.16  </span></td><td class="td11" id="TBL-7-3-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">141  </span></td><td class="td11" id="TBL-7-3-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.10  </span></td>
+</tr><tr id="TBL-7-4-"><td class="td11" id="TBL-7-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">bicliques        </span></td><td class="td11" id="TBL-7-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">20</span><!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math><span class="ec-lmr-10">24  </span></td><td class="td11" id="TBL-7-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">120  </span></td><td class="td11" id="TBL-7-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">3300  </span></td><td class="td11" id="TBL-7-4-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">600  </span></td><td class="td11" id="TBL-7-4-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.18  </span></td><td class="td11" id="TBL-7-4-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">600  </span></td><td class="td11" id="TBL-7-4-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.18  </span></td>
+</tr><tr id="TBL-7-5-"><td class="td11" id="TBL-7-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">noisy blocks   </span></td><td class="td11" id="TBL-7-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">20</span><!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math><span class="ec-lmr-10">24  </span></td><td class="td11" id="TBL-7-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">92  </span></td><td class="td11" id="TBL-7-5-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1922  </span></td><td class="td11" id="TBL-7-5-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">798  </span></td><td class="td11" id="TBL-7-5-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.42  </span></td><td class="td11" id="TBL-7-5-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">547  </span></td><td class="td11" id="TBL-7-5-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.28  </span></td>
+</tr><tr id="TBL-7-6-"><td class="td11" id="TBL-7-6-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">checkerboard  </span></td><td class="td11" id="TBL-7-6-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">20</span><!-- l. 9 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math><span class="ec-lmr-10">24  </span></td><td class="td11" id="TBL-7-6-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">185  </span></td><td class="td11" id="TBL-7-6-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">7801  </span></td><td class="td11" id="TBL-7-6-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">6912  </span></td><td class="td11" id="TBL-7-6-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.89  </span></td><td class="td11" id="TBL-7-6-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2680  </span></td><td class="td11" id="TBL-7-6-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.34  </span></td>
+</tr><tr id="TBL-7-7-"><td class="td11" id="TBL-7-7-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">random         </span></td><td class="td11" id="TBL-7-7-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">20</span><!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math><span class="ec-lmr-10">24  </span></td><td class="td11" id="TBL-7-7-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">96  </span></td><td class="td11" id="TBL-7-7-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2074  </span></td><td class="td11" id="TBL-7-7-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2105  </span></td><td class="td11" id="TBL-7-7-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.02  </span></td><td class="td11" id="TBL-7-7-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">892  </span></td><td class="td11" id="TBL-7-7-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.43  </span></td>
+</tr><tr id="TBL-7-8-"><td class="td11" id="TBL-7-8-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">nested           </span></td><td class="td11" id="TBL-7-8-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">20</span><!-- l. 11 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math><span class="ec-lmr-10">24  </span></td><td class="td11" id="TBL-7-8-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">241  </span></td><td class="td11" id="TBL-7-8-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">12808  </span></td><td class="td11" id="TBL-7-8-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">17697  </span></td><td class="td11" id="TBL-7-8-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.38  </span></td><td class="td11" id="TBL-7-8-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">7920  </span></td><td class="td11" id="TBL-7-8-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.62  </span></td>
+</tr><tr id="TBL-7-9-"><td class="td11" id="TBL-7-9-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">power law      </span></td><td class="td11" id="TBL-7-9-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">20</span><!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math><span class="ec-lmr-10">24  </span></td><td class="td11" id="TBL-7-9-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">58  </span></td><td class="td11" id="TBL-7-9-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">724  </span></td><td class="td11" id="TBL-7-9-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">775  </span></td><td class="td11" id="TBL-7-9-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.07  </span></td><td class="td11" id="TBL-7-9-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">248  </span></td><td class="td11" id="TBL-7-9-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.34  </span></td>
+</tr><tr id="TBL-7-10-"><td class="td11" id="TBL-7-10-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">banded         </span></td><td class="td11" id="TBL-7-10-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">20</span><!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math><span class="ec-lmr-10">24  </span></td><td class="td11" id="TBL-7-10-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">114  </span></td><td class="td11" id="TBL-7-10-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2976  </span></td><td class="td11" id="TBL-7-10-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">297  </span></td><td class="td11" id="TBL-7-10-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.10  </span></td><td class="td11" id="TBL-7-10-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">297  </span></td><td class="td11" id="TBL-7-10-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.10  </span></td>
+</tr><tr id="TBL-7-11-"><td class="td11" id="TBL-7-11-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">staircase        </span></td><td class="td11" id="TBL-7-11-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">20</span><!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math><span class="ec-lmr-10">24  </span></td><td class="td11" id="TBL-7-11-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">144  </span></td><td class="td11" id="TBL-7-11-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">4702  </span></td><td class="td11" id="TBL-7-11-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">943  </span></td><td class="td11" id="TBL-7-11-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.20  </span></td><td class="td11" id="TBL-7-11-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">943  </span></td><td class="td11" id="TBL-7-11-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.20  </span></td>
+</tr><tr id="TBL-7-12-"><td class="td11" id="TBL-7-12-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">noisy band     </span></td><td class="td11" id="TBL-7-12-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">20</span><!-- l. 15 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math><span class="ec-lmr-10">24  </span></td><td class="td11" id="TBL-7-12-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">134  </span></td><td class="td11" id="TBL-7-12-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">4088  </span></td><td class="td11" id="TBL-7-12-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1651  </span></td><td class="td11" id="TBL-7-12-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.40  </span></td><td class="td11" id="TBL-7-12-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1497  </span></td><td class="td11" id="TBL-7-12-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.37  </span></td>
+</tr><tr id="TBL-7-13-"><td class="td11" id="TBL-7-13-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Robinson       </span></td><td class="td11" id="TBL-7-13-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">20</span><!-- l. 16 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math><span class="ec-lmr-10">20  </span></td><td class="td11" id="TBL-7-13-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">144  </span></td><td class="td11" id="TBL-7-13-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">4659  </span></td><td class="td11" id="TBL-7-13-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1596  </span></td><td class="td11" id="TBL-7-13-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.34  </span></td><td class="td11" id="TBL-7-13-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1596  </span></td><td class="td11" id="TBL-7-13-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.34  </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 86 --><p class="indent">   Table <a href="#x5-62013r1">3.1</a> lists the numbers behind the two figures. Three groups stand out.
+For blocks, bicliques, banded and staircase tables the planted order is essentially
+optimal and co-ordering matches or beats it. For the checkerboard, the nested
+and the power-law tables the planted order is not a crossing-minimal one, and
+co-ordering finds a different, better order. For the complete and the random table
+there is nothing to plant, and the ratio of the best order is a measure of
+how much structure is <span class="ec-lmri-10x-x-109">not </span>there. The tables of this chapter suggest a
+rule of thumb: a ratio below about 0.2 signals strong structure, a ratio
+between about 0.3 and 0.5 is what noise, overlap or a random table of
+moderate size can produce, and a ratio near one means that the table has no
+order to show. The rule depends on the size of the table, as section <a href="04-crossings-and-barycentric-coordinates.html#x6-860004.7">4.7</a>
+shows, and the permutation tests of chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a> replace it with a proper
+comparison.
+</p>
+<figure class="figure">
+<!-- l. 89 --><p class="noindent"><img alt="Figure 3.4" class="exfig" src="figures/ch03_pattern_drawings.png"/> <a id="x5-62014r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.4. </span></span><span class="content"><span class="ec-lmr-10">Small tables of six kinds, seven rows by eight columns, drawn as
+two-layer graphs in their co-ordered orders. Dots mark the crossings that remain;
+their number is written above each drawing.</span> </span></figcaption><!-- tex4ht:label?: x5-62014r4  -->
+</figure>
+<!-- l. 93 --><p class="indent">   The same kinds look different as drawings. Figure <a href="#x5-62014r4">3.4</a> shows small tables of
+seven rows and eight columns in their co-ordered orders. Blocks become separate
+bundles of links with crossings only inside each bundle, 12 in all; bicliques
+become dense bundles, whose 54 crossings are unavoidable; the banded table
+becomes a ladder whose rungs cross only their neighbours. The nested table
+keeps 70 crossings even in its best order, because its heavy rows fan out over
+all columns, and the random table, 56 crossings, shows no bundles at
+all. The drawing makes plain what the ratio summarises: crossings that
+remain in the best order are a property of the data, not a failure of the
+method.
+</p>
+<figure class="figure">
+<!-- l. 96 --><p class="noindent"><img alt="Figure 3.5" class="exfig" src="figures/ch03_noise.png"/> <a id="x5-62015r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.5. </span></span><span class="content"><span class="ec-lmr-10">Crossing ratio as noise is added to four kinds of table of thirty rows
+and forty columns, averaged over three random tables per level. Solid lines: the
+co-ordered order; dashed lines: the planted order. The dotted line at one is the level
+of a random order.</span> </span></figcaption><!-- tex4ht:label?: x5-62015r5  -->
+</figure>
+<!-- l. 100 --><p class="indent">   Real tables are never clean, and fig. <a href="#x5-62015r5">3.5</a> shows how quickly structure fades
+under noise. The horizontal axis is the share of entries flipped from zero to one or
+from one to zero; the vertical axis is the crossing ratio. For blocks and bands
+the ratio rises from 0.14 and 0.12 without noise to about 0.47 at ten
+per cent noise and 0.64 at twenty, and the co-ordered order stays at or
+below the planted one: once noise is present, the planted order is no
+longer the best order, and a method that minimises crossings will find a
+slightly different one. The checkerboard behaves like blocks once it is
+sorted, and its dashed planted line stays near one. The nested table starts
+high, at 0.64, because even its best order has many crossings, and its
+planted line lies above one. The figure gives a sense of scale for real data:
+a ratio of about 0.47 can still hide clear blocks if one entry in ten is
+noise.
+</p>
+<h3 class="sectionHead"><span class="titlemark">3.2   </span> <a id="x5-630003.2"></a>One-mode tables</h3>
+<!-- l. 104 --><p class="noindent">A one-mode table is ordered by one order on both axes (section <a href="02-linked-tables-labelled-graphs-and.html#x4-300002.1">2.1</a>), and its
+typical structures differ from those of two-mode tables. A <span class="ec-lmri-10x-x-109">Robinson </span>matrix is a
+symmetric table of similarities whose entries decrease, or at least do not
+increase, when one moves away from the diagonal along a row or a column
+[<a id="x5-63001"></a><a href="bibliography.html#cite.0@robinson:1951">6</a>]. It is the one-mode counterpart of a band: elements lie on a hidden
+line, and each is most similar to its neighbours on that line. Robinson
+matrices were introduced for the chronological ordering of archaeological
+deposits, and seriation in the narrow sense is the search for an order that
+makes a similarity table as close to Robinson form as possible. A <span class="ec-lmri-10x-x-109">modular</span>
+one-mode table, such as a design structure matrix of a product with
+several subsystems, consists of dense blocks on the diagonal, possibly
+joined by a few <span class="ec-lmri-10x-x-109">bus </span>elements that interact with everything [<a id="x5-63002"></a><a href="bibliography.html#cite.0@steward:1981">16</a>, <a id="x5-63003"></a><a href="bibliography.html#cite.0@browning:2016">17</a>, <a id="x5-63004"></a><a href="bibliography.html#cite.0@eppinger:2012">25</a>].
+A <span class="ec-lmri-10x-x-109">co-occurrence </span>table counts how often two elements appear together,
+such as characters in the same chapter of a novel, and usually mixes
+both structures: tight groups, a few central elements, and chains between
+groups.
+</p>
+<figure class="figure">
+<!-- l. 107 --><p class="noindent"><img alt="Figure 3.6" class="exfig" src="figures/ch03_onemode.png"/> <a id="x5-63005r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.6. </span></span><span class="content"><span class="ec-lmr-10">Three one-mode tables in their recorded order (top) and co-ordered
+(bottom): a Robinson matrix of thirty elements on a hidden line, a design structure
+matrix of thirty components in four modules with two bus components, and the
+co-appearance table of the seventy-seven characters of Les Misérables. Numbers
+are crossing ratios.</span> </span></figcaption><!-- tex4ht:label?: x5-63005r6  -->
+</figure>
+<!-- l. 111 --><p class="indent">   Figure <a href="#x5-63005r6">3.6</a> shows one table of each kind. The Robinson matrix, generated
+with <span class="ec-lmtt-10x-x-109">bipartite_pattern("robinson")</span>, is a cloud in the recorded order, with
+ratio 1.03, and becomes a clean band with ratio 0.39 after co-ordering.
+The design structure matrix of <span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.make_dsm.html" title="cocross.datasets.make_dsm in the API reference">make_dsm</a></span> has four modules
+and two bus components; co-ordering brings the ratio down from 1.06
+to 0.52 and gathers the modules, but the two buses, whose links run
+through every module, pull some modules apart: the share of modules kept
+in one piece is only 0.5. This is the known weakness of pure crossing
+minimisation on modular tables, which chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> repairs with a cell-preserving
+variant. The co-appearance table of Les Misérables [<a id="x5-63006"></a><a href="bibliography.html#cite.0@knuth:1993">26</a>], loaded with
+<span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.les_miserables.html" title="cocross.datasets.les_miserables in the API reference">les_miserables</a></span>, is already partly ordered in its recorded form, the
+order in which the characters enter the novel, with ratio 0.5; co-ordering
+halves it to 0.26 and shows the groups of characters around Valjean, the
+Thénardiers and the students of the barricade as dense squares along the
+diagonal.
+</p>
+<h3 class="sectionHead"><span class="titlemark">3.3   </span> <a id="x5-640003.3"></a>Collections of bipartite graphs</h3>
+<!-- l. 115 --><p class="noindent">Most data sets of this book consist of several tables that share their sets. Each
+table is a bipartite graph between two sets, and the tables are glued together at
+the sets they share: the elements of a shared set are the same nodes in every
+table that contains them. The result is a single graph whose nodes fall into
+<!-- l. 115 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+classes, the entity sets, and whose edges join nodes of two classes, or of the
+same class when a table is one-mode. A graph whose nodes are split into
+<!-- l. 115 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+classes with edges only between different classes is called
+<!-- l. 115 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math><span class="ec-lmri-10x-x-109">-partite</span>
+or <span class="ec-lmri-10x-x-109">multipartite</span>; with one-mode tables the graph also has edges inside some
+classes, and we keep the name for this more general case, as the literature on
+multi-type relational data does [<a id="x5-64001"></a><a href="bibliography.html#cite.0@long:2006">27</a>].
+</p>
+<figure class="figure">
+<!-- l. 118 --><p class="noindent"><img alt="Figure 3.7" src="main_web22x.svg"/>
+<a id="x5-64002r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.7. </span></span><span class="content"><span class="ec-lmr-10">Three tables that share the set B (left) merge into one 4-partite graph
+(right). The four elements of B are the same nodes in all three tables; in the merged
+graph every edge still joins two different sets, and the order of B must serve all
+three tables at once.</span>
+</span></figcaption><!-- tex4ht:label?: x5-64002r7  -->
+</figure>
+<!-- l. 154 --><p class="indent">   Figure <a href="#x5-64002r7">3.7</a> glues three small tables. On the left, the table
+A <!-- l. 154 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math> B, the table
+B <!-- l. 154 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math> C and the
+table B <!-- l. 154 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math> D
+each have their own copy of the four elements b1 to b4. On the right the copies
+are merged into one layer, and the twelve edges of the three tables become one
+graph of twelve nodes in four classes. The merge changes nothing in the tables,
+but it changes the ordering problem: each table alone would choose its own
+order of B, and the merged graph allows only one. This is the reason why
+co-ordering is more than ordering each table separately, and the reason why
+a multipartite graph, not a list of tables, is the natural object of this
+book.
+</p><!-- l. 156 --><p class="indent">   Formally, a multipartite graph of <!-- l. 156 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+sets <!-- l. 156 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>V</mi> </mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>V</mi> </mrow><mrow><mi>k</mi></mrow></msub></mrow></math> with
+<!-- l. 156 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>p</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>V</mi> </mrow><mrow><mi>p</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math> elements has one
+relation matrix <!-- l. 156 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mi mathvariant="italic">pq</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">∈</mo> <msup><mrow><mi>ℝ</mi></mrow><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>p</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">×</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>q</mi></mrow></msub></mrow></msup></mrow></math>
+for every pair of sets that are linked, and possibly a one-mode matrix
+<!-- l. 156 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mi mathvariant="italic">pp</mi></mrow></msub></math>
+for a set with internal links. Its schema graph
+<!-- l. 156 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>G</mi></mrow><mrow><mi>S</mi></mrow></msub></math> (section <a href="02-linked-tables-labelled-graphs-and.html#x4-370002.5">2.5</a>) has
+an edge between <!-- l. 156 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>
+and <!-- l. 156 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi></math>
+whenever <!-- l. 156 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mi mathvariant="italic">pq</mi></mrow></msub></math>
+exists. The schema graph is the skeleton of the multipartite graph: it says
+which pairs of sets may be linked, while the matrices say which elements
+are.
+</p>
+<h3 class="sectionHead"><span class="titlemark">3.4   </span> <a id="x5-650003.4"></a>Three ways to draw a multipartite graph</h3>
+<!-- l. 160 --><p class="noindent">A multipartite graph can be drawn in three complementary ways, and
+each answers a different question. The <span class="ec-lmri-10x-x-109">layered drawing </span>places every set
+on its own line and draws every link; it shows individual elements and
+their links, and its crossings measure how well the orders fit. The <span class="ec-lmri-10x-x-109">schema
+graph </span>draws every set as one node and every relation as one edge; it
+shows which sets are linked and nothing about the elements. The <span class="ec-lmri-10x-x-109">block
+matrix </span>stacks all sets along both axes of one large matrix and fills a
+                                                                     
+
+                                                                     
+block for every relation; it shows all links of all relations at once, with
+no crossings to worry about, and the pattern of its blocks shows the
+schema.
+</p>
+<figure class="figure">
+<!-- l. 163 --><p class="noindent"><img alt="Figure 3.8" src="main_web23x.svg"/>
+<a id="x5-65001r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.8. </span></span><span class="content"><span class="ec-lmr-10">One small multipartite graph drawn three ways. The layered drawing
+(a) shows every element and link of the two relations R and S; the schema graph (b)
+shows only the sets and relations; the block matrix (c) holds both relations twice,
+as R and S above the diagonal and as their transposes (pale) below it, with thin
+lines between the sets.</span>
+</span></figcaption><!-- tex4ht:label?: x5-65001r8  -->
+</figure>
+<!-- l. 204 --><p class="indent">   Figure <a href="#x5-65001r8">3.8</a> draws one tiny graph in the three ways. The graph has two
+elements in A, three in B and two in C, the relation R between A and B and the
+relation S between B and C, four links each. The layered drawing (a)
+needs three lines and shows that the given orders produce no crossings.
+The schema graph (b) is a chain of three sets. The block matrix (c) is a
+seven-by-seven matrix with 16 non-zero entries: R occupies the block of
+rows a1, a2 and columns b1 to b3, S the block of rows b1 to b3 and
+columns c1, c2, and their transposes the mirrored blocks. The blocks
+A <!-- l. 204 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math> C
+and the diagonal blocks are empty, because there is no relation between A and C
+and no one-mode relation. In code the block matrix is one method call.
+</p><!-- l. 205 -->
+<pre class="lstlisting" id="listing-80"><span class="label"><a id="x5-65002r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">numpy as np</span> 
+</span><span class="label"><a id="x5-65003r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Schema</span> 
+</span><span class="label"><a id="x5-65004r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= Schema()</span> 
+</span><span class="label"><a id="x5-65005r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">add_relation</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">A</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">B</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.array([[1, 1, 0], [0, 1, 1]]), name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-65006r5"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">add_relation</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">B</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.array([[1, 0], [1, 1], [0, 1]]), name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-65007r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">offsets = s.block_matrix()</span> 
+</span><span class="label"><a id="x5-65008r7"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">offsets</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-65009r8"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">toarray</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">astype</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
+<!-- l. 215 -->
+<pre class="lstlisting" id="listing-81"><span class="label"><a id="x5-65010r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">{’</span></span><span style="color:#000000"><span class="ec-lmtt-9">A</span></span><span style="color:#000000"><span class="ec-lmtt-9">’:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(0, 2), ’B’: (2, 5), ’C’: (5, 7)}</span> 
+</span><span class="label"><a id="x5-65011r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">[[0</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0 1 1 0 0 0]</span> 
+</span><span class="label"><a id="x5-65012r3"></a></span><span style="color:#000000"> <span class="ec-lmtt-9">[0 0 0 1 1 0 0]</span> 
+</span><span class="label"><a id="x5-65013r4"></a></span><span style="color:#000000"> <span class="ec-lmtt-9">[1 0 0 0 0 1 0]</span> 
+</span><span class="label"><a id="x5-65014r5"></a></span><span style="color:#000000"> <span class="ec-lmtt-9">[1 1 0 0 0 1 1]</span> 
+</span><span class="label"><a id="x5-65015r6"></a></span><span style="color:#000000"> <span class="ec-lmtt-9">[0 1 0 0 0 0 1]</span> 
+</span><span class="label"><a id="x5-65016r7"></a></span><span style="color:#000000"> <span class="ec-lmtt-9">[0 0 1 1 0 0 0]</span> 
+</span><span class="label"><a id="x5-65017r8"></a></span><span style="color:#000000"> <span class="ec-lmtt-9">[0 0 0 1 1 0 0]]</span></span></pre>
+<!-- l. 225 --><p class="indent">   The offsets say where each set starts and stops along the axes, so that every
+block can be cut out again.
+</p><!-- l. 227 --><p class="indent">   The three views scale differently. A layered drawing of a realistic multipartite
+graph is readable only when the orders are good and the number of links is
+moderate. The data set used in the next figures is a generated bill of materials
+(<span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.make_multipartite.html" title="cocross.datasets.make_multipartite in the API reference">make_multipartite</a></span>) with five sets, products, assemblies, parts,
+materials and suppliers, 62 elements in all, and five relations, among them a
+one-mode table of interfaces between parts; three groups of elements are planted
+across all sets.
+</p>
+<figure class="figure">
+<!-- l. 230 --><p class="noindent"><img alt="Figure 3.9" class="exfig" src="figures/ch03_bom_multipartite.png"/> <a id="x5-65018r9"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.9.  </span></span><span class="content"><span class="ec-lmr-10">A  generated  bill  of  materials,  co-ordered,  drawn  in  four  layers:
+products,  assemblies,  parts  and  suppliers.  Numbers  above  the  gaps  count  the
+crossings of each relation; the green arcs beside the part layer are the one-mode
+interface table, whose crossings are counted below.</span> </span></figcaption><!-- tex4ht:label?: x5-65018r9  -->
+</figure>
+<!-- l. 234 --><p class="indent">   The layered drawing of fig. <a href="#x5-65018r9">3.9</a> shows four of the five sets in their co-ordered
+orders. The three planted groups appear as three bands running from left to
+right: assemblies A12 to A1, parts Pt18 to Pt6 and suppliers S2 to S9 form the
+first band, and the other two follow below. The assemblies, parts and suppliers
+each fall into exactly one run per group. The products do not quite: their block
+contiguity is 0.5, because product Pr6 of the first group has a noise link to
+assembly A6 of the third group; the average position of its two assemblies, A1
+and A6, falls among the assemblies of the second group, and the product lands
+there, next to Pr2. The relations differ in how well the common orders suit them:
+the product–assembly table has a crossing ratio of 0.09, the assembly–part
+table 0.2 and the part–supplier table 0.16. The interface arcs, drawn
+beside the parts, stay inside the groups. The material layer is missing
+because a line of layers can hold only a path through the schema; the
+package lists the relations it could not draw, and the next two views show
+everything.
+</p>
+<figure class="figure">
+<!-- l. 237 --><p class="noindent"><img alt="Figure 3.10" class="exfig" src="figures/ch03_bom_blocks.png"/> <a id="x5-65019r10"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.10. </span></span><span class="content"><span class="ec-lmr-10">The block pattern of the bill of materials: every set on both axes, a
+filled block for every relation (dark) and its transpose (pale), the one-mode interface
+table on the diagonal (green), and grey blocks for pairs of sets without a relation.</span> </span></figcaption><!-- tex4ht:label?: x5-65019r10  -->
+</figure>
+<!-- l. 241 --><p class="indent">   Figure <a href="#x5-65019r10">3.10</a> is the schema graph written as a matrix. Each set takes a band of
+rows and the same band of columns, as wide as its number of elements; each
+relation fills its block and the mirrored block; the interface table is the green
+diagonal block of the parts. The pattern is that of a tree: the product row band
+touches only the assemblies, the assembly band the products and parts, and the
+part band everything else. The view is drawn by <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.block_matrix.html" title="cocross.viz.block_matrix in the API reference">block_matrix</a></span> with
+<span class="ec-lmtt-10x-x-109">mode="blocks"</span>, which draws the pattern and the relation names instead of the
+links.
+</p>
+<figure class="figure">
+<!-- l. 244 --><p class="noindent"><img alt="Figure 3.11" class="exfig" src="figures/ch03_bom_block_links.png"/> <a id="x5-65020r11"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.11. </span></span><span class="content"><span class="ec-lmr-10">The block matrix of the co-ordered bill of materials with every link
+drawn. Every set is in its found order along both axes, so the planted groups form
+staircases in all blocks at once.</span> </span></figcaption><!-- tex4ht:label?: x5-65020r11  -->
+</figure>
+<!-- l. 248 --><p class="indent">   With the links drawn in, the block matrix of fig. <a href="#x5-65020r11">3.11</a> becomes the most
+complete single picture of the data. All 382 non-zero entries are visible, none
+hides another, and because each set has one order on both axes, the same
+element occupies the same row band and column band in every block.
+The three groups therefore appear as three steps of a staircase in every
+filled block, and the interface table on the diagonal shows three dense
+squares. The price of completeness is that every two-mode relation is
+drawn twice and the empty blocks take space; for schemas with many sets
+and few relations the compact mosaic of chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a> is often the better
+choice.
+</p>
+<h3 class="sectionHead"><span class="titlemark">3.5   </span> <a id="x5-660003.5"></a>Structured block matrices</h3>
+<!-- l. 252 --><p class="noindent">The block matrix of a multipartite graph has a name in several fields:
+it is a supra-adjacency matrix in the sense of multilayer networks
+[<a id="x5-66001"></a><a href="bibliography.html#cite.0@kivela:2014">28</a>], whose layers here are the entity sets, engineers who work with
+multiple-domain matrices call it an MDM [<a id="x5-66002"></a><a href="bibliography.html#cite.0@lindemann:2009">21</a>], and in data fusion it
+is the block matrix of all relations that is factorised at once [<a id="x5-66003"></a><a href="bibliography.html#cite.0@zitnik:2015">29</a>]. For
+<!-- l. 252 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> sets
+in a fixed sequence it is the symmetric matrix </p><table class="equation"><tr><td>
+<!-- l. 253 --><p class="indent">
+</p><!-- l. 253 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x5-66004r1"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mi>B</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mrow><mo fence="true" form="prefix"> (</mo><mrow><mtable align="axis" class="array" columnlines="none none none none none none none none none" displaystyle="true" equalcolumns="false" equalrows="false" style=""> <mtr class="array-row"><mtd class="array-td" columnalign="center"><msub><mrow> <mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mn>11</mn></mrow></msub> </mtd><mtd class="array-td" columnalign="center"><msub><mrow> <mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mn>12</mn></mrow></msub> </mtd><mtd class="array-td" columnalign="center"> <mo class="MathClass-rel" stretchy="false">⋯</mo> </mtd><mtd class="array-td" columnalign="center"><msub><mrow> <mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mn>1</mn><mi>k</mi></mrow></msub> </mtd>
+</mtr> <mtr class="array-row"><mtd class="array-td" columnalign="center"><msubsup><mrow> <mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mn>12</mn></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup> </mtd><mtd class="array-td" columnalign="center"><msub><mrow> <mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mn>22</mn></mrow></msub> </mtd><mtd class="array-td" columnalign="center"> <mo class="MathClass-rel" stretchy="false">⋯</mo> </mtd><mtd class="array-td" columnalign="center"><msub><mrow> <mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mn>2</mn><mi>k</mi></mrow></msub> </mtd>
+</mtr> <mtr class="array-row"><mtd class="array-td" columnalign="center"> <mi>⋮</mi> </mtd><mtd class="array-td" columnalign="center"> </mtd><mtd class="array-td" columnalign="center"> <mo class="MathClass-rel" stretchy="false">⋱</mo> </mtd><mtd class="array-td" columnalign="center"> <mi>⋮</mi> </mtd>
+</mtr> <!-- *\c@MaxMatrixCols c --></mtable> </mrow><mo fence="true" form="postfix">)</mo></mrow> <mo class="MathClass-rel" stretchy="false">∈</mo> <msup><mrow><mi>ℝ</mi></mrow><mrow><mi>N</mi><mo class="MathClass-bin" stretchy="false">×</mo><mi>N</mi></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mi>N</mi> <mo class="MathClass-rel" stretchy="false">=</mo><munderover accent="false" accentunder="false"><mrow><mtext> ∑</mtext></mrow><mrow>
+<mi>p</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></munderover><msub><mrow><mi>n</mi></mrow><mrow>
+<mi>p</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(3.1)</td></tr></table>
+<!-- l. 262 --><p class="indent">   where <!-- l. 262 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mi mathvariant="italic">pq</mi></mrow></msub></math> is the
+relation between sets <!-- l. 262 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>
+and <!-- l. 262 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi></math>
+                                                                     
+
+                                                                     
+(the sum of all parallel relations between them),
+<!-- l. 262 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mi mathvariant="italic">pp</mi></mrow></msub></math> a one-mode
+relation of set <!-- l. 262 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>,
+and every missing relation a block of zeros. The structure of
+<!-- l. 262 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math> is fixed by the
+schema graph: block <!-- l. 262 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>p</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>q</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+is non-zero only if <!-- l. 262 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>G</mi></mrow><mrow><mi>S</mi></mrow></msub></math>
+has an edge between <!-- l. 262 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>
+and <!-- l. 262 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi></math>, and
+diagonal block <!-- l. 262 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>p</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>p</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+only if <!-- l. 262 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>G</mi></mrow><mrow><mi>S</mi></mrow></msub></math> has
+a loop at <!-- l. 262 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>.
+In other words, the pattern of non-zero blocks of
+<!-- l. 262 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math> is the
+adjacency matrix of the schema graph, loops included.
+</p><!-- l. 264 --><p class="indent">   Co-ordering acts on <!-- l. 264 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math> in a
+particular way. An order of set <!-- l. 264 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>
+is a permutation matrix <!-- l. 264 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow><mrow><mi>p</mi></mrow></msub></math>,
+and the orders of all sets together form the block-diagonal permutation
+<!-- l. 264 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> diag</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mtext class="qopname">…</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>. The
+reordered block matrix is </p><table class="equation"><tr><td>
+<!-- l. 265 --><p class="indent">
+</p><!-- l. 265 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x5-66005r2"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mi>P</mi></mstyle><mstyle mathvariant="bold"><mi>B</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mstyle class="text"><mtext>with blocks </mtext></mstyle><msub><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow><mrow>
+<mi>p</mi></mrow></msub><msub><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mi mathvariant="italic">pq</mi></mrow></msub><msubsup><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow><mrow><mi>q</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(3.2)</td></tr></table>
+<!-- l. 269 --><p class="indent">   Every block is reordered by the orders of its own two sets, and one order acts
+on all the blocks of its row band and of its column band at once. This is
+co-ordering stated as a matrix operation: a permutation of the rows and columns
+of <!-- l. 269 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math>
+that may move elements within their set but never across sets, and that keeps the
+rows and columns of one-mode blocks in the same order. An ordinary permutation
+                                                                     
+
+                                                                     
+of <!-- l. 269 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math>
+that mixed the sets would destroy the block pattern; fig. <a href="#x5-67007r15">3.15</a> below
+shows that such a permutation can nevertheless be useful as a second
+view.
+</p>
+<div class="box apibox">
+<!-- l. 271 --><p class="noindent"><span class="ec-lmtk-10x-x-109">Schema.block_matrix(orders=None, sets=None, symmetric=True)</span>
+</p><!-- l. 272 --><p class="indent">   Returns <span class="ec-lmtt-10x-x-109">(B, offsets)</span>: the block matrix of eq. (<a href="#x5-66004r1">3.1</a>) as a SciPy sparse
+matrix and a dictionary from set names to <span class="ec-lmtt-10x-x-109">(start, stop)</span> along the axes.
+<span class="ec-lmtt-10x-x-109">orders</span>: a dictionary of orders per set or a fitted model; default the input
+orders. <span class="ec-lmtt-10x-x-109">sets</span>: the sets and their sequence along the axes; default the
+schema order. <span class="ec-lmtt-10x-x-109">symmetric</span>: also fill the transposed block of every two-mode
+relation (with <span class="ec-lmtt-10x-x-109">False</span> only the block of the relation’s own direction is filled).
+One-mode relations sit on the diagonal and parallel relations add up.
+The view <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.block_matrix.html" title="cocross.viz.block_matrix in the API reference">block_matrix</a>(model_or_schema, *, orders=None,
+cells=None, sets=None, mode="links", symmetric=True, labels="auto",
+max_elements=1200, title=None, figsize=None, theme=None)</span> draws it,
+every link with <span class="ec-lmtt-10x-x-109">mode="links"</span> or only the block pattern with the relation names
+with <span class="ec-lmtt-10x-x-109">mode="blocks"</span>.
+</p>
+</div>
+<!-- l. 275 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.5.1   </span> <a id="x5-670003.5.1"></a>Which schemas give which matrix</h4>
+<!-- l. 277 --><p class="noindent">Because the block pattern of <!-- l. 277 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math>
+is the adjacency matrix of <!-- l. 277 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>G</mi></mrow><mrow><mi>S</mi></mrow></msub></math>,
+each shape of schema gives a characteristic matrix, and the sequence of the sets
+along the axes decides how compact the pattern looks. Figure <a href="#x5-67001r12">3.12</a> draws the
+patterns for the shapes of fig. <a href="02-linked-tables-labelled-graphs-and.html#x4-37001r14">2.14</a>.
+</p>
+<figure class="figure">
+<!-- l. 280 --><p class="noindent"><img alt="Figure 3.12" src="main_web24x.svg"/>
+<a id="x5-67001r12"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.12. </span></span><span class="content"><span class="ec-lmr-10">The block pattern of the supra-adjacency matrix for five shapes of
+schema. Above: the schema graph; below: one square per pair of sets, dark for a
+relation, pale for its transpose, green for a one-mode relation on the diagonal, white
+for no relation. The sets are listed in the sequence that gives the most compact
+pattern.</span>
+</span></figcaption><!-- tex4ht:label?: x5-67001r12  -->
+</figure>
+<!-- l. 326 --><p class="indent">   The patterns of fig. <a href="#x5-67001r12">3.12</a> can be read off the schema graphs. A <span class="ec-lmri-10x-x-109">star </span>with its
+centre listed first gives an <span class="ec-lmri-10x-x-109">arrowhead</span>: a full first block row and block column
+and nothing else, the shape that sparse-matrix theory calls a bordered
+block-diagonal matrix with empty diagonal blocks. A <span class="ec-lmri-10x-x-109">chain </span>listed along its path
+gives a <span class="ec-lmri-10x-x-109">block tridiagonal </span>matrix: every set is linked only to its neighbours
+in the sequence, so all blocks lie next to the diagonal. A <span class="ec-lmri-10x-x-109">tree </span>gives a
+pattern without any cycle of blocks; listing the sets in the order of a
+depth-first walk keeps the blocks of each subtree together. A <span class="ec-lmri-10x-x-109">cycle </span>gives a
+<span class="ec-lmri-10x-x-109">block cyclic </span>matrix: the tridiagonal band of the chain plus the two corner
+blocks that close the loop. One-mode relations sit on the diagonal, so a
+schema of one-mode tables only would give a block-diagonal matrix, and a
+multiple-domain matrix in the sense of Lindemann and co-authors [<a id="x5-67002"></a><a href="bibliography.html#cite.0@lindemann:2009">21</a>] has design
+structure matrices on the diagonal and domain mapping matrices [<a id="x5-67003"></a><a href="bibliography.html#cite.0@danilovic:2007">22</a>] off the
+diagonal.
+</p><!-- l. 328 --><p class="indent">   The sequence of the sets along the axes is a choice, and it is itself an ordering
+problem, one level up. The <span class="ec-lmri-10x-x-109">block bandwidth </span>of a sequence is the largest distance,
+counted in sets, between two linked sets; all non-zero blocks lie within
+that distance of the diagonal. A chain is exactly the connected schema
+that can reach block bandwidth one. A cycle cannot, but it never needs
+more than two: for the cycle A–B–C–D–A the sequence A, B, D, C puts
+every pair of linked sets at distance one or two, which turns the corner
+blocks of the block-cyclic form into a band of width two. A star with
+<!-- l. 328 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math> leaves needs a
+bandwidth of at least <!-- l. 328 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">⌈</mo><mi>m</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">⌉</mo></mrow></math>,
+reached by placing the centre in the middle; the arrowhead, with the centre first, has
+bandwidth <!-- l. 328 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>
+but is easier to read. These bandwidths are proved in chapter <a href="e-proofs.html#x22-707000E">E</a> (proposition <a href="e-proofs.html#x22-716001r11">E.11</a>).
+Choosing the sequence of the sets is the bandwidth problem of the small graph
+<!-- l. 328 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>G</mi></mrow><mrow><mi>S</mi></mrow></msub></math>;
+choosing the orders within the sets is co-ordering.
+</p>
+<figure class="figure">
+<!-- l. 331 --><p class="noindent"><img alt="Figure 3.13" class="exfig" src="figures/ch03_block_shapes.png"/> <a id="x5-67004r13"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.13. </span></span><span class="content"><span class="ec-lmr-10">The block matrices of six generated schemas with three planted
+groups and ten elements per set, shuffled (top) and co-ordered (bottom). Dark
+dots are links; grey lines separate the sets. The kind reported by the package is in
+brackets.</span> </span></figcaption><!-- tex4ht:label?: x5-67004r13  -->
+</figure>
+<!-- l. 335 --><p class="indent">   Figure <a href="#x5-67004r13">3.13</a> shows the same patterns on real block matrices, computed with
+<span class="ec-lmtt-10x-x-109">Schema.block_matrix</span> from schemas generated by <a class="api" href="../api/generated/cocross.datasets.make_multipartite.html" title="cocross.datasets.make_multipartite in the API reference"><span class="ec-lmtt-10x-x-109">make_multipartite</span></a>. In
+the top row the elements are shuffled: the blocks are already in place,
+because the block pattern depends only on the schema, but each block
+is a cloud. In the bottom row every set is in its co-ordered order, and
+every filled block becomes a staircase of three steps, the planted groups.
+The arrowhead of the star, the tridiagonal band of the chain, the corner
+blocks of the cycle and the diagonal one-mode block of the star with a
+design structure matrix are all visible. The last column has two parallel
+relations between A and B, which add up in one block, and a third relation
+between B and C; the package reports this schema as a star, with B in the
+centre.
+</p>
+<figure class="figure">
+<!-- l. 338 --><p class="noindent"><img alt="Figure 3.14" class="exfig" src="figures/ch03_mdm.png"/> <a id="x5-67005r14"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.14. </span></span><span class="content"><span class="ec-lmr-10">A multiple-domain matrix: a design structure matrix of eighteen
+components  and  a  dependency  table  of  twelve  functions  on  the  diagonal,  the
+component–function and component–team tables off the diagonal, all co-ordered.
+The empty function–team blocks are grey.</span> </span></figcaption><!-- tex4ht:label?: x5-67005r14  -->
+</figure>
+<!-- l. 342 --><p class="indent">   A multiple-domain matrix in the engineering sense is shown in fig. <a href="#x5-67005r14">3.14</a>. The
+diagonal holds two one-mode tables, the interfaces between components and the
+dependencies between functions; the off-diagonal blocks hold the domain
+mapping matrices that say which component realises which function and which
+team designs which component. After co-ordering, the component modules are
+dense squares on the diagonal, each module realises a contiguous group of
+functions, and each is designed by a contiguous group of teams: the three planted
+modules are all in one piece (contiguity 1). The figure is the kind of picture that
+engineering management reads to align product architecture with organisation
+[<a id="x5-67006"></a><a href="bibliography.html#cite.0@eppinger:2012">25</a>].
+</p>
+<figure class="figure">
+<!-- l. 345 --><p class="noindent"><img alt="Figure 3.15" class="exfig" src="figures/ch03_bom_by_cluster.png"/> <a id="x5-67007r15"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.15. </span></span><span class="content"><span class="ec-lmr-10">Two permutations of the same supra-adjacency matrix of the bill of
+materials. Left: sorted by set, every set in its co-ordered order (a block-diagonal
+permutation). Right: sorted by planted group across all sets, the sets within a group
+marked by the colour strips; the vermilion lines separate the groups.</span> </span></figcaption><!-- tex4ht:label?: x5-67007r15  -->
+</figure>
+<!-- l. 349 --><p class="indent">   The block matrix also admits a permutation that ignores the sets.
+Figure <a href="#x5-67007r15">3.15</a> sorts the 62 rows and columns of the bill of materials first by
+the planted group and only then by set. On the left, the familiar view
+sorted by set shows the schema: the tree of blocks, each with a staircase
+inside. On the right the same matrix, sorted by group, becomes block
+diagonal: 3 dense squares, one per group, each containing elements of all
+five sets, with the few links between groups outside the squares. The
+two pictures are two readings of one multipartite graph. The left one
+answers how the sets relate and in what orders; the right one answers
+which elements of different sets belong together. Co-ordering produces
+the left one directly, and the cells of chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a> turn it into the right
+one.
+</p>
+<h3 class="sectionHead"><span class="titlemark">3.6   </span> <a id="x5-680003.6"></a>What multipartite graphs represent</h3>
+<!-- l. 353 --><p class="noindent">The same structure appears in very different fields under different names.
+Figure <a href="#x5-68001r16">3.16</a> draws the schema graphs of seven families of applications that recur
+in this book; the domain is only an example in each case, and the methods do not
+depend on it.
+</p>
+<figure class="figure">
+<!-- l. 356 --><p class="noindent"><img alt="Figure 3.16" src="main_web25x.svg"/>
+<a id="x5-68001r16"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.16. </span></span><span class="content"><span class="ec-lmr-10">Schema graphs of seven families of multipartite data. Boxes are
+entity sets, lines relations, loops one-mode relations: interfaces between components,
+the  roof  of  a  house  of  quality,  citations  between  papers,  substitutes  between
+components.</span>
+</span></figcaption><!-- tex4ht:label?: x5-68001r16  -->
+</figure>
+<!-- l. 412 --><p class="indent">   A <span class="ec-lmri-10x-x-109">bill of materials </span>breaks products into assemblies, parts and materials and
+names the suppliers of the parts; it is a tree, or a chain when the supplier table is
+left out, and its tables are the product structure that cell formation and supplier
+management read. A <span class="ec-lmri-10x-x-109">V-model traceability </span>chain links requirements to functions,
+functions to components and components to tests, with a design structure matrix
+of the components and a direct link from tests back to the requirements they
+verify; the extra link closes a cycle, which is typical of engineering data. <span class="ec-lmri-10x-x-109">Quality
+function deployment </span>translates customer needs into technical characteristics, part
+characteristics and process steps through a sequence of houses of quality
+[<a id="x5-68002"></a><a href="bibliography.html#cite.0@chan:2002">30</a>]; the houses are a chain of two-mode tables, and the roof of each
+house, the correlations between technical characteristics, is a one-mode
+loop that may carry negative entries. <span class="ec-lmri-10x-x-109">Bibliographic data </span>link authors,
+papers, venues and concepts, with citations between papers as a loop; the
+schema is a star around the papers, the network schema of section <a href="02-linked-tables-labelled-graphs-and.html#x4-340002.3">2.3</a>
+[<a id="x5-68003"></a><a href="bibliography.html#cite.0@sun:2009b">18</a>].
+</p><!-- l. 414 --><p class="indent">   An <span class="ec-lmri-10x-x-109">object-centric event log </span>records events that touch several objects
+of several types at once, such as an order, its items and the package
+that ships them; counting how often two objects, or an object and an
+activity, occur in the same event gives a general schema with several
+cycles (section <a href="02-linked-tables-labelled-graphs-and.html#x4-390002.7">2.7</a>). A <span class="ec-lmri-10x-x-109">knowledge graph </span>gives a schema with one set per
+class and one relation per predicate, as the product knowledge graph of
+section <a href="02-linked-tables-labelled-graphs-and.html#x4-360002.4.1">2.4.1</a> showed. In <span class="ec-lmri-10x-x-109">ecology</span>, finally, the three tables of the RLQ
+analysis link sites to environmental variables (R), sites to species (L) and
+species to their traits (Q) [<a id="x5-68004"></a><a href="bibliography.html#cite.0@doledec:1996">31</a>]; the chain environment–site–species–trait is
+the classical setting of the fourth-corner problem, which asks how traits
+relate to the environment through the sites and species that connect them
+[<a id="x5-68005"></a><a href="bibliography.html#cite.0@dray:2008">32</a>].
+</p>
+<figure class="figure">
+<!-- l. 417 --><p class="noindent"><img alt="Figure 3.17" class="exfig" src="figures/ch03_ocel_block.png"/> <a id="x5-68006r17"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.17. </span></span><span class="content"><span class="ec-lmr-10">The block matrix of a generated object-centric event log of an online
+shop, co-ordered: customers, items, orders, packages and activities on both axes.
+The large item set dominates the matrix; the item–item block on its diagonal links
+items that share events.</span> </span></figcaption><!-- tex4ht:label?: x5-68006r17  -->
+</figure>
+<!-- l. 421 --><p class="indent">   The event log of section <a href="02-linked-tables-labelled-graphs-and.html#x4-390002.7">2.7</a> shows what a general schema looks like as a
+block matrix. In fig. <a href="#x5-68006r17">3.17</a> all 199 objects and activities lie on both axes, and 9
+relations fill most of the blocks. The co-ordered orders turn the item–order
+and item–package blocks into thin diagonal lines, because every item
+belongs to one order and one package, and the item–item block into small
+squares along the diagonal, the items that share events, mostly the items of
+one order. The activity band is narrow, eight activities, but its blocks
+are full: every object takes part in several activities. Such a picture is
+a quick check of an event log: an order whose items were shipped in
+packages of another customer would appear as a dot off the diagonal
+lines.
+</p>
+<h3 class="sectionHead"><span class="titlemark">3.7   </span> <a id="x5-690003.7"></a>Generators for every pattern and schema</h3>
+<!-- l. 425 --><p class="noindent">Testing a method needs data whose structure is known. The package contains
+generators for every kind of table and every shape of schema of this chapter, and
+each returns, besides the schema or the matrix, a <span class="ec-lmtt-10x-x-109">truth</span> dictionary with the
+planted structure. Table <a href="#x5-69001r2">3.2</a> lists them.
+</p>
+<div class="table">
+<!-- l. 427 --><p class="indent"> </p><figure class="float">
+<a id="x5-69001r2"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 3.2.  </span></span><span class="content"><span class="ec-lmr-10">The  generators  of  </span><span class="ec-lmtt-10">cocross.datasets</span> <span class="ec-lmr-10">and  what  they  plant.  Every
+generator shuffles the elements by default and returns the planted orders and group
+labels in its </span><span class="ec-lmtt-10">truth</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x5-69001r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-9"><colgroup id="TBL-9-1g"><col id="TBL-9-1"/><col id="TBL-9-2"/></colgroup><tr id="TBL-9-1-"><td class="td11" id="TBL-9-1-1" style="text-align:left;"> <!-- l. 432 --><p class="noindent"><span class="ec-lmr-10">generator</span> </p></td><td class="td11" id="TBL-9-1-2" style="text-align:left;"> <!-- l. 432 --><p class="noindent"><span class="ec-lmr-10">what
+  it
+  plants</span> </p></td>
+</tr><tr id="TBL-9-2-"><td class="td11" id="TBL-9-2-1" style="text-align:left;"> <!-- l. 434 --><p class="noindent"><a class="api" href="../api/generated/cocross.datasets.bipartite_pattern.html" title="cocross.datasets.bipartite_pattern in the API reference"><span class="ec-lmtt-10">bipartite_pattern</span></a> </p></td><td class="td11" id="TBL-9-2-2" style="text-align:left;"> <!-- l. 434 --><p class="noindent"><span class="ec-lmr-10">one
+  table
+  of
+  a
+  given
+  kind:
+  blocks,
+  biclique,
+  complete,
+  nested,
+  banded,
+  staircase,
+  checkerboard,
+  random,
+  power
+  law,
+  Robinson;
+  noise,
+  link
+  values</span> </p></td>
+</tr><tr id="TBL-9-3-"><td class="td11" id="TBL-9-3-1" style="text-align:left;"> <!-- l. 435 --><p class="noindent"><a class="api" href="../api/generated/cocross.datasets.make_star.html" title="cocross.datasets.make_star in the API reference"><span class="ec-lmtt-10">make_star</span></a> </p></td><td class="td11" id="TBL-9-3-2" style="text-align:left;"> <!-- l. 435 --><p class="noindent"><span class="ec-lmr-10">a
+  centre
+  set
+  with
+  several
+  attribute
+  tables,
+  aligned
+  groups</span> </p></td>
+</tr><tr id="TBL-9-4-"><td class="td11" id="TBL-9-4-1" style="text-align:left;"> <!-- l. 436 --><p class="noindent"><a class="api" href="../api/generated/cocross.datasets.make_chain.html" title="cocross.datasets.make_chain in the API reference"><span class="ec-lmtt-10">make_chain</span></a> </p></td><td class="td11" id="TBL-9-4-2" style="text-align:left;"> <!-- l. 436 --><p class="noindent"><span class="ec-lmr-10">a
+  chain
+  of
+  sets
+  with
+  aligned
+  groups</span> </p></td>
+</tr><tr id="TBL-9-5-"><td class="td11" id="TBL-9-5-1" style="text-align:left;"> <!-- l. 437 --><p class="noindent"><a class="api" href="../api/generated/cocross.datasets.make_cycle.html" title="cocross.datasets.make_cycle in the API reference"><span class="ec-lmtt-10">make_cycle</span></a> </p></td><td class="td11" id="TBL-9-5-2" style="text-align:left;"> <!-- l. 437 --><p class="noindent"><span class="ec-lmr-10">a
+  cycle
+  of
+  sets,
+  optionally
+  twisted
+  so
+  that
+  the
+  groups
+  do
+  not
+  close</span> </p></td>
+</tr><tr id="TBL-9-6-"><td class="td11" id="TBL-9-6-1" style="text-align:left;"> <!-- l. 438 --><p class="noindent"><a class="api" href="../api/generated/cocross.datasets.make_dsm.html" title="cocross.datasets.make_dsm in the API reference"><span class="ec-lmtt-10">make_dsm</span></a> </p></td><td class="td11" id="TBL-9-6-2" style="text-align:left;"> <!-- l. 438 --><p class="noindent"><span class="ec-lmr-10">a
+  one-mode
+  design
+  structure
+  matrix
+  with
+  modules
+  and
+  bus
+  elements</span> </p></td>
+</tr><tr id="TBL-9-7-"><td class="td11" id="TBL-9-7-1" style="text-align:left;"> <!-- l. 439 --><p class="noindent"><a class="api" href="../api/generated/cocross.datasets.make_multipartite.html" title="cocross.datasets.make_multipartite in the API reference"><span class="ec-lmtt-10">make_multipartite</span></a> </p></td><td class="td11" id="TBL-9-7-2" style="text-align:left;"> <!-- l. 439 --><p class="noindent"><span class="ec-lmr-10">aligned
+  groups
+  on
+  any
+  schema
+  given
+  as
+  an
+  edge
+  list
+  or
+  a
+  networkx
+  graph;
+  loops
+  become
+  one-mode
+  tables,
+  parallel
+  edges
+  parallel
+  relations</span> </p></td>
+</tr><tr id="TBL-9-8-"><td class="td11" id="TBL-9-8-1" style="text-align:left;"> <!-- l. 440 --><p class="noindent"><a class="api" href="../api/generated/cocross.datasets.make_signed.html" title="cocross.datasets.make_signed in the API reference"><span class="ec-lmtt-10">make_signed</span></a> </p></td><td class="td11" id="TBL-9-8-2" style="text-align:left;"> <!-- l. 440 --><p class="noindent"><span class="ec-lmr-10">a
+  signed
+  table
+  (or
+  one-mode
+  table)
+  with
+  positive
+  blocks
+  and
+  negative
+  links
+  between
+  them</span> </p></td>
+</tr><tr id="TBL-9-9-"><td class="td11" id="TBL-9-9-1" style="text-align:left;"> <!-- l. 441 --><p class="noindent"><a class="api" href="../api/generated/cocross.datasets.make_overlapping.html" title="cocross.datasets.make_overlapping in the API reference"><span class="ec-lmtt-10">make_overlapping</span></a> </p></td><td class="td11" id="TBL-9-9-2" style="text-align:left;"> <!-- l. 441 --><p class="noindent"><span class="ec-lmr-10">blocks
+  that
+  share
+  part
+  of
+  their
+  rows
+  and
+  columns</span> </p></td>
+</tr><tr id="TBL-9-10-"><td class="td11" id="TBL-9-10-1" style="text-align:left;"> <!-- l. 442 --><p class="noindent"><a class="api" href="../api/generated/cocross.datasets.make_ocel_log.html" title="cocross.datasets.make_ocel_log in the API reference"><span class="ec-lmtt-10">make_ocel_log</span></a> </p></td><td class="td11" id="TBL-9-10-2" style="text-align:left;"> <!-- l. 442 --><p class="noindent"><span class="ec-lmr-10">an
+  object-centric
+  event
+  log
+  of
+  an
+  online
+  shop</span> </p></td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 447 --><p class="indent">   The most general generator is <a class="api" href="../api/generated/cocross.datasets.make_multipartite.html" title="cocross.datasets.make_multipartite in the API reference"><span class="ec-lmtt-10x-x-109">make_multipartite</span></a>. It takes the schema as a
+list of edges between set names, with an optional relation name, plants
+<!-- l. 447 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+groups that are aligned across all sets, so that group
+<!-- l. 447 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math> of one set links
+mostly to group <!-- l. 447 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math>
+of its neighbours, and adds noise. The planted group labels make it possible to
+measure what a method recovers: <span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.block_contiguity.html" title="cocross.datasets.block_contiguity in the API reference">block_contiguity</a></span> gives the share
+of groups that form one run in an order, and <span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.order_agreement.html" title="cocross.datasets.order_agreement in the API reference">order_agreement</a></span> the
+absolute Kendall correlation between a found and a planted order, for
+structures such as bands where the order within the groups matters.
+</p><!-- l. 448 -->
+<pre class="lstlisting" id="listing-82"><span class="label"><a id="x5-69002r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">CoCross, datasets</span> 
+</span><span class="label"><a id="x5-69003r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross.datasets</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">block_contiguity</span> 
+</span><span class="label"><a id="x5-69004r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">spec</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">product</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">assembly</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">assembly</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">part</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x5-69005r4"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">part</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">material</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">part</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">part</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x5-69006r5"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">truth = datasets.<a class="api" href="../api/generated/cocross.datasets.make_multipartite.html" title="cocross.datasets.make_multipartite in the API reference">make_multipartite</a>(spec, k=3, sizes=12, noise=0.02)</span> 
+</span><span class="label"><a id="x5-69007r6"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-69008r7"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sorted</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">truth</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">truth[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_blocks</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x5-69009r8"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= CoCross(random_state=0).fit(s)</span> 
+</span><span class="label"><a id="x5-69010r9"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s.sets:</span> 
+</span><span class="label"><a id="x5-69011r10"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">name</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">block_contiguity(model.orders_[name],</span> 
+</span><span class="label"><a id="x5-69012r11"></a></span><span style="color:#000000">                                 <span class="ec-lmtt-9">truth[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">labels</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">][</span></span><span style="color:#000000"><span class="ec-lmtt-9">name</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
+<!-- l. 461 -->
+<pre class="lstlisting" id="listing-83"><span class="label"><a id="x5-69013r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Schema</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">sets</span></span><span style="color:#000000"><span class="ec-lmtt-9">=[</span></span><span style="color:#000000"><span class="ec-lmtt-9">product</span></span><span style="color:#000000"><span class="ec-lmtt-9">(12)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">assembly(12), part(12), material(12)], relations=[product-assembly[core], assembly-part[core], part-material[core], part-part[core]], kind=’chain’)</span> 
+</span><span class="label"><a id="x5-69014r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">[’</span></span><span style="color:#000000"><span class="ec-lmtt-9">cells</span></span><span style="color:#000000"><span class="ec-lmtt-9">’,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">’edges’, ’labels’, ’n_blocks’, ’orders’, ’params’] 3</span> 
+</span><span class="label"><a id="x5-69015r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">product</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.0</span> 
+</span><span class="label"><a id="x5-69016r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">assembly</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.0</span> 
+</span><span class="label"><a id="x5-69017r5"></a></span><span style="color:#000000"><span class="ec-lmtt-9">part</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.0</span> 
+</span><span class="label"><a id="x5-69018r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">material</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.0</span></span></pre>
+<div class="box apibox">
+<!-- l. 470 --><p class="noindent"><span class="ec-lmtk-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.make_multipartite.html" title="cocross.datasets.make_multipartite in the API reference">make_multipartite</a>(schema_spec, *, k=3, density=0.5,
+noise=0.05, random_state=0, shuffle=True, sizes=20, weights="binary")</span>
+</p><!-- l. 471 --><p class="indent"> <span class="ec-lmtt-10x-x-109">schema_spec</span>: edges <span class="ec-lmtt-10x-x-109">(a, b)</span> or <span class="ec-lmtt-10x-x-109">(a, b, name)</span>, or a networkx graph or
+multigraph whose nodes may carry a <span class="ec-lmtt-10x-x-109">size</span> and whose edges a <span class="ec-lmtt-10x-x-109">name</span>; a loop <span class="ec-lmtt-10x-x-109">(a,
+a)</span> gives a symmetric one-mode table and repeated edges give parallel relations.
+<span class="ec-lmtt-10x-x-109">k</span>: number of aligned groups. <span class="ec-lmtt-10x-x-109">density</span>: link probability inside a group.
+<span class="ec-lmtt-10x-x-109">noise</span>: share of flipped entries. <span class="ec-lmtt-10x-x-109">sizes</span>: elements per set, one number or a
+dictionary. <span class="ec-lmtt-10x-x-109">weights</span>: <span class="ec-lmtt-10x-x-109">"binary"</span> or counts. Returns <span class="ec-lmtt-10x-x-109">(schema, truth)</span> with
+<span class="ec-lmtt-10x-x-109">truth["labels"]</span>, <span class="ec-lmtt-10x-x-109">truth["orders"]</span>, <span class="ec-lmtt-10x-x-109">truth["cells"]</span>, <span class="ec-lmtt-10x-x-109">n_blocks</span>, <span class="ec-lmtt-10x-x-109">edges</span> and
+<span class="ec-lmtt-10x-x-109">params</span>. The single-table generator <span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.bipartite_pattern.html" title="cocross.datasets.bipartite_pattern in the API reference">bipartite_pattern</a>(kind,
+n_rows=30, n_cols=40, *, k=4, noise=0.0, weights="binary",
+random_state=0, shuffle=True, density=None)</span> returns <span class="ec-lmtt-10x-x-109">(matrix, truth)</span>;
+the kinds are listed in <span class="ec-lmtt-10x-x-109">datasets.PATTERN_KINDS</span>.
+</p>
+</div>
+<figure class="figure">
+<!-- l. 475 --><p class="noindent"><img alt="Figure 3.18" class="exfig" src="figures/ch03_generators.png"/> <a id="x5-69019r18"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.18.  </span></span><span class="content"><span class="ec-lmr-10">Star,  chain  and  cycle  schemas  generated  with  four  groups  and
+increasing noise, co-ordered, averaged over three data sets per level. Left: total
+crossing ratio of the found orders (solid) and of the planted orders (dashed). Right:
+block contiguity of the found orders, the share of planted groups that form one run.</span></span></figcaption><!-- tex4ht:label?: x5-69019r18  -->
+</figure>
+<!-- l. 479 --><p class="indent">   Figure <a href="#x5-69019r18">3.18</a> uses the generators for a small study that every user of the
+package can repeat. Star, chain and cycle schemas with four planted groups are
+generated with noise from zero to twenty per cent and co-ordered. Without
+noise every group of every set is found in one piece. As noise grows, the
+crossing ratio of the found orders stays below that of the planted orders,
+about 0.48 against 0.6 for the chain at ten per cent: co-ordering finds
+orders with fewer crossings than the truth. Yet the block contiguity falls
+quickly, to 0.38 for the chain and 0.49 for the star at ten per cent. The two
+curves together state a fact that the rest of the book takes seriously:
+with noisy data, the order with the fewest crossings breaks some groups
+into pieces to save a few crossings at their borders. The orders are still
+useful, neighbours are still similar, but the cells must be cut with care
+(chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>), and chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> introduces a variant of co-ordering that keeps groups
+whole.
+</p>
+<h3 class="sectionHead" id="worked-ch03a"><span class="titlemark">3.8   </span> <a id="x5-700003.8"></a>Worked example: structured block matrices of generated schemas</h3><p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/cocross/blob/gh-pages/notebooks/auto_examples/book/ch03a_structured_matrices.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/book/ch03a_structured_matrices.html" target="_blank" rel="noopener">This example in the gallery, with its notebook and script: <code>ch03a_structured_matrices.py</code></a></p>
+<!-- l. 4 --><p class="noindent">This example generates multipartite graphs of three shapes, a star, a chain and a
+cycle, writes each as a supra-adjacency (block) matrix, checks that the pattern of
+non-zero blocks is the adjacency matrix of the schema graph, co-orders the
+schemas and measures how well the planted groups are recovered as the noise
+grows. It ends with the permutation by groups that turns a co-ordered block
+matrix into a block-diagonal one.
+</p><!-- l. 11 --><p class="indent">   The example is the script <span class="ec-lmtt-10x-x-109">examples/book/ch03a_structured_matrices.py</span>
+of the repository; the  <a href="https://complexsystemsintelligence.github.io/cocross/auto_examples/book/ch03a_structured_matrices.html" target="_blank" rel="noopener">example gallery of the documentation</a> shows it with its
+outputs and offers it as a notebook.
+</p><!-- l. 13 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.8.1   </span> <a id="x5-710003.8.1"></a>Three schemas from one generator</h4>
+<!-- l. 15 --><p class="noindent"><a class="api" href="../api/generated/cocross.datasets.make_multipartite.html" title="cocross.datasets.make_multipartite in the API reference"><span class="ec-lmtt-10x-x-109">make_multipartite</span></a> takes the schema as a list of edges between set names and
+plants <span class="ec-lmtt-10x-x-109">k</span> groups that are aligned across all sets. The same call gives a star, a
+chain or a cycle; a loop would add a one-mode table.
+</p>
+<!-- l. 19 -->
+<pre class="lstlisting" id="listing-84"><span class="label"><a id="x5-71001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">numpy as np</span> 
+</span><span class="label"><a id="x5-71002r2"></a></span> 
+<span class="label"><a id="x5-71003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">CoCross, datasets, viz</span> 
+</span><span class="label"><a id="x5-71004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cocross.datasets</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">block_contiguity</span> 
+</span><span class="label"><a id="x5-71005r5"></a></span> 
+<span class="label"><a id="x5-71006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">SPECS</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= {</span> 
+</span><span class="label"><a id="x5-71007r7"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">star</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">A</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">B</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">A</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">C</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">A</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">D</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span> 
+<span class="label"><a id="x5-71008r8"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">chain</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">A</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">B</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">B</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">C</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">C</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">D</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span> 
+<span class="label"><a id="x5-71009r9"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">cycle</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">A</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">B</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">B</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">C</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">C</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">D</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">D</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">A</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span> 
+<span class="label"><a id="x5-71010r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">}</span></span> 
+<span class="label"><a id="x5-71011r11"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">schemas</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= {}</span> 
+</span><span class="label"><a id="x5-71012r12"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">name, spec</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">SPECS.items():</span> 
+</span><span class="label"><a id="x5-71013r13"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">s, truth = datasets.<a class="api" href="../api/generated/cocross.datasets.make_multipartite.html" title="cocross.datasets.make_multipartite in the API reference">make_multipartite</a>(</span> 
+</span><span class="label"><a id="x5-71014r14"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">spec, k=3, sizes=15, density=0.6, noise=0.03, random_state=1</span> 
+</span><span class="label"><a id="x5-71015r15"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x5-71016r16"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">schemas[name] = (s, truth)</span> 
+</span><span class="label"><a id="x5-71017r17"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x5-71018r18"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">name</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:6</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">kind={s.kind():6s}"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x5-71019r19"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">{k: v.n</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">k, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">s.sets.items()},</span> 
+</span><span class="label"><a id="x5-71020r20"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 41 -->
+<pre class="lstlisting" id="listing-85"><span class="label"><a id="x5-71021r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">star</span></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">kind=star   {’A’: 15, ’B’: 15, ’C’: 15, ’D’: 15}</span> 
+</span><span class="label"><a id="x5-71022r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">chain</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">kind=chain  {’A’: 15, ’B’: 15, ’C’: 15, ’D’: 15}</span> 
+</span><span class="label"><a id="x5-71023r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">cycle</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">kind=cycle  {’A’: 15, ’B’: 15, ’C’: 15, ’D’: 15}</span></span></pre>
+<!-- l. 47 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.8.2   </span> <a id="x5-720003.8.2"></a>The block pattern is the schema graph</h4>
+<!-- l. 49 --><p class="noindent"><span class="ec-lmtt-10x-x-109">Schema.block_matrix</span> returns the sparse supra-adjacency matrix and the offsets
+of the sets. Summing the links of every block gives a small matrix, one entry per
+pair of sets: its non-zero pattern is the adjacency matrix of the schema graph, an
+arrowhead for the star, a tridiagonal matrix for the chain and a band with two
+corners for the cycle.
+</p>
+<!-- l. 55 -->
+<pre class="lstlisting" id="listing-86"><span class="label"><a id="x5-72001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">name, (s, truth)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">schemas.items():</span> 
+</span><span class="label"><a id="x5-72002r2"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">B, off = s.block_matrix()</span> 
+</span><span class="label"><a id="x5-72003r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">sets =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">list</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">off</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-72004r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">pattern = np.zeros((</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">len</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sets</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">len</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sets</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">dtype=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">int</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-72005r5"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">p, a</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">enumerate</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sets</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x5-72006r6"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">q, b</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">enumerate</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sets</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x5-72007r7"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">block = B[off[a][0] : off[a][1], off[b][0] : off[b][1]]</span> 
+</span><span class="label"><a id="x5-72008r8"></a></span><span style="color:#000000">            <span class="ec-lmtt-8x-x-90">pattern[p, q] =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">int</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">block</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">nnz</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">&gt; 0)</span> 
+</span><span class="label"><a id="x5-72009r9"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">name</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">B.shape,</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">non</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">-</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">zeros</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">B.nnz)</span> 
+</span><span class="label"><a id="x5-72010r10"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">pattern</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 67 -->
+<pre class="lstlisting" id="listing-87"><span class="label"><a id="x5-72011r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">star</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(60, 60) non-zeros: 302</span> 
+</span><span class="label"><a id="x5-72012r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[[0</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">1 1 1]</span> 
+</span><span class="label"><a id="x5-72013r3"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[1 0 0 0]</span> 
+</span><span class="label"><a id="x5-72014r4"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[1 0 0 0]</span> 
+</span><span class="label"><a id="x5-72015r5"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[1 0 0 0]]</span> 
+</span><span class="label"><a id="x5-72016r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">chain</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(60, 60) non-zeros: 296</span> 
+</span><span class="label"><a id="x5-72017r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[[0</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">1 0 0]</span> 
+</span><span class="label"><a id="x5-72018r8"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[1 0 1 0]</span> 
+</span><span class="label"><a id="x5-72019r9"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[0 1 0 1]</span> 
+</span><span class="label"><a id="x5-72020r10"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[0 0 1 0]]</span> 
+</span><span class="label"><a id="x5-72021r11"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">cycle</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(60, 60) non-zeros: 392</span> 
+</span><span class="label"><a id="x5-72022r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[[0</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">1 0 1]</span> 
+</span><span class="label"><a id="x5-72023r13"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[1 0 1 0]</span> 
+</span><span class="label"><a id="x5-72024r14"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[0 1 0 1]</span> 
+</span><span class="label"><a id="x5-72025r15"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[1 0 1 0]]</span></span></pre>
+<!-- l. 85 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.8.3   </span> <a id="x5-730003.8.3"></a>Co-ordering is a block-diagonal permutation</h4>
+<!-- l. 87 --><p class="noindent">A fitted model gives one order per set. Passing it to <a class="api" href="../api/generated/cocross.viz.block_matrix.html" title="cocross.viz.block_matrix in the API reference"><span class="ec-lmtt-10x-x-109">block_matrix</span></a> permutes
+every block by the orders of its two sets; the number of links and the block
+pattern do not change, only the positions inside blocks.
+</p>
+<!-- l. 91 -->
+<pre class="lstlisting" id="listing-88"><span class="label"><a id="x5-73001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">truth = schemas[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">chain</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span> 
+<span class="label"><a id="x5-73002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">model</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= CoCross(random_state=0).fit(s)</span> 
+</span><span class="label"><a id="x5-73003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">B0</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">off = s.block_matrix()</span> 
+</span><span class="label"><a id="x5-73004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">B1</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">_ = s.block_matrix(orders=model)</span> 
+</span><span class="label"><a id="x5-73005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span> 
+<span class="label"><a id="x5-73006r6"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">same</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">links:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x5-73007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">B0.nnz == B1.nnz,</span> 
+</span><span class="label"><a id="x5-73008r8"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">same total:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x5-73009r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">B0.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">sum</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">== B1.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">sum</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x5-73010r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-73011r11"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">name</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">s.sets:</span> 
+</span><span class="label"><a id="x5-73012r12"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">contig = block_contiguity(</span> 
+</span><span class="label"><a id="x5-73013r13"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">model.orders_[name], truth[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">labels</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">][</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">name</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span> 
+<span class="label"><a id="x5-73014r14"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x5-73015r15"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662">  <span class="ec-lmtt-8x-x-90">{name}: contiguity {contig:.2f}"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 108 -->
+<pre class="lstlisting" id="listing-89"><span class="label"><a id="x5-73016r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">same</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">links: True  same total: True</span> 
+</span><span class="label"><a id="x5-73017r2"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">A: contiguity 1.00</span> 
+</span><span class="label"><a id="x5-73018r3"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">B: contiguity 1.00</span> 
+</span><span class="label"><a id="x5-73019r4"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">C: contiguity 1.00</span> 
+</span><span class="label"><a id="x5-73020r5"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">D: contiguity 1.00</span></span></pre>
+<!-- l. 116 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.8.4   </span> <a id="x5-740003.8.4"></a>The co-ordered chain as a picture</h4>
+<!-- l. 118 --><p class="noindent"><span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.block_matrix.html" title="cocross.viz.block_matrix in the API reference">block_matrix</a></span> draws the matrix with every set on both axes. The planted
+groups appear as a staircase in every filled block.
+</p>
+<!-- l. 121 -->
+<pre class="lstlisting" id="listing-90"><span class="label"><a id="x5-74001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fig</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= viz.<a class="api" href="../api/generated/cocross.viz.block_matrix.html" title="cocross.viz.block_matrix in the API reference">block_matrix</a>(model, title=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">figsize=(4.4, 4.3))</span></span></pre>
+<figure class="figure">
+<!-- l. 125 --><p class="noindent"><img alt="Figure 3.19" class="exfig" src="figures/worked_ch03a_1.png"/> <a id="x5-74002r19"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.19. </span></span><span class="content"><span class="ec-lmr-10">Block matrix of the co-ordered chain schema; every set is in its found
+order on both axes and the empty blocks are grey.</span> </span></figcaption><!-- tex4ht:label?: x5-74002r19  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">3.8.5   </span> <a id="x5-750003.8.5"></a>A parameter study: noise</h4>
+<!-- l. 131 --><p class="noindent">The generator adds a share of flipped entries. For each shape and noise level the
+table gives the mean block contiguity over the four sets (1 means every planted
+group is one run) and the total crossing ratio of the found orders, averaged over
+three data sets.
+</p>
+<!-- l. 136 -->
+<pre class="lstlisting" id="listing-91"><span class="label"><a id="x5-75001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">def</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">study(spec, noise, seed):</span> 
+</span><span class="label"><a id="x5-75002r2"></a></span><span style="color:#000000">    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-72">"""</span></span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-72">Mean</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-72">contiguity and crossing ratio of one generated schema."""</span> 
+</span><span class="label"><a id="x5-75003r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">s, truth = datasets.<a class="api" href="../api/generated/cocross.datasets.make_multipartite.html" title="cocross.datasets.make_multipartite in the API reference">make_multipartite</a>(</span> 
+</span><span class="label"><a id="x5-75004r4"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">spec, k=3, sizes=15, density=0.6, noise=noise, random_state=seed</span> 
+</span><span class="label"><a id="x5-75005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x5-75006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">m = CoCross(random_state=seed).fit(s)</span> 
+</span><span class="label"><a id="x5-75007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">lab = truth[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">labels</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span> 
+<span class="label"><a id="x5-75008r8"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">con = [block_contiguity(m.orders_[k], lab[k])</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">s.sets]</span> 
+</span><span class="label"><a id="x5-75009r9"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">return</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">np.mean(con), np.mean(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">list</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">m</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">crossing_ratios_</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">values</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-75010r10"></a></span> 
+<span class="label"><a id="x5-75011r11"></a></span> 
+<span class="label"><a id="x5-75012r12"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{’</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">’:&gt;5</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">+</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">join</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">n</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:&gt;13</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">n</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">SPECS))</span> 
+</span><span class="label"><a id="x5-75013r13"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">noise</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(0.0, 0.03, 0.06, 0.1, 0.15):</span> 
+</span><span class="label"><a id="x5-75014r14"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">row = []</span> 
+</span><span class="label"><a id="x5-75015r15"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">spec</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">SPECS.values():</span> 
+</span><span class="label"><a id="x5-75016r16"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">res = np.array([study(spec, noise, seed)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">seed</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">range</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span> 
+<span class="label"><a id="x5-75017r17"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">con, ratio = res.mean(axis=0)</span> 
+</span><span class="label"><a id="x5-75018r18"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">row.append(f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">con</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:5.2</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">/ {ratio:4.2f}"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-75019r19"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:5.2</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">+</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">join</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">x</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:&gt;13</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">x</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">row))</span></span></pre>
+<!-- l. 157 -->
+<pre class="lstlisting" id="listing-92"><span class="label"><a id="x5-75020r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#000000">          <span class="ec-lmtt-8x-x-90">star         chain         cycle</span> 
+</span><span class="label"><a id="x5-75021r2"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.00   1.00 / 0.13   1.00 / 0.13   1.00 / 0.15</span> 
+</span><span class="label"><a id="x5-75022r3"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.03   0.96 / 0.18   1.00 / 0.21   1.00 / 0.23</span> 
+</span><span class="label"><a id="x5-75023r4"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.06   0.74 / 0.27   0.85 / 0.26   0.96 / 0.29</span> 
+</span><span class="label"><a id="x5-75024r5"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.10   0.74 / 0.36   0.76 / 0.37   0.87 / 0.38</span> 
+</span><span class="label"><a id="x5-75025r6"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.15   0.40 / 0.47   0.52 / 0.47   0.54 / 0.48</span></span></pre>
+<!-- l. 166 --><p class="indent">   Without noise every group is recovered in all three shapes. With noise the
+contiguity falls faster than the crossing ratio rises: the orders stay good in the
+sense of crossings, but groups are split at their borders. Chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> returns to this
+with a cell-preserving variant.
+</p><!-- l. 171 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.8.6   </span> <a id="x5-760003.8.6"></a>Sorting by group instead of by set</h4>
+<!-- l. 173 --><p class="noindent">A permutation that ignores the sets and sorts all rows and columns by planted
+group turns the block matrix into a block-diagonal one: each diagonal square
+holds the elements of one group from every set. The share of links inside the
+squares measures how separate the groups are.
+</p>
+<!-- l. 178 -->
+<pre class="lstlisting" id="listing-93"><span class="label"><a id="x5-76001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">truth = schemas[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">cycle</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span> 
+<span class="label"><a id="x5-76002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">m</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= CoCross(random_state=0).fit(s)</span> 
+</span><span class="label"><a id="x5-76003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">B</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">off = s.block_matrix(orders=m)</span> 
+</span><span class="label"><a id="x5-76004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">labels</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.concatenate(</span> 
+</span><span class="label"><a id="x5-76005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">[np.asarray(truth[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">labels</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">][</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">k</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">m</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">orders_</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">[</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">k</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]]</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">off]</span> 
+</span><span class="label"><a id="x5-76006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-76007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">perm</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.argsort(labels, kind=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">stable</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-76008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">D</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= B[perm][:, perm].toarray()</span> 
+</span><span class="label"><a id="x5-76009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">same</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= labels[perm][:,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">None</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">== labels[perm][</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">None</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">:]</span> 
+</span><span class="label"><a id="x5-76010r10"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">inside</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= D[same].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">sum</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">/ D.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">sum</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span> 
+<span class="label"><a id="x5-76011r11"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">links</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">inside the group squares: {inside:.3f}"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x5-76012r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sizes</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.bincount(labels)</span> 
+</span><span class="label"><a id="x5-76013r13"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">group</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">sizes across all sets:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">sizes.tolist())</span></span></pre>
+<!-- l. 193 -->
+<pre class="lstlisting" id="listing-94"><span class="label"><a id="x5-76014r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">links</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">inside the group squares: 0.934</span> 
+</span><span class="label"><a id="x5-76015r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">group</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">sizes across all sets: [20, 20, 20]</span></span></pre>
+<!-- l. 198 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.8.7   </span> <a id="x5-770003.8.7"></a>When the order inside the groups matters</h4>
+<!-- l. 200 --><p class="noindent">Contiguity is the right yardstick for blocks, whose inner order is arbitrary. For a
+band the whole order is the structure, and <a class="api" href="../api/generated/cocross.datasets.order_agreement.html" title="cocross.datasets.order_agreement in the API reference"><span class="ec-lmtt-10x-x-109">order_agreement</span></a> compares a found
+order with the planted one by the absolute Kendall correlation (1 means equal or
+reversed).
+</p>
+<!-- l. 205 -->
+<pre class="lstlisting" id="listing-95"><span class="label"><a id="x5-77001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">Schema</span> 
+</span><span class="label"><a id="x5-77002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cocross.datasets</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">order_agreement</span> 
+</span><span class="label"><a id="x5-77003r3"></a></span> 
+<span class="label"><a id="x5-77004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">noise</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(0.0, 0.05, 0.1):</span> 
+</span><span class="label"><a id="x5-77005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">w, t = datasets.<a class="api" href="../api/generated/cocross.datasets.bipartite_pattern.html" title="cocross.datasets.bipartite_pattern in the API reference">bipartite_pattern</a>(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">banded</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">30, 40, noise=noise)</span> 
+</span><span class="label"><a id="x5-77006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">band = Schema()</span> 
+</span><span class="label"><a id="x5-77007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">band.add_relation(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">rows</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">cols</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">w)</span> 
+</span><span class="label"><a id="x5-77008r8"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">m = CoCross(random_state=0).fit(band)</span> 
+</span><span class="label"><a id="x5-77009r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">agree = order_agreement(m.orders_[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">rows</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">],</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">t[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">row_order</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span> 
+<span class="label"><a id="x5-77010r10"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">{noise:4.2f}: row order agreement {agree:.3f}"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 217 -->
+<pre class="lstlisting" id="listing-96"><span class="label"><a id="x5-77011r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.00: row order agreement 1.000</span> 
+</span><span class="label"><a id="x5-77012r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.05: row order agreement 0.862</span> 
+</span><span class="label"><a id="x5-77013r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">noise</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">0.10: row order agreement 0.720</span></span></pre>
+<!-- l. 223 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.8.8   </span> <a id="x5-780003.8.8"></a>What to do next</h4>
+<!-- l. 225 --><p class="noindent">The planted labels are unknown in real data; chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a> cuts the orders into cells
+and recovers such groups from the co-ordered matrix alone.
+</p>
+<!-- l. 228 -->
+<pre class="lstlisting" id="listing-97"><span class="label"><a id="x5-78001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">sets</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">list</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">off</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">elements:"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">B.shape[0])</span></span></pre>
+<!-- l. 231 -->
+<pre class="lstlisting" id="listing-98"><span class="label"><a id="x5-78002r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">sets</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">[’A’, ’B’, ’C’, ’D’]  elements: 60</span></span></pre>
+<div class="box summarybox">
+<!-- l. 483 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Bipartite and multipartite graphs</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">A  two-mode  table  can  be  complete,  made  of  blocks  or  bicliques,
+     nested, banded or staircase, a checkerboard, random or power law; the
+     crossings left in its best order measure how much structure there is,
+     and the crossing ratio puts them on a common scale.
+     </li>
+<li class="itemize">The best order is not always the planted one: a checkerboard becomes
+     two blocks, a nested table turns into a lower triangle, and noise makes
+     slightly different orders better than the truth.
+     </li>
+<li class="itemize">One-mode  tables  are  Robinson  (a  band  of  similarities),  modular
+     (blocks on the diagonal, perhaps with buses) or co-occurrence tables;
+     they are ordered by one order on both axes.
+     </li>
+<li class="itemize">Tables that share sets merge into one multipartite graph, drawn as
+     layers, as a schema graph or as a block (supra-adjacency) matrix.
+     </li>
+<li class="itemize">The  block  pattern  of  the  supra-adjacency  matrix  is  the  adjacency
+     matrix of the schema graph: a star gives an arrowhead, a chain a
+     block-tridiagonal matrix, a cycle a block-cyclic one, one-mode tables
+     diagonal  blocks;  co-ordering  is  a  block-diagonal  permutation  of  it
+     (<span class="ec-lmtt-10x-x-109">Schema.block_matrix</span>, <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.block_matrix.html" title="cocross.viz.block_matrix in the API reference">block_matrix</a></span>).
+     </li>
+<li class="itemize">Bills  of  materials,  traceability  chains,  quality  function  deployment,
+     bibliographic data, event logs, knowledge graphs and ecological tables
+     are  all  multipartite  graphs;  <span class="ec-lmtt-10x-x-109">datasets</span> generates  every  pattern  and
+     schema with its planted truth.</li></ul>
+</div>
+<!-- l. 2 -->
+<!-- l. 2 --><p class="indent"> <a id="tailmain_webch3.html"></a> </p>
+<nav class='pager'><a class='prev' href='02-linked-tables-labelled-graphs-and.html'><small>Previous</small>Linked tables, labelled graphs and schemas</a><a class='next' href='04-crossings-and-barycentric-coordinates.html'><small>Next</small>Crossings and barycentric coordinates</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x5-610003.1'>3.1 Kinds of bipartite graphs</a></li><li><a href='#x5-630003.2'>3.2 One-mode tables</a></li><li><a href='#x5-640003.3'>3.3 Collections of bipartite graphs</a></li><li><a href='#x5-650003.4'>3.4 Three ways to draw a multipartite graph</a></li><li><a href='#x5-660003.5'>3.5 Structured block matrices</a></li><li><a href='#x5-680003.6'>3.6 What multipartite graphs represent</a></li><li><a href='#x5-690003.7'>3.7 Generators for every pattern and schema</a></li><li><a href='#x5-700003.8'>3.8 Worked example: structured block matrices of generated schemas</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../cocross-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/cocross' target="_blank" rel="noopener">cocross</a> (MIT) · <code>pip install cocross</code></footer>
+</body>
+</html>

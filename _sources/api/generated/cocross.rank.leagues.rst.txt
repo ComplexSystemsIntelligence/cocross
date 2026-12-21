@@ -1,0 +1,15 @@
+﻿cocross.rank.leagues
+====================
+
+.. currentmodule:: cocross.rank
+
+.. autofunction:: leagues
+
+.. include:: /api/book_links/cocross.rank.leagues.rst
+
+.. minigallery:: cocross.rank.leagues cocross.leagues
+   :add-heading: Examples that use leagues
+
+.. raw:: html
+
+    <div class="clearer"></div>

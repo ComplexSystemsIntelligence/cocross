@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>12 A catalogue of views · Seeing Structure in Linked Tables</title>
+<meta name="description" content="The orders found in the previous chapters are made to be looked at, and this chapter is a catalogue of the pictures that cocross.viz draws from them." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/cocross/book/12-a-catalogue-of-views.html" />
+<meta property="og:title" content="12 A catalogue of views · Seeing Structure in Linked Tables" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/cocross/book/12-a-catalogue-of-views.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/cocross/book/cover.png" />
+<meta property="og:description" content="The orders found in the previous chapters are made to be looked at, and this chapter is a catalogue of the pictures that cocross.viz draws from them." />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/cocross/book/12-a-catalogue-of-views.html#chapter","name":"12 A catalogue of views","url":"https://complexsystemsintelligence.github.io/cocross/book/12-a-catalogue-of-views.html","description":"The orders found in the previous chapters are made to be looked at, and this chapter is a catalogue of the pictures that cocross.viz draws from them.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/cocross/book/#book","name":"Seeing Structure in Linked Tables","url":"https://complexsystemsintelligence.github.io/cocross/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/cocross/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/cocross/book/12-a-catalogue-of-views.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='25' height='34' /><span><b>Seeing Structure in Linked Tables</b><small>Co-Ordering Many Matrices by Crossing Minimisation</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../cocross-book.pdf'>PDF</a><a href='../cocross-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/cocross' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-seeing-structure-by-ordering.html'><span class='num'>1</span>Seeing structure by ordering</a></li><li><a href='02-linked-tables-labelled-graphs-and.html'><span class='num'>2</span>Linked tables, labelled graphs and schemas</a></li><li><a href='03-bipartite-and-multipartite-graphs.html'><span class='num'>3</span>Bipartite and multipartite graphs</a></li><li><a href='04-crossings-and-barycentric-coordinates.html'><span class='num'>4</span>Crossings and barycentric coordinates</a></li><li><a href='05-ordering-a-single-table.html'><span class='num'>5</span>Ordering a single table</a></li><li><a href='06-co-ordering-many-tables.html'><span class='num'>6</span>Co-ordering many tables</a></li><li><a href='07-weights-signs-and-uncertainty-in.html'><span class='num'>7</span>Weights, signs and uncertainty in multipartite networks</a></li><li><a href='08-context-anchors-and-time.html'><span class='num'>8</span>Context, anchors and time</a></li><li><a href='09-from-orders-to-cells.html'><span class='num'>9</span>From orders to cells</a></li><li><a href='10-orders-as-rankings.html'><span class='num'>10</span>Orders as rankings</a></li><li><a href='11-crossings-as-conflicts-in-decisions.html'><span class='num'>11</span>Crossings as conflicts in decisions</a></li><li class='current'><a href='12-a-catalogue-of-views.html'><span class='num'>12</span>A catalogue of views</a></li><li><a href='13-anomalies-and-statistical-tests.html'><span class='num'>13</span>Anomalies and statistical tests</a></li><li><a href='14-case-studies.html'><span class='num'>14</span>Case studies</a></li><li><a href='15-evaluation-limits-and-software-design.html'><span class='num'>15</span>Evaluation, limits and software design</a></li><li><a href='a-software-overview.html'><span class='num'>A</span>Software overview</a></li><li><a href='b-every-function-at-a-glance.html'><span class='num'>B</span>Every function at a glance</a></li><li><a href='c-data-and-generators.html'><span class='num'>C</span>Data and generators</a></li><li><a href='d-parameter-reference.html'><span class='num'>D</span>Parameter reference</a></li><li><a href='e-proofs.html'><span class='num'>E</span>Proofs</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 12</span><br/><a id="x14-40200012"></a>A catalogue of views</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   The orders found in the previous chapters are made to be looked at, and
+this chapter is a catalogue of the pictures that <span class="ec-lmtt-10x-x-109">cocross.viz</span> draws from
+them. After reading it you will be able to choose a view for a schema and
+a question, call it with the right parameters, read what it shows, and
+recognise when it misleads. The views come in families: two-layer drawings
+of one table (<a class="api" href="../api/generated/cocross.viz.bipartite.html" title="cocross.viz.bipartite in the API reference"><span class="ec-lmtt-10x-x-109">bipartite</span></a>, <a class="api" href="../api/generated/cocross.viz.bipartite_compare.html" title="cocross.viz.bipartite_compare in the API reference"><span class="ec-lmtt-10x-x-109">bipartite_compare</span></a>, <a class="api" href="../api/generated/cocross.viz.sweep_steps.html" title="cocross.viz.sweep_steps in the API reference"><span class="ec-lmtt-10x-x-109">sweep_steps</span></a>), matrix
+views of one or many tables (<a class="api" href="../api/generated/cocross.viz.heatmap.html" title="cocross.viz.heatmap in the API reference"><span class="ec-lmtt-10x-x-109">heatmap</span></a>, <a class="api" href="../api/generated/cocross.viz.mosaic.html" title="cocross.viz.mosaic in the API reference"><span class="ec-lmtt-10x-x-109">mosaic</span></a>, <a class="api" href="../api/generated/cocross.viz.block_matrix.html" title="cocross.viz.block_matrix in the API reference"><span class="ec-lmtt-10x-x-109">block_matrix</span></a>, <a class="api" href="../api/generated/cocross.viz.chain.html" title="cocross.viz.chain in the API reference"><span class="ec-lmtt-10x-x-109">chain</span></a>,
+<a class="api" href="../api/generated/cocross.viz.star.html" title="cocross.viz.star in the API reference"><span class="ec-lmtt-10x-x-109">star</span></a>), layered drawings of many sets (<a class="api" href="../api/generated/cocross.viz.multipartite.html" title="cocross.viz.multipartite in the API reference"><span class="ec-lmtt-10x-x-109">multipartite</span></a>, <a class="api" href="../api/generated/cocross.viz.parallel_lists.html" title="cocross.viz.parallel_lists in the API reference"><span class="ec-lmtt-10x-x-109">parallel_lists</span></a>,
+<a class="api" href="../api/generated/cocross.viz.radial.html" title="cocross.viz.radial in the API reference"><span class="ec-lmtt-10x-x-109">radial</span></a>), diagnostic views (<a class="api" href="../api/generated/cocross.viz.schema_graph.html" title="cocross.viz.schema_graph in the API reference"><span class="ec-lmtt-10x-x-109">schema_graph</span></a>, <a class="api" href="../api/generated/cocross.viz.convergence.html" title="cocross.viz.convergence in the API reference"><span class="ec-lmtt-10x-x-109">convergence</span></a>, <a class="api" href="../api/generated/cocross.viz.before_after.html" title="cocross.viz.before_after in the API reference"><span class="ec-lmtt-10x-x-109">before_after</span></a>),
+views of rankings and decisions (<a class="api" href="../api/generated/cocross.viz.rank_bump.html" title="cocross.viz.rank_bump in the API reference"><span class="ec-lmtt-10x-x-109">rank_bump</span></a>, <a class="api" href="../api/generated/cocross.rank.rank_intervals.html" title="cocross.rank.rank_intervals in the API reference"><span class="ec-lmtt-10x-x-109">rank_intervals</span></a>, <a class="api" href="../api/generated/cocross.viz.alluvial.html" title="cocross.viz.alluvial in the API reference"><span class="ec-lmtt-10x-x-109">alluvial</span></a>,
+<a class="api" href="../api/generated/cocross.viz.conflict_map.html" title="cocross.viz.conflict_map in the API reference"><span class="ec-lmtt-10x-x-109">conflict_map</span></a>), goal-oriented component maps, views for time and size
+(<a class="api" href="../api/generated/cocross.viz.small_multiples.html" title="cocross.viz.small_multiples in the API reference"><span class="ec-lmtt-10x-x-109">small_multiples</span></a>, <a class="api" href="../api/generated/cocross.viz.aggregated.html" title="cocross.viz.aggregated in the API reference"><span class="ec-lmtt-10x-x-109">aggregated</span></a>), and the self-contained interactive page of
+<a class="api" href="../api/generated/cocross.viz.to_html.html" title="cocross.viz.to_html in the API reference"><span class="ec-lmtt-10x-x-109">to_html</span></a>. A last section covers themes, captions and the pitfalls common to all
+views.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">12.1   </span> <a id="x14-40300012.1"></a>One order, many pictures</h3>
+<!-- l. 9 --><p class="noindent">Every view in this chapter is drawn from the same two things, a schema and the
+orders of its sets, so the reader can move from one picture to another and
+find every element in the same place. The views differ in what they put
+next to what. A matrix view shows the entries of a table as cells and is
+good at blocks, bands and holes; a node-link view shows the links as
+lines and is good at following one element through several tables and
+at seeing crossings; a summary view shows numbers about the tables,
+such as their crossing ratios, and is good at diagnosis. Figure <a href="#x14-403001r1">12.1</a> shows
+the idea on the smallest possible example: a table of three machines
+and four parts, drawn once as a matrix and once as two layers of nodes.
+The machine M2 is the second row of the matrix and the second node
+of the left layer, and its two links are the two dark cells of its row and
+the two lines that leave its node. Moving M2 to the top would move a
+row in one picture and a node in the other; the two pictures are one
+object.
+                                                                     
+
+                                                                     
+</p>
+<figure class="figure">
+<!-- l. 12 --><p class="noindent"><img alt="Figure 12.1" src="main_web100x.svg"/>
+<a id="x14-403001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.1. </span></span><span class="content"><span class="ec-lmr-10">One table in three pictures. The matrix shows the links of machine
+M2 as two dark cells of its framed row; the two-layer drawing shows the same
+links as the two highlighted lines from its node; the schema graph shows only that
+machines and parts are linked by one relation.</span>
+</span></figcaption><!-- tex4ht:label?: x14-403001r1  -->
+</figure>
+<!-- l. 41 --><p class="indent">   The choice of view follows from the schema and the question, and
+fig. <a href="#x14-403002r2">12.2</a> turns this into a small decision diagram. For one small table
+that someone must understand from scratch, the two-layer drawing is
+the best start, because it shows what a crossing is. For one table of any
+size the heat map is the workhorse. For several tables the mosaic is the
+general answer, with the chain and the star as special layouts for paths and
+stars, and the multipartite drawing as the node-link alternative. When
+the question is about the result rather than the data (did the method
+converge, which table resists the compromise), the diagnostic views answer
+it; when the order is read as a ranking, the rank views; when the data
+change over time or are too large, the small multiples and the aggregated
+view. The interactive page combines a mosaic and a multipartite drawing
+with linked highlighting and is the right medium for exploration and
+teaching.
+</p>
+<figure class="figure">
+<!-- l. 44 --><p class="noindent"><img alt="Figure 12.2" src="main_web101x.svg"/>
+<a id="x14-403002r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.2. </span></span><span class="content"><span class="ec-lmr-10">Which view for which question. The left column names what the
+reader wants to see, the right column the functions of </span><span class="ec-lmtt-10">cocross.viz</span> <span class="ec-lmr-10">that show it.</span>
+</span></figcaption><!-- tex4ht:label?: x14-403002r2  -->
+</figure>
+<!-- l. 62 --><p class="indent">   All views share a few conventions, which the rest of the chapter takes for
+granted. Every function accepts a fitted <a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference"><span class="ec-lmtt-10x-x-109">CoCross</span></a>, a cell-preserving result of
+<a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference"><span class="ec-lmtt-10x-x-109">cohesive_order</span></a> (chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>), or a pair of a schema and a dictionary of orders, so
+that the same picture can be drawn for a recorded, a planted or a hand-made
+order. Every function returns a matplotlib figure, except <a class="api" href="../api/generated/cocross.viz.to_html.html" title="cocross.viz.to_html in the API reference"><span class="ec-lmtt-10x-x-109">to_html</span></a>, which writes a
+page and returns its path. The size of the printed figure is given with <span class="ec-lmtt-10x-x-109">figsize</span>, in
+inches (only <a class="api" href="../api/generated/cocross.viz.bipartite_compare.html" title="cocross.viz.bipartite_compare in the API reference"><span class="ec-lmtt-10x-x-109">bipartite_compare</span></a> and <a class="api" href="../api/generated/cocross.viz.sweep_steps.html" title="cocross.viz.sweep_steps in the API reference"><span class="ec-lmtt-10x-x-109">sweep_steps</span></a> size themselves by their
+number of panels), and the view lays its content out to fill that size, so that a
+figure is drawn for its final width instead of being shrunk afterwards; the views
+that draw a single panel also accept <span class="ec-lmtt-10x-x-109">ax</span>, an existing matplotlib axes,
+so that several views can share one composite figure. Views that can
+show cells accept the <a class="api" href="../api/generated/cocross.cells.Cells.html" title="cocross.cells.Cells in the API reference"><span class="ec-lmtt-10x-x-109">Cells</span></a> object of chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>, so the same cell frames
+appear in every picture. Every label size is computed from the space the
+label gets at that size, at most eight points and at least five; a label that
+would be smaller is hidden, or written for every second or third element,
+rather than overlapped, and the reader zooms in the interactive page
+instead. Colours come from a theme (section <a href="#x14-41300012.11">12.11</a>), safe for colour-blind
+readers by default. The explanatory sentence that every view composes is
+not printed inside the figure but kept on it, for the caption of a report
+(<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.caption.html" title="cocross.viz.caption in the API reference">caption</a></span>).
+</p>
+<h3 class="sectionHead"><span class="titlemark">12.2   </span> <a id="x14-40400012.2"></a>Two layers of nodes</h3>
+<!-- l. 66 --><p class="noindent">The two-layer drawing is the picture behind the whole book: the rows of a
+table as one column of nodes, the columns as another, every link as a
+straight line, and a crossing wherever two lines cross. It is the view to use
+when a reader must see what the method minimises, and it is drawn by
+<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.bipartite.html" title="cocross.viz.bipartite in the API reference">bipartite</a></span>. Figure <a href="#x14-404001r3">12.3</a> draws the running example of Part I, six
+machines and seven parts, in its recorded order and in the order found by
+co-ordering. Every crossing is marked with a vermilion dot and the count is in
+the title: 51 crossings in the recorded order, 11 after co-ordering. The
+small numbers next to the nodes are the per-element crossing counts
+(<span class="ec-lmtt-10x-x-109">annotate="crossings"</span>), which add up to four times the total, since each
+crossing involves two links and each link two nodes. In the recorded order M6
+and M4 carry most of the tangle; after co-ordering the two groups of
+machines sit above each other, and the largest per-element counts belong
+                                                                     
+
+                                                                     
+to M6 and M4, the latter being the machine of the exceptional link to
+P6.
+</p>
+<figure class="figure">
+<!-- l. 69 --><p class="noindent"><img alt="Figure 12.3" class="exfig" src="figures/ch12_bipartite_pair.png"/> <a id="x14-404001r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.3. </span></span><span class="content"><span class="ec-lmr-10">The running example as two layers of nodes, in the recorded order
+(left) and co-ordered (right). Every crossing is a vermilion dot; the numbers next
+to the nodes count the crossings of each element’s links.</span> </span></figcaption><!-- tex4ht:label?: x14-404001r3  -->
+</figure>
+<!-- l. 73 --><p class="indent">   The function draws more than plain links, and fig. <a href="#x14-404002r4">12.4</a> shows four of its
+options on the co-ordered example. With link values (the counts version of
+the table) the line width and shade follow the value, and with element
+weights (machine capacity and part volume, stored in the schema) the
+node size follows the weight; the title then adds the weighted crossing
+number, 84, in which every crossing counts with the product of the two link
+values (panel a). Highlighting an element (<span class="ec-lmtt-10x-x-109">highlight=["P6"]</span>) draws its
+links in green and dots only their crossings, which answers the question
+“what does this part cost the picture” (panel b). The barycentres of
+the next half-step of the sweep can be written next to the nodes (panel
+c), and signed links are drawn dashed in the second colour, with only
+the positive–positive crossings dotted because negative links follow the
+mirror rule of chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> (panel d). A horizontal orientation, rows on
+top and columns below, suits wide tables and slides (fig. <a href="#x14-404003r5">12.5</a>); there
+<span class="ec-lmtt-10x-x-109">annotate="positions"</span> writes the 1-based positions, the coordinates used in
+every barycentre.
+</p>
+<figure class="figure">
+<!-- l. 76 --><p class="noindent"><img alt="Figure 12.4" class="exfig" src="figures/ch12_bipartite_options.png"/> <a id="x14-404002r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.4. </span></span><span class="content"><span class="ec-lmr-10">Options of the two-layer drawing on the co-ordered running example:
+(a) line width from link values and node size from element weights, (b) one part
+highlighted with only its crossings dotted, (c) barycentres written next to the nodes,
+(d) a small signed table, negative links dashed.</span> </span></figcaption><!-- tex4ht:label?: x14-404002r4  -->
+</figure>
+<figure class="figure">
+<!-- l. 81 --><p class="noindent"><img alt="Figure 12.5" class="exfig" src="figures/ch12_bipartite_horizontal.png"/> <a id="x14-404003r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.5.  </span></span><span class="content"><span class="ec-lmr-10">The  co-ordered  running  example  drawn  horizontally,  with  the
+positions of the machines (top) and the parts (bottom).</span> </span></figcaption><!-- tex4ht:label?: x14-404003r5  -->
+</figure>
+<div class="box apibox">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmtk-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.bipartite.html" title="cocross.viz.bipartite in the API reference">bipartite</a>(obj, row_order=None, col_order=None, *, relation=None,
+orientation="vertical", highlight="crossings", annotate=None,
+weights="width", element_weights=None, labels="auto", cells=None,
+ax=None, signed=None, one_mode=None, max_links=4000, ...)</span>
+</p><!-- l. 86 --><p class="indent"> <span class="ec-lmtt-10x-x-109">obj</span>: a model, a (schema, orders) pair, a schema, a <a class="api" href="../api/generated/cocross.schema.Relation.html" title="cocross.schema.Relation in the API reference"><span class="ec-lmtt-10x-x-109">Relation</span></a>, an array, a
+sparse matrix or a data frame (index and columns give the labels). <span class="ec-lmtt-10x-x-109">relation</span>:
+which relation of a schema. <span class="ec-lmtt-10x-x-109">orientation</span>: <span class="ec-lmtt-10x-x-109">"vertical"</span> (rows left) or
+<span class="ec-lmtt-10x-x-109">"horizontal"</span> (rows on top). <span class="ec-lmtt-10x-x-109">highlight</span>: <span class="ec-lmtt-10x-x-109">"crossings"</span> dots every crossing, a list
+of labels emphasises their links and dots only their crossings, <span class="ec-lmtt-10x-x-109">None</span> draws no dots.
+<span class="ec-lmtt-10x-x-109">annotate</span>: <span class="ec-lmtt-10x-x-109">"positions"</span>, <span class="ec-lmtt-10x-x-109">"barycentres"</span> or <span class="ec-lmtt-10x-x-109">"crossings"</span>. <span class="ec-lmtt-10x-x-109">weights</span>: <span class="ec-lmtt-10x-x-109">"width"</span>,
+<span class="ec-lmtt-10x-x-109">"shade"</span>, <span class="ec-lmtt-10x-x-109">"both"</span> or <span class="ec-lmtt-10x-x-109">None</span> for the link values. <span class="ec-lmtt-10x-x-109">element_weights</span>: node sizes
+from the schema weights, <span class="ec-lmtt-10x-x-109">"degree"</span>, a dictionary or a pair of arrays.
+<span class="ec-lmtt-10x-x-109">one_mode</span>: draws a one-mode relation as the set against its own copy. Dots
+are drawn up to 2500 crossings and links up to <span class="ec-lmtt-10x-x-109">max_links</span>; above that
+only counts are shown. Also <span class="ec-lmtt-10x-x-109">row_labels</span>, <span class="ec-lmtt-10x-x-109">col_labels</span>, <span class="ec-lmtt-10x-x-109">title</span>, <span class="ec-lmtt-10x-x-109">figsize</span>,
+<span class="ec-lmtt-10x-x-109">theme</span>.
+</p>
+</div>
+<!-- l. 89 --><p class="indent">   Several orders of the same table are best compared side by side with the same
+layout, and <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.bipartite_compare.html" title="cocross.viz.bipartite_compare in the API reference">bipartite_compare</a></span> draws them as small multiples with the
+crossing count in every panel title. Figure <a href="#x14-404004r6">12.6</a> compares four orders of the
+running example. Sorting by degree, a natural first idea, makes the picture worse
+than the recorded order (66 crossings), because it puts the busiest machines
+together regardless of which parts they use; the planted order has 13 and
+co-ordering 11. The figure makes a point that numbers alone do not: the planted
+and the co-ordered orders differ only inside the second group, and the two
+crossings saved are a matter of which of two equally good parts comes first. The
+function takes a dictionary from names to pairs of row and column orders, so
+any orders can be compared, including those of the seriation methods of
+chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a>.
+</p>
+<figure class="figure">
+<!-- l. 92 --><p class="noindent"><img alt="Figure 12.6" class="exfig" src="figures/ch12_compare.png"/> <a id="x14-404004r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.6. </span></span><span class="content"><span class="ec-lmr-10">Four orders of the running example in one layout: recorded, by
+degree, planted and co-ordered, each with its number of crossings.</span> </span></figcaption><!-- tex4ht:label?: x14-404004r6  -->
+</figure>
+<!-- l. 96 --><p class="indent">   The third two-layer view, <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.sweep_steps.html" title="cocross.viz.sweep_steps in the API reference">sweep_steps</a></span>, is didactic: it draws
+the barycentre sweep of chapters <a href="05-ordering-a-single-table.html#x7-1110005">5</a> and <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> one half-step per panel, so
+that every number can be checked by hand. Figure <a href="#x14-404005r7">12.7</a> starts from the
+recorded order. The start panel writes the barycentres of the machines (the
+mean position of their parts) next to them before anything moves; step 1
+sorts the machines by these values (green layer) and keeps the parts
+fixed (their positions are written); step 2 computes the barycentres of
+the parts in the new machine order and sorts the parts; step 3 sorts
+the machines again. The crossings fall from 51 to 44, 24 and 17 in the
+three half-steps, which is the typical shape of a sweep: a large gain in the
+first two half-steps, then small corrections. The plain sweep stops at
+17, above the 11 that the estimator finds with its spectral start, several
+starts and refinements; the view is a teaching device and does not replace
+<a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference"><span class="ec-lmtt-10x-x-109">CoCross</span></a>.
+</p>
+<figure class="figure">
+<!-- l. 99 --><p class="noindent"><img alt="Figure 12.7" class="exfig" src="figures/ch12_sweep.png"/> <a id="x14-404005r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.7. </span></span><span class="content"><span class="ec-lmr-10">The barycentre sweep on the running example, one half-step per
+panel. The green layer has just been sorted by the barycentres written next to it;
+the black layer is fixed and shows its positions.</span> </span></figcaption><!-- tex4ht:label?: x14-404005r7  -->
+</figure>
+<div class="box apibox">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmtk-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.bipartite_compare.html" title="cocross.viz.bipartite_compare in the API reference">bipartite_compare</a>(matrix, orders, ncols=3, *, annotate=None,
+labels="auto", weights="width", element_weights=None,
+highlight="crossings", ...)   viz.<a class="api" href="../api/generated/cocross.viz.sweep_steps.html" title="cocross.viz.sweep_steps in the API reference">sweep_steps</a>(matrix, *, n_steps=4,
+start=None, method="barycenter", first="rows", ncols=None,
+...)</span>
+</p><!-- l. 104 --><p class="indent"> <span class="ec-lmtt-10x-x-109">orders</span>: a dictionary from panel names to pairs <span class="ec-lmtt-10x-x-109">(row_order, col_order)</span>.
+<span class="ec-lmtt-10x-x-109">n_steps</span>: number of half-steps after the start panel; <span class="ec-lmtt-10x-x-109">start</span>: a pair of orders,
+default the recorded one; <span class="ec-lmtt-10x-x-109">method</span>: <span class="ec-lmtt-10x-x-109">"barycenter"</span> or <span class="ec-lmtt-10x-x-109">"median"</span>; <span class="ec-lmtt-10x-x-109">first</span>: which layer
+moves first, <span class="ec-lmtt-10x-x-109">"rows"</span> or <span class="ec-lmtt-10x-x-109">"cols"</span>. Up to four panels go in one row, otherwise
+two rows; <span class="ec-lmtt-10x-x-109">ncols</span> overrides. Ties keep their order and isolated elements
+keep their place, so the view does not match the multi-start estimator
+exactly.
+</p>
+</div>
+<!-- l. 107 --><p class="indent">   The two-layer drawing has clear limits. It is unreadable beyond a few dozen
+elements per layer and a few hundred links, because the dots merge into a grey
+band; the heat map takes over there. It also hides the size of blocks:
+a dense block and a sparse block both look like bundles of lines, and
+only the matrix shows that one is full and the other half empty. For
+one-mode tables the drawing of a set against its own copy doubles every
+link, which is correct for counting but confusing for a newcomer, so a
+one-mode table is better shown as a heat map with one order on both
+axes.
+</p>
+<h3 class="sectionHead"><span class="titlemark">12.3   </span> <a id="x14-40500012.3"></a>One relation as a matrix</h3>
+<!-- l. 111 --><p class="noindent">The heat map is the view of one relation as a matrix: rows and columns in their
+orders, every link a filled cell, its shade the link value. It is the right view for any
+single table larger than a few dozen elements, and <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.heatmap.html" title="cocross.viz.heatmap in the API reference">heatmap</a></span> is the view the
+other matrix views delegate to when a schema has only one relation. Figure <a href="#x14-405001r8">12.8</a>
+shows a machine–part table of 16 machines and 30 parts, co-ordered and cut
+into 4 cells by the exact segmentation of chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>. The cell frames are
+green; links outside the cells, the exceptional elements, are outlined in
+vermilion (8 of them); with <span class="ec-lmtt-10x-x-109">highlight_exceptions="all"</span> the voids, empty
+                                                                     
+
+                                                                     
+entries inside a cell, are marked with small circles (21). The grouping
+efficacy of the cells is 0.773 and the crossing ratio of the order 0.163.
+What the figure shows that the numbers do not is where the defects are:
+machine M3 has many voids in its cell and two exceptional links into the
+last cell, which makes it a candidate for a different cell or a duplicated
+machine.
+</p>
+<figure class="figure">
+<!-- l. 114 --><p class="noindent"><img alt="Figure 12.8" class="exfig" src="figures/ch12_heatmap_cells.png"/> <a id="x14-405001r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.8.  </span></span><span class="content"><span class="ec-lmr-10">A  co-ordered  machine–part  table  with  its  cells  (green  frames),
+exceptional links (vermilion outlines) and voids (circles).</span> </span></figcaption><!-- tex4ht:label?: x14-405001r8  -->
+</figure>
+<!-- l. 118 --><p class="indent">   The heat map adapts to the data. For a small weighted table the values are
+written into the cells (<span class="ec-lmtt-10x-x-109">annotate="auto"</span> writes them when the table is small and
+the values are not all equal), and a colour bar labelled with the link weight is
+added; for binary data the cells are drawn in a strong middle tone instead of
+the darkest end of the ramp, which reads better in print (fig. <a href="#x14-405002r9">12.9</a>a). A
+one-mode relation is drawn with one order on both axes, and a signed
+relation with two colours, blue for positive and vermilion for negative
+links, with a two-entry key instead of a colour bar when the values are
+<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">±</mo><mn>1</mn></mrow></math>
+(fig. <a href="#x14-405002r9">12.9</a>b). The signed table of panel (b) shows the mirror rule at work: the
+positive links stay close to the diagonal, and the negative links, which pull their
+two elements apart, lie further from it; the mean distance between the two
+elements of a pair is 1.75 positions for positive and 5.3 for negative links.
+Chapter <a href="14-case-studies.html#x16-44200014">14</a> studies a signed table of this kind in detail.
+</p>
+<figure class="figure">
+<!-- l. 121 --><p class="noindent"><img alt="Figure 12.9" class="exfig" src="figures/ch12_heatmap_small.png"/> <a id="x14-405002r9"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.9. </span></span><span class="content"><span class="ec-lmr-10">Two heat maps: (a) the running example with link values written
+into the cells, (b) a signed one-mode table with one order on both axes, positive
+links blue and negative links vermilion.</span> </span></figcaption><!-- tex4ht:label?: x14-405002r9  -->
+</figure>
+<div class="box apibox">
+<!-- l. 125 --><p class="noindent"><span class="ec-lmtk-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.heatmap.html" title="cocross.viz.heatmap in the API reference">heatmap</a>(obj, row_order=None, col_order=None, *, relation=None,
+cells=None, signed=None, labels="auto", highlight_exceptions=True,
+colorbar=True, ax=None, one_mode=None, annotate="auto",
+max_elements=1200, ...)</span>
+</p><!-- l. 126 --><p class="indent"> <span class="ec-lmtt-10x-x-109">obj</span>: as for <a class="api" href="../api/generated/cocross.viz.bipartite.html" title="cocross.viz.bipartite in the API reference"><span class="ec-lmtt-10x-x-109">bipartite</span></a>. <span class="ec-lmtt-10x-x-109">cells</span>: a <a class="api" href="../api/generated/cocross.cells.Cells.html" title="cocross.cells.Cells in the API reference"><span class="ec-lmtt-10x-x-109">Cells</span></a> object or a dictionary of labels per
+set. <span class="ec-lmtt-10x-x-109">highlight_exceptions</span>: outline exceptional links (<span class="ec-lmtt-10x-x-109">True</span>), also mark
+voids (<span class="ec-lmtt-10x-x-109">"all"</span>), or nothing (<span class="ec-lmtt-10x-x-109">False</span>). <span class="ec-lmtt-10x-x-109">labels</span>: <span class="ec-lmtt-10x-x-109">"auto"</span> writes labels that
+fit at five points or more, <span class="ec-lmtt-10x-x-109">True</span> or <span class="ec-lmtt-10x-x-109">False</span> forces them. <span class="ec-lmtt-10x-x-109">annotate</span>: write
+values into the cells. <span class="ec-lmtt-10x-x-109">max_elements</span>: above this size rows and columns are
+binned into equal groups of the order. <span class="ec-lmtt-10x-x-109">ax</span>: draw into an existing axes, for
+composite figures; <span class="ec-lmtt-10x-x-109">figsize</span>: the printed size of a new figure. The title
+gives the crossings (weighted when the values differ) and the crossing
+ratio.
+</p>
+</div>
+<!-- l. 129 --><p class="indent">   The heat map is honest about density but can mislead in two ways. A
+heavy-tailed weight distribution makes all but the largest links nearly white; a
+transform such as <span class="ec-lmtt-10x-x-109">log1p</span> (chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>) applied to the relation before drawing fixes
+the picture without changing the order. And a binned heat map of a large table
+shows the average density of every pair of bins, which can hide a single strong
+link in a weak region; the aggregated view of section <a href="#x14-41100012.9">12.9</a> has the same property
+and the same remedy, a look at the unbinned table of the interesting
+region.
+</p>
+<h3 class="sectionHead"><span class="titlemark">12.4   </span> <a id="x14-40600012.4"></a>Many relations as matrices</h3>
+<!-- l. 133 --><p class="noindent">A schema with several relations needs a view that shows all of them in
+their shared orders, and the <span class="ec-lmri-10x-x-109">mosaic </span>is the general one. Every set gets its
+order once, every relation is drawn in a block, and blocks that share a
+set share its order along a common axis. The default compact layout
+(<span class="ec-lmtt-10x-x-109">layout="compact"</span>) draws only the blocks that hold a relation: it decides for
+every set whether it runs along the rows, along the columns or both, so
+that a star becomes one row of blocks sharing the centre’s order, a chain
+becomes a staircase, and a schema with a one-mode relation gets it as a
+                                                                     
+
+                                                                     
+square block. The layout is chosen by trying all assignments for up to
+eight sets and keeping the one with the least empty area and the fewest
+transposed relations. Figure <a href="#x14-406001r10">12.10</a> shows a star: machines with parts
+(the routing table) and with operators (the qualification table), cells
+cut on the machines. Both blocks are drawn against the same machine
+order, so a cell of machines can be read across both tables: every cell of
+machines uses its own run of parts and is run mostly by its own small group
+of operators, which the operator order places next to each other. The
+crossing ratios are written under the blocks, 0.151 for the qualification
+table.
+</p>
+<figure class="figure">
+<!-- l. 136 --><p class="noindent"><img alt="Figure 12.10" class="exfig" src="figures/ch12_mosaic_star.png"/> <a id="x14-406001r10"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.10. </span></span><span class="content"><span class="ec-lmr-10">The compact mosaic of a star: machines by parts and machines by
+operators in one machine order, with the machine cells framed in both blocks.</span> </span></figcaption><!-- tex4ht:label?: x14-406001r10  -->
+</figure>
+<!-- l. 140 --><p class="indent">   Figure <a href="#x14-406002r11">12.11</a> is a harder case: a star of machines with parts, operators and
+tools, and a one-mode relation among the parts, a bill of materials that says
+which parts are assembled together. No single row of blocks can hold this schema,
+because the parts must appear once against the machines and once against
+themselves. The compact layout therefore puts the machines and the parts as row
+bands and the parts, operators and tools as column bands: the top band holds
+the three relations of the machines side by side, all in one machine order,
+and the bill of materials sits below the machine–part block, in the same
+part order as its columns, so that the eye can drop from a block of parts
+used by a group of machines to the assemblies of the same parts. The
+slot below the operators and tools stays empty, the only empty area
+of the layout. Every block is labelled with its relation and its crossing
+ratio (0.249 for the bill of materials), and a relation drawn with its two
+sets swapped is marked “transposed”. When the relations of a schema
+have different scales, the shared colour bar is scaled per relation (“link
+weight / strongest of its relation”), so that all of them can be read in one
+picture.
+</p>
+<figure class="figure">
+<!-- l. 143 --><p class="noindent"><img alt="Figure 12.11" class="exfig" src="figures/ch12_mosaic_trace.png"/> <a id="x14-406002r11"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.11. </span></span><span class="content"><span class="ec-lmr-10">The compact mosaic of a star with a one-mode relation: the three
+relations of the machines in one row band, the bill of materials among the parts
+below the machine–part block, one empty slot.</span> </span></figcaption><!-- tex4ht:label?: x14-406002r11  -->
+</figure>
+<!-- l. 147 --><p class="indent">   The <span class="ec-lmri-10x-x-109">block matrix </span>is the full, symmetric alternative: every set on both axes,
+every relation in the block of its two sets and its transpose in the mirrored block,
+one-mode relations on the diagonal. It is the structured supra-adjacency matrix
+<!-- l. 147 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math> of
+chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> drawn in the co-ordered orders, and its shape tells the shape
+of the schema: a star gives an arrowhead, a chain a block tridiagonal
+matrix, a cycle a block cyclic one. Figure <a href="#x14-406003r12">12.12</a> shows both modes of
+<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.block_matrix.html" title="cocross.viz.block_matrix in the API reference">block_matrix</a></span>: the links of a chain of four sets in their co-ordered orders,
+where the staircase of blocks continues across the diagonal because each
+middle set has one order in two relations, and the pattern of a star of
+machines (M) with parts (P), operators (O) and tools (T) and a bill of
+materials among the parts (<span class="ec-lmtt-10x-x-109">mode="blocks"</span>). The pattern shows only which
+blocks are filled and by which relation: the arrowhead of the star in the
+first block row and column, and the one-mode relation as a block on
+the diagonal. It is the picture to draw when a schema is introduced.
+<span class="ec-lmtt-10x-x-109">mosaic(layout="full")</span> draws the same full layout with the transposes
+in a pale tone, so that the original relation and its mirror can be told
+apart.
+</p>
+<figure class="figure">
+<!-- l. 150 --><p class="noindent"><img alt="Figure 12.12" class="exfig" src="figures/ch12_block_links.png"/><br/>
+<img alt="Figure 12.12" class="exfig" src="figures/ch12_block_pattern.png"/> <a id="x14-406003r12"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.12. </span></span><span class="content"><span class="ec-lmr-10">The block matrix: the links of a co-ordered chain of four sets with
+every set on both axes (top), and the block pattern of a star of machines with parts,
+operators and tools and a bill of materials among the parts (bottom).</span> </span></figcaption><!-- tex4ht:label?: x14-406003r12  -->
+</figure>
+<!-- l. 155 --><p class="indent">   The difference between the compact and the full layout is a matter of area.
+Figure <a href="#x14-406005r13">12.13</a> draws the chain of fig. <a href="#x14-406003r12">12.12</a> once more in the compact layout. The
+three relations now fill three blocks of a staircase and no area is spent on empty
+blocks or on transposes; the price is that set B appears once as the columns of
+the first block and once as the rows of the second (drawn transposed, as the label
+says), so the eye must turn by ninety degrees between them. The full layout
+keeps every set in one place on each axis and wastes three quarters of its area on
+a chain; the compact layout is the default because it reads better for
+the sparse schemas of practice, and the full layout is the one to use for
+multiple-domain matrices in the sense of Lindemann [<a id="x14-406004"></a><a href="bibliography.html#cite.0@lindemann:2009">21</a>], whose readers expect
+it.
+</p>
+<figure class="figure">
+<!-- l. 158 --><p class="noindent"><img alt="Figure 12.13" class="exfig" src="figures/ch12_mosaic_chain.png"/> <a id="x14-406005r13"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.13. </span></span><span class="content"><span class="ec-lmr-10">The chain of fig. </span><a href="#x14-406003r12"><span class="ec-lmr-10">12.12</span></a> <span class="ec-lmr-10">in the compact mosaic: three blocks in a
+staircase, set B as columns of the first block and as rows of the second.</span> </span></figcaption><!-- tex4ht:label?: x14-406005r13  -->
+</figure>
+<div class="box apibox">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmtk-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.mosaic.html" title="cocross.viz.mosaic in the API reference">mosaic</a>(model, cells=None, sets=None, *, mirror=True,
+labels="auto", max_elements=1200, layout="compact", figsize=None,
+...)   viz.<a class="api" href="../api/generated/cocross.viz.block_matrix.html" title="cocross.viz.block_matrix in the API reference">block_matrix</a>(model_or_schema, *, orders=None,
+cells=None, sets=None, mode="links", symmetric=True, labels="auto",
+figsize=None, ...)</span>
+</p><!-- l. 163 --><p class="indent"> <span class="ec-lmtt-10x-x-109">sets</span>: the sets to draw, default all with a relation. <span class="ec-lmtt-10x-x-109">layout</span>: <span class="ec-lmtt-10x-x-109">"compact"</span> (only
+filled blocks, a single relation delegates to <a class="api" href="../api/generated/cocross.viz.heatmap.html" title="cocross.viz.heatmap in the API reference"><span class="ec-lmtt-10x-x-109">heatmap</span></a>) or <span class="ec-lmtt-10x-x-109">"full"</span> (every set on both
+axes, transposes pale when <span class="ec-lmtt-10x-x-109">mirror</span>). <span class="ec-lmtt-10x-x-109">mode</span>: <span class="ec-lmtt-10x-x-109">"links"</span> draws the links, <span class="ec-lmtt-10x-x-109">"blocks"</span>
+only the pattern with relation names. <span class="ec-lmtt-10x-x-109">symmetric</span>: draw transposes at full
+strength. <span class="ec-lmtt-10x-x-109">orders</span>: orders for a schema without a model. <span class="ec-lmtt-10x-x-109">figsize</span>: the cell size is
+solved from it together with the labels, set names and ratio tags, and the column
+labels of a narrow block are turned upright or left out when they do not fit.
+One axes per block; labels only at five points or more; one shared colour
+bar.
+</p>
+</div>
+<!-- l. 166 --><p class="indent">   Two special layouts follow the shape of the schema exactly. The <span class="ec-lmri-10x-x-109">chain </span>view
+(<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.chain.html" title="cocross.viz.chain in the API reference">chain</a></span>) lays out the tables of a path one after the other and turns every
+second one, so that the shared axes meet: the columns of the first table are the
+columns of the second, whose rows are the rows of the third, and so on. It is the
+layout of the houses of quality of quality function deployment, of bills of
+materials and of traceability, where a reader follows an element from one end
+of the chain to the other. Figure <a href="#x14-406006r14">12.14</a> draws the traceability model
+of an electric bicycle drive, a schema of 5 sets and 6 relations studied
+in chapter <a href="14-case-studies.html#x16-44200014">14</a>, along its path from requirements through functions and
+components to tests, with short codes as labels (R01 for a requirement, F01
+for a function, K01 for a component, T01 for a test), with 4 cells cut
+jointly on the components. A requirement is followed to its functions
+in the top block, down to the components realising them, and right to
+the tests that verify them; the component cells frame both blocks of
+the components and show that the cells continue from realisation to
+verification.
+</p>
+<figure class="figure">
+<!-- l. 169 --><p class="noindent"><img alt="Figure 12.14" class="exfig" src="figures/ch12_chain.png"/> <a id="x14-406006r14"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.14. </span></span><span class="content"><span class="ec-lmr-10">The staircase of the traceability chain: allocation (requirements by
+functions), realisation (components by functions) and verification (components by
+tests), with the component cells framed.</span> </span></figcaption><!-- tex4ht:label?: x14-406006r14  -->
+</figure>
+<!-- l. 173 --><p class="indent">   The <span class="ec-lmri-10x-x-109">star </span>view (<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.star.html" title="cocross.viz.star in the API reference">star</a></span>) is the special layout of a star: the centre set as
+rows, every leaf table beside it as a block of columns. It is the layout of
+production flow analysis, where machines are the centre and parts, operators and
+tools the leaves, and of profiles, where units are the centre and variables of
+several kinds the leaves. Figure <a href="#x14-406007r15">12.15</a> shows the machine star of fig. <a href="#x14-406001r10">12.10</a> in this
+layout. For a star, the compact mosaic and the star view coincide up to labels
+and titles; the star view is the explicit choice when the centre must be on the left
+whatever the sizes of the leaves, and it ignores relations between the
+leaves.
+</p>
+<figure class="figure">
+<!-- l. 176 --><p class="noindent"><img alt="Figure 12.15" class="exfig" src="figures/ch12_star.png"/> <a id="x14-406007r15"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.15. </span></span><span class="content"><span class="ec-lmr-10">The star view: the machines as the centre and their routing and
+qualification tables beside them, machine cells framed.</span> </span></figcaption><!-- tex4ht:label?: x14-406007r15  -->
+</figure>
+<div class="box apibox">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmtk-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.chain.html" title="cocross.viz.chain in the API reference">chain</a>(model, path, cells=None, *, title=None, figsize=None,
+theme=None)   viz.<a class="api" href="../api/generated/cocross.viz.star.html" title="cocross.viz.star in the API reference">star</a>(model, centre, cells=None, *, sets=None,
+title=None, figsize=None, theme=None)</span>
+</p><!-- l. 181 --><p class="indent"> <span class="ec-lmtt-10x-x-109">path</span>: the sets of the chain in order; consecutive sets must share a relation.
+<span class="ec-lmtt-10x-x-109">centre</span>: the centre set of a star; <span class="ec-lmtt-10x-x-109">sets</span>: the leaves to draw, default all
+neighbours. <span class="ec-lmtt-10x-x-109">cells</span>: frames in every block that contains the segmented set.
+<span class="ec-lmtt-10x-x-109">figsize</span>: the unit cell, the block titles and the set names are fitted to
+it.
+</p>
+</div>
+<!-- l. 184 --><p class="indent">   The matrix views share one weakness: long labels. A label longer than
+the block it belongs to cannot be drawn at five points, and the views
+then hide it; the traceability model of fig. <a href="#x14-406006r14">12.14</a> is drawn with short
+codes (R01, F01, K01, T01) for that reason, and the full names belong in
+a table or in the tooltips of the interactive page. A second weakness
+is scale: a mosaic with more than a few hundred elements per set has
+more cells than pixels, which is the moment to switch to the aggregated
+view.
+</p>
+<h3 class="sectionHead"><span class="titlemark">12.5   </span> <a id="x14-40700012.5"></a>Many layers of nodes</h3>
+<!-- l. 188 --><p class="noindent">The node-link counterpart of the mosaic draws every set as a vertical
+list of nodes in its order and the links between neighbouring lists, the
+multi-layer drawing of Sugiyama and co-authors [<a id="x14-407001"></a><a href="bibliography.html#cite.0@sugiyama:1981">34</a>] applied to a schema.
+<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.multipartite.html" title="cocross.viz.multipartite in the API reference">multipartite</a></span> chooses the order of the layers so that as many relations as
+possible link neighbouring layers, draws parallel relations in different colours,
+draws one-mode relations as arcs beside their layer, and writes the crossings of
+every relation in the margin. Figure <a href="#x14-407002r16">12.16</a> draws the chain of the running
+example: materials, parts, machines, operators. The margin gives 0 crossings for
+the materials, 13 for the machine–part table and 3 for the operators. The picture
+shows something that the mosaic does not: polymer, the material used
+by parts of both groups, sits between steel and aluminium, and its two
+links go to P2 and P6, which are the parts at the border between the
+groups.
+                                                                     
+
+                                                                     
+</p>
+<figure class="figure">
+<!-- l. 191 --><p class="noindent"><img alt="Figure 12.16" class="exfig" src="figures/ch12_multipartite_chain.png"/> <a id="x14-407002r16"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.16. </span></span><span class="content"><span class="ec-lmr-10">The multipartite drawing of the running example’s chain: materials,
+parts, machines and operators in their co-ordered orders, with the crossings of each
+relation above its gap.</span> </span></figcaption><!-- tex4ht:label?: x14-407002r16  -->
+</figure>
+<!-- l. 195 --><p class="indent">   A schema with one-mode relations and with sets that cannot all be
+neighbours is the general case, and fig. <a href="#x14-407003r17">12.17</a> shows one generated with
+<a class="api" href="../api/generated/cocross.datasets.make_multipartite.html" title="cocross.datasets.make_multipartite in the API reference"><span class="ec-lmtt-10x-x-109">make_multipartite</span></a>: features implemented by modules, modules owned by
+developers, developers in teams, and two one-mode relations, dependencies
+between features and calls between modules. The one-mode relations are
+the green arcs on the left of their layers, with their crossings counted
+at the bottom (10 and 36); the two-mode relations have 40, 49 and 6
+crossings. The three planted blocks of the generator appear as bundles of
+nearly parallel lines that run from left to right, and most arcs join nodes
+that are close in their layer, so the dependencies and the calls follow the
+same blocks as the two-mode relations. A relation whose two sets are not
+neighbouring layers is not drawn and is named in the caption returned by
+<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.caption.html" title="cocross.viz.caption in the API reference">caption</a></span>; a set may be repeated in <span class="ec-lmtt-10x-x-109">layers</span> to bring it next to a second
+neighbour.
+</p>
+<figure class="figure">
+<!-- l. 198 --><p class="noindent"><img alt="Figure 12.17" class="exfig" src="figures/ch12_multipartite_trace.png"/> <a id="x14-407003r17"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.17. </span></span><span class="content"><span class="ec-lmr-10">A four-layer drawing with two one-mode relations drawn as arcs
+(feature dependencies and module calls), generated with three planted blocks.</span> </span></figcaption><!-- tex4ht:label?: x14-407003r17  -->
+</figure>
+<div class="box apibox">
+<!-- l. 202 --><p class="noindent"><span class="ec-lmtk-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.multipartite.html" title="cocross.viz.multipartite in the API reference">multipartite</a>(model, *, layers=None, one_mode="arcs",
+show_crossings=True, cells=None, labels="auto", weights="width",
+element_weights=None, max_links=3000, orientation="vertical",
+figsize=None, ...)</span>
+</p><!-- l. 203 --><p class="indent"> <span class="ec-lmtt-10x-x-109">layers</span>: the sets from left to right (a set may repeat), default the path that
+links the most relations. <span class="ec-lmtt-10x-x-109">one_mode</span>: <span class="ec-lmtt-10x-x-109">"arcs"</span> or <span class="ec-lmtt-10x-x-109">"none"</span>. <span class="ec-lmtt-10x-x-109">show_crossings</span>: counts
+per relation in the margin. <span class="ec-lmtt-10x-x-109">cells</span>: colour the nodes of segmented sets by cell.
+<span class="ec-lmtt-10x-x-109">weights</span>, <span class="ec-lmtt-10x-x-109">element_weights</span>: as for <a class="api" href="../api/generated/cocross.viz.bipartite.html" title="cocross.viz.bipartite in the API reference"><span class="ec-lmtt-10x-x-109">bipartite</span></a>. <span class="ec-lmtt-10x-x-109">figsize</span>: the element spacing
+follows it, and the crossing counts above the gaps are shrunk, staggered in two
+rows or reduced to the counts when the names do not fit; <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.caption.html" title="cocross.viz.caption in the API reference">caption</a></span> always
+lists them.
+</p>
+</div>
+<!-- l. 206 --><p class="indent"> <span class="ec-lmri-10x-x-109">Parallel lists </span>are the older node-link view of the package, kept for its two
+special modes. <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.parallel_lists.html" title="cocross.viz.parallel_lists in the API reference">parallel_lists</a></span> draws the sets as columns of labels and the
+links as lines; with <span class="ec-lmtt-10x-x-109">bundles=cells</span> the lines are coloured by the cell of a chosen
+set, and with <span class="ec-lmtt-10x-x-109">sankey=True</span> the lines become bands whose width is the link
+weight, as in Parallel Sets [<a id="x14-407004"></a><a href="bibliography.html#cite.0@kosara:2006">46</a>] and Sankey diagrams [<a id="x14-407005"></a><a href="bibliography.html#cite.0@zarate:2018">45</a>]. Figure <a href="#x14-407010r18">12.18</a> shows
+both on a chain of three sets, bundled by the cells of the middle set. The bundles
+make it easy to see that most lines of a cell stay in one region of the
+next list, and the few lines that leave their bundle are the links that
+cross most. Visual analytics systems such as BiSet [<a id="x14-407006"></a><a href="bibliography.html#cite.0@sun:2016">88</a>], SightBi [<a id="x14-407007"></a><a href="bibliography.html#cite.0@sun:2022">89</a>],
+StratomeX [<a id="x14-407008"></a><a href="bibliography.html#cite.0@lex:2012">90</a>] and Domino [<a id="x14-407009"></a><a href="bibliography.html#cite.0@gratzl:2014">91</a>] arrange heterogeneous lists in columns in
+the same spirit; parallel lists are their static, algorithmically ordered
+counterpart.
+</p>
+<figure class="figure">
+<!-- l. 209 --><p class="noindent"><img alt="Figure 12.18" class="exfig" src="figures/ch12_parallel_bundles.png"/> <img alt="Figure 12.18" class="exfig" src="figures/ch12_parallel_sankey.png"/> <a id="x14-407010r18"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.18. </span></span><span class="content"><span class="ec-lmr-10">Parallel lists of a chain of three sets, links coloured by the cells of
+the middle set (left) and drawn as Sankey bands (right).</span> </span></figcaption><!-- tex4ht:label?: x14-407010r18  -->
+</figure>
+<!-- l. 213 --><p class="indent">   A cyclic schema has no first and last set, and a row of layers would have to
+cut the cycle somewhere. The <span class="ec-lmri-10x-x-109">radial </span>view (<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.radial.html" title="cocross.viz.radial in the API reference">radial</a></span>) places the sets as axes
+around a circle and draws the links as arcs between neighbouring axes, so
+that the cycle closes, as in the cyclic level drawings of Bachmaier and
+co-authors [<a id="x14-407011"></a><a href="bibliography.html#cite.0@bachmaier:2009">92</a>]. Figure <a href="#x14-407012r19">12.19</a> compares two cycles of four sets, drawn so small
+that the view writes only every second element label and shortens the
+labels near the centre, where the neighbouring axis leaves no room. In
+the left one the blocks agree around the cycle and the arcs form fans in
+every quadrant; the objective is 0.818 and no relation has a crossing
+ratio above 0.272. In the right one the generator has twisted the blocks
+(<span class="ec-lmtt-10x-x-109">twist=True</span>), so that going once around the cycle reverses the order: no
+assignment of orders can make all four relations clean, the objective rises to
+1.152, and the relation C-D carries the conflict with a ratio of 0.392. At
+this size the two drawings look alike, and the difference is in the denser
+crossing of the arcs in the C–D quadrant; the radial view shows where a
+frustrated cycle breaks, but the numbers of the schema graph say how
+much.
+</p>
+<figure class="figure">
+<!-- l. 216 --><p class="noindent"><img alt="Figure 12.19" class="exfig" src="figures/ch12_radial.png"/> <img alt="Figure 12.19" class="exfig" src="figures/ch12_radial_twist.png"/> <a id="x14-407012r19"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.19. </span></span><span class="content"><span class="ec-lmr-10">The radial view of two cycles of four sets: blocks that agree around
+the cycle (left) and twisted blocks, which no order can untangle in every quadrant
+(right).</span> </span></figcaption><!-- tex4ht:label?: x14-407012r19  -->
+</figure>
+<div class="box apibox">
+<!-- l. 220 --><p class="noindent"><span class="ec-lmtk-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.parallel_lists.html" title="cocross.viz.parallel_lists in the API reference">parallel_lists</a>(model, sets, bundles=None, sankey=False,
+max_edges=3000, *, labels="auto", ax=None, figsize=None, ...)
+viz.<a class="api" href="../api/generated/cocross.viz.radial.html" title="cocross.viz.radial in the API reference">radial</a>(model, sets=None, cells=None, *, labels="auto",
+max_edges=3000, ax=None, figsize=None, ...)</span>
+</p><!-- l. 221 --><p class="indent"> <span class="ec-lmtt-10x-x-109">sets</span>: the columns from left to right (parallel lists) or the axes around the
+circle (radial, default all sets in schema order). <span class="ec-lmtt-10x-x-109">bundles</span>: a <a class="api" href="../api/generated/cocross.cells.Cells.html" title="cocross.cells.Cells in the API reference"><span class="ec-lmtt-10x-x-109">Cells</span></a> object whose
+labels colour the lines. <span class="ec-lmtt-10x-x-109">sankey</span>: bands with widths from link weights. <span class="ec-lmtt-10x-x-109">max_edges</span>:
+above this number links are sampled. <span class="ec-lmtt-10x-x-109">ax</span>, <span class="ec-lmtt-10x-x-109">figsize</span>: draw into a given axes or a
+new figure of this size; the label fonts follow the element spacing, and the radial
+view thins the labels to every second or third element when they would be closer
+than five points.
+</p>
+</div>
+<!-- l. 224 --><p class="indent">   Node-link views fail earlier than matrix views. Beyond about thirty nodes per
+layer the labels overlap, and beyond a few hundred links per gap the lines merge;
+the multipartite drawing then keeps the margin counts and drops the dots, and
+the reader should switch to the mosaic. They are also sensitive to the order of the
+layers: two sets that are linked but not neighbours cannot be drawn,
+so the layer order is part of the message and should be stated in the
+caption.
+</p>
+<h3 class="sectionHead"><span class="titlemark">12.6   </span> <a id="x14-40800012.6"></a>Diagnostic views</h3>
+<!-- l. 228 --><p class="noindent">Some questions are about the result rather than the data: which relations fit the
+shared orders well, which fight them, whether the sweeps converged, and how
+much the picture changed. The <span class="ec-lmri-10x-x-109">schema graph </span>(<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.schema_graph.html" title="cocross.viz.schema_graph in the API reference">schema_graph</a></span>) answers the
+first two. It draws the sets as nodes with their sizes and the relations as edges
+coloured by a metric: the crossing ratio by default (blue for clean, vermilion for
+random), or with <span class="ec-lmtt-10x-x-109">metric="tension"</span> the tension of chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>, the share of the
+objective carried by a relation divided by its share of the weight, so that
+values above one mark relations served worse than average. One-mode
+relations are drawn as loops, context relations dashed. Figure <a href="#x14-408001r20">12.20</a> shows a
+star of machines with parts, operators and tools and a bill of materials
+among the parts, generated with three planted blocks and some noise.
+                                                                     
+
+                                                                     
+The qualification table (runs) is the cleanest relation with a ratio of
+0.163, the tool table (needs) the least clean with 0.283; in the tension
+view the same two relations have tensions of 0.694 and 1.202. On the
+traceability model of chapter <a href="14-case-studies.html#x16-44200014">14</a> (five sets, six relations, one of them a
+signed roof among the engineering characteristics) the roof has a ratio of
+0.809 and a tension of 2.93, which says before any table is drawn that
+the roof will look untidy. The schema graph is the first picture to draw
+for a large schema: it tells which tables will look good and which will
+not.
+</p>
+<figure class="figure">
+<!-- l. 231 --><p class="noindent"><img alt="Figure 12.20" class="exfig" src="figures/ch12_schema_ratio.png"/> <a id="x14-408001r20"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.20. </span></span><span class="content"><span class="ec-lmr-10">The schema graph of a star with a one-mode relation: sets as boxes
+with their sizes, relations as edges coloured and labelled by their crossing ratio, the
+bill of materials among the parts as a loop.</span> </span></figcaption><!-- tex4ht:label?: x14-408001r20  -->
+</figure>
+<!-- l. 235 --><p class="indent">   The <span class="ec-lmri-10x-x-109">convergence </span>view (<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.convergence.html" title="cocross.viz.convergence in the API reference">convergence</a></span>) plots the objective after every
+sweep of the best run of one or several fits, which is how the methods of
+chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> are compared and taught. Figure <a href="#x14-408002r21">12.21</a> compares three settings on a
+chain of four sets of 50 to 80 elements. Both spectral starts begin near the final
+value and gain little (final objectives 1.477 for the barycentre and 1.478 for the
+median); a random start begins at twice the value, falls steeply in the first sweep
+and settles above them (1.518). The view makes the role of the start visible, and
+the small labels give the final values. Its pitfall is the scale: objectives of different
+schemas are not comparable, and the view should only compare fits of one
+schema.
+</p>
+<figure class="figure">
+<!-- l. 238 --><p class="noindent"><img alt="Figure 12.21" class="exfig" src="figures/ch12_convergence.png"/> <a id="x14-408002r21"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.21. </span></span><span class="content"><span class="ec-lmr-10">Convergence of three fits of one chain schema: the objective (sum
+of weighted crossing ratios) after every sweep of the best run.</span> </span></figcaption><!-- tex4ht:label?: x14-408002r21  -->
+</figure>
+<!-- l. 242 --><p class="indent">   The <span class="ec-lmri-10x-x-109">before-and-after </span>view (<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.before_after.html" title="cocross.viz.before_after in the API reference">before_after</a></span>) puts one relation in the
+recorded order next to the same relation co-ordered, which is often the most
+convincing picture for a reader who has never seen a reordered matrix.
+Figure <a href="#x14-408003r22">12.22</a> shows the machine–part table of fig. <a href="#x14-405001r8">12.8</a>: 2914 crossings in the
+recorded order, 425 after co-ordering. The view has no options beyond the
+relation, on purpose: it is the picture for the first slide of a talk, and anything
+more belongs to the heat map.
+</p>
+<figure class="figure">
+<!-- l. 245 --><p class="noindent"><img alt="Figure 12.22" class="exfig" src="figures/ch12_before_after.png"/> <a id="x14-408003r22"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.22. </span></span><span class="content"><span class="ec-lmr-10">The machine–part table before (left) and after (right) co-ordering,
+with the crossings and crossing ratios in the panel titles.</span> </span></figcaption><!-- tex4ht:label?: x14-408003r22  -->
+</figure>
+<div class="box apibox">
+<!-- l. 249 --><p class="noindent"><span class="ec-lmtk-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.schema_graph.html" title="cocross.viz.schema_graph in the API reference">schema_graph</a>(schema_or_model, values=None, metric="ratio",
+*, pos=None, legend=None, ax=None, figsize=None, ...)
+viz.<a class="api" href="../api/generated/cocross.viz.convergence.html" title="cocross.viz.convergence in the API reference">convergence</a>(model_or_models, names=None, *, ax=None,
+figsize=None, ...)   viz.<a class="api" href="../api/generated/cocross.viz.before_after.html" title="cocross.viz.before_after in the API reference">before_after</a>(schema, model, relation=None,
+*, figsize=None, ...)</span>
+</p><!-- l. 250 --><p class="indent"> <span class="ec-lmtt-10x-x-109">metric</span>: <span class="ec-lmtt-10x-x-109">"ratio"</span> (crossing ratio) or <span class="ec-lmtt-10x-x-109">"tension"</span>; <span class="ec-lmtt-10x-x-109">values</span>: any number per
+relation instead, for example a test statistic of chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a>. <span class="ec-lmtt-10x-x-109">pos</span>: positions of some
+or all sets, the others placed around them (a tree is laid out level by level from its
+centre by default); <span class="ec-lmtt-10x-x-109">legend</span>: the key of the relation roles, drawn by default only
+when a context or supplementary relation exists. <span class="ec-lmtt-10x-x-109">model_or_models</span>: one or
+several fitted models; <span class="ec-lmtt-10x-x-109">names</span>: their legend entries. <span class="ec-lmtt-10x-x-109">relation</span>: which relation,
+default the first core relation. <span class="ec-lmtt-10x-x-109">ax</span>, <span class="ec-lmtt-10x-x-109">figsize</span>: as for the other views; the
+schema graph fills the figure and shrinks its font until no two set boxes
+overlap.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">12.7   </span> <a id="x14-40900012.7"></a>Views of rankings and decisions</h3>
+<!-- l. 255 --><p class="noindent">When an order is read as a ranking (chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a>), or when tables are the criteria
+of a decision (chapter <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011">11</a>), the questions change: how much do two rankings
+disagree, how sure is a place, how do places move over time, and which criteria
+conflict. Four views answer them, and they are illustrated here on a synthetic
+benchmark of 30 cities scored on eight indicators. The indicators are income,
+jobs, patents, tourism, green space (green), clean air (air), low rent (rent) and
+short commutes (commute), each oriented so that a larger value is better.
+They are driven by two hidden factors, economic strength and quality of
+life, so they agree in two groups and conflict across the groups; the data
+are generated in the chapter script and stand for any table of units and
+criteria.
+</p><!-- l. 257 --><p class="indent">   The <span class="ec-lmri-10x-x-109">rank bump chart </span>(<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.rank_bump.html" title="cocross.viz.rank_bump in the API reference">rank_bump</a></span>) draws one column per ranking and
+one line per unit, from its place in one ranking to its place in the next, so that a
+crossing of two lines is a pair of units that two rankings order differently.
+Figure <a href="#x14-409001r23">12.23</a> compares four weightings of the indicators: equal weights, an
+economic weighting, a liveability weighting and a cost-of-living weighting. The
+                                                                     
+
+                                                                     
+highlighted lines are the cities that move most; the largest mover, C05, takes
+place 11 with equal weights, place 2 under the economic weighting, 26 under
+liveability and 28 under cost of living. The largest normalised Kendall distance
+between the equal-weight ranking and another is 0.267, that is, about a
+quarter of all pairs of cities change their order. A bump chart is readable
+up to about forty units; beyond that only the highlighted lines carry
+information.
+</p>
+<figure class="figure">
+<!-- l. 260 --><p class="noindent"><img alt="Figure 12.23" class="exfig" src="figures/ch12_rank_bump.png"/> <a id="x14-409001r23"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.23. </span></span><span class="content"><span class="ec-lmr-10">A rank bump chart of 30 cities under four weightings of eight
+indicators; the cities that move most are highlighted.</span> </span></figcaption><!-- tex4ht:label?: x14-409001r23  -->
+</figure>
+<!-- l. 264 --><p class="indent">   The <span class="ec-lmri-10x-x-109">rank interval </span>view (<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.rank.rank_intervals.html" title="cocross.rank.rank_intervals in the API reference">rank_intervals</a></span>) draws, for every unit,
+the interval of places it takes when the data are perturbed, from the
+bootstrap of <span class="ec-lmtt-10x-x-109">rank.<a class="api" href="../api/generated/cocross.rank.rank_intervals.html" title="cocross.rank.rank_intervals in the API reference">rank_intervals</a></span> (chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a>): a bar from the lower to the
+upper percentile and a dot at the median place. Figure <a href="#x14-409002r24">12.24</a> shows the
+cities after 40 multiplicative perturbations of the scores. The median
+width is 6.05 places and the widest, C22, spans 10; overlapping bars
+are places that the data do not separate. With <a class="api" href="../api/generated/cocross.rank.leagues.html" title="cocross.rank.leagues in the API reference"><span class="ec-lmtt-10x-x-109">leagues</span></a> the bars are
+coloured by the league of each unit, the cells of the oriented order, so
+that the reader sees whether the leagues are separated by more than the
+uncertainty.
+</p>
+<figure class="figure">
+<!-- l. 267 --><p class="noindent"><img alt="Figure 12.24" class="exfig" src="figures/ch12_rank_intervals.png"/> <a id="x14-409002r24"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.24.  </span></span><span class="content"><span class="ec-lmr-10">Rank intervals of the 30 cities:  bars from the 5th to the 95th
+percentile of the place under perturbed scores, dots at the median place.</span> </span></figcaption><!-- tex4ht:label?: x14-409002r24  -->
+</figure>
+<!-- l. 271 --><p class="indent">   The <span class="ec-lmri-10x-x-109">alluvial </span>view (<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.alluvial.html" title="cocross.viz.alluvial in the API reference">alluvial</a></span>) follows places over time: one column of
+boxes per period, smooth bands between them, and the number of swaps (pairs
+that changed order) between consecutive periods. Figure <a href="#x14-409003r25">12.25</a> draws the orders
+of 14 units over five periods of a drifting table, co-ordered with a weak
+temporal coupling (chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>); unit 0 is highlighted and takes the places 5,
+1, 1, 3, 4 in the five periods. The largest drift between two periods is
+0.22 of all pairs. Orders can be given as indices or as label lists, and
+elements may enter and leave; they are labelled where they do, which
+is how the university case of chapter <a href="14-case-studies.html#x16-44200014">14</a> shows the top fifteen of five
+periods.
+</p>
+<figure class="figure">
+<!-- l. 274 --><p class="noindent"><img alt="Figure 12.25" class="exfig" src="figures/ch12_alluvial.png"/> <a id="x14-409003r25"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.25. </span></span><span class="content"><span class="ec-lmr-10">Rank flows of 14 units over five periods, with one unit highlighted
+and the number of swaps between consecutive periods.</span> </span></figcaption><!-- tex4ht:label?: x14-409003r25  -->
+</figure>
+<!-- l. 278 --><p class="indent">   The <span class="ec-lmri-10x-x-109">conflict map </span>(<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.conflict_map.html" title="cocross.viz.conflict_map in the API reference">conflict_map</a></span>) is the decision view: the conflict
+matrix of chapter <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011">11</a>, the share of pairs of alternatives that two criteria order
+differently, drawn as a heat map whose rows and columns are seriated so that
+compatible criteria are neighbours. Figure <a href="#x14-409004r26">12.26</a> shows it for the city indicators.
+The two groups appear as two light blocks on the diagonal, the quality-of-life
+indicators (rent, commute, air, green) and the economic ones (jobs, income,
+patents), with tourism between them. The largest conflict is between patents and
+rent, which order 85% of the pairs of cities differently, and the smallest
+between green and air (12%). A conflict map with one dark off-diagonal
+block says that a single composite indicator would mix two incompatible
+questions.
+</p>
+<figure class="figure">
+<!-- l. 281 --><p class="noindent"><img alt="Figure 12.26" class="exfig" src="figures/ch12_conflict_map.png"/> <a id="x14-409004r26"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.26. </span></span><span class="content"><span class="ec-lmr-10">The conflict map of the eight city indicators: the share of pairs
+of cities that two indicators order differently, with the indicators seriated so that
+compatible ones are neighbours.</span> </span></figcaption><!-- tex4ht:label?: x14-409004r26  -->
+</figure>
+<div class="box apibox">
+<!-- l. 285 --><p class="noindent"><span class="ec-lmtk-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.rank_bump.html" title="cocross.viz.rank_bump in the API reference">rank_bump</a>(orders_list, labels=None, *, names=None, highlight=6,
+ax=None, figsize=None, ...)   viz.<a class="api" href="../api/generated/cocross.rank.rank_intervals.html" title="cocross.rank.rank_intervals in the API reference">rank_intervals</a>(intervals,
+labels=None, *, point=None, leagues=None, percent=None, ax=None,
+figsize=None, ...)   viz.<a class="api" href="../api/generated/cocross.viz.alluvial.html" title="cocross.viz.alluvial in the API reference">alluvial</a>(orders_by_time, labels=None,
+highlight=None, *, names=None, groups=None, weights=None, ax=None,
+figsize=None, ...)   viz.<a class="api" href="../api/generated/cocross.viz.conflict_map.html" title="cocross.viz.conflict_map in the API reference">conflict_map</a>(conflict_matrix, labels=None,
+order=None, *, annotate="auto", ax=None, figsize=None, ...)</span>
+</p><!-- l. 286 --><p class="indent"> <span class="ec-lmtt-10x-x-109">orders_list</span>: orders (first = best) of one set; <span class="ec-lmtt-10x-x-109">highlight</span>: the number of
+units that move most, or a list of units. <span class="ec-lmtt-10x-x-109">intervals</span>: the data frame of
+<span class="ec-lmtt-10x-x-109">rank.<a class="api" href="../api/generated/cocross.rank.rank_intervals.html" title="cocross.rank.rank_intervals in the API reference">rank_intervals</a></span>, or an array of (lower, upper) rows; <span class="ec-lmtt-10x-x-109">point</span>: the dot
+positions; <a class="api" href="../api/generated/cocross.rank.leagues.html" title="cocross.rank.leagues in the API reference"><span class="ec-lmtt-10x-x-109">leagues</span></a>: one league per row. <span class="ec-lmtt-10x-x-109">orders_by_time</span>: a dictionary or list of
+orders, as indices or label lists; <span class="ec-lmtt-10x-x-109">groups</span>: colour the bands by group; <span class="ec-lmtt-10x-x-109">weights</span>:
+band widths. <a class="api" href="../api/generated/cocross.mcdm.conflict_matrix.html" title="cocross.mcdm.conflict_matrix in the API reference"><span class="ec-lmtt-10x-x-109">conflict_matrix</span></a>: from <span class="ec-lmtt-10x-x-109">mcdm.<a class="api" href="../api/generated/cocross.mcdm.conflict_matrix.html" title="cocross.mcdm.conflict_matrix in the API reference">conflict_matrix</a></span>; <span class="ec-lmtt-10x-x-109">order</span>: a given
+criterion order instead of the seriation. <span class="ec-lmtt-10x-x-109">ax</span>, <span class="ec-lmtt-10x-x-109">figsize</span>: all four views fit their label
+fonts to the row pitch or box height they get; below five points only the
+highlighted elements are named.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">12.8   </span> <a id="x14-41000012.8"></a>Goal-oriented component maps</h3>
+<!-- l. 291 --><p class="noindent">A table of units and variables is often read one variable at a time. Component
+planes of self-organising maps put one small map per variable next to
+each other, and Vesanto showed that ordering the planes so that similar
+ones are neighbours makes the correlations between variables visible [<a id="x14-410001"></a><a href="bibliography.html#cite.0@vesanto:1999">93</a>,
+<a id="x14-410002"></a><a href="bibliography.html#cite.0@kohonen:1997">94</a>]. A component map in <span class="ec-lmtt-10x-x-109">cocross</span> replaces the map by the co-ordered
+list of units: every panel is a bar chart of one variable with the units in
+the same order, so that variables that move together have panels that
+look alike. The panels are arranged around a goal. The goal variable,
+a quality measure or a key performance indicator, is the centre panel
+and its values decide the order of the units; the other panels are placed
+on the two sides by their sum of ranking differences (SRD) to the goal
+[<a id="x14-410003"></a><a href="bibliography.html#cite.0@heberger:2010">78</a>], the closest ones next to it, following the angle-based placement of
+the SRD-based parallel coordinates of Ipkovich, Héberger and Abonyi
+[<a id="x14-410004"></a><a href="bibliography.html#cite.0@ipkovich:2021">4</a>].
+                                                                     
+
+                                                                     
+</p><!-- l. 293 --><p class="indent">   Figure <a href="#x14-410005r27">12.27</a> shows the component maps of the 30 cities around the goal
+income. Jobs and patents, the closest variables, stand next to the goal and show
+a similar decreasing profile; tourism is further away on the same side. The four
+quality-of-life indicators are on the other side, with rent, the most distant, at the
+edge, and their panels look like mirror images of the goal, long bars where the
+goal has short ones. The SRD values under the panels quantify the distances.
+Neighbouring panels are variables that order the units similarly, which is the
+same as saying that the lines between their axes in a parallel-coordinate
+plot would cross little. <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.component_order.html" title="cocross.viz.component_order in the API reference">component_order</a></span> returns the arrangement
+without drawing it; its keys include <span class="ec-lmtt-10x-x-109">order</span> (the panel order), <a class="api" href="../api/generated/cocross.rank.srd.html" title="cocross.rank.srd in the API reference"><span class="ec-lmtt-10x-x-109">srd</span></a> (the
+SRD of every variable), <span class="ec-lmtt-10x-x-109">discordance</span> and <span class="ec-lmtt-10x-x-109">neighbour_discordance</span> (the
+rank disagreement of all and of neighbouring panels) and <span class="ec-lmtt-10x-x-109">xy</span> (the panel
+positions).
+</p>
+<figure class="figure">
+<!-- l. 296 --><p class="noindent"><img alt="Figure 12.27" class="exfig" src="figures/ch12_component_maps.png"/> <a id="x14-410005r27"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.27. </span></span><span class="content"><span class="ec-lmr-10">Component maps of eight indicators over 30 cities in one order,
+with the goal (income) in the centre and the other indicators placed by their SRD
+to it.</span> </span></figcaption><!-- tex4ht:label?: x14-410005r27  -->
+</figure>
+<div class="box apibox">
+<!-- l. 300 --><p class="noindent"><span class="ec-lmtk-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.component_maps.html" title="cocross.viz.component_maps in the API reference">component_maps</a>(X, labels=None, goal=None, row_order=None,
+cells=None, ncols=None, extra=None, *, on=None, second=None,
+object_labels=None, balance=True, max_panels=40, figsize=None, ...)
+viz.<a class="api" href="../api/generated/cocross.viz.component_order.html" title="cocross.viz.component_order in the API reference">component_order</a>(X, goal=None, labels=None, *, balance=True)
+viz.<a class="api" href="../api/generated/cocross.rank.srd.html" title="cocross.rank.srd in the API reference">srd</a>(values, reference, normalize=True)</span>
+</p><!-- l. 301 --><p class="indent"> <span class="ec-lmtt-10x-x-109">X</span>: units by variables (array or data frame) or a model with <span class="ec-lmtt-10x-x-109">on</span> naming the
+unit set. <span class="ec-lmtt-10x-x-109">goal</span>: the centre variable (name or index); without a goal the variables
+are seriated so that neighbouring panels have few crossings. <span class="ec-lmtt-10x-x-109">row_order</span>: a given
+unit order, default the model order, else the ranking by the goal. <span class="ec-lmtt-10x-x-109">cells</span>: bands
+across all panels. <span class="ec-lmtt-10x-x-109">extra</span>: context variables, drawn after the ordered panels.
+<span class="ec-lmtt-10x-x-109">second</span>: a second axis (time or another set) for each panel. <span class="ec-lmtt-10x-x-109">balance</span>: split the
+panels evenly around the goal. <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.rank.srd.html" title="cocross.rank.srd in the API reference">srd</a></span> computes the sums of ranking differences
+to a reference.
+</p>
+</div>
+<!-- l. 304 --><p class="indent">   Component maps answer “which variables go with the goal and which against
+it” without a single correlation coefficient. Their pitfall is the single order: a
+variable that is related to the goal in a non-monotone way (high at both ends)
+looks unrelated in its panel, and the SRD, a rank measure, cannot detect it
+either.
+</p>
+<h3 class="sectionHead"><span class="titlemark">12.9   </span> <a id="x14-41100012.9"></a>Time and size</h3>
+<!-- l. 308 --><p class="noindent">Data over time are shown as <span class="ec-lmri-10x-x-109">small multiples</span>, one table per period in stable
+orders, a design whose virtue is that only the data change from panel to panel.
+<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.small_multiples.html" title="cocross.viz.small_multiples in the API reference">small_multiples</a></span> takes a list of fitted models, one per period, typically
+from <a class="api" href="../api/generated/cocross.dynamic.fit_sequence.html" title="cocross.dynamic.fit_sequence in the API reference"><span class="ec-lmtt-10x-x-109">fit_sequence</span></a> of chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>, and draws one heat map per period with its
+crossing ratio in the title and the share of pairs whose order changed
+since the previous period below it. Figure <a href="#x14-411001r28">12.28</a> shows four periods of a
+drifting unit–feature table co-ordered with a temporal coupling of 0.1:
+the three blocks stay recognisable, the orders change by about a fifth
+of the pairs per period, and the ratio of the last period is 0.329. With
+<span class="ec-lmtt-10x-x-109">common="first"</span> (or <span class="ec-lmtt-10x-x-109">"last"</span>) all panels use the orders of one period, so
+that the drift of the data, not of the orders, becomes the only change
+                                                                     
+
+                                                                     
+(fig. <a href="#x14-411002r29">12.29</a>); the blocks then dissolve as the data drift away from the first
+period.
+</p>
+<figure class="figure">
+<!-- l. 311 --><p class="noindent"><img alt="Figure 12.28" class="exfig" src="figures/ch12_small_multiples.png"/> <a id="x14-411001r28"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.28. </span></span><span class="content"><span class="ec-lmr-10">Small multiples of a drifting table over four periods, each period
+in its own orders, co-ordered with a temporal coupling of 0.1.</span> </span></figcaption><!-- tex4ht:label?: x14-411001r28  -->
+</figure>
+<figure class="figure">
+<!-- l. 316 --><p class="noindent"><img alt="Figure 12.29" class="exfig" src="figures/ch12_small_multiples_first.png"/> <a id="x14-411002r29"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.29. </span></span><span class="content"><span class="ec-lmr-10">The same four periods, all in the orders of the first period.</span> </span></figcaption><!-- tex4ht:label?: x14-411002r29  -->
+</figure>
+<!-- l. 320 --><p class="indent">   The coupling deserves care, and the small multiples are where its effect is
+seen. With a coupling of 0.5 instead of 0.1 the same sequence froze: the orders
+did not change after the second period (drift 0) and the ratio of the last period
+rose to 0.629, because the orders of the first periods were imposed on data that
+no longer fitted them. A stable picture is then bought with a wrong one. The
+remedy is to draw the small multiples for two or three couplings and to keep the
+weakest one that gives readable transitions; chapter <a href="14-case-studies.html#x16-44200014">14</a> does this for the supplier
+tables.
+</p><!-- l. 322 --><p class="indent">   With thousands of elements a mosaic has more entries than pixels. The
+<span class="ec-lmri-10x-x-109">aggregated </span>view (<span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.aggregated.html" title="cocross.viz.aggregated in the API reference">aggregated</a></span>) sums every relation over equal bins of the
+orders, or over cells, and draws the link density of every pair of bins as a heat
+map with a colour bar. Figure <a href="#x14-411003r30">12.30</a> shows a chain of three sets with 1900
+elements and 21214 links in 30 bins per set: five blocks run along the diagonal of
+both relations, and the bins at the block borders show the overlap of
+neighbouring blocks. The block structure survives aggregation because the orders
+put similar elements together; in the recorded order the same view would be
+uniform grey. The aggregated view is a focus-and-context device: it says where to
+look, and the interesting region is then drawn unbinned with the heat
+map.
+</p>
+<figure class="figure">
+<!-- l. 325 --><p class="noindent"><img alt="Figure 12.30" class="exfig" src="figures/ch12_aggregated.png"/> <a id="x14-411003r30"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.30. </span></span><span class="content"><span class="ec-lmr-10">The aggregated view of a chain with 1900 elements: link density of
+every pair of 30 bins of the co-ordered orders, for both relations.</span> </span></figcaption><!-- tex4ht:label?: x14-411003r30  -->
+</figure>
+<div class="box apibox">
+<!-- l. 329 --><p class="noindent"><span class="ec-lmtk-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.small_multiples.html" title="cocross.viz.small_multiples in the API reference">small_multiples</a>(models, relation=None, names=None, *,
+common="own", ncols=None, figsize=None, ...)   viz.<a class="api" href="../api/generated/cocross.viz.aggregated.html" title="cocross.viz.aggregated in the API reference">aggregated</a>(model,
+cells=None, relations=None, n_bins=30, *, ncols=None, figsize=None,
+...)</span>
+</p><!-- l. 330 --><p class="indent"> <span class="ec-lmtt-10x-x-109">models</span>: one fitted model per period with the same sets. <span class="ec-lmtt-10x-x-109">common</span>: <span class="ec-lmtt-10x-x-109">"own"</span>
+(every period in its orders), <span class="ec-lmtt-10x-x-109">"first"</span> or <span class="ec-lmtt-10x-x-109">"last"</span> (all in the orders of one
+period). <span class="ec-lmtt-10x-x-109">cells</span>: aggregate over cells instead of equal bins. <span class="ec-lmtt-10x-x-109">relations</span>:
+which relations, default all. <span class="ec-lmtt-10x-x-109">n_bins</span>: bins per set. <span class="ec-lmtt-10x-x-109">figsize</span>: the panel size
+follows it, and the notes under the panels are shortened or wrapped to
+fit.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">12.10   </span> <a id="x14-41200012.10"></a>The interactive page</h3>
+<!-- l. 335 --><p class="noindent">A static figure answers one question; exploration needs a page in which the
+reader can point at an element and see where it goes. <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.to_html.html" title="cocross.viz.to_html in the API reference">to_html</a>(model,
+path)</span> writes one self-contained HTML file, with no server, no external libraries
+and nothing loaded from the network, that shows the schema in two linked views.
+The tables view is the full mosaic, every set on both axes in its order and every
+relation in its block; the layers view is the multipartite drawing, every set as a
+vertical list with links between neighbouring layers and one-mode relations as
+arcs. A bar on top selects the sets to show, switches the transposed copies and
+the click behaviour, and offers a search field and a zoom slider. Figure <a href="#x14-412001r31">12.31</a>
+shows the page of a machine–part–operator star at load, with three machine cells
+outlined in the tables and coloured on the part nodes; the screenshots in
+this section were taken in a headless Chromium browser by the chapter
+script.
+</p>
+<figure class="figure">
+<!-- l. 338 --><p class="noindent"><img alt="Figure 12.31" class="exfig" src="figures/ch12_html_load.png"/> <a id="x14-412001r31"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.31. </span></span><span class="content"><span class="ec-lmr-10">The interactive page at load: (a) the tables view, every set on both
+axes with the cells outlined, and (b) the layers view of the same model.</span> </span></figcaption><!-- tex4ht:label?: x14-412001r31  -->
+</figure>
+<!-- l. 342 --><p class="indent">   Hovering over an element highlights it and its links in both views
+at once, as the linked views of MatrixExplorer and NodeTrix highlight
+a vertex in both of their representations [<a id="x14-412002"></a><a href="bibliography.html#cite.0@henry:2006">95</a>, <a id="x14-412003"></a><a href="bibliography.html#cite.0@henry:2007">96</a>]. A tooltip gives the
+label, the set, the position, the number of links, the total link weight and
+the element weight; hovering over a link gives its relation, its two ends
+and its weight. Figure <a href="#x14-412004r32">12.32</a> shows the pointer on part P16: its row and
+column light up in the tables view, its 3 machines and their links in the
+layers view, and everything else fades (21 elements of the page carry the
+highlight).
+</p>
+<figure class="figure">
+<!-- l. 345 --><p class="noindent"><img alt="Figure 12.32" class="exfig" src="figures/ch12_html_hover.png"/> <a id="x14-412004r32"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.32. </span></span><span class="content"><span class="ec-lmr-10">Linked highlighting: the pointer on one part highlights its row, its
+column and its partners in the tables view (a) and its links in the layers view (b);
+a tooltip describes the part.</span> </span></figcaption><!-- tex4ht:label?: x14-412004r32  -->
+</figure>
+<!-- l. 349 --><p class="indent">   Clicking an element pins it to the front of its set and re-runs a weighted
+barycentre sweep over all sets in the browser, with the relation strengths of the
+model and the mirror rule for negative links. Pinned elements keep the front
+positions in the order they were clicked; the rest are re-sorted around them. This
+is the human-in-the-loop use of co-ordering: the reader imposes a goal (this part
+first) and sees how the rest of the schema follows and what it costs. The
+crossings table under the views gives, for every relation, the crossings of the
+model and the current crossings, coloured better or worse, and the current
+ratio; the counts are computed in the browser and agree with the Python
+values at load (223 in the page, 223 in the model). Figure <a href="#x14-412005r33">12.33</a> shows
+the page after pinning P16: the part moved to the top, the machines
+that use it followed, and the total crossings rose to 362, almost all in
+the routing table, which says that this part does not belong at the top.
+“Reset orders” restores the model. Re-ordering is offered for unbinned
+schemas with at most 2000 elements; larger pages keep the highlighting
+only.
+</p>
+<figure class="figure">
+<!-- l. 352 --><p class="noindent"><img alt="Figure 12.33" class="exfig" src="figures/ch12_html_pinned.png"/> <a id="x14-412005r33"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.33. </span></span><span class="content"><span class="ec-lmr-10">After a click: (a) the part pinned to the front of its set and the
+other elements re-sorted by a barycentre sweep in the browser, (b) the status line
+and the crossings of every relation before and after the pin.</span> </span></figcaption><!-- tex4ht:label?: x14-412005r33  -->
+</figure>
+<div class="box apibox">
+<!-- l. 356 --><p class="noindent"><span class="ec-lmtk-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.to_html.html" title="cocross.viz.to_html in the API reference">to_html</a>(model, path, cells=None, title=None, *, sets=None,
+max_elements=600, max_links=60000, theme=None)</span>
+</p><!-- l. 357 --><p class="indent"> <span class="ec-lmtt-10x-x-109">model</span>: a fitted model, a (schema, orders) pair or a schema. <span class="ec-lmtt-10x-x-109">path</span>: the file to
+write; returns it. <span class="ec-lmtt-10x-x-109">cells</span>: outlined in every block for the model orders. <span class="ec-lmtt-10x-x-109">sets</span>: the
+sets offered on the page. <span class="ec-lmtt-10x-x-109">max_elements</span>: sets larger than this are binned.
+<span class="ec-lmtt-10x-x-109">max_links</span>: links beyond this are dropped from the drawing (the counts stay
+exact).
+</p>
+</div>
+<!-- l. 360 --><p class="indent">   The page is meant for exploration and teaching: a student can follow a
+product through its tools and machines, a decision maker can see which criteria
+support an alternative, and an analyst can try a goal before fixing it with a soft
+anchor (chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>). It is not a publication figure; the static views are. The
+browser sweep is a plain local barycentre sweep from the current orders, so a pin
+can raise the crossings of relations not involved in it, and the table shows this
+honestly rather than hiding it.
+</p>
+<h3 class="sectionHead"><span class="titlemark">12.11   </span> <a id="x14-41300012.11"></a>Themes, captions and labels</h3>
+<!-- l. 364 --><p class="noindent">The colours of all views come from a <a class="api" href="../api/generated/cocross.viz.Theme.html" title="cocross.viz.Theme in the API reference"><span class="ec-lmtt-10x-x-109">Theme</span></a>, a small data class with categorical
+colours, an ink colour for text, muted and grid colours, a paper colour, a brand
+colour, a sequential ramp, and the colours of positive, negative and neutral
+values. <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.get_theme.html" title="cocross.viz.get_theme in the API reference">get_theme</a>(name)</span> returns a theme by name: <span class="ec-lmtt-10x-x-109">"default"</span> uses the
+Okabe–Ito colours, safe for colour-blind readers, and <span class="ec-lmtt-10x-x-109">"pe"</span> the house colours of
+the University of Pannonia. A custom theme is made by replacing fields of an
+existing one with <span class="ec-lmtt-10x-x-109">dataclasses.replace</span> and passed to any view as <span class="ec-lmtt-10x-x-109">theme=</span>.
+Figure <a href="#x14-413001r34">12.34</a> draws the running example’s weighted table in the default theme,
+the PE theme and a custom theme with a purple ramp; only the colours change,
+never the layout.
+</p>
+<figure class="figure">
+<!-- l. 367 --><p class="noindent"><img alt="Figure 12.34" class="exfig" src="figures/ch12_themes.png"/> <a id="x14-413001r34"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.34. </span></span><span class="content"><span class="ec-lmr-10">The same heat map in the default theme, the house theme of the
+University of Pannonia and a custom theme made by replacing the brand colour
+and the ramp.</span> </span></figcaption><!-- tex4ht:label?: x14-413001r34  -->
+</figure>
+<!-- l. 371 --><p class="indent">   Every view composes a sentence that explains what it shows (the relation, the
+crossings, the ratio, what the colours mean). Printing it inside the figure would
+duplicate the caption of a book or a report, so the views keep it on the figure
+instead: <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.caption.html" title="cocross.viz.caption in the API reference">caption</a>(fig)</span> returns it, as a draft for the caption (for the
+weighted heat map it has 14 words), and <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.show_captions.html" title="cocross.viz.show_captions in the API reference">show_captions</a>(True)</span> switches to
+printing it under every new figure, which is convenient in notebooks. Labels
+follow the rule stated at the start of the chapter, from five to eight points
+depending on the space; long labels should be shortened to codes before drawing
+(section <a href="#x14-40600012.4">12.4</a>), and full names belong in a table or in the tooltips of the
+interactive page.
+</p>
+<div class="box apibox">
+<!-- l. 373 --><p class="noindent"><span class="ec-lmtk-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.get_theme.html" title="cocross.viz.get_theme in the API reference">get_theme</a>(theme=None)   viz.<a class="api" href="../api/generated/cocross.viz.Theme.html" title="cocross.viz.Theme in the API reference">Theme</a>(name, categorical, ink,
+muted, grid, paper, surface, brand, accent, seq, pos, neg, mid,
+font)   viz.<a class="api" href="../api/generated/cocross.viz.caption.html" title="cocross.viz.caption in the API reference">caption</a>(fig)   viz.<a class="api" href="../api/generated/cocross.viz.show_captions.html" title="cocross.viz.show_captions in the API reference">show_captions</a>(show=True)</span>
+</p><!-- l. 374 --><p class="indent"> <a class="api" href="../api/generated/cocross.viz.get_theme.html" title="cocross.viz.get_theme in the API reference"><span class="ec-lmtt-10x-x-109">get_theme</span></a>: <span class="ec-lmtt-10x-x-109">"default"</span>, <span class="ec-lmtt-10x-x-109">"pe"</span> or a <a class="api" href="../api/generated/cocross.viz.Theme.html" title="cocross.viz.Theme in the API reference"><span class="ec-lmtt-10x-x-109">Theme</span></a>, returned unchanged. <a class="api" href="../api/generated/cocross.viz.caption.html" title="cocross.viz.caption in the API reference"><span class="ec-lmtt-10x-x-109">caption</span></a>: the
+explanatory sentence of a figure drawn by <span class="ec-lmtt-10x-x-109">cocross.viz</span>. <a class="api" href="../api/generated/cocross.viz.show_captions.html" title="cocross.viz.show_captions in the API reference"><span class="ec-lmtt-10x-x-109">show_captions</span></a>: print
+captions under new figures (returns the previous setting).
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">12.12   </span> <a id="x14-41400012.12"></a>Choosing a view and avoiding its pitfalls</h3>
+<!-- l. 379 --><p class="noindent">The views of this chapter are many, but the choice among them follows a few
+rules. Table <a href="#x14-414001r1">12.1</a> lists every function with what it shows, when to use it and its
+main pitfall. Three rules cover most situations. First, match the view to the
+number of elements: two-layer and multipartite drawings up to a few dozen
+elements per set, heat maps and mosaics up to a few hundred, aggregated views
+beyond. Second, match the view to the schema: a chain view for a path, a star
+view for a star, a radial view for a cycle, and the mosaic for everything else.
+Third, match the view to the reader: a before-and-after view or a two-layer
+drawing for someone who has never seen a co-ordered table, a mosaic
+with cells for an analyst, a conflict map or rank intervals for a decision
+maker.
+</p>
+<div class="table">
+<!-- l. 381 --><p class="indent"> </p><figure class="float">
+<a id="x14-414001r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 12.1. </span></span><span class="content"><span class="ec-lmr-10">The views of </span><span class="ec-lmtt-10">cocross.viz</span><span class="ec-lmr-10">: what each shows, when to use it, and
+what to watch for.</span> </span></figcaption><!-- tex4ht:label?: x14-414001r1  -->
+<table class="tabular" id="TBL-48"><colgroup id="TBL-48-1g"><col id="TBL-48-1"/><col id="TBL-48-2"/><col id="TBL-48-3"/><col id="TBL-48-4"/></colgroup><tr id="TBL-48-1-"><td class="td01" id="TBL-48-1-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">Function</span> </p></td><td class="td11" id="TBL-48-1-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">Shows</span> </p></td><td class="td11" id="TBL-48-1-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">Use
+ for</span> </p></td><td class="td10" id="TBL-48-1-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">Watch
+ for</span> </p></td>
+</tr><tr id="TBL-48-2-"><td class="td01" id="TBL-48-2-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.bipartite.html" title="cocross.viz.bipartite in the API reference"><span class="ec-lmtt-10">bipartite</span></a> </p></td><td class="td11" id="TBL-48-2-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">two
+ layers,
+ links,
+ crossings</span> </p></td><td class="td11" id="TBL-48-2-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">one
+ small
+ table,
+ teaching</span> </p></td><td class="td10" id="TBL-48-2-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">unreadable
+ beyond
+ 40
+ nodes</span> </p></td>
+</tr><tr id="TBL-48-3-"><td class="td01" id="TBL-48-3-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.bipartite_compare.html" title="cocross.viz.bipartite_compare in the API reference"><span class="ec-lmtt-10">bipartite_compare</span></a> </p> </td><td class="td11" id="TBL-48-3-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">several
+ orders,
+ one
+ layout</span> </p></td><td class="td11" id="TBL-48-3-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">comparing
+ methods</span> </p></td><td class="td10" id="TBL-48-3-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">same
+ table
+ only</span> </p></td>
+</tr><tr id="TBL-48-4-"><td class="td01" id="TBL-48-4-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.sweep_steps.html" title="cocross.viz.sweep_steps in the API reference"><span class="ec-lmtt-10">sweep_steps</span></a> </p></td><td class="td11" id="TBL-48-4-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">barycentre
+ half-steps</span> </p></td><td class="td11" id="TBL-48-4-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">teaching</span> </p></td><td class="td10" id="TBL-48-4-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">plain
+ sweep,
+ not
+ the
+ estimator</span> </p></td>
+</tr><tr id="TBL-48-5-"><td class="td01" id="TBL-48-5-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.heatmap.html" title="cocross.viz.heatmap in the API reference"><span class="ec-lmtt-10">heatmap</span></a> </p></td><td class="td11" id="TBL-48-5-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">one
+ relation
+ as
+ cells</span> </p></td><td class="td11" id="TBL-48-5-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">any
+ single
+ table</span> </p></td><td class="td10" id="TBL-48-5-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">heavy
+ tails
+ need
+ a
+ transform</span> </p></td>
+</tr><tr id="TBL-48-6-"><td class="td01" id="TBL-48-6-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.mosaic.html" title="cocross.viz.mosaic in the API reference"><span class="ec-lmtt-10">mosaic</span></a> </p></td><td class="td11" id="TBL-48-6-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">every
+ relation
+ in
+ its
+ block</span> </p></td><td class="td11" id="TBL-48-6-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">any
+ schema</span> </p></td><td class="td10" id="TBL-48-6-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">long
+ labels,
+ large
+ sets</span> </p></td>
+</tr><tr id="TBL-48-7-"><td class="td01" id="TBL-48-7-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.block_matrix.html" title="cocross.viz.block_matrix in the API reference"><span class="ec-lmtt-10">block_matrix</span></a> </p></td><td class="td11" id="TBL-48-7-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">supra-adjacency
+ matrix</span> </p></td><td class="td11" id="TBL-48-7-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">schema
+ shape,
+ MDM</span> </p></td><td class="td10" id="TBL-48-7-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">empty
+ area</span> </p></td>
+</tr><tr id="TBL-48-8-"><td class="td01" id="TBL-48-8-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.chain.html" title="cocross.viz.chain in the API reference"><span class="ec-lmtt-10">chain</span></a><span class="ec-lmr-10">,
+</span><a class="api" href="../api/generated/cocross.viz.star.html" title="cocross.viz.star in the API reference"><span class="ec-lmtt-10">star</span></a> </p></td><td class="td11" id="TBL-48-8-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">tables
+ of
+ a
+ path
+ or
+ star</span> </p></td><td class="td11" id="TBL-48-8-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">QFD,
+ BOM,
+ cells</span> </p></td><td class="td10" id="TBL-48-8-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">ignores
+ other
+ relations</span> </p></td>
+</tr><tr id="TBL-48-9-"><td class="td01" id="TBL-48-9-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.multipartite.html" title="cocross.viz.multipartite in the API reference"><span class="ec-lmtt-10">multipartite</span></a> </p></td><td class="td11" id="TBL-48-9-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">sets
+ as
+ layers,
+ arcs</span> </p></td><td class="td11" id="TBL-48-9-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">following
+ elements</span> </p></td><td class="td10" id="TBL-48-9-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">layer
+ order
+ matters</span> </p></td>
+</tr><tr id="TBL-48-10-"><td class="td01" id="TBL-48-10-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.parallel_lists.html" title="cocross.viz.parallel_lists in the API reference"><span class="ec-lmtt-10">parallel_lists</span></a> </p></td><td class="td11" id="TBL-48-10-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">lists,
+ bundles,
+ Sankey</span> </p></td><td class="td11" id="TBL-48-10-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">explanation</span> </p></td><td class="td10" id="TBL-48-10-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">sampled
+ links</span> </p></td>
+</tr><tr id="TBL-48-11-"><td class="td01" id="TBL-48-11-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.radial.html" title="cocross.viz.radial in the API reference"><span class="ec-lmtt-10">radial</span></a> </p></td><td class="td11" id="TBL-48-11-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">sets
+ around
+ a
+ circle</span> </p></td><td class="td11" id="TBL-48-11-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">cycles</span> </p></td><td class="td10" id="TBL-48-11-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">crowded
+ labels</span> </p></td>
+</tr><tr id="TBL-48-12-"><td class="td01" id="TBL-48-12-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.schema_graph.html" title="cocross.viz.schema_graph in the API reference"><span class="ec-lmtt-10">schema_graph</span></a> </p></td><td class="td11" id="TBL-48-12-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">ratio
+ or
+ tension
+ per
+ relation</span> </p></td><td class="td11" id="TBL-48-12-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">diagnosis</span> </p></td><td class="td10" id="TBL-48-12-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">no
+ element
+ detail</span> </p></td>
+</tr><tr id="TBL-48-13-"><td class="td01" id="TBL-48-13-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.convergence.html" title="cocross.viz.convergence in the API reference"><span class="ec-lmtt-10">convergence</span></a> </p></td><td class="td11" id="TBL-48-13-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">objective
+ per
+ sweep</span> </p></td><td class="td11" id="TBL-48-13-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">method
+ comparison</span> </p></td><td class="td10" id="TBL-48-13-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">one
+ schema
+ only</span> </p></td>
+</tr><tr id="TBL-48-14-"><td class="td01" id="TBL-48-14-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.before_after.html" title="cocross.viz.before_after in the API reference"><span class="ec-lmtt-10">before_after</span></a> </p></td><td class="td11" id="TBL-48-14-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">recorded
+ vs
+ co-ordered</span> </p></td><td class="td11" id="TBL-48-14-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">first
+ slide</span> </p></td><td class="td10" id="TBL-48-14-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">one
+ relation</span> </p></td>
+</tr><tr id="TBL-48-15-"><td class="td01" id="TBL-48-15-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.rank_bump.html" title="cocross.viz.rank_bump in the API reference"><span class="ec-lmtt-10">rank_bump</span></a> </p></td><td class="td11" id="TBL-48-15-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">places
+ across
+ rankings</span> </p></td><td class="td11" id="TBL-48-15-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">weightings</span> </p></td><td class="td10" id="TBL-48-15-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">40
+ units
+ at
+ most</span> </p></td>
+</tr><tr id="TBL-48-16-"><td class="td01" id="TBL-48-16-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.rank.rank_intervals.html" title="cocross.rank.rank_intervals in the API reference"><span class="ec-lmtt-10">rank_intervals</span></a> </p></td><td class="td11" id="TBL-48-16-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">uncertainty
+ of
+ places</span> </p></td><td class="td11" id="TBL-48-16-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">robustness</span> </p></td><td class="td10" id="TBL-48-16-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">needs
+ a
+ bootstrap</span> </p></td>
+</tr><tr id="TBL-48-17-"><td class="td01" id="TBL-48-17-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.alluvial.html" title="cocross.viz.alluvial in the API reference"><span class="ec-lmtt-10">alluvial</span></a> </p></td><td class="td11" id="TBL-48-17-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">places
+ over
+ time</span> </p></td><td class="td11" id="TBL-48-17-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">drift,
+ entries</span> </p></td><td class="td10" id="TBL-48-17-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">many
+ swaps
+ clutter</span> </p></td>
+</tr><tr id="TBL-48-18-"><td class="td01" id="TBL-48-18-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.conflict_map.html" title="cocross.viz.conflict_map in the API reference"><span class="ec-lmtt-10">conflict_map</span></a> </p></td><td class="td11" id="TBL-48-18-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">conflicts
+ of
+ criteria</span> </p></td><td class="td11" id="TBL-48-18-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">decisions</span> </p></td><td class="td10" id="TBL-48-18-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">pairs
+ only</span> </p></td>
+</tr><tr id="TBL-48-19-"><td class="td01" id="TBL-48-19-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.component_maps.html" title="cocross.viz.component_maps in the API reference"><span class="ec-lmtt-10">component_maps</span></a> </p></td><td class="td11" id="TBL-48-19-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">one
+ panel
+ per
+ variable</span> </p></td><td class="td11" id="TBL-48-19-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">goal-oriented
+ reading</span> </p></td><td class="td10" id="TBL-48-19-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">monotone
+ relations
+ only</span> </p></td>
+</tr><tr id="TBL-48-20-"><td class="td01" id="TBL-48-20-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.small_multiples.html" title="cocross.viz.small_multiples in the API reference"><span class="ec-lmtt-10">small_multiples</span></a></p></td><td class="td11" id="TBL-48-20-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">one
+ table
+ per
+ period</span> </p></td><td class="td11" id="TBL-48-20-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">time</span> </p></td><td class="td10" id="TBL-48-20-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">coupling
+ can
+ freeze
+ orders</span> </p></td>
+</tr><tr id="TBL-48-21-"><td class="td01" id="TBL-48-21-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.aggregated.html" title="cocross.viz.aggregated in the API reference"><span class="ec-lmtt-10">aggregated</span></a> </p></td><td class="td11" id="TBL-48-21-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">binned
+ densities</span> </p></td><td class="td11" id="TBL-48-21-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">thousands
+ of
+ elements</span> </p></td><td class="td10" id="TBL-48-21-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">hides
+ single
+ links</span> </p></td>
+</tr><tr id="TBL-48-22-"><td class="td01" id="TBL-48-22-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.to_html.html" title="cocross.viz.to_html in the API reference"><span class="ec-lmtt-10">to_html</span></a> </p></td><td class="td11" id="TBL-48-22-2" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">linked
+ views,
+ pinning</span> </p></td><td class="td11" id="TBL-48-22-3" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">exploration,
+ teaching</span> </p></td><td class="td10" id="TBL-48-22-4" style="text-align:left;"> <!-- l. 410 --><p class="noindent"><span class="ec-lmr-10">not
+ for
+ print</span> </p></td>
+</tr><tr id="TBL-48-23-"><td class="td01" id="TBL-48-23-1" style="text-align:left;"><!-- l. 410 --><p class="noindent"> </p></td></tr></table>
+</figure>
+</div>
+<!-- l. 413 --><p class="indent">   The pitfalls common to all views are worth stating once. The direction of an
+order is arbitrary, so a picture and its mirror image are the same result; a view
+never says that the first element is the best unless the order has been
+oriented (chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a>). A clean picture is not a proof of structure: a table
+with three blocks and a table of random noise can both be made to look
+tidy at the edges, and the structure test of chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a> says whether the
+crossing ratio is lower than chance. Cells drawn on a view are the cells of
+one segmentation, with its objective and its number of cells, and should
+be reported with them. Finally, labels hidden for lack of space are not
+missing data: the interactive page and the tables of the analysis carry
+them.
+</p>
+<h3 class="sectionHead" id="worked-ch12a"><span class="titlemark">12.13   </span> <a id="x14-41500012.13"></a>Worked example: one model, every family of view</h3><p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/cocross/blob/gh-pages/notebooks/auto_examples/book/ch12a_views.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/book/ch12a_views.html" target="_blank" rel="noopener">This example in the gallery, with its notebook and script: <code>ch12a_views.py</code></a></p>
+<!-- l. 4 --><p class="noindent">This chapter is a catalogue of views. This example draws one co-ordered model, a
+cell-formation star of machines, parts and operators, in a view of every family: a
+two-layer drawing, a heat map with cells, the compact and the full mosaic, a
+multipartite drawing and a schema graph. It then measures how far each view
+scales, by counting the labels a heat map can still print as the table grows, and
+ends with the aggregated view and the interactive page for a table too large for
+any static view.
+</p><!-- l. 12 --><p class="indent">   The example is the script <span class="ec-lmtt-10x-x-109">examples/book/ch12a_views.py</span> of the repository;
+the  <a href="https://complexsystemsintelligence.github.io/cocross/auto_examples/book/ch12a_views.html" target="_blank" rel="noopener">example gallery of the documentation</a> shows it with its outputs and offers it
+as a notebook.
+</p><!-- l. 14 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">12.13.1   </span> <a id="x14-41600012.13.1"></a>The model</h4>
+<!-- l. 16 --><p class="noindent">The generator plants four cells of machines and parts, adds voids and exceptional
+parts, and links every machine to the operators qualified for it. Co-ordering gives
+one order per set; the cells are cut on the machines, jointly for both relations of
+the machines.
+</p>
+<!-- l. 21 -->
+<pre class="lstlisting" id="listing-442"><span class="label"><a id="x14-416001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">tempfile</span> 
+</span><span class="label"><a id="x14-416002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">time</span> 
+</span><span class="label"><a id="x14-416003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">pathlib</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">Path</span> 
+</span><span class="label"><a id="x14-416004r4"></a></span> 
+<span class="label"><a id="x14-416005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">matplotlib.pyplot as plt</span> 
+</span><span class="label"><a id="x14-416006r6"></a></span> 
+<span class="label"><a id="x14-416007r7"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">CoCross, cells, datasets, viz</span> 
+</span><span class="label"><a id="x14-416008r8"></a></span> 
+<span class="label"><a id="x14-416009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">truth = datasets.<a class="api" href="../api/generated/cocross.datasets.make_cell_formation.html" title="cocross.datasets.make_cell_formation in the API reference">make_cell_formation</a>(</span> 
+</span><span class="label"><a id="x14-416010r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">n_machines=16, n_parts=30, n_cells=4, n_operators=8, random_state=3</span> 
+</span><span class="label"><a id="x14-416011r11"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x14-416012r12"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">model</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= CoCross(random_state=0).fit(s)</span> 
+</span><span class="label"><a id="x14-416013r13"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">c</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= cells.<a class="api" href="../api/generated/cocross.cells.joint_segment.html" title="cocross.cells.joint_segment in the API reference">joint_segment</a>(model, on=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">machine</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x14-416014r14"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">name, ratio</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">model.crossing_ratios_.items():</span> 
+</span><span class="label"><a id="x14-416015r15"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">name</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:14</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">crossing ratio {ratio:.3f}"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x14-416016r16"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">c</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">n_cells</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">machine cells"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 39 -->
+<pre class="lstlisting" id="listing-443"><span class="label"><a id="x14-416017r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">routing</span></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">crossing ratio 0.245</span> 
+</span><span class="label"><a id="x14-416018r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">qualification</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">crossing ratio 0.130</span> 
+</span><span class="label"><a id="x14-416019r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">4</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">machine cells</span></span></pre>
+<!-- l. 45 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">12.13.2   </span> <a id="x14-41700012.13.2"></a>Two layers of nodes</h4>
+<!-- l. 47 --><p class="noindent">The qualification table is small enough for the two-layer drawing. Every crossing
+gets a dot, and <span class="ec-lmtt-10x-x-109">annotate="crossings"</span> writes the crossings of each element;
+their sum is four times the total.
+</p>
+<!-- l. 51 -->
+<pre class="lstlisting" id="listing-444"><span class="label"><a id="x14-417001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fig</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= viz.<a class="api" href="../api/generated/cocross.viz.bipartite.html" title="cocross.viz.bipartite in the API reference">bipartite</a>(</span> 
+</span><span class="label"><a id="x14-417002r2"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">model,</span> 
+</span><span class="label"><a id="x14-417003r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">relation=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">qualification</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x14-417004r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">annotate=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">crossings</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x14-417005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">figsize=(4.9, 3.6),</span> 
+</span><span class="label"><a id="x14-417006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x14-417007r7"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">viz</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/cocross.viz.caption.html" title="cocross.viz.caption in the API reference"><span class="ec-lmtt-8x-x-90">caption</span></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fig</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 60 -->
+<pre class="lstlisting" id="listing-445"><span class="label"><a id="x14-417008r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">Two</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">-</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">layer</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">drawing: machine on the left layer, operator on the right layer, each  ...</span></span></pre>
+<figure class="figure">
+<!-- l. 64 --><p class="noindent"><img alt="Figure 12.35" class="exfig" src="figures/worked_ch12a_1.png"/> <a id="x14-417009r35"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.35. </span></span><span class="content"><span class="ec-lmr-10">The qualification table (machines by operators) as two layers of
+nodes in the co-ordered orders, with the crossings of each element.</span> </span></figcaption><!-- tex4ht:label?: x14-417009r35  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">12.13.3   </span> <a id="x14-41800012.13.3"></a>One relation as a matrix</h4>
+<!-- l. 70 --><p class="noindent">The routing table is drawn as a heat map with the machine cells. The cell metrics
+of chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a> say how good the cells are; the view says where the exceptional links
+and the voids are.
+</p>
+<!-- l. 74 -->
+<pre class="lstlisting" id="listing-446"><span class="label"><a id="x14-418001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fig</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= viz.<a class="api" href="../api/generated/cocross.viz.heatmap.html" title="cocross.viz.heatmap in the API reference">heatmap</a>(</span> 
+</span><span class="label"><a id="x14-418002r2"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">model,</span> 
+</span><span class="label"><a id="x14-418003r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">relation=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">routing</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x14-418004r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">cells=c,</span> 
+</span><span class="label"><a id="x14-418005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">highlight_exceptions=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">all</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span> 
+<span class="label"><a id="x14-418006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">figsize=(4.9, 3.0),</span> 
+</span><span class="label"><a id="x14-418007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x14-418008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">m</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= cells.<a class="api" href="../api/generated/cocross.cells.cell_metrics.html" title="cocross.cells.cell_metrics in the API reference">cell_metrics</a>(model, c, relation=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">routing</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x14-418009r9"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">key</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">exceptional</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">voids</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">grouping_efficacy</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">modularity</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x14-418010r10"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">key</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:18</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">{m[key]:.3f}"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 86 -->
+<pre class="lstlisting" id="listing-447"><span class="label"><a id="x14-418011r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">exceptional</span></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">11.000</span> 
+</span><span class="label"><a id="x14-418012r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">voids</span></span><span style="color:#000000">              <span class="ec-lmtt-8x-x-90">18.000</span> 
+</span><span class="label"><a id="x14-418013r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">grouping_efficacy</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">0.779</span> 
+</span><span class="label"><a id="x14-418014r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">modularity</span></span><span style="color:#000000">         <span class="ec-lmtt-8x-x-90">0.652</span></span></pre>
+<figure class="figure">
+<!-- l. 93 --><p class="noindent"><img alt="Figure 12.36" class="exfig" src="figures/worked_ch12a_2.png"/> <a id="x14-418015r36"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.36. </span></span><span class="content"><span class="ec-lmr-10">The routing table co-ordered, with the machine cells, exceptional
+links (outlined) and voids (circles).</span> </span></figcaption><!-- tex4ht:label?: x14-418015r36  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">12.13.4   </span> <a id="x14-41900012.13.4"></a>Many relations: compact against full mosaic</h4>
+<!-- l. 99 --><p class="noindent">The compact mosaic draws only the blocks that hold a relation; the full layout
+puts every set on both axes in a single matrix. Counting the matrix axes of the
+two figures shows the difference.
+</p>
+<!-- l. 103 -->
+<pre class="lstlisting" id="listing-448"><span class="label"><a id="x14-419001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fig</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= viz.<a class="api" href="../api/generated/cocross.viz.mosaic.html" title="cocross.viz.mosaic in the API reference">mosaic</a>(model, cells=c, figsize=(4.9, 2.9))</span> 
+</span><span class="label"><a id="x14-419002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">full</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= viz.<a class="api" href="../api/generated/cocross.viz.mosaic.html" title="cocross.viz.mosaic in the API reference">mosaic</a>(model, cells=c, layout=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">full</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">figsize=(4.9, 4.9))</span> 
+</span><span class="label"><a id="x14-419003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">n_compact</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">len</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">([</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">a</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">a</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">fig.axes</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">if</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">a.images])</span> 
+</span><span class="label"><a id="x14-419004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">n_full</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">len</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">([</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">a</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">a</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">full.axes</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">if</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">a.images])</span> 
+</span><span class="label"><a id="x14-419005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">compact</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">{n_compact} block axes, full: {n_full} matrix"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x14-419006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">plt</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">close</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">full</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 111 -->
+<pre class="lstlisting" id="listing-449"><span class="label"><a id="x14-419007r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">compact</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">2 block axes, full: 1 matrix</span></span></pre>
+<figure class="figure">
+<!-- l. 115 --><p class="noindent"><img alt="Figure 12.37" class="exfig" src="figures/worked_ch12a_3.png"/> <a id="x14-419008r37"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.37. </span></span><span class="content"><span class="ec-lmr-10">The compact mosaic of the star: routing and qualification in one
+machine order, cells framed in both blocks.</span> </span></figcaption><!-- tex4ht:label?: x14-419008r37  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">12.13.5   </span> <a id="x14-42000012.13.5"></a>Many layers of nodes</h4>
+<!-- l. 121 --><p class="noindent">The multipartite drawing puts the machines in the middle, the parts on one side
+and the operators on the other, and counts the crossings of every relation above
+its gap. <span class="ec-lmtt-10x-x-109">cells</span> colours the machines by cell.
+</p>
+<!-- l. 125 -->
+<pre class="lstlisting" id="listing-450"><span class="label"><a id="x14-420001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fig</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= viz.<a class="api" href="../api/generated/cocross.viz.multipartite.html" title="cocross.viz.multipartite in the API reference">multipartite</a>(</span> 
+</span><span class="label"><a id="x14-420002r2"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">model, cells={</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">machine</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">c.labels[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">machine</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">]},</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">figsize=(4.9, 3.6)</span> 
+</span><span class="label"><a id="x14-420003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x14-420004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">viz</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/cocross.viz.caption.html" title="cocross.viz.caption in the API reference"><span class="ec-lmtt-8x-x-90">caption</span></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fig</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 131 -->
+<pre class="lstlisting" id="listing-451"><span class="label"><a id="x14-420005r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">Each</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">layer lists a set in its order (first at the top); straight lines join neig ...</span></span></pre>
+<figure class="figure">
+<!-- l. 135 --><p class="noindent"><img alt="Figure 12.38" class="exfig" src="figures/worked_ch12a_4.png"/> <a id="x14-420006r38"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.38. </span></span><span class="content"><span class="ec-lmr-10">The star as a three-layer drawing, machines coloured by cell.</span> </span></figcaption><!-- tex4ht:label?: x14-420006r38  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">12.13.6   </span> <a id="x14-42100012.13.6"></a>Diagnosis</h4>
+<!-- l. 141 --><p class="noindent">The schema graph colours every relation by its crossing ratio. With
+<span class="ec-lmtt-10x-x-109">metric="tension"</span> it shows the share of the objective carried by a relation over
+its share of the weight, so values above one mark the relation that the shared
+orders serve worse than average.
+</p>
+<!-- l. 146 -->
+<pre class="lstlisting" id="listing-452"><span class="label"><a id="x14-421001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fig</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= viz.<a class="api" href="../api/generated/cocross.viz.schema_graph.html" title="cocross.viz.schema_graph in the API reference">schema_graph</a>(model, title=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">figsize=(4.9, 2.8))</span> 
+</span><span class="label"><a id="x14-421002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">from</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cocross.context</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">tension</span> 
+</span><span class="label"><a id="x14-421003r3"></a></span> 
+<span class="label"><a id="x14-421004r4"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">name, value</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">tension(s, model.orders_).items():</span> 
+</span><span class="label"><a id="x14-421005r5"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">name</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:14</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">tension {value:.2f}"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 153 -->
+<pre class="lstlisting" id="listing-453"><span class="label"><a id="x14-421006r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">routing</span></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">tension 1.31</span> 
+</span><span class="label"><a id="x14-421007r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">qualification</span></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">tension 0.69</span></span></pre>
+<figure class="figure">
+<!-- l. 158 --><p class="noindent"><img alt="Figure 12.39" class="exfig" src="figures/worked_ch12a_5.png"/> <a id="x14-421008r39"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.39. </span></span><span class="content"><span class="ec-lmr-10">The schema graph of the model, relations coloured by their crossing
+ratio.</span> </span></figcaption><!-- tex4ht:label?: x14-421008r39  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">12.13.7   </span> <a id="x14-42200012.13.7"></a>How far a heat map scales</h4>
+<!-- l. 164 --><p class="noindent">Labels are printed only when they fit at five points or more, and above
+<span class="ec-lmtt-10x-x-109">max_elements</span> rows and columns are binned. Drawing the routing table of
+growing instances at a fixed size shows where labels stop and where binning
+starts.
+</p>
+<!-- l. 169 -->
+<pre class="lstlisting" id="listing-454"><span class="label"><a id="x14-422001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= []</span> 
+</span><span class="label"><a id="x14-422002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">n</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">(10, 20, 40, 80, 160, 320):</span> 
+</span><span class="label"><a id="x14-422003r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">big, _ = datasets.<a class="api" href="../api/generated/cocross.datasets.make_cell_formation.html" title="cocross.datasets.make_cell_formation in the API reference">make_cell_formation</a>(</span> 
+</span><span class="label"><a id="x14-422004r4"></a></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">n_machines=n, n_parts=2 * n, n_cells=4, random_state=0</span> 
+</span><span class="label"><a id="x14-422005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">)</span> 
+</span><span class="label"><a id="x14-422006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">mdl = CoCross(n_init=2, random_state=0).fit(big)</span> 
+</span><span class="label"><a id="x14-422007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">t0 = time.perf_counter()</span> 
+</span><span class="label"><a id="x14-422008r8"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">f = viz.<a class="api" href="../api/generated/cocross.viz.heatmap.html" title="cocross.viz.heatmap in the API reference">heatmap</a>(mdl, figsize=(4.9, 3.0), max_elements=400)</span> 
+</span><span class="label"><a id="x14-422009r9"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">dt = time.perf_counter() - t0</span> 
+</span><span class="label"><a id="x14-422010r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">ax = f.axes[0]</span> 
+</span><span class="label"><a id="x14-422011r11"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">shown =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">sum</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(1</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">t</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">ax.get_yticklabels()</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">if</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">t.get_text())</span> 
+</span><span class="label"><a id="x14-422012r12"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">shown +=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">sum</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(1</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">t</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">ax.get_xticklabels()</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">if</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">t.get_text())</span> 
+</span><span class="label"><a id="x14-422013r13"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">binned = ax.images[0].get_array().shape[:2] != (n, 2 * n)</span> 
+</span><span class="label"><a id="x14-422014r14"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">rows.append((n, 2 * n, shown, binned, dt))</span> 
+</span><span class="label"><a id="x14-422015r15"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">plt.close(f)</span> 
+</span><span class="label"><a id="x14-422016r16"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">rows  cols  labels  binned  seconds"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x14-422017r17"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">n, k, shown, binned, dt</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">rows:</span> 
+</span><span class="label"><a id="x14-422018r18"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">n</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:5</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">d</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">{k:5d} {shown:7d}  {str(binned):6s} {dt:7.2f}"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 189 -->
+<pre class="lstlisting" id="listing-455"><span class="label"><a id="x14-422019r1"></a></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">rows  cols  labels  binned  seconds</span> 
+</span><span class="label"><a id="x14-422020r2"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">10    20      30  False     0.03</span> 
+</span><span class="label"><a id="x14-422021r3"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">20    40      60  False     0.21</span> 
+</span><span class="label"><a id="x14-422022r4"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">40    80       0  False     0.01</span> 
+</span><span class="label"><a id="x14-422023r5"></a></span><span style="color:#000000">   <span class="ec-lmtt-8x-x-90">80   160       0  False     0.01</span> 
+</span><span class="label"><a id="x14-422024r6"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">160   320       0  True      0.02</span> 
+</span><span class="label"><a id="x14-422025r7"></a></span><span style="color:#000000">  <span class="ec-lmtt-8x-x-90">320   640       0  True      0.06</span></span></pre>
+<!-- l. 199 --><p class="indent">   Up to a few dozen elements per set every label is printed; beyond that the
+view hides them rather than overlapping them, and above <span class="ec-lmtt-10x-x-109">max_elements</span> it bins
+the table. Labels hidden for lack of space are not lost: the interactive page shows
+them in its tooltips.
+</p><!-- l. 204 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">12.13.8   </span> <a id="x14-42300012.13.8"></a>The aggregated view</h4>
+<!-- l. 206 --><p class="noindent">For the largest instance the aggregated view sums the table over 20 equal bins of
+each order. The diagonal blocks survive because the orders put similar machines
+and parts together.
+</p>
+<!-- l. 210 -->
+<pre class="lstlisting" id="listing-456"><span class="label"><a id="x14-423001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fig</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= viz.<a class="api" href="../api/generated/cocross.viz.aggregated.html" title="cocross.viz.aggregated in the API reference">aggregated</a>(mdl, n_bins=20)</span> 
+</span><span class="label"><a id="x14-423002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">fig</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">set_size_inches</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(4.9,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">2.6)</span> 
+</span><span class="label"><a id="x14-423003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">mdl</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">schema_</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">relations</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">[0].</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">matrix</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">nnz</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">links in the large table"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 215 -->
+<pre class="lstlisting" id="listing-457"><span class="label"><a id="x14-423004r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">47092</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">links in the large table</span></span></pre>
+<figure class="figure">
+<!-- l. 219 --><p class="noindent"><img alt="Figure 12.40" class="exfig" src="figures/worked_ch12a_6.png"/> <a id="x14-423005r40"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.40. </span></span><span class="content"><span class="ec-lmr-10">The aggregated view of the routing table of 320 machines and 640
+parts in 20 bins per set.</span> </span></figcaption><!-- tex4ht:label?: x14-423005r40  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">12.13.9   </span> <a id="x14-42400012.13.9"></a>The interactive page</h4>
+<!-- l. 225 --><p class="noindent"><a class="api" href="../api/generated/cocross.viz.to_html.html" title="cocross.viz.to_html in the API reference"><span class="ec-lmtt-10x-x-109">to_html</span></a> writes one self-contained file: the mosaic and the layered drawing with
+linked highlighting, tooltips and click-to-pin re-ordering. Re-ordering in the
+browser is offered for unbinned schemas of at most 2000 elements, so the small
+model can be pinned and the large one only explored.
+</p>
+<!-- l. 231 -->
+<pre class="lstlisting" id="listing-458"><span class="label"><a id="x14-424001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">out</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= Path(tempfile.mkdtemp())</span> 
+</span><span class="label"><a id="x14-424002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">for</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">label, mdl_, cc</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">((</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">small</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">model, c), (</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">large</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">mdl,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">None</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">:</span></span> 
+<span class="label"><a id="x14-424003r3"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">path = viz.<a class="api" href="../api/generated/cocross.viz.to_html.html" title="cocross.viz.to_html in the API reference">to_html</a>(mdl_, out / f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">label</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}.</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">html</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">,</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">cells=cc)</span> 
+</span><span class="label"><a id="x14-424004r4"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">text = Path(path).read_text(encoding=</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">utf</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">-8</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
+<span class="label"><a id="x14-424005r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">pin =</span> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">’</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">canPin</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">":</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">true’</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">text</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">or</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">’</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">canPin</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">":</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">true</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">’</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">in</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">text</span> 
+</span><span class="label"><a id="x14-424006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-8x-x-90">size =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">len</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">text</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">.</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">encode</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">()</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">/ 1024</span> 
+</span><span class="label"><a id="x14-424007r7"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">print</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">(</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">f</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">{</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">label</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">:6</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">s</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">}</span></span><span style="color:#008662"> <span class="ec-lmtt-8x-x-90">{size:8.0f} kB  re-ordering offered: {pin}"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span></pre>
+<!-- l. 240 -->
+<pre class="lstlisting" id="listing-459"><span class="label"><a id="x14-424008r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">small</span></span><span style="color:#000000">        <span class="ec-lmtt-8x-x-90">32 kB  re-ordering offered: True</span> 
+</span><span class="label"><a id="x14-424009r2"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">large</span></span><span style="color:#000000">       <span class="ec-lmtt-8x-x-90">358 kB  re-ordering offered: False</span></span></pre>
+<!-- l. 245 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">12.13.10   </span> <a id="x14-42500012.13.10"></a>What next</h4>
+<!-- l. 247 --><p class="noindent">The views that a report needs follow from the questions: the heat map with cells
+for the analyst, the multipartite drawing to follow an operator through machines
+and parts, the schema graph to explain why the qualification table looks
+cleaner than the routing table. For the readers of the report the captions
+come from <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.caption.html" title="cocross.viz.caption in the API reference">caption</a></span>, and the interactive page goes with it as an
+attachment.
+</p>
+<div class="box summarybox">
+<!-- l. 417 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: A catalogue of views</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">All views are drawn from one schema and one set of orders, so every
+     element is in the same place in every picture; they accept fitted models,
+                                                                     
+
+                                                                     
+     cell-preserving results and (schema, orders) pairs.
+     </li>
+<li class="itemize">Two-layer drawings (<a class="api" href="../api/generated/cocross.viz.bipartite.html" title="cocross.viz.bipartite in the API reference"><span class="ec-lmtt-10x-x-109">bipartite</span></a>, <a class="api" href="../api/generated/cocross.viz.bipartite_compare.html" title="cocross.viz.bipartite_compare in the API reference"><span class="ec-lmtt-10x-x-109">bipartite_compare</span></a>, <a class="api" href="../api/generated/cocross.viz.sweep_steps.html" title="cocross.viz.sweep_steps in the API reference"><span class="ec-lmtt-10x-x-109">sweep_steps</span></a>)
+     show what a crossing is and how the sweep removes crossings; they
+     suit small tables and teaching.
+     </li>
+<li class="itemize">Matrix   views   (<a class="api" href="../api/generated/cocross.viz.heatmap.html" title="cocross.viz.heatmap in the API reference"><span class="ec-lmtt-10x-x-109">heatmap</span></a>,   the   compact   <a class="api" href="../api/generated/cocross.viz.mosaic.html" title="cocross.viz.mosaic in the API reference"><span class="ec-lmtt-10x-x-109">mosaic</span></a>,   <a class="api" href="../api/generated/cocross.viz.block_matrix.html" title="cocross.viz.block_matrix in the API reference"><span class="ec-lmtt-10x-x-109">block_matrix</span></a>,
+     <a class="api" href="../api/generated/cocross.viz.chain.html" title="cocross.viz.chain in the API reference"><span class="ec-lmtt-10x-x-109">chain</span></a>,  <a class="api" href="../api/generated/cocross.viz.star.html" title="cocross.viz.star in the API reference"><span class="ec-lmtt-10x-x-109">star</span></a>)  show  blocks,  exceptions  and  voids;  layered  views
+     (<a class="api" href="../api/generated/cocross.viz.multipartite.html" title="cocross.viz.multipartite in the API reference"><span class="ec-lmtt-10x-x-109">multipartite</span></a>, <a class="api" href="../api/generated/cocross.viz.parallel_lists.html" title="cocross.viz.parallel_lists in the API reference"><span class="ec-lmtt-10x-x-109">parallel_lists</span></a>, <a class="api" href="../api/generated/cocross.viz.radial.html" title="cocross.viz.radial in the API reference"><span class="ec-lmtt-10x-x-109">radial</span></a>) show crossings and let the
+     reader follow elements across tables.
+     </li>
+<li class="itemize">Diagnostic                                                                      views
+     (<a class="api" href="../api/generated/cocross.viz.schema_graph.html" title="cocross.viz.schema_graph in the API reference"><span class="ec-lmtt-10x-x-109">schema_graph</span></a>,  <a class="api" href="../api/generated/cocross.viz.convergence.html" title="cocross.viz.convergence in the API reference"><span class="ec-lmtt-10x-x-109">convergence</span></a>,  <a class="api" href="../api/generated/cocross.viz.before_after.html" title="cocross.viz.before_after in the API reference"><span class="ec-lmtt-10x-x-109">before_after</span></a>)  describe  the  result;
+     rank  and  decision  views  (<a class="api" href="../api/generated/cocross.viz.rank_bump.html" title="cocross.viz.rank_bump in the API reference"><span class="ec-lmtt-10x-x-109">rank_bump</span></a>,  <a class="api" href="../api/generated/cocross.rank.rank_intervals.html" title="cocross.rank.rank_intervals in the API reference"><span class="ec-lmtt-10x-x-109">rank_intervals</span></a>,  <a class="api" href="../api/generated/cocross.viz.alluvial.html" title="cocross.viz.alluvial in the API reference"><span class="ec-lmtt-10x-x-109">alluvial</span></a>,
+     <a class="api" href="../api/generated/cocross.viz.conflict_map.html" title="cocross.viz.conflict_map in the API reference"><span class="ec-lmtt-10x-x-109">conflict_map</span></a>, <a class="api" href="../api/generated/cocross.viz.component_maps.html" title="cocross.viz.component_maps in the API reference"><span class="ec-lmtt-10x-x-109">component_maps</span></a>) read the orders as rankings and the
+     crossings as conflicts.
+     </li>
+<li class="itemize">Small multiples and the aggregated view handle time and size; the
+     interactive page links a mosaic and a layered drawing, with tooltips
+     and click-to-pin re-ordering in the browser.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch12.html"></a> </p>
+<nav class='pager'><a class='prev' href='11-crossings-as-conflicts-in-decisions.html'><small>Previous</small>Crossings as conflicts in decisions</a><a class='next' href='13-anomalies-and-statistical-tests.html'><small>Next</small>Anomalies and statistical tests</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x14-40300012.1'>12.1 One order, many pictures</a></li><li><a href='#x14-40400012.2'>12.2 Two layers of nodes</a></li><li><a href='#x14-40500012.3'>12.3 One relation as a matrix</a></li><li><a href='#x14-40600012.4'>12.4 Many relations as matrices</a></li><li><a href='#x14-40700012.5'>12.5 Many layers of nodes</a></li><li><a href='#x14-40800012.6'>12.6 Diagnostic views</a></li><li><a href='#x14-40900012.7'>12.7 Views of rankings and decisions</a></li><li><a href='#x14-41000012.8'>12.8 Goal-oriented component maps</a></li><li><a href='#x14-41100012.9'>12.9 Time and size</a></li><li><a href='#x14-41200012.10'>12.10 The interactive page</a></li><li><a href='#x14-41300012.11'>12.11 Themes, captions and labels</a></li><li><a href='#x14-41400012.12'>12.12 Choosing a view and avoiding its pitfalls</a></li><li><a href='#x14-41500012.13'>12.13 Worked example: one model, every family of view</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../cocross-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/cocross' target="_blank" rel="noopener">cocross</a> (MIT) · <code>pip install cocross</code></footer>
+</body>
+</html>

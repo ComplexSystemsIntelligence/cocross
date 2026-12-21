@@ -1,0 +1,15 @@
+﻿cocross.rank.aggregate
+======================
+
+.. currentmodule:: cocross.rank
+
+.. autofunction:: aggregate
+
+.. include:: /api/book_links/cocross.rank.aggregate.rst
+
+.. minigallery:: cocross.rank.aggregate cocross.aggregate
+   :add-heading: Examples that use aggregate
+
+.. raw:: html
+
+    <div class="clearer"></div>

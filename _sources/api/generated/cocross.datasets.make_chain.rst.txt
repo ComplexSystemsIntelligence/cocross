@@ -1,0 +1,15 @@
+﻿cocross.datasets.make\_chain
+============================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: make_chain
+
+.. include:: /api/book_links/cocross.datasets.make_chain.rst
+
+.. minigallery:: cocross.datasets.make_chain cocross.make_chain
+   :add-heading: Examples that use make_chain
+
+.. raw:: html
+
+    <div class="clearer"></div>

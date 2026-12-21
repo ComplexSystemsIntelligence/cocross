@@ -1,0 +1,15 @@
+﻿cocross.io.to\_graphml
+======================
+
+.. currentmodule:: cocross.io
+
+.. autofunction:: to_graphml
+
+.. include:: /api/book_links/cocross.io.to_graphml.rst
+
+.. minigallery:: cocross.io.to_graphml cocross.to_graphml
+   :add-heading: Examples that use to_graphml
+
+.. raw:: html
+
+    <div class="clearer"></div>

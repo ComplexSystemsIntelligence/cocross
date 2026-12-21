@@ -1,0 +1,15 @@
+﻿cocross.dynamic.temporal\_crossings
+===================================
+
+.. currentmodule:: cocross.dynamic
+
+.. autofunction:: temporal_crossings
+
+.. include:: /api/book_links/cocross.dynamic.temporal_crossings.rst
+
+.. minigallery:: cocross.dynamic.temporal_crossings cocross.temporal_crossings
+   :add-heading: Examples that use temporal_crossings
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.refine.adjacent\_exchange
+=================================
+
+.. currentmodule:: cocross.refine
+
+.. autofunction:: adjacent_exchange
+
+.. include:: /api/book_links/cocross.refine.adjacent_exchange.rst
+
+.. minigallery:: cocross.refine.adjacent_exchange cocross.adjacent_exchange
+   :add-heading: Examples that use adjacent_exchange
+
+.. raw:: html
+
+    <div class="clearer"></div>

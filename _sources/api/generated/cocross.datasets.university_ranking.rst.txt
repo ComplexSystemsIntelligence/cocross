@@ -1,0 +1,15 @@
+﻿cocross.datasets.university\_ranking
+====================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: university_ranking
+
+.. include:: /api/book_links/cocross.datasets.university_ranking.rst
+
+.. minigallery:: cocross.datasets.university_ranking cocross.university_ranking
+   :add-heading: Examples that use university_ranking
+
+.. raw:: html
+
+    <div class="clearer"></div>

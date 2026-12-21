@@ -1,0 +1,15 @@
+﻿cocross.metrics.bond\_energy
+============================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: bond_energy
+
+.. include:: /api/book_links/cocross.metrics.bond_energy.rst
+
+.. minigallery:: cocross.metrics.bond_energy cocross.bond_energy
+   :add-heading: Examples that use bond_energy
+
+.. raw:: html
+
+    <div class="clearer"></div>

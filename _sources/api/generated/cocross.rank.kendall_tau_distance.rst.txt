@@ -1,0 +1,15 @@
+﻿cocross.rank.kendall\_tau\_distance
+===================================
+
+.. currentmodule:: cocross.rank
+
+.. autofunction:: kendall_tau_distance
+
+.. include:: /api/book_links/cocross.rank.kendall_tau_distance.rst
+
+.. minigallery:: cocross.rank.kendall_tau_distance cocross.kendall_tau_distance
+   :add-heading: Examples that use kendall_tau_distance
+
+.. raw:: html
+
+    <div class="clearer"></div>

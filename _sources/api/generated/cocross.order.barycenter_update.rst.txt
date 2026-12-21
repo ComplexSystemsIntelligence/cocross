@@ -1,0 +1,15 @@
+﻿cocross.order.barycenter\_update
+================================
+
+.. currentmodule:: cocross.order
+
+.. autofunction:: barycenter_update
+
+.. include:: /api/book_links/cocross.order.barycenter_update.rst
+
+.. minigallery:: cocross.order.barycenter_update cocross.barycenter_update
+   :add-heading: Examples that use barycenter_update
+
+.. raw:: html
+
+    <div class="clearer"></div>

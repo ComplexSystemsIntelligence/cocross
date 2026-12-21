@@ -1,0 +1,15 @@
+﻿cocross.dynamic.insert\_elements
+================================
+
+.. currentmodule:: cocross.dynamic
+
+.. autofunction:: insert_elements
+
+.. include:: /api/book_links/cocross.dynamic.insert_elements.rst
+
+.. minigallery:: cocross.dynamic.insert_elements cocross.insert_elements
+   :add-heading: Examples that use insert_elements
+
+.. raw:: html
+
+    <div class="clearer"></div>

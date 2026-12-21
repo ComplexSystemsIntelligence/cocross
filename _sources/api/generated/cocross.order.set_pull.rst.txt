@@ -1,0 +1,15 @@
+﻿cocross.order.set\_pull
+=======================
+
+.. currentmodule:: cocross.order
+
+.. autofunction:: set_pull
+
+.. include:: /api/book_links/cocross.order.set_pull.rst
+
+.. minigallery:: cocross.order.set_pull cocross.set_pull
+   :add-heading: Examples that use set_pull
+
+.. raw:: html
+
+    <div class="clearer"></div>

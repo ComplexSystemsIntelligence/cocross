@@ -1,0 +1,70 @@
+
+:orphan:
+
+.. _sphx_glr_auto_examples_sg_execution_times:
+
+
+Computation times
+=================
+**00:49.048** total execution time for 12 files **from auto_examples**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_08_ranking_and_consensus.py` (``08_ranking_and_consensus.py``)
+     - 00:09.268
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_11_anomalies.py` (``11_anomalies.py``)
+     - 00:08.397
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_weighted_links.py` (``02_weighted_links.py``)
+     - 00:06.368
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_12_temporal_orders.py` (``12_temporal_orders.py``)
+     - 00:05.040
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_dsm_mdm.py` (``06_dsm_mdm.py``)
+     - 00:04.005
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_context_and_anchors.py` (``04_context_and_anchors.py``)
+     - 00:03.277
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_10_component_maps.py` (``10_component_maps.py``)
+     - 00:03.146
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_signed_relations.py` (``03_signed_relations.py``)
+     - 00:02.473
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_cyclic_schema.py` (``05_cyclic_schema.py``)
+     - 00:02.210
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_quickstart.py` (``01_quickstart.py``)
+     - 00:01.949
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_cells_and_capacity.py` (``07_cells_and_capacity.py``)
+     - 00:01.737
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_mcdm_conflict_map.py` (``09_mcdm_conflict_map.py``)
+     - 00:01.179
+     - 0.0

@@ -1,0 +1,15 @@
+﻿cocross.weights.apply\_transform
+================================
+
+.. currentmodule:: cocross.weights
+
+.. autofunction:: apply_transform
+
+.. include:: /api/book_links/cocross.weights.apply_transform.rst
+
+.. minigallery:: cocross.weights.apply_transform cocross.apply_transform
+   :add-heading: Examples that use apply_transform
+
+.. raw:: html
+
+    <div class="clearer"></div>

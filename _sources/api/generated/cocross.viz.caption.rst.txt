@@ -1,0 +1,15 @@
+﻿cocross.viz.caption
+===================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: caption
+
+.. include:: /api/book_links/cocross.viz.caption.rst
+
+.. minigallery:: cocross.viz.caption cocross.caption
+   :add-heading: Examples that use caption
+
+.. raw:: html
+
+    <div class="clearer"></div>

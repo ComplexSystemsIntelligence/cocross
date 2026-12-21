@@ -1,0 +1,15 @@
+﻿cocross.anomaly.structure\_test
+===============================
+
+.. currentmodule:: cocross.anomaly
+
+.. autofunction:: structure_test
+
+.. include:: /api/book_links/cocross.anomaly.structure_test.rst
+
+.. minigallery:: cocross.anomaly.structure_test cocross.structure_test
+   :add-heading: Examples that use structure_test
+
+.. raw:: html
+
+    <div class="clearer"></div>

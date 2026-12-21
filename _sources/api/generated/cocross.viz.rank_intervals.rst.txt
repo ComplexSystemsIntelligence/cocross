@@ -1,0 +1,15 @@
+﻿cocross.viz.rank\_intervals
+===========================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: rank_intervals
+
+.. include:: /api/book_links/cocross.viz.rank_intervals.rst
+
+.. minigallery:: cocross.viz.rank_intervals cocross.rank_intervals
+   :add-heading: Examples that use rank_intervals
+
+.. raw:: html
+
+    <div class="clearer"></div>

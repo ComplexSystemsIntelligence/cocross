@@ -1,0 +1,15 @@
+﻿cocross.order.coarsen
+=====================
+
+.. currentmodule:: cocross.order
+
+.. autofunction:: coarsen
+
+.. include:: /api/book_links/cocross.order.coarsen.rst
+
+.. minigallery:: cocross.order.coarsen cocross.coarsen
+   :add-heading: Examples that use coarsen
+
+.. raw:: html
+
+    <div class="clearer"></div>

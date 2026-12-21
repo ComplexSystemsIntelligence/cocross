@@ -1,0 +1,15 @@
+﻿cocross.viz.rank\_bump
+======================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: rank_bump
+
+.. include:: /api/book_links/cocross.viz.rank_bump.rst
+
+.. minigallery:: cocross.viz.rank_bump cocross.rank_bump
+   :add-heading: Examples that use rank_bump
+
+.. raw:: html
+
+    <div class="clearer"></div>

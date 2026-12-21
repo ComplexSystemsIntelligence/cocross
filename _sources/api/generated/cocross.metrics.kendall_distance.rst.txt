@@ -1,0 +1,15 @@
+﻿cocross.metrics.kendall\_distance
+=================================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: kendall_distance
+
+.. include:: /api/book_links/cocross.metrics.kendall_distance.rst
+
+.. minigallery:: cocross.metrics.kendall_distance cocross.kendall_distance
+   :add-heading: Examples that use kendall_distance
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.context.add\_derived
+============================
+
+.. currentmodule:: cocross.context
+
+.. autofunction:: add_derived
+
+.. include:: /api/book_links/cocross.context.add_derived.rst
+
+.. minigallery:: cocross.context.add_derived cocross.add_derived
+   :add-heading: Examples that use add_derived
+
+.. raw:: html
+
+    <div class="clearer"></div>

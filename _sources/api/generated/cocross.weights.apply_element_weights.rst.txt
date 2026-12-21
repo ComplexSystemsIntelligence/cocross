@@ -1,0 +1,15 @@
+﻿cocross.weights.apply\_element\_weights
+=======================================
+
+.. currentmodule:: cocross.weights
+
+.. autofunction:: apply_element_weights
+
+.. include:: /api/book_links/cocross.weights.apply_element_weights.rst
+
+.. minigallery:: cocross.weights.apply_element_weights cocross.apply_element_weights
+   :add-heading: Examples that use apply_element_weights
+
+.. raw:: html
+
+    <div class="clearer"></div>

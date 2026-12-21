@@ -1,0 +1,15 @@
+﻿cocross.refine.element\_crossings
+=================================
+
+.. currentmodule:: cocross.refine
+
+.. autofunction:: element_crossings
+
+.. include:: /api/book_links/cocross.refine.element_crossings.rst
+
+.. minigallery:: cocross.refine.element_crossings cocross.element_crossings
+   :add-heading: Examples that use element_crossings
+
+.. raw:: html
+
+    <div class="clearer"></div>

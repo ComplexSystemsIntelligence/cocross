@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cocross.rank &#8212; cocross</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=fff36ec1" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/cocross/rank';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://complexsystemsintelligence.github.io/cocross/_modules/cocross/rank.html" />
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">cocross</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../choosing.html">
+    Reordering linked matrices in Python: choosing a package
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/cocross/book/">
+    The book
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/cocross" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/cocross/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../choosing.html">
+    Reordering linked matrices in Python: choosing a package
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/cocross/book/">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/cocross" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/cocross/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">cocross.rank</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for cocross.rank</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Orders read as rankings: direction, Kemeny consensus, intervals and leagues.</span>
+
+<span class="sd">A seriation order has no direction (its reverse is as good), a ranking has</span>
+<span class="sd">one.  :func:`oriented` gives an order the direction of a reference score.</span>
+<span class="sd">Crossing minimisation against a fixed layer is a linear ordering problem: if</span>
+<span class="sd">``C[i, j]`` is the cost of putting ``i`` before ``j``, the best order</span>
+<span class="sd">minimises the sum of ``C[i, j]`` over the pairs in that order.  With the</span>
+<span class="sd">rankings of several voters as the fixed layer this is Kemeny's consensus</span>
+<span class="sd">(:func:`consensus`), which :func:`kemeny_refine` improves by insertion moves</span>
+<span class="sd">from a Borda start.  :func:`rank_intervals` resamples the link weights and</span>
+<span class="sd">refits :class:`~cocross.CoCross` to give every element a rank interval,</span>
+<span class="sd">:func:`leagues` reads cells as leagues, :func:`serialrank` ranks from pairwise</span>
+<span class="sd">comparisons (Fogel, d'Aspremont and Vojnovic, NIPS 2014) and :func:`srd` compares</span>
+<span class="sd">rankings by the sum of ranking differences (Héberger 2010, doi:10.1016/j.trac.2009.09.009).</span>
+<span class="sd">:func:`aggregate` combines the rankings of several judges by Borda, Copeland,</span>
+<span class="sd">median rank, the Markov chain MC4, Kemeny or SerialRank, and</span>
+<span class="sd">:func:`compare_aggregations` puts the methods side by side.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">NamedTuple</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">rankdata</span><span class="p">,</span> <span class="n">spearmanr</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._orders</span><span class="w"> </span><span class="kn">import</span> <span class="n">order_to_pos</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.cells</span><span class="w"> </span><span class="kn">import</span> <span class="n">Cells</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schema</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"oriented"</span><span class="p">,</span>
+    <span class="s2">"crossing_matrix"</span><span class="p">,</span>
+    <span class="s2">"linear_ordering_cost"</span><span class="p">,</span>
+    <span class="s2">"kemeny_refine"</span><span class="p">,</span>
+    <span class="s2">"kemeny_exact"</span><span class="p">,</span>
+    <span class="s2">"consensus"</span><span class="p">,</span>
+    <span class="s2">"rank_intervals"</span><span class="p">,</span>
+    <span class="s2">"leagues"</span><span class="p">,</span>
+    <span class="s2">"serialrank"</span><span class="p">,</span>
+    <span class="s2">"srd"</span><span class="p">,</span>
+    <span class="s2">"srd_random"</span><span class="p">,</span>
+    <span class="s2">"kendall_tau_distance"</span><span class="p">,</span>
+    <span class="s2">"aggregate"</span><span class="p">,</span>
+    <span class="s2">"compare_aggregations"</span><span class="p">,</span>
+    <span class="s2">"Aggregation"</span><span class="p">,</span>
+    <span class="s2">"AGGREGATION_METHODS"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<span class="c1"># --------------------------------------------------------------------- basics</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_as_order</span><span class="p">(</span><span class="n">order</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="n">o</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">o</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">o</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">o</span><span class="p">))):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"an order must be a permutation of 0..n-1"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">o</span>
+
+
+<div class="viewcode-block" id="kendall_tau_distance">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.kendall_tau_distance.html#cocross.rank.kendall_tau_distance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">kendall_tau_distance</span><span class="p">(</span><span class="n">order_a</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">order_b</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">normalized</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Number of element pairs that two orders put in opposite sequence.</span>
+
+<span class="sd">    It equals the number of crossings when the two orders are drawn as two</span>
+<span class="sd">    layers and every element is joined to itself.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    order_a, order_b : sequence of int</span>
+<span class="sd">        Two orders of the same elements (element indices, first to last).</span>
+<span class="sd">    normalized : bool, default False</span>
+<span class="sd">        Divide by the number of pairs, ``n (n - 1) / 2``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        The Kendall tau distance (0 for equal orders).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; kendall_tau_distance([0, 1, 2], [2, 1, 0])</span>
+<span class="sd">    3.0</span>
+<span class="sd">    """</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">_as_order</span><span class="p">(</span><span class="n">order_a</span><span class="p">),</span> <span class="n">_as_order</span><span class="p">(</span><span class="n">order_b</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"orders differ in length"</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="n">seq</span> <span class="o">=</span> <span class="n">order_to_pos</span><span class="p">(</span><span class="n">b</span><span class="p">)[</span><span class="n">a</span><span class="p">]</span>  <span class="c1"># position in b of the elements in a's sequence</span>
+    <span class="n">disc</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">_inversions</span><span class="p">(</span><span class="n">seq</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">disc</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">normalized</span> <span class="k">else</span> <span class="n">disc</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_inversions</span><span class="p">(</span><span class="n">seq</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Number of inversions of an integer sequence (merge sort, O(n log n))."""</span>
+    <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">width</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">buf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">width</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">lo</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">width</span><span class="p">):</span>
+            <span class="n">mid</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">lo</span> <span class="o">+</span> <span class="n">width</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+            <span class="n">hi</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">lo</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">width</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">mid</span> <span class="o">&gt;=</span> <span class="n">hi</span><span class="p">:</span>
+                <span class="n">buf</span><span class="p">[</span><span class="n">lo</span><span class="p">:</span><span class="n">hi</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">lo</span><span class="p">:</span><span class="n">hi</span><span class="p">]</span>
+                <span class="k">continue</span>
+            <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">lo</span><span class="p">:</span><span class="n">mid</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">mid</span><span class="p">:</span><span class="n">hi</span><span class="p">]</span>
+            <span class="c1"># for every element of right: number of elements of left greater than it</span>
+            <span class="n">count</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">left</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+            <span class="n">buf</span><span class="p">[</span><span class="n">lo</span><span class="p">:</span><span class="n">hi</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">arr</span><span class="p">[</span><span class="n">lo</span><span class="p">:</span><span class="n">hi</span><span class="p">],</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"mergesort"</span><span class="p">)</span>
+        <span class="n">arr</span><span class="p">,</span> <span class="n">buf</span> <span class="o">=</span> <span class="n">buf</span><span class="p">,</span> <span class="n">arr</span>
+        <span class="n">width</span> <span class="o">*=</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">count</span>
+
+
+<div class="viewcode-block" id="oriented">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.oriented.html#cocross.rank.oriented">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">oriented</span><span class="p">(</span>
+    <span class="n">order</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">reference_order</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">descending</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Give a direction-free order the direction of a reference.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    order : sequence of int</span>
+<span class="sd">        An order (element indices, first to last).</span>
+<span class="sd">    reference : sequence of float, optional</span>
+<span class="sd">        A score per element (an ideal alternative, a target variable, an</span>
+<span class="sd">        anchor).  With ``descending=True`` the order is turned so that high</span>
+<span class="sd">        scores come first.</span>
+<span class="sd">    reference_order : sequence of int, optional</span>
+<span class="sd">        A reference order instead of scores; the result runs in its direction.</span>
+<span class="sd">    descending : bool, default True</span>
+<span class="sd">        Put high reference scores first (a ranking); False puts them last.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray of int</span>
+<span class="sd">        ``order`` or its reverse, whichever agrees better (Spearman</span>
+<span class="sd">        correlation) with the reference.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; oriented([0, 1, 2], reference=[1.0, 2.0, 3.0]).tolist()</span>
+<span class="sd">    [2, 1, 0]</span>
+<span class="sd">    """</span>
+    <span class="n">o</span> <span class="o">=</span> <span class="n">_as_order</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">reference_order</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ref_pos</span> <span class="o">=</span> <span class="n">order_to_pos</span><span class="p">(</span><span class="n">_as_order</span><span class="p">(</span><span class="n">reference_order</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="o">-</span><span class="n">ref_pos</span>  <span class="c1"># earlier in the reference = higher</span>
+        <span class="n">descending</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="n">reference</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">reference</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">score</span><span class="p">)</span> <span class="o">!=</span> <span class="n">n</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"reference length differs from the order"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"give reference or reference_order"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">score</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">o</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">pos</span> <span class="o">=</span> <span class="n">order_to_pos</span><span class="p">(</span><span class="n">o</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">rho</span> <span class="o">=</span> <span class="n">spearmanr</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">score</span><span class="p">)</span><span class="o">.</span><span class="n">statistic</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">rho</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">o</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="c1"># descending: high score should have small position -&gt; negative correlation wanted</span>
+    <span class="n">want_negative</span> <span class="o">=</span> <span class="n">descending</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">rho</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">want_negative</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">rho</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">want_negative</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">o</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">o</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span></div>
+
+
+
+<span class="c1"># ------------------------------------------------------------ linear ordering</span>
+<div class="viewcode-block" id="crossing_matrix">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.crossing_matrix.html#cocross.rank.crossing_matrix">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">crossing_matrix</span><span class="p">(</span><span class="n">matrix</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">fixed_order</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Pairwise crossing costs of the free layer against a fixed layer.</span>
+
+<span class="sd">    ``C[i, j]`` is the weighted number of crossings between the links of</span>
+<span class="sd">    row ``i`` and the links of row ``j`` when ``i`` is placed before ``j``</span>
+<span class="sd">    and the columns stay in ``fixed_order``.  Minimising the sum of</span>
+<span class="sd">    ``C[i, j]`` over the pairs of an order of the rows is the linear</span>
+<span class="sd">    ordering form of one-sided crossing minimisation.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    matrix : array-like or sparse matrix of shape (n_free, n_fixed)</span>
+<span class="sd">        Link weights; rows are the free layer.  Absolute values are used.</span>
+<span class="sd">    fixed_order : sequence of int, optional</span>
+<span class="sd">        Order of the columns; identity when omitted.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray of shape (n_free, n_free)</span>
+<span class="sd">        The cost matrix (zero diagonal).</span>
+<span class="sd">    """</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">toarray</span><span class="p">())</span> <span class="k">if</span> <span class="n">sp</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>
+    <span class="k">try</span><span class="p">:</span>  <span class="c1"># the core version (cocross.exact) when present: same convention</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.exact</span><span class="w"> </span><span class="kn">import</span> <span class="n">crossing_matrix</span> <span class="k">as</span> <span class="n">_core_cm</span>
+
+        <span class="n">fo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">if</span> <span class="n">fixed_order</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_as_order</span><span class="p">(</span><span class="n">fixed_order</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">_core_cm</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">fo</span><span class="p">),</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>  <span class="c1"># pragma: no cover - core module absent</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">fixed_order</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">w</span><span class="p">[:,</span> <span class="n">_as_order</span><span class="p">(</span><span class="n">fixed_order</span><span class="p">)]</span>
+    <span class="n">excl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">w</span>  <span class="c1"># weight of the columns strictly before each column</span>
+    <span class="c1"># links of i at column p cross links of j at columns q &lt; p</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">w</span> <span class="o">@</span> <span class="n">excl</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">fill_diagonal</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">c</span></div>
+
+
+
+<div class="viewcode-block" id="linear_ordering_cost">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.linear_ordering_cost.html#cocross.rank.linear_ordering_cost">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">linear_ordering_cost</span><span class="p">(</span><span class="n">order</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">cost</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Sum of ``cost[i, j]`` over the pairs with ``i`` before ``j``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    order : sequence of int</span>
+<span class="sd">    cost : array-like of shape (n, n)</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">    """</span>
+    <span class="n">o</span> <span class="o">=</span> <span class="n">_as_order</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="nb">float</span><span class="p">)[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">triu</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="kemeny_refine">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.kemeny_refine.html#cocross.rank.kemeny_refine">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">kemeny_refine</span><span class="p">(</span><span class="n">order</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">cost</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">max_rounds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Insertion local search for the linear ordering problem.</span>
+
+<span class="sd">    Every element in turn is taken out and put back at the position that</span>
+<span class="sd">    minimises the total cost; rounds repeat until no move improves.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    order : sequence of int</span>
+<span class="sd">        Start order.</span>
+<span class="sd">    cost : array-like of shape (n, n)</span>
+<span class="sd">        ``cost[i, j]`` is the cost of placing ``i`` before ``j``.</span>
+<span class="sd">    max_rounds : int, default 50</span>
+<span class="sd">        Maximum number of passes over all elements.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray of int</span>
+<span class="sd">        A locally optimal order (no single insertion improves it).</span>
+<span class="sd">    """</span>
+    <span class="n">o</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">_as_order</span><span class="p">(</span><span class="n">order</span><span class="p">))</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_rounds</span><span class="p">):</span>
+        <span class="n">improved</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">o</span><span class="p">):</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">o</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+            <span class="n">rest</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">o</span><span class="p">[:</span><span class="n">p</span><span class="p">]</span> <span class="o">+</span> <span class="n">o</span><span class="p">[</span><span class="n">p</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:],</span> <span class="nb">int</span><span class="p">)</span>
+            <span class="c1"># cost of inserting x at slot t: sum_{s&lt;t} c[rest_s, x] + sum_{s&gt;=t} c[x, rest_s]</span>
+            <span class="n">before</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(([</span><span class="mf">0.0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">rest</span><span class="p">,</span> <span class="n">x</span><span class="p">])))</span>
+            <span class="n">after</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">rest</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">])[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]))</span>
+            <span class="n">tot</span> <span class="o">=</span> <span class="n">before</span> <span class="o">+</span> <span class="n">after</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">tot</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">tot</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">tot</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">-</span> <span class="mf">1e-12</span><span class="p">:</span>
+                <span class="n">o</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">rest</span><span class="p">[:</span><span class="n">t</span><span class="p">])</span> <span class="o">+</span> <span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">rest</span><span class="p">[</span><span class="n">t</span><span class="p">:])</span>
+                <span class="n">improved</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">improved</span><span class="p">:</span>
+            <span class="k">break</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="kemeny_exact">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.kemeny_exact.html#cocross.rank.kemeny_exact">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">kemeny_exact</span><span class="p">(</span><span class="n">cost</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">max_n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">14</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Exact linear ordering by dynamic programming over subsets.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cost : array-like of shape (n, n)</span>
+<span class="sd">        ``cost[i, j]`` is the cost of placing ``i`` before ``j``.</span>
+<span class="sd">    max_n : int, default 14</span>
+<span class="sd">        Refuse larger problems (the work grows as ``2**n * n``).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray of int</span>
+<span class="sd">        An optimal order.</span>
+<span class="sd">    """</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="n">max_n</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"exact linear ordering is limited to n &lt;= </span><span class="si">{</span><span class="n">max_n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">full</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">n</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">n</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+    <span class="n">choice</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">n</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+    <span class="n">best</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="c1"># cost of appending x after the set S: sum_{i in S} c[i, x]</span>
+    <span class="n">bits</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[(</span><span class="n">s</span> <span class="o">&gt;&gt;</span> <span class="n">i</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">n</span><span class="p">)],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">add</span> <span class="o">=</span> <span class="n">bits</span> <span class="o">@</span> <span class="n">c</span>  <span class="c1"># add[S, x] = sum_{i in S} c[i, x]</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">n</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">best</span><span class="p">[</span><span class="n">s</span><span class="p">])</span> <span class="ow">or</span> <span class="n">s</span> <span class="o">==</span> <span class="n">full</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">s</span> <span class="o">&amp;</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">x</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">s</span> <span class="o">|</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">x</span><span class="p">)</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">best</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">+</span> <span class="n">add</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">x</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">v</span> <span class="o">&lt;</span> <span class="n">best</span><span class="p">[</span><span class="n">t</span><span class="p">]:</span>
+                <span class="n">best</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span>
+                <span class="n">choice</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">full</span>
+    <span class="k">while</span> <span class="n">s</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">choice</span><span class="p">[</span><span class="n">s</span><span class="p">]</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">s</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">out</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="nb">int</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_positions_matrix</span><span class="p">(</span><span class="n">orders</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="n">ords</span> <span class="o">=</span> <span class="p">[</span><span class="n">_as_order</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">orders</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ords</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"give at least one order"</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ords</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="o">!=</span> <span class="n">n</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">ords</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"orders differ in length"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">order_to_pos</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">ords</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="consensus">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.consensus.html#cocross.rank.consensus">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">consensus</span><span class="p">(</span>
+    <span class="n">orders</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">],</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"kemeny"</span><span class="p">,</span>
+    <span class="n">exact_max_n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">9</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Consensus of several orders of the same elements.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    orders : sequence of sequences of int</span>
+<span class="sd">        Orders (element indices, first to last), e.g. one per voter, period</span>
+<span class="sd">        or bootstrap run.</span>
+<span class="sd">    weights : sequence of float, optional</span>
+<span class="sd">        Weight of every order; equal when omitted.</span>
+<span class="sd">    method : {"kemeny", "borda"}, default "kemeny"</span>
+<span class="sd">        ``"borda"`` sorts by weighted mean position; ``"kemeny"`` starts from</span>
+<span class="sd">        Borda and minimises the weighted number of disagreeing pairs</span>
+<span class="sd">        (insertion local search, exact by dynamic programming when</span>
+<span class="sd">        ``n &lt;= exact_max_n``).</span>
+<span class="sd">    exact_max_n : int, default 9</span>
+<span class="sd">        Largest ``n`` solved exactly by :func:`kemeny_exact`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray of int</span>
+<span class="sd">        The consensus order.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; consensus([[0, 1, 2], [0, 2, 1], [0, 1, 2]]).tolist()</span>
+<span class="sd">    [0, 1, 2]</span>
+<span class="sd">    """</span>
+    <span class="n">pos</span> <span class="o">=</span> <span class="n">_positions_matrix</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">pos</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">if</span> <span class="n">weights</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">!=</span> <span class="n">m</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"one weight per order is needed"</span><span class="p">)</span>
+    <span class="n">borda</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">w</span> <span class="o">@</span> <span class="n">pos</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"borda"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">borda</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">!=</span> <span class="s2">"kemeny"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"method must be 'kemeny' or 'borda'"</span><span class="p">)</span>
+    <span class="c1"># cost[i, j] = weight of the orders that put j before i</span>
+    <span class="n">cost</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">pos</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+        <span class="n">cost</span> <span class="o">+=</span> <span class="n">w</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">&lt;</span> <span class="n">p</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="n">exact_max_n</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">kemeny_exact</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="n">max_n</span><span class="o">=</span><span class="n">exact_max_n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">kemeny_refine</span><span class="p">(</span><span class="n">borda</span><span class="p">,</span> <span class="n">cost</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ------------------------------------------------------------------ intervals</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_resample</span><span class="p">(</span><span class="n">schema</span><span class="p">:</span> <span class="s2">"Schema"</span><span class="p">,</span> <span class="n">how</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Schema"</span><span class="p">:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">schema</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">rels</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">schema</span><span class="o">.</span><span class="n">relations</span><span class="p">:</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">tocoo</span><span class="p">(</span><span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">how</span> <span class="o">==</span> <span class="s2">"bootstrap"</span><span class="p">:</span>
+            <span class="c1"># Poisson bootstrap of the links: every link is drawn k ~ Poisson(1) times</span>
+            <span class="n">m</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">data</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">poisson</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">data</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">m</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">data</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">lognormal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">data</span><span class="p">))</span>
+        <span class="n">mm</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+        <span class="n">mm</span><span class="o">.</span><span class="n">eliminate_zeros</span><span class="p">()</span>
+        <span class="n">rels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">r</span><span class="p">)(</span><span class="o">**</span><span class="p">{</span><span class="o">**</span><span class="n">r</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">,</span> <span class="s2">"matrix"</span><span class="p">:</span> <span class="n">mm</span><span class="p">}))</span>
+    <span class="n">s</span><span class="o">.</span><span class="n">relations</span> <span class="o">=</span> <span class="n">rels</span>
+    <span class="k">return</span> <span class="n">s</span>
+
+
+<div class="viewcode-block" id="rank_intervals">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.rank_intervals.html#cocross.rank.rank_intervals">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">rank_intervals</span><span class="p">(</span>
+    <span class="n">schema</span><span class="p">:</span> <span class="s2">"Schema"</span><span class="p">,</span>
+    <span class="n">set_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">n_boot</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+    <span class="n">noise</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"multiplicative"</span><span class="p">,</span>
+    <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span>
+    <span class="n">percentiles</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">95.0</span><span class="p">),</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">cocross_kw</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Rank intervals of the elements of one set under resampled weights.</span>
+
+<span class="sd">    The schema is fitted once; then the link weights are perturbed</span>
+<span class="sd">    ``n_boot`` times, CoCross is refitted, every refitted order is turned to</span>
+<span class="sd">    the direction of the reference (or of the baseline order) and the ranks</span>
+<span class="sd">    are collected.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    schema : Schema</span>
+<span class="sd">    set_name : str</span>
+<span class="sd">        The set to rank.</span>
+<span class="sd">    n_boot : int, default 50</span>
+<span class="sd">        Number of resamples.</span>
+<span class="sd">    noise : {"multiplicative", "bootstrap", "interval", "fuzzy"}, default "multiplicative"</span>
+<span class="sd">        Log-normal multiplicative noise of log-standard deviation ``scale``</span>
+<span class="sd">        on every link, a bootstrap of the links, or (through</span>
+<span class="sd">        :func:`cocross.weights.sample_weights`) interval or fuzzy weights.</span>
+<span class="sd">    scale : float, default 0.2</span>
+<span class="sd">        Spread of the multiplicative noise.</span>
+<span class="sd">    percentiles : tuple of float, default (5, 95)</span>
+<span class="sd">        Lower and upper rank percentiles.</span>
+<span class="sd">    reference : sequence of float, optional</span>
+<span class="sd">        Scores giving the direction (high first); default the baseline order.</span>
+<span class="sd">    random_state : int or None</span>
+<span class="sd">    **cocross_kw</span>
+<span class="sd">        Passed to :class:`~cocross.CoCross` (default ``n_init=2``).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame</span>
+<span class="sd">        One row per element (in baseline rank order) with columns</span>
+<span class="sd">        ``label``, ``rank`` (baseline, 1 = first), ``median``, ``lower``,</span>
+<span class="sd">        ``upper``, ``mean`` and ``width``.  ``attrs["stability"]`` is one</span>
+<span class="sd">        minus the mean normalised Kendall distance of the resampled orders</span>
+<span class="sd">        to the baseline.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.estimator</span><span class="w"> </span><span class="kn">import</span> <span class="n">CoCross</span>
+
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
+    <span class="n">kw</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"n_init"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"random_state"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">31</span><span class="p">))}</span>
+    <span class="n">kw</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">cocross_kw</span><span class="p">)</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">CoCross</span><span class="p">(</span><span class="o">**</span><span class="n">kw</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span><span class="o">.</span><span class="n">orders_</span><span class="p">[</span><span class="n">set_name</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">reference</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="n">oriented</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">reference</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
+    <span class="n">ranks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">n_boot</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+    <span class="n">dist</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n_boot</span><span class="p">)</span>
+    <span class="n">samples</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">how</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"multiplicative"</span><span class="p">:</span> <span class="s2">"lognormal"</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="n">noise</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>  <span class="c1"># the core helper (cocross.weights) when present</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.weights</span><span class="w"> </span><span class="kn">import</span> <span class="n">sample_weights</span>
+
+        <span class="n">samples</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">sample_weights</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n_boot</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="n">how</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">))</span>
+    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>  <span class="c1"># pragma: no cover - helper absent</span>
+        <span class="n">samples</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">samples</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">samples</span><span class="p">)</span> <span class="o">!=</span> <span class="n">n_boot</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s2">"relations"</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">)):</span>
+        <span class="n">samples</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># pragma: no cover</span>
+    <span class="k">if</span> <span class="n">samples</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">how</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"lognormal"</span><span class="p">,</span> <span class="s2">"bootstrap"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"noise must be 'multiplicative' or 'bootstrap'"</span><span class="p">)</span>  <span class="c1"># pragma: no cover</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_boot</span><span class="p">):</span>
+        <span class="n">sb</span> <span class="o">=</span> <span class="n">samples</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="k">if</span> <span class="n">samples</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_resample</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">how</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+        <span class="n">kw</span><span class="p">[</span><span class="s2">"random_state"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">31</span><span class="p">))</span>
+        <span class="n">o</span> <span class="o">=</span> <span class="n">CoCross</span><span class="p">(</span><span class="o">**</span><span class="n">kw</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">sb</span><span class="p">)</span><span class="o">.</span><span class="n">orders_</span><span class="p">[</span><span class="n">set_name</span><span class="p">]</span>
+        <span class="n">o</span> <span class="o">=</span> <span class="n">oriented</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">reference_order</span><span class="o">=</span><span class="n">base</span><span class="p">)</span> <span class="k">if</span> <span class="n">reference</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">oriented</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">reference</span><span class="p">)</span>
+        <span class="n">ranks</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="n">order_to_pos</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">dist</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="n">kendall_tau_distance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">normalized</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">schema</span><span class="o">.</span><span class="n">sets</span><span class="p">[</span><span class="n">set_name</span><span class="p">]</span><span class="o">.</span><span class="n">labels</span>
+    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">ranks</span><span class="p">,</span> <span class="n">percentiles</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"label"</span><span class="p">:</span> <span class="n">labels</span><span class="p">,</span>
+            <span class="s2">"rank"</span><span class="p">:</span> <span class="n">order_to_pos</span><span class="p">(</span><span class="n">base</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s2">"median"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">ranks</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+            <span class="s2">"lower"</span><span class="p">:</span> <span class="n">lo</span><span class="p">,</span>
+            <span class="s2">"upper"</span><span class="p">:</span> <span class="n">hi</span><span class="p">,</span>
+            <span class="s2">"mean"</span><span class="p">:</span> <span class="n">ranks</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"width"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"upper"</span><span class="p">]</span> <span class="o">-</span> <span class="n">df</span><span class="p">[</span><span class="s2">"lower"</span><span class="p">]</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">base</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"index"</span><span class="p">:</span> <span class="s2">"element"</span><span class="p">})</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"stability"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">dist</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">if</span> <span class="n">n_boot</span> <span class="k">else</span> <span class="mf">1.0</span>
+    <span class="k">return</span> <span class="n">df</span></div>
+
+
+
+<span class="c1"># -------------------------------------------------------------------- leagues</span>
+<div class="viewcode-block" id="leagues">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.leagues.html#cocross.rank.leagues">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">leagues</span><span class="p">(</span><span class="n">cells</span><span class="p">:</span> <span class="s2">"Cells"</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">reference</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read the cells of an order as leagues and the order within as rank.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cells : Cells</span>
+<span class="sd">        Result of :func:`cocross.cells.segment` on the ranked set.</span>
+<span class="sd">    model : CoCross or dict of orders, optional</span>
+<span class="sd">        Source of the order; default the order stored in ``cells``.</span>
+<span class="sd">    reference : sequence of float, optional</span>
+<span class="sd">        Scores giving the direction (high first); the league order and the</span>
+<span class="sd">        ranks follow it.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame</span>
+<span class="sd">        One row per element in ranking order with ``element``, ``label``,</span>
+<span class="sd">        ``league`` (1 = top), ``rank_in_league`` and ``rank``.</span>
+<span class="sd">    """</span>
+    <span class="n">on</span> <span class="o">=</span> <span class="n">cells</span><span class="o">.</span><span class="n">on</span>
+    <span class="k">if</span> <span class="n">model</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cells</span><span class="o">.</span><span class="n">order</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">model</span><span class="p">[</span><span class="n">on</span><span class="p">],</span> <span class="nb">int</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">orders_</span><span class="p">[</span><span class="n">on</span><span class="p">],</span> <span class="nb">int</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">reference</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">oriented</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">reference</span><span class="p">)</span>
+    <span class="n">lab</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cells</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="n">on</span><span class="p">],</span> <span class="nb">int</span><span class="p">)</span>
+    <span class="n">seq</span> <span class="o">=</span> <span class="n">lab</span><span class="p">[</span><span class="n">order</span><span class="p">]</span>
+    <span class="c1"># leagues numbered by first appearance along the (oriented) order</span>
+    <span class="n">first</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">seq</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">first</span><span class="p">:</span>
+            <span class="n">first</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">first</span><span class="p">)</span>
+    <span class="n">league</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">first</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="p">)]</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">seq</span><span class="p">])</span>
+    <span class="n">within</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">order</span><span class="p">),</span> <span class="nb">int</span><span class="p">)</span>
+    <span class="n">count</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">league</span><span class="p">):</span>
+        <span class="n">count</span><span class="p">[</span><span class="n">g</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">within</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span><span class="p">[</span><span class="n">g</span><span class="p">]</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">cells</span><span class="o">.</span><span class="n">set_labels</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">on</span><span class="p">)</span> <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span> <span class="s2">"set_labels"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"element"</span><span class="p">:</span> <span class="n">order</span><span class="p">,</span>
+            <span class="s2">"label"</span><span class="p">:</span> <span class="p">[</span><span class="n">labels</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">order</span><span class="p">]</span> <span class="k">if</span> <span class="n">labels</span> <span class="k">else</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">order</span><span class="p">],</span>
+            <span class="s2">"league"</span><span class="p">:</span> <span class="n">league</span><span class="p">,</span>
+            <span class="s2">"rank_in_league"</span><span class="p">:</span> <span class="n">within</span><span class="p">,</span>
+            <span class="s2">"rank"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">order</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="p">}</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="c1"># ----------------------------------------------------------------- SerialRank</span>
+<div class="viewcode-block" id="serialrank">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.serialrank.html#cocross.rank.serialrank">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">serialrank</span><span class="p">(</span><span class="n">pairwise</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">return_scores</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Ranking from pairwise comparisons by spectral seriation (SerialRank).</span>
+
+<span class="sd">    Following Fogel, d'Aspremont and Vojnovic (NIPS 2014), the comparisons</span>
+<span class="sd">    ``C[i, j] = +1`` (``i`` beats ``j``), ``-1`` (``j`` beats ``i``) or ``0``</span>
+<span class="sd">    (tie or missing) give the similarity ``S = (n 1 1^T + C C^T) / 2``,</span>
+<span class="sd">    the number of agreeing comparisons of two items with all others.  The</span>
+<span class="sd">    Fiedler vector of the Laplacian of ``S`` orders the items.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    pairwise : array-like of shape (n, n)</span>
+<span class="sd">        Either a comparison matrix with entries in ``{-1, 0, 1}``, an AHP</span>
+<span class="sd">        reciprocal matrix (``a_ij &gt; 1`` means ``i`` preferred) or any</span>
+<span class="sd">        non-negative win matrix; ``sign(P - P^T)`` is used.  NaN means</span>
+<span class="sd">        missing.</span>
+<span class="sd">    return_scores : bool, default False</span>
+<span class="sd">        Also return the Fiedler vector (oriented so that high is better).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    order : ndarray of int</span>
+<span class="sd">        Items from best to worst.</span>
+<span class="sd">    scores : ndarray, optional</span>
+<span class="sd">        The oriented Fiedler vector.</span>
+<span class="sd">    """</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">pairwise</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">p</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"a square matrix of comparisons is needed"</span><span class="p">)</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">wins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="n">p</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="o">-</span><span class="n">wins</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">wins</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">))</span> <span class="k">if</span> <span class="n">return_scores</span> <span class="k">else</span> <span class="n">order</span>
+    <span class="n">pos_ahp</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">p</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">pos_ahp</span><span class="p">:</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="n">p</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">fill_diagonal</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">order</span><span class="p">,</span> <span class="n">f</span> <span class="o">=</span> <span class="n">_serial_scores</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">if</span> <span class="n">return_scores</span> <span class="k">else</span> <span class="n">order</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_serial_scores</span><span class="p">(</span><span class="n">c</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""SerialRank order and oriented Fiedler vector of a comparison matrix in [-1, 1]."""</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span> <span class="o">+</span> <span class="n">c</span> <span class="o">@</span> <span class="n">c</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+    <span class="n">lap</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span> <span class="o">-</span> <span class="n">s</span>
+    <span class="n">vals</span><span class="p">,</span> <span class="n">vecs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">lap</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">vecs</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="n">wins</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">wins</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="o">-</span><span class="n">f</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">lexsort</span><span class="p">((</span><span class="o">-</span><span class="n">wins</span><span class="p">,</span> <span class="o">-</span><span class="n">f</span><span class="p">)),</span> <span class="n">f</span>
+
+
+<span class="c1"># ------------------------------------------------------------------------ SRD</span>
+<div class="viewcode-block" id="srd">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.srd.html#cocross.rank.srd">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">srd</span><span class="p">(</span>
+    <span class="n">scores_or_orders</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="s2">"mean"</span><span class="p">,</span>
+    <span class="n">from_orders</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">names</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">n_random</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Sum of ranking differences (Héberger 2010, doi:10.1016/j.trac.2009.09.009).</span>
+
+<span class="sd">    Every method (column) ranks the objects (rows); ties get average ranks.</span>
+<span class="sd">    The SRD of a method is the sum over objects of the absolute difference</span>
+<span class="sd">    between its rank and the rank by the reference; it is normalised by the</span>
+<span class="sd">    largest possible value (the reversed ranking) to 0-100.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    scores_or_orders : array-like of shape (n_objects, n_methods), DataFrame or list of orders</span>
+<span class="sd">        Scores per object and method, or a list of orders (element indices,</span>
+<span class="sd">        first to last; position 1 is the best).</span>
+<span class="sd">    reference : {"mean", "median", "max", "min"} or array-like of shape (n_objects,), default "mean"</span>
+<span class="sd">        The reference ranking: a row statistic of the scores (the usual</span>
+<span class="sd">        consensus choice) or given scores.  For orders the row statistic is</span>
+<span class="sd">        taken over positions.</span>
+<span class="sd">    from_orders : bool, optional</span>
+<span class="sd">        Treat the input as a list of orders; guessed when omitted (a list of</span>
+<span class="sd">        permutations).</span>
+<span class="sd">    names : sequence of str, optional</span>
+<span class="sd">        Method names; defaults to the DataFrame columns or ``m0, m1, ...``.</span>
+<span class="sd">    n_random : int, default 0</span>
+<span class="sd">        With a positive value, also compare every SRD with the SRDs of</span>
+<span class="sd">        ``n_random`` random rankings (the CRRN validation of Héberger and</span>
+<span class="sd">        Kollar-Hunek): column ``p_random`` is the share of random rankings</span>
+<span class="sd">        at least as close to the reference.</span>
+<span class="sd">    random_state : int or None</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame</span>
+<span class="sd">        Indexed by method, with ``srd`` and ``srd_normalized`` (0-100)</span>
+<span class="sd">        (and ``p_random``), sorted by ``srd``.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scores_or_orders</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">scores_or_orders</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">scores_or_orders</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span> <span class="k">if</span> <span class="n">names</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+        <span class="n">orders_in</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">from_orders</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">from_orders</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scores_or_orders</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">o</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">o</span><span class="p">)))</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">scores_or_orders</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">from_orders</span><span class="p">:</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">_positions_matrix</span><span class="p">(</span><span class="n">scores_or_orders</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>  <span class="c1"># objects x methods, position (0 = best)</span>
+            <span class="n">orders_in</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">scores_or_orders</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+            <span class="n">orders_in</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"m</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">)]</span> <span class="k">if</span> <span class="n">names</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">reference</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">fns</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"mean"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">fn</span> <span class="o">=</span> <span class="n">fns</span><span class="p">[</span><span class="n">reference</span><span class="p">]</span>
+        <span class="n">ref</span> <span class="o">=</span> <span class="n">fn</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ref</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">reference</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ref</span><span class="p">)</span> <span class="o">!=</span> <span class="n">n</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"reference length differs from the number of objects"</span><span class="p">)</span>
+    <span class="n">ranks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">rankdata</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="n">j</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"average"</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">)])</span>
+    <span class="n">ref_rank</span> <span class="o">=</span> <span class="n">rankdata</span><span class="p">(</span><span class="n">ref</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"average"</span><span class="p">)</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ranks</span> <span class="o">-</span> <span class="n">ref_rank</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">srd_max</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"srd"</span><span class="p">:</span> <span class="n">d</span><span class="p">,</span> <span class="s2">"srd_normalized"</span><span class="p">:</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="n">d</span> <span class="o">/</span> <span class="n">srd_max</span> <span class="k">if</span> <span class="n">srd_max</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">names</span><span class="p">)</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"method"</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"from_orders"</span><span class="p">]</span> <span class="o">=</span> <span class="n">orders_in</span>
+    <span class="k">if</span> <span class="n">n_random</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">rnd</span> <span class="o">=</span> <span class="n">srd_random</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n_random</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">random_state</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">ref_rank</span><span class="p">)</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"p_random"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[(</span><span class="nb">float</span><span class="p">((</span><span class="n">rnd</span> <span class="o">&lt;=</span> <span class="n">v</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rnd</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span>
+                           <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">out</span><span class="p">[</span><span class="s2">"srd_normalized"</span><span class="p">]]</span>
+    <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"srd"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="srd_random">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.srd_random.html#cocross.rank.srd_random">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">srd_random</span><span class="p">(</span>
+    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">n_random</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10000</span><span class="p">,</span>
+    <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Normalised SRD values (0-100) of random rankings of ``n`` objects.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n : int</span>
+<span class="sd">        Number of objects.</span>
+<span class="sd">    n_random : int, default 10000</span>
+<span class="sd">        Number of random rankings.</span>
+<span class="sd">    random_state : int or None</span>
+<span class="sd">    reference : sequence of float, optional</span>
+<span class="sd">        Reference ranks (ties allowed); default ``1..n``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray of shape (n_random,)</span>
+<span class="sd">        The distribution against which an observed SRD is judged.</span>
+<span class="sd">    """</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
+    <span class="n">ref</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="k">if</span> <span class="n">reference</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">reference</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="n">perms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">n_random</span><span class="p">),</span> <span class="n">n</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1.0</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">perms</span> <span class="o">-</span> <span class="n">ref</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">srd_max</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+    <span class="k">return</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="n">d</span> <span class="o">/</span> <span class="n">srd_max</span> <span class="k">if</span> <span class="n">srd_max</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n_random</span><span class="p">))</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------- rank aggregation</span>
+<span class="n">AGGREGATION_METHODS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"borda"</span><span class="p">,</span> <span class="s2">"copeland"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">,</span> <span class="s2">"mc4"</span><span class="p">,</span> <span class="s2">"kemeny"</span><span class="p">,</span> <span class="s2">"serialrank"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="Aggregation">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.Aggregation.html#cocross.rank.Aggregation">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Aggregation</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Result of :func:`aggregate`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    order : ndarray of int</span>
+<span class="sd">        Items from best to worst.</span>
+<span class="sd">    scores : ndarray of float</span>
+<span class="sd">        Score of every item (indexed by item); higher is better.</span>
+<span class="sd">    """</span>
+
+    <span class="n">order</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">scores</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Judgements</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>  <span class="c1"># judges x items, Borda points (n - 1 for the best, ties averaged)</span>
+    <span class="n">pref</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>  <span class="c1"># items x items, weighted share of judges strictly preferring i to j</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>  <span class="c1"># normalised to sum one</span>
+    <span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">beats</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>  <span class="c1"># judges x items x items, 1 where judge k strictly prefers i to j</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_judgements</span><span class="p">(</span><span class="n">rankings</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">weights</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">from_orders</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_Judgements</span><span class="p">:</span>
+    <span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rankings</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">rankings</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">rankings</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
+        <span class="n">from_orders</span> <span class="o">=</span> <span class="kc">False</span> <span class="k">if</span> <span class="n">from_orders</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">from_orders</span>
+    <span class="k">elif</span> <span class="n">from_orders</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">from_orders</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rankings</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">rankings</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">ndim</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">o</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">o</span><span class="p">)))</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">rankings</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">from_orders</span><span class="p">:</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="n">_positions_matrix</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">rankings</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rankings</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">rankings</span><span class="p">))</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">pos</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">pos</span>  <span class="c1"># higher is better</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rankings</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">x</span>
+        <span class="k">if</span> <span class="n">score</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">score</span> <span class="o">=</span> <span class="n">score</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="k">if</span> <span class="n">score</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"give a list of orders or a judges x items score matrix"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">score</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"scores must not contain NaN"</span><span class="p">)</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">score</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">if</span> <span class="n">weights</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">!=</span> <span class="n">m</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"one weight per judge is needed"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">w</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="ow">or</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"weights must be non-negative and not all zero"</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">beats</span> <span class="o">=</span> <span class="p">(</span><span class="n">score</span><span class="p">[:,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">score</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">pref</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"k,kij-&gt;ij"</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">beats</span><span class="p">)</span>
+    <span class="n">points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">rankdata</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"average"</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1.0</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">score</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">_Judgements</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">pref</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">names</span> <span class="ow">or</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"judge_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">)],</span> <span class="n">beats</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sorted</span><span class="p">(</span><span class="n">scores</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">tie</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Items by decreasing score, ties by decreasing ``tie`` and then by index."""</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">lexsort</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">tie</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="mi">12</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_weighted_median</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">weights</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="n">o</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
+    <span class="n">cw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">weights</span><span class="p">[</span><span class="n">o</span><span class="p">])</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="n">o</span><span class="p">][</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">cw</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">cw</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">1e-12</span><span class="p">))])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_mc4</span><span class="p">(</span><span class="n">pref</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">damping</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">pref</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">move</span> <span class="o">=</span> <span class="p">(</span><span class="n">pref</span><span class="o">.</span><span class="n">T</span> <span class="o">&gt;</span> <span class="n">pref</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>  <span class="c1"># move[i, j]: a majority prefers j to i</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">fill_diagonal</span><span class="p">(</span><span class="n">move</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">move</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="n">t</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">diag_indices</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">t</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">damping</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="n">damping</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="n">vals</span><span class="p">,</span> <span class="n">vecs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eig</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">vecs</span><span class="p">[:,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">vals</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)))]</span><span class="o">.</span><span class="n">real</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">v</span> <span class="o">/</span> <span class="n">v</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+
+
+<div class="viewcode-block" id="aggregate">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.aggregate.html#cocross.rank.aggregate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">aggregate</span><span class="p">(</span>
+    <span class="n">rankings</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"borda"</span><span class="p">,</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">from_orders</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">damping</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+    <span class="n">exact_max_n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Aggregation</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Aggregate the rankings of several judges into one ranking.</span>
+
+<span class="sd">    Every judge ranks the same ``n`` items, by an order (best first) or by</span>
+<span class="sd">    scores (higher is better, ties allowed).  The *Borda points* of an item</span>
+<span class="sd">    for a judge are the number of items it beats plus half the items it</span>
+<span class="sd">    ties with (``n - 1`` for the best of a strict order).  ``P[i, j]`` is the</span>
+<span class="sd">    weighted share of judges that strictly prefer ``i`` to ``j``.</span>
+
+<span class="sd">    ``"borda"``</span>
+<span class="sd">        score = weighted mean Borda points.</span>
+<span class="sd">    ``"copeland"``</span>
+<span class="sd">        score = number of items that ``i`` beats in the weighted pairwise</span>
+<span class="sd">        majority (``P[i, j] &gt; P[j, i]``) minus the number that beat it</span>
+<span class="sd">        (Copeland's method; Saari and Merlin 1996, doi:10.1007/bf01212012).</span>
+<span class="sd">    ``"median"``</span>
+<span class="sd">        score = ``n - 1`` minus the weighted median position (0 = first).</span>
+<span class="sd">    ``"mc4"``</span>
+<span class="sd">        the Markov chain MC4 of Dwork, Kumar, Naor and Sivakumar (2001,</span>
+<span class="sd">        doi:10.1145/371920.372165): from item ``i`` pick an item ``j``</span>
+<span class="sd">        uniformly; move to ``j`` when a majority of the judges that separate</span>
+<span class="sd">        the two prefer ``j``, else stay.  The score is the stationary</span>
+<span class="sd">        probability.  A uniform jump with probability ``damping`` (as in</span>
+<span class="sd">        PageRank) makes the chain ergodic, so every item gets a positive</span>
+<span class="sd">        score.</span>
+<span class="sd">    ``"kemeny"``</span>
+<span class="sd">        the order minimising the weighted number of judge-pair</span>
+<span class="sd">        disagreements (the Kemeny-Young consensus, Young and Levenglick</span>
+<span class="sd">        1978, doi:10.1137/0135023): exact by dynamic programming over</span>
+<span class="sd">        subsets up to ``exact_max_n`` items (:func:`kemeny_exact`), else</span>
+<span class="sd">        insertion local search from Borda (:func:`kemeny_refine`); score =</span>
+<span class="sd">        ``n - 1 - position``.</span>
+<span class="sd">    ``"serialrank"``</span>
+<span class="sd">        spectral seriation of the comparison matrix ``C = P - P^T``</span>
+<span class="sd">        (Fogel, d'Aspremont and Vojnovic 2014, NeurIPS 27; :func:`serialrank`):</span>
+<span class="sd">        the similarity ``(n + C C^T) / 2`` keeps the size of the majorities;</span>
+<span class="sd">        score = the oriented Fiedler vector of its Laplacian.</span>
+
+<span class="sd">    Ties in the score are broken by the Borda score, then by item index.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    rankings : list of orders, array-like or DataFrame of shape (n_judges, n_items)</span>
+<span class="sd">        Orders (item indices, best first) or a judges x items score matrix.</span>
+<span class="sd">    method : {"borda", "copeland", "median", "mc4", "kemeny", "serialrank"}, default "borda"</span>
+<span class="sd">    weights : array-like of shape (n_judges,), optional</span>
+<span class="sd">        Weight of every judge; equal when omitted.</span>
+<span class="sd">    from_orders : bool, optional</span>
+<span class="sd">        Read ``rankings`` as orders; guessed when omitted (a list of</span>
+<span class="sd">        permutations is read as orders, an array or DataFrame as scores).</span>
+<span class="sd">    damping : float, default 0.05</span>
+<span class="sd">        Probability of the uniform jump of MC4.</span>
+<span class="sd">    exact_max_n : int, default 12</span>
+<span class="sd">        Largest number of items solved exactly by ``"kemeny"``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Aggregation</span>
+<span class="sd">        ``order`` (best first) and ``scores`` (per item, higher is better).</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Dwork, C., Kumar, R., Naor, M. and Sivakumar, D. (2001). Rank aggregation</span>
+<span class="sd">    methods for the Web. *Proceedings of the 10th International Conference on</span>
+<span class="sd">    World Wide Web*. doi:10.1145/371920.372165</span>
+
+<span class="sd">    Young, H. P. and Levenglick, A. (1978). A consistent extension of</span>
+<span class="sd">    Condorcet's election principle. *SIAM J. Applied Mathematics*.</span>
+<span class="sd">    doi:10.1137/0135023</span>
+
+<span class="sd">    Saari, D. G. and Merlin, V. R. (1996). The Copeland method I.</span>
+<span class="sd">    *Economic Theory*. doi:10.1007/bf01212012</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    Three judges rank four items.  Borda points are 3, 2, 1, 0 by position;</span>
+<span class="sd">    item 0 collects 3 + 3 + 2 = 8 points, item 1 gets 2 + 1 + 3 = 6.</span>
+
+<span class="sd">    &gt;&gt;&gt; judges = [[0, 1, 2, 3], [0, 2, 1, 3], [1, 0, 3, 2]]</span>
+<span class="sd">    &gt;&gt;&gt; res = aggregate(judges, "borda")</span>
+<span class="sd">    &gt;&gt;&gt; res.order.tolist(), (3 * res.scores).round(6).tolist()</span>
+<span class="sd">    ([0, 1, 2, 3], [8.0, 6.0, 3.0, 1.0])</span>
+<span class="sd">    &gt;&gt;&gt; aggregate(judges, "copeland").scores.tolist()</span>
+<span class="sd">    [3.0, 1.0, -1.0, -3.0]</span>
+<span class="sd">    &gt;&gt;&gt; aggregate(judges, "kemeny").order.tolist()</span>
+<span class="sd">    [0, 1, 2, 3]</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">AGGREGATION_METHODS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"method must be one of </span><span class="si">{</span><span class="n">AGGREGATION_METHODS</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="nb">float</span><span class="p">(</span><span class="n">damping</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"damping must be in [0, 1)"</span><span class="p">)</span>
+    <span class="n">jd</span> <span class="o">=</span> <span class="n">_judgements</span><span class="p">(</span><span class="n">rankings</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">from_orders</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">jd</span><span class="o">.</span><span class="n">pref</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">borda</span> <span class="o">=</span> <span class="n">jd</span><span class="o">.</span><span class="n">weights</span> <span class="o">@</span> <span class="n">jd</span><span class="o">.</span><span class="n">points</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Aggregation</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">borda</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"borda"</span><span class="p">:</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="n">borda</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"copeland"</span><span class="p">:</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">jd</span><span class="o">.</span><span class="n">pref</span> <span class="o">-</span> <span class="n">jd</span><span class="o">.</span><span class="n">pref</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"median"</span><span class="p">:</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">jd</span><span class="o">.</span><span class="n">points</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">_weighted_median</span><span class="p">(</span><span class="n">pos</span><span class="p">[:,</span> <span class="n">i</span><span class="p">],</span> <span class="n">jd</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)])</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"mc4"</span><span class="p">:</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="n">_mc4</span><span class="p">(</span><span class="n">jd</span><span class="o">.</span><span class="n">pref</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">damping</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"kemeny"</span><span class="p">:</span>
+        <span class="n">cost</span> <span class="o">=</span> <span class="n">jd</span><span class="o">.</span><span class="n">pref</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>  <span class="c1"># cost[i, j]: share of judges preferring j, i.e. against i before j</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">_sorted</span><span class="p">(</span><span class="n">borda</span><span class="p">,</span> <span class="n">borda</span><span class="p">)</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">kemeny_exact</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="n">max_n</span><span class="o">=</span><span class="n">exact_max_n</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="n">exact_max_n</span> <span class="k">else</span> <span class="n">kemeny_refine</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">cost</span><span class="p">)</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-</span> <span class="n">order_to_pos</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Aggregation</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="nb">int</span><span class="p">),</span> <span class="n">scores</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>  <span class="c1"># serialrank</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">jd</span><span class="o">.</span><span class="n">pref</span> <span class="o">-</span> <span class="n">jd</span><span class="o">.</span><span class="n">pref</span><span class="o">.</span><span class="n">T</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">scores</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">scores</span> <span class="o">=</span> <span class="n">_serial_scores</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Aggregation</span><span class="p">(</span><span class="n">_sorted</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">borda</span><span class="p">),</span> <span class="n">scores</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="compare_aggregations">
+<a class="viewcode-back" href="../../api/generated/cocross.rank.compare_aggregations.html#cocross.rank.compare_aggregations">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compare_aggregations</span><span class="p">(</span>
+    <span class="n">rankings</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">methods</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">from_orders</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">damping</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+    <span class="n">exact_max_n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compare rank aggregation methods on the same judges.</span>
+
+<span class="sd">    For every method the aggregated order is compared with every judge by</span>
+<span class="sd">    the Kendall distance: the number of item pairs that the aggregate puts</span>
+<span class="sd">    in one sequence while the judge strictly prefers the other (ties of the</span>
+<span class="sd">    judge never count).  The Kemeny cost is the weighted sum of these</span>
+<span class="sd">    distances (weights scaled to sum to the number of judges, so equal</span>
+<span class="sd">    weights give the plain sum); the Kemeny order has the smallest one.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    rankings : list of orders, array-like or DataFrame of shape (n_judges, n_items)</span>
+<span class="sd">        As in :func:`aggregate`.</span>
+<span class="sd">    methods : sequence of str, optional</span>
+<span class="sd">        Methods to compare; all of :data:`AGGREGATION_METHODS` by default.</span>
+<span class="sd">    weights : array-like of shape (n_judges,), optional</span>
+<span class="sd">    from_orders : bool, optional</span>
+<span class="sd">    damping : float, default 0.05</span>
+<span class="sd">    exact_max_n : int, default 12</span>
+<span class="sd">        As in :func:`aggregate`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame</span>
+<span class="sd">        One row per method: ``kemeny_cost``, ``kendall_mean`` (weighted mean</span>
+<span class="sd">        distance to the judges), ``kendall_max`` (the worst judge), ``top``</span>
+<span class="sd">        (the first item), ``to_kemeny`` (distance to the Kemeny order, when</span>
+<span class="sd">        it is among the methods) and one column per judge.  ``attrs["orders"]``</span>
+<span class="sd">        and ``attrs["scores"]`` hold the orders and scores per method.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; judges = [[0, 1, 2, 3], [0, 2, 1, 3], [1, 0, 3, 2]]</span>
+<span class="sd">    &gt;&gt;&gt; tab = compare_aggregations(judges, ["borda", "kemeny"])</span>
+<span class="sd">    &gt;&gt;&gt; tab.loc["kemeny", ["judge_0", "judge_1", "judge_2", "kemeny_cost"]].tolist()</span>
+<span class="sd">    [0.0, 1.0, 2.0, 3.0]</span>
+<span class="sd">    """</span>
+    <span class="n">meths</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">AGGREGATION_METHODS</span><span class="p">)</span> <span class="k">if</span> <span class="n">methods</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">methods</span><span class="p">)</span>
+    <span class="n">jd</span> <span class="o">=</span> <span class="n">_judgements</span><span class="p">(</span><span class="n">rankings</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">from_orders</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">jd</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">orders</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">scores</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">meth</span> <span class="ow">in</span> <span class="n">meths</span><span class="p">:</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">aggregate</span><span class="p">(</span><span class="n">rankings</span><span class="p">,</span> <span class="n">meth</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">from_orders</span><span class="o">=</span><span class="n">from_orders</span><span class="p">,</span> <span class="n">damping</span><span class="o">=</span><span class="n">damping</span><span class="p">,</span>
+                        <span class="n">exact_max_n</span><span class="o">=</span><span class="n">exact_max_n</span><span class="p">)</span>
+        <span class="n">orders</span><span class="p">[</span><span class="n">meth</span><span class="p">],</span> <span class="n">scores</span><span class="p">[</span><span class="n">meth</span><span class="p">]</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">order</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">scores</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="n">order_to_pos</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">order</span><span class="p">)</span>
+        <span class="n">before</span> <span class="o">=</span> <span class="p">(</span><span class="n">pos</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">pos</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>  <span class="c1"># before[i, j]: i ahead of j</span>
+        <span class="n">dist</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ij,kji-&gt;k"</span><span class="p">,</span> <span class="n">before</span><span class="p">,</span> <span class="n">jd</span><span class="o">.</span><span class="n">beats</span><span class="p">)</span>  <span class="c1"># judge k prefers j to i although i is ahead</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">meth</span><span class="p">,</span> <span class="nb">float</span><span class="p">((</span><span class="n">jd</span><span class="o">.</span><span class="n">weights</span> <span class="o">*</span> <span class="n">m</span><span class="p">)</span> <span class="o">@</span> <span class="n">dist</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">jd</span><span class="o">.</span><span class="n">weights</span> <span class="o">@</span> <span class="n">dist</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">dist</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span>
+                     <span class="nb">int</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">order</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="o">*</span><span class="n">dist</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"method"</span><span class="p">,</span> <span class="s2">"kemeny_cost"</span><span class="p">,</span> <span class="s2">"kendall_mean"</span><span class="p">,</span> <span class="s2">"kendall_max"</span><span class="p">,</span> <span class="s2">"top"</span><span class="p">,</span> <span class="o">*</span><span class="n">jd</span><span class="o">.</span><span class="n">names</span><span class="p">]</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">cols</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"method"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"kemeny"</span> <span class="ow">in</span> <span class="n">orders</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"to_kemeny"</span><span class="p">,</span> <span class="p">[</span><span class="n">kendall_tau_distance</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">orders</span><span class="p">[</span><span class="s2">"kemeny"</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">index</span><span class="p">])</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"orders"</span><span class="p">]</span> <span class="o">=</span> <span class="n">orders</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"scores"</span><span class="p">]</span> <span class="o">=</span> <span class="n">scores</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

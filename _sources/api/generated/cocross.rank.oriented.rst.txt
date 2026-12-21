@@ -1,0 +1,15 @@
+﻿cocross.rank.oriented
+=====================
+
+.. currentmodule:: cocross.rank
+
+.. autofunction:: oriented
+
+.. include:: /api/book_links/cocross.rank.oriented.rst
+
+.. minigallery:: cocross.rank.oriented cocross.oriented
+   :add-heading: Examples that use oriented
+
+.. raw:: html
+
+    <div class="clearer"></div>
