@@ -223,6 +223,7 @@ def tidy_and_pack(src: pathlib.Path, out: pathlib.Path) -> None:
         t = QOP_RE.sub(lambda m: m.group(1) + TEXT_RE.sub(
             lambda x: x.group(1) + (f"<mi>{x.group(2).strip()}</mi>" if x.group(2).strip() else x.group(2)),
             m.group(2)) + m.group(3), t)
+        t = t.replace("<title></title>", "<title>Seeing Structure in Linked Tables: Co-Ordering Many Matrices by Crossing Minimisation</title>")
         if t != s:
             page.write_text(t, encoding="utf-8")
     opf = src / "OEBPS" / "content.opf"
