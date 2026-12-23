@@ -64,16 +64,16 @@ with their families of parts and three entries outside the groups.</span> </span
 <!-- l. 16 --><p class="indent">   Nothing was added and nothing was removed. The structure was in the table
 all along, and the only thing that changed is where each row and each column is
 drawn. This is the idea of the reorderable matrix, which Jacques Bertin made
-into a working method of graphical analysis [<a id="x3-7002"></a><a href="bibliography.html#cite.0@bertin:1983">5</a>]. Bertin printed each row of a
+into a working method of graphical analysis [<a id="x3-7002"></a><a href="#cite.0@bertin:1983">5</a>]. Bertin printed each row of a
 table on a strip of card, threaded the strips on rods, and moved them by hand
 until similar rows lay next to each other; then he did the same with the columns.
 The method is much older than its name and has been reinvented in many fields:
 in archaeology, where graves are put in the order that makes their artefact types
-appear in contiguous runs [<a id="x3-7003"></a><a href="bibliography.html#cite.0@robinson:1951">6</a>]; in operations research, where the bond
-energy algorithm reorganised data tables [<a id="x3-7004"></a><a href="bibliography.html#cite.0@mccormick:1972">7</a>]; in production engineering,
-where machines and parts are grouped into manufacturing cells [<a id="x3-7005"></a><a href="bibliography.html#cite.0@king:1980">8</a>]; and in
-ecology, psychology and bioinformatics. Liiv [<a id="x3-7006"></a><a href="bibliography.html#cite.0@liiv:2010">9</a>] traces this history, and
-Behrisch and co-authors [<a id="x3-7007"></a><a href="bibliography.html#cite.0@behrisch:2016">10</a>] survey the algorithms that find such orders
+appear in contiguous runs [<a id="x3-7003"></a><a href="#cite.0@robinson:1951">6</a>]; in operations research, where the bond
+energy algorithm reorganised data tables [<a id="x3-7004"></a><a href="#cite.0@mccormick:1972">7</a>]; in production engineering,
+where machines and parts are grouped into manufacturing cells [<a id="x3-7005"></a><a href="#cite.0@king:1980">8</a>]; and in
+ecology, psychology and bioinformatics. Liiv [<a id="x3-7006"></a><a href="#cite.0@liiv:2010">9</a>] traces this history, and
+Behrisch and co-authors [<a id="x3-7007"></a><a href="#cite.0@behrisch:2016">10</a>] survey the algorithms that find such orders
 automatically.
 </p><!-- l. 18 --><p class="indent">   The table of fig. <a href="#x3-7001r1">1.1</a> is too large to reorder by hand on a page, so the rest
 of the chapter works with a smaller one that the reader can check line
@@ -150,7 +150,7 @@ stays a grey mess in every order. Two further remarks will be useful throughout
 the book. An order has no preferred direction: reading all rows and all
 columns backwards shows the same blocks, bands and triangles. And a good
 order is rarely unique: inside a block the order of rows can often change
-without making the picture worse. Chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> returns to these kinds of
+without making the picture worse. Chapter <a href="#x5-600003">3</a> returns to these kinds of
 structure, adds others, and asks how much of each can be seen in the best
 order.
 </p>
@@ -201,7 +201,7 @@ both have horizontal links; a dense block always keeps some crossings.
 Links between groups, by contrast, are avoidable only if the groups are
 placed well, and an exceptional entry that links two groups crosses many
 links on its way. Counting the crossings by hand is tedious but needs
-nothing more than the definition; chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> shows how to count them
+nothing more than the definition; chapter <a href="#x6-790004">4</a> shows how to count them
 fast.
 </p><!-- l. 373 --><p class="indent">   A single exchange of two neighbours already shows how an order improves.
 Figure <a href="#x3-9002r5">1.5</a> starts from the order of the right matrix of fig. <a href="#x3-7008r2">1.2</a>, in which the
@@ -215,7 +215,7 @@ has 11. No pair of orders of this table has fewer: an exact search of the
 package, which uses a bound to avoid trying all 3 628 800 pairs, confirms
 in a fraction of a second that 11 is the minimum. That a swap affects
 only the pair of exchanged elements is the observation on which all the
-algorithms of chapters <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> and <a href="05-ordering-a-single-table.html#x7-1110005">5</a> build: the cost of an order is a sum over pairs,
+algorithms of chapters <a href="#x6-790004">4</a> and <a href="#x7-1110005">5</a> build: the cost of an order is a sum over pairs,
 and each pair contributes according to which of its two elements comes
 first.
 </p>
@@ -279,7 +279,7 @@ cleaner as the crossings fall. The recorded order has 51 crossings and the
 random one 60. How many crossings should one expect from an order
 that knows nothing about the table? The answer depends only on how
 many links each machine and each part has, and for random orders of the
-running example it is 58.5 (chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> derives the formula). Dividing the
+running example it is 58.5 (chapter <a href="#x6-790004">4</a> derives the formula). Dividing the
 crossings of an order by this expectation gives the crossing ratio, the second
 column of numbers in table <a href="#x3-10003r1">1.1</a>. A ratio near one means that the order
 shows no more structure than a random one; the recorded order, with
@@ -396,8 +396,8 @@ says how strongly two elements belong together; an element weight
 <!-- l. 594 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub></math> says
 how much one element matters. A link value of zero means that there is no link.
 A missing value is not a zero: it means that the value is unknown, and
-the book treats such entries as masked rather than absent (chapters <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a>
-and <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>).
+the book treats such entries as masked rather than absent (chapters <a href="#x4-290002">2</a>
+and <a href="#x9-2150007">7</a>).
 </p>
 </div>
 <!-- l. 597 --><p class="indent">   Both kinds of numbers change what a good order is, because
@@ -406,7 +406,7 @@ they change what a crossing costs. When two links with values
 <!-- l. 597 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi></math> cross, the
 crossing counts <!-- l. 597 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi> <mo class="MathClass-bin" stretchy="false">⋅</mo><mi>b</mi></mrow></math>
 instead of one: a crossing of two heavy links is a serious defect of the picture,
-a crossing of two faint ones hardly matters. Chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> discusses this
+a crossing of two faint ones hardly matters. Chapter <a href="#x6-790004">4</a> discusses this
 product rule and its alternatives. Element weights enter in the same way,
 by multiplying the value of every link of an element with the weight of
 the element, so that the links of important elements are kept straight
@@ -445,7 +445,7 @@ and part P3 have moved to the top of the group. The link values have
 chosen, among the orders that are equally good for the binary table, the
 one that keeps the heavy links apart. The order found by co-ordering
 with the element weights of fig. <a href="#x3-11002r9">1.9</a> is M2 M6 M4 M5 M3 M1 for the
-machines, the same as the right panel; chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> shows when element weights
+machines, the same as the right panel; chapter <a href="#x9-2150007">7</a> shows when element weights
 change an order more strongly and how to balance them against the
 links.
 </p>
@@ -473,7 +473,7 @@ named uses (machines and parts), runs (machines and operators) and
 needs (machines and tools). Because one set is shared by all relations,
 the schema is a star with the machines at its centre. Other collections
 form chains, trees or cycles, and some contain tables of a set with itself;
-chapter <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a> introduces these shapes and chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> the matrices that represent
+chapter <a href="#x4-290002">2</a> introduces these shapes and chapter <a href="#x5-600003">3</a> the matrices that represent
 them.
 </p>
 <figure class="figure">
@@ -529,7 +529,7 @@ optimum of each of the three tables at the same time, 22 crossings in total.
 In this small star the machine–part table alone happens to request an
 order that also suits the other two, because it is the most informative of
 the three; with several tables of comparable weight no single table can
-speak for all of them, and chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> shows how the algorithm balances
+speak for all of them, and chapter <a href="#x8-1610006">6</a> shows how the algorithm balances
 them.
 </p>
 <div class="table">
@@ -561,7 +561,7 @@ Because a star cannot be drawn on a line with every leaf next to its
 centre, the machines appear twice, once between parts and operators and
 once between operators and tools; the crossings of each table are written
 above its gap. The tables, the drawing and the crossing counts tell the
-same story, and chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a> presents the other views that the package
+same story, and chapter <a href="#x14-40200012">12</a> presents the other views that the package
 offers.
 </p>
 <figure class="figure">
@@ -681,9 +681,9 @@ have the values 2, 4, 1, 3, and its barycentre on the scale of positions moves f
 5 to 5.1: the distant part P2 now pulls with two operations against the three of
 part P7 at the other end. The same rule orders any number of tables: an
 element of a shared set averages over its partners in all tables at once.
-Chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> explains why sorting by barycentres reduces crossings and what it
-minimises exactly, chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a> compares it with other methods for one
-table, and chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> turns it into the co-ordering algorithm for many
+Chapter <a href="#x6-790004">4</a> explains why sorting by barycentres reduces crossings and what it
+minimises exactly, chapter <a href="#x7-1110005">5</a> compares it with other methods for one
+table, and chapter <a href="#x8-1610006">6</a> turns it into the co-ordering algorithm for many
 tables.
 </p>
 <h3 class="sectionHead"><span class="titlemark">1.8   </span> <a id="x3-140001.8"></a>From an order to cells, and how to read both</h3>
@@ -725,7 +725,7 @@ carries no meaning by itself. Reversing both layers gives a drawing with
 the same crossings, so whether a group appears at the top or at the
 bottom is an accident of the algorithm; only when one set has a natural
 direction, such as importance or time, does the direction become informative
-(chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a>).
+(chapter <a href="#x12-33000010">10</a>).
 </p>
 <figure class="figure">
 <!-- l. 946 --><p class="noindent"><img alt="Figure 1.20" src="main_web8x.svg"/>
@@ -743,7 +743,7 @@ the same places so that the cells line up along the diagonal of the table. The
 package chooses the cuts by dynamic programming so as to maximise a quality
 measure of the cells; the default measure, grouping efficacy, rewards links
 inside the cells and penalises both links outside them and empty squares
-inside them [<a id="x3-14003"></a><a href="bibliography.html#cite.0@kumar:1990">11</a>]. Chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a> defines this and other measures and the
+inside them [<a id="x3-14003"></a><a href="#cite.0@kumar:1990">11</a>]. Chapter <a href="#x11-2890009">9</a> defines this and other measures and the
 algorithm. The listing below orders the running example alone and cuts it into
 cells, again with the table <span class="ec-lmtt-10x-x-109">W</span> of section <a href="#x3-100001.4">1.4</a>. The schema has two sets
 with labels and one relation; the estimator returns the orders as labels
@@ -808,12 +808,12 @@ links inside each cell, the empty squares (voids) and the share of filled square
 </figure>
 </div>
 <!-- l. 1039 --><p class="indent">   The orders and the cells are the inputs of the last part of the workflow. A
-co-ordered table can be drawn in many ways, and chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a> collects the views.
+co-ordered table can be drawn in many ways, and chapter <a href="#x14-40200012">12</a> collects the views.
 When one set is ordered by importance or by time, an order of another set
-becomes a ranking, and chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a> reads it as one. When one layer holds
+becomes a ranking, and chapter <a href="#x12-33000010">10</a> reads it as one. When one layer holds
 criteria in order of priority and the other alternatives, every crossing is a
-pair of alternatives that two criteria judge differently, and chapter <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011">11</a>
-turns the remaining crossings into a map of conflicts. Chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a> asks
+pair of alternatives that two criteria judge differently, and chapter <a href="#x13-36200011">11</a>
+turns the remaining crossings into a map of conflicts. Chapter <a href="#x15-42600013">13</a> asks
 whether a single link is surprising and whether a table has any structure at
 all.
 </p>
@@ -822,8 +822,8 @@ all.
 table of the book is one of the most studied tables of social science. In the 1930s
 Allison Davis, Burleigh Gardner and Mary Gardner recorded which of eighteen
 women of a town in the American South took part in which of fourteen social
-events over nine months [<a id="x3-15001"></a><a href="bibliography.html#cite.0@davis:1941">12</a>]. The table has 18 rows, 14 columns and 89
-attendances. Breiger [<a id="x3-15002"></a><a href="bibliography.html#cite.0@breiger:1974">13</a>] used it to show the duality of persons and groups:
+events over nine months [<a id="x3-15001"></a><a href="#cite.0@davis:1941">12</a>]. The table has 18 rows, 14 columns and 89
+attendances. Breiger [<a id="x3-15002"></a><a href="#cite.0@breiger:1974">13</a>] used it to show the duality of persons and groups:
 women are similar when they attend the same events, and events are similar
 when the same women attend them. That is exactly the double reading that
 co-ordering offers.
@@ -982,7 +982,7 @@ returned as indices in <span class="ec-lmtt-10x-x-109">orders_</span> and as lab
 and reports the crossings and ratio of each, the bond energy (the sum
 of products of neighbouring entries, which the bond energy algorithm
 maximises) and the time. The crossing minimisers find the fewest crossings; the
-classical methods optimise other criteria, and chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a> explains each of
+classical methods optimise other criteria, and chapter <a href="#x7-1110005">5</a> explains each of
 them.
 </p>
 <!-- l. 120 -->
@@ -1129,11 +1129,11 @@ attendances outside the cells are outlined; most of them fall on the events in t
 middle, which both circles attend.</span> </span></figcaption><!-- tex4ht:label?: x3-26010r24  -->
 </figure>
 <h4 class="subsectionHead"><span class="titlemark">1.10.11   </span> <a id="x3-270001.10.11"></a>What to do next</h4>
-<!-- l. 272 --><p class="noindent">The same steps work for any table of two sets: load it as a schema (chapter <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a>),
+<!-- l. 272 --><p class="noindent">The same steps work for any table of two sets: load it as a schema (chapter <a href="#x4-290002">2</a>),
 co-order it, compare the order with a few alternatives, cut it into cells and
-read the groups, the exceptions and the bridges. Chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> explains
-what the crossings and the ratio measure, chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a> how the cells are
-chosen, and chapter <a href="14-case-studies.html#x16-44200014">14</a> returns to the Southern Women as a full case
+read the groups, the exceptions and the bridges. Chapter <a href="#x6-790004">4</a> explains
+what the crossings and the ratio measure, chapter <a href="#x11-2890009">9</a> how the cells are
+chosen, and chapter <a href="#x16-44200014">14</a> returns to the Southern Women as a full case
 study.
 </p><!-- l. 1061 --><p class="noindent">
 </p>
@@ -1151,28 +1151,28 @@ vocabulary, Part II the algorithms, Part III the extensions and the readings of 
 results, and Part IV applies and evaluates the method.</span>
 </span></figcaption><!-- tex4ht:label?: x3-28001r25  -->
 </figure>
-<!-- l. 1082 --><p class="indent">   Part I lays the foundations. Chapter <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a> shows how linked tables are described
+<!-- l. 1082 --><p class="indent">   Part I lays the foundations. Chapter <a href="#x4-290002">2</a> shows how linked tables are described
 as sets and relations, how they are read from data frames, spreadsheets, graphs
-and RDF knowledge graphs, and which shapes their schemas take. Chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a>
+and RDF knowledge graphs, and which shapes their schemas take. Chapter <a href="#x5-600003">3</a>
 catalogues the kinds of structure that a table can contain and the structured
-block matrices of collections of tables. Chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> defines crossings precisely,
+block matrices of collections of tables. Chapter <a href="#x6-790004">4</a> defines crossings precisely,
 counts them, weights them, explains barycentric coordinates and the energy
 behind them, and derives the expected number of crossings used in the crossing
 ratio.
-</p><!-- l. 1084 --><p class="indent">   Part II turns the ideas into algorithms. Chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a> orders a single table, with
+</p><!-- l. 1084 --><p class="indent">   Part II turns the ideas into algorithms. Chapter <a href="#x7-1110005">5</a> orders a single table, with
 the barycentre and its relatives and with the classical seriation methods, and
-compares them. Chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> co-orders many tables, starting from the star
+compares them. Chapter <a href="#x8-1610006">6</a> co-orders many tables, starting from the star
 algorithm and extending it to chains, trees, cycles and tables of a set with itself,
 including an ordering that keeps cells whole.
-</p><!-- l. 1086 --><p class="indent">   Part III extends the method and reads its results. Chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> treats weights,
-signs and uncertainty, chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a> context tables, anchors and orders that change
-over time, chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a> the cutting of orders into cells, chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a> orders as
-rankings, chapter <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011">11</a> crossings as conflicts in multi-criteria decisions,
-chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a> the catalogue of views, and chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a> anomalies and statistical
+</p><!-- l. 1086 --><p class="indent">   Part III extends the method and reads its results. Chapter <a href="#x9-2150007">7</a> treats weights,
+signs and uncertainty, chapter <a href="#x10-2490008">8</a> context tables, anchors and orders that change
+over time, chapter <a href="#x11-2890009">9</a> the cutting of orders into cells, chapter <a href="#x12-33000010">10</a> orders as
+rankings, chapter <a href="#x13-36200011">11</a> crossings as conflicts in multi-criteria decisions,
+chapter <a href="#x14-40200012">12</a> the catalogue of views, and chapter <a href="#x15-42600013">13</a> anomalies and statistical
 tests.
-</p><!-- l. 1088 --><p class="indent">   Part IV applies and evaluates. Chapter <a href="14-case-studies.html#x16-44200014">14</a> works through case studies from
+</p><!-- l. 1088 --><p class="indent">   Part IV applies and evaluates. Chapter <a href="#x16-44200014">14</a> works through case studies from
 manufacturing, systems engineering, university rankings, social networks,
-knowledge graphs and supply chains, and chapter <a href="15-evaluation-limits-and-software-design.html#x17-47500015">15</a> reports benchmarks,
+knowledge graphs and supply chains, and chapter <a href="#x17-47500015">15</a> reports benchmarks,
 discusses the situations in which co-ordering is the wrong tool and describes the
 design of the software. The appendices give an overview of the software, every
 public function, the data sets and generators, the parameters and the
@@ -1208,7 +1208,7 @@ proofs.
      elements and voids.</li></ul>
 </div>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webch1.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='02-linked-tables-labelled-graphs-and.html'><small>Next</small>Linked tables, labelled graphs and schemas</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-70001.1'>1.1 A table that hides its structure</a></li><li><a href='#x3-80001.2'>1.2 What a good order reveals</a></li><li><a href='#x3-90001.3'>1.3 A table is a drawing</a></li><li><a href='#x3-100001.4'>1.4 Many orders, one table</a></li><li><a href='#x3-110001.5'>1.5 Values on links, weights on elements</a></li><li><a href='#x3-120001.6'>1.6 Several tables that share their sets</a></li><li><a href='#x3-130001.7'>1.7 The barycentre in one picture</a></li><li><a href='#x3-140001.8'>1.8 From an order to cells, and how to read both</a></li><li><a href='#x3-150001.9'>1.9 A first real table: the Southern Women</a></li><li><a href='#x3-160001.10'>1.10 Worked example: a first look at the Southern Women</a></li><li><a href='#x3-280001.11'>1.11 How the book is organised</a></li></ul></nav></aside>

@@ -44,15 +44,15 @@ returns.
 </div>
 <!-- l. 7 --><p class="indent">   Ordering one table is an old problem with two traditions. Graph drawing asks
 for a two-layer drawing of a bipartite graph with few crossings and has produced
-fast heuristics with known guarantees [<a id="x7-111001"></a><a href="bibliography.html#cite.0@junger:1997">37</a>, <a id="x7-111002"></a><a href="bibliography.html#cite.0@eades:1994">40</a>]. Seriation, which grew out of
+fast heuristics with known guarantees [<a id="x7-111001"></a><a href="#cite.0@junger:1997">37</a>, <a id="x7-111002"></a><a href="#cite.0@eades:1994">40</a>]. Seriation, which grew out of
 archaeology, ecology, production flow analysis and statistics, asks for an
 order in which similar rows and similar columns are neighbours, and
-has produced methods that optimise many different criteria [<a id="x7-111003"></a><a href="bibliography.html#cite.0@liiv:2010">9</a>, <a id="x7-111004"></a><a href="bibliography.html#cite.0@behrisch:2016">10</a>]. The
+has produced methods that optimise many different criteria [<a id="x7-111003"></a><a href="#cite.0@liiv:2010">9</a>, <a id="x7-111004"></a><a href="#cite.0@behrisch:2016">10</a>]. The
 two traditions rarely meet, although they work on the same objects.
 This chapter treats both with one vocabulary and one package module,
 <span class="ec-lmtt-10x-x-109">cocross.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a></span>, so that their methods can be run on the same table
 and compared by the same numbers. Everything here concerns a single
-relation; chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> carries the crossing heuristics over to schemas of many
+relation; chapter <a href="#x8-1610006">6</a> carries the crossing heuristics over to schemas of many
 tables, and the reader who knows this chapter will recognise every step
 there.
 </p><!-- l. 9 --><p class="indent">   The crossing number <!-- l. 9 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>π</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>σ</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
@@ -63,9 +63,9 @@ crossing ratio <!-- l. 9 --><math display="inline" xmlns="http://www.w3.org/1998
                                                                      
 
                                                                      
-were introduced in chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>; this chapter uses them without repeating their
+were introduced in chapter <a href="#x6-790004">4</a>; this chapter uses them without repeating their
 definitions. The running example is the six-machine, seven-part table of
-chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a>, with 51 crossings in the recorded order.
+chapter <a href="#x3-60001">1</a>, with 51 crossings in the recorded order.
 </p>
 <h3 class="sectionHead"><span class="titlemark">5.1   </span> <a id="x7-1120005.1"></a>Fixing one side: the one-sided problem</h3>
 <!-- l. 13 --><p class="noindent">The one-sided problem keeps the order of one side of the table fixed and asks for
@@ -73,7 +73,7 @@ the best order of the other side. It is the building block of almost every cross
 heuristic, because a sweep orders one side at a time (section <a href="#x7-1190005.2">5.2</a>), and it
 is a practical problem in its own right whenever one set already has a
 meaningful order: parts listed in catalogue order, years in time order,
-criteria in the order of a standard. Section <a href="04-crossings-and-barycentric-coordinates.html#x6-830004.4">4.4</a> wrote it as a linear ordering
+criteria in the order of a standard. Section <a href="#x6-830004.4">4.4</a> wrote it as a linear ordering
 problem: with the columns fixed, the crossings between the links of two rows
 <!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> and
 <!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>v</mi></math>
@@ -89,7 +89,7 @@ are </p><table class="equation"><tr><td>
 </mrow><mrow><mi>u</mi><mstyle class="text"><mtext> before </mtext></mstyle><mi>v</mi><mstyle class="text"><mtext> in </mtext></mstyle><mi>π</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">uv</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo>
 </mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
 <!-- l. 17 --><p class="indent">   that is, for every pair one of the two orientations is paid for, subject to the
-choices forming an order [<a id="x7-112002"></a><a href="bibliography.html#cite.0@marti:2011">36</a>]. Whatever the order, each pair costs at least the
+choices forming an order [<a id="x7-112002"></a><a href="#cite.0@marti:2011">36</a>]. Whatever the order, each pair costs at least the
 smaller of its two values, which gives the lower bound </p><table class="equation"><tr><td>
 <!-- l. 18 --><p class="indent">
 </p><!-- l. 18 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
@@ -110,7 +110,7 @@ order that pays only green entries reaches the bound and is therefore
 optimal; the order M3, M1, M2, M6, M5, M4 does so. On most tables
 the green entries contradict each other (M1 before M2, M2 before M3
 and M3 before M1, say), the bound cannot be reached, and finding the
-optimum becomes hard: the one-sided problem is NP-hard [<a id="x7-112004"></a><a href="bibliography.html#cite.0@eades:1994">40</a>], as chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>
+optimum becomes hard: the one-sided problem is NP-hard [<a id="x7-112004"></a><a href="#cite.0@eades:1994">40</a>], as chapter <a href="#x6-790004">4</a>
 discussed.
 </p>
 <figure class="figure">
@@ -133,17 +133,17 @@ the cheaper orientation of every pair is shaded green.</span>
 <h4 class="subsectionHead"><span class="titlemark">5.1.1   </span> <a id="x7-1130005.1.1"></a>Barycentre and median</h4>
 <!-- l. 31 --><p class="noindent">The barycentre heuristic gives every free row the mean position of its columns
 and sorts the rows by these means; the median heuristic uses the median position
-instead (chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>). Neither looks at the crossing matrix, which is why they are
+instead (chapter <a href="#x6-790004">4</a>). Neither looks at the crossing matrix, which is why they are
 fast: one pass over the links and one sort. Rows with equal values keep their
 current relative order, and a row without links keeps its place, so that a step
 never moves an element for no reason.
-</p><!-- l. 33 --><p class="indent">   The first half-step of the sweep in chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a> was exactly this barycentre step,
+</p><!-- l. 33 --><p class="indent">   The first half-step of the sweep in chapter <a href="#x3-60001">1</a> was exactly this barycentre step,
 and on the running example it reaches the optimum: the barycentre order M3,
 M1, M2, M5, M6, M4 has 44 crossings, and so has the median order. The
-worst-case guarantees of Eades and Wormald, discussed in section <a href="04-crossings-and-barycentric-coordinates.html#x6-840004.5">4.5</a>, bound the
+worst-case guarantees of Eades and Wormald, discussed in section <a href="#x6-840004.5">4.5</a>, bound the
 median order by three times the optimum and the barycentre order by a factor of
 order <!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mrow><mi>n</mi></mrow></msqrt></math>
-[<a id="x7-113001"></a><a href="bibliography.html#cite.0@eades:1994">40</a>]. These are worst cases; on real tables both are much closer to the
+[<a id="x7-113001"></a><a href="#cite.0@eades:1994">40</a>]. These are worst cases; on real tables both are much closer to the
 optimum, though often not at it, as the experiment at the end of this section
 shows.
 </p><!-- l. 35 --><p class="noindent">
@@ -166,7 +166,7 @@ the added cost is </p><table class="equation"><tr><td>
 </mrow></math></td><td class="eq-no">(5.3)</td></tr></table>
 <!-- l. 41 --><p class="indent">   and all slots are evaluated with two running sums. Algorithm <a href="#x7-114003r1">5.1</a> summarises
 the procedure. It is the insertion heuristic that Jünger and Mutzel included in
-their comparison of two-layer heuristics [<a id="x7-114002"></a><a href="bibliography.html#cite.0@junger:1997">37</a>].
+their comparison of two-layer heuristics [<a id="x7-114002"></a><a href="#cite.0@junger:1997">37</a>].
 </p>
 <p><img alt="Algorithm" class="algobox" src="main_web42x.svg"/><a id="x7-114003r1"></a><a id="x7-114004r2"></a><a id="x7-114005r1"></a><a id="x7-114006r2"></a><a id="x7-114007r3"></a><a id="x7-114008r4"></a><a id="x7-114009r5"></a>
 </p><!-- l. 54 --><p class="indent">   Figure <a href="#x7-114010r2">5.2</a> traces the insertion on the running example. The machines arrive
@@ -205,7 +205,7 @@ other elements keep their orientation. Passes over the order repeat until no swa
 (algorithm <a href="#x7-115002r2">5.2</a>). Sifting is stronger: it takes every element in turn, removes it, computes
 the cost <!-- l. 63 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>f</mi></mrow><mrow><mi>u</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>s</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
 of (<a href="#x7-114001r3">5.3<!-- tex4ht:ref: eq:single:slot  --></a>) for every slot of the remaining order, and puts it back at the cheapest
-slot (algorithm <a href="#x7-115009r3">5.3</a>) [<a id="x7-115001"></a><a href="bibliography.html#cite.0@matuszewski:1999">49</a>]. One move of sifting can carry an element across the
+slot (algorithm <a href="#x7-115009r3">5.3</a>) [<a id="x7-115001"></a><a href="#cite.0@matuszewski:1999">49</a>]. One move of sifting can carry an element across the
 whole order, which a sequence of adjacent swaps can do only if every
 intermediate swap pays off. Both searches never increase the crossings, so in the
 package they start from the barycentre order and can only improve it. They are
@@ -261,8 +261,8 @@ of the whole side is the optimum. The table has
 of a second for <!-- l. 100 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>14</mn></mrow></math>
 and hopeless for <!-- l. 100 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>40</mn></mrow></math>.
 Beyond the subset limit the package solves the linear ordering problem as an
-integer program (<span class="ec-lmtt-10x-x-109">exact.<a class="api" href="../api/generated/cocross.exact.solve_lop.html" title="cocross.exact.solve_lop in the API reference">solve_lop</a></span>, chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>); branch and cut solves instances
-with a few dozen elements routinely [<a id="x7-116002"></a><a href="bibliography.html#cite.0@marti:2011">36</a>, <a id="x7-116003"></a><a href="bibliography.html#cite.0@junger:1997">37</a>]. <span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.one_sided.html" title="cocross.seriate.one_sided in the API reference">one_sided</a>(...,
+integer program (<span class="ec-lmtt-10x-x-109">exact.<a class="api" href="../api/generated/cocross.exact.solve_lop.html" title="cocross.exact.solve_lop in the API reference">solve_lop</a></span>, chapter <a href="#x6-790004">4</a>); branch and cut solves instances
+with a few dozen elements routinely [<a id="x7-116002"></a><a href="#cite.0@marti:2011">36</a>, <a id="x7-116003"></a><a href="#cite.0@junger:1997">37</a>]. <span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.one_sided.html" title="cocross.seriate.one_sided in the API reference">one_sided</a>(...,
 "exact")</span> calls <span class="ec-lmtt-10x-x-109">exact.<a class="api" href="../api/generated/cocross.exact.one_sided_exact.html" title="cocross.exact.one_sided_exact in the API reference">one_sided_exact</a></span>, which chooses between the
 two.
 </p><!-- l. 102 --><p class="indent">   The exact solution has two uses besides small tables. It is the yardstick
@@ -271,7 +271,7 @@ against which the heuristics are measured in section <a href="#x7-1180005.1.6">
 
                                                                      
 step of the exact two-sided method of section <a href="#x7-1210005.2.2">5.2.2</a>. The same linear
-ordering problem, with a different cost matrix, returns in chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a> as the
+ordering problem, with a different cost matrix, returns in chapter <a href="#x12-33000010">10</a> as the
 Kemeny consensus of several rankings, where <span class="ec-lmtt-10x-x-109">exact.<a class="api" href="../api/generated/cocross.exact.solve_lop.html" title="cocross.exact.solve_lop in the API reference">solve_lop</a></span> is used
 unchanged.
 </p><!-- l. 104 --><p class="noindent">
@@ -316,7 +316,7 @@ side="row", weighting=None, signed=False, random_state=None,
 barycentre order), <span class="ec-lmtt-10x-x-109">"exact"</span> or <span class="ec-lmtt-10x-x-109">"anneal"</span>. <span class="ec-lmtt-10x-x-109">side</span>: <span class="ec-lmtt-10x-x-109">"row"</span> orders the rows against
 fixed columns, <span class="ec-lmtt-10x-x-109">"col"</span> the columns against fixed rows. <span class="ec-lmtt-10x-x-109">weighting</span>: a transform of
 <span class="ec-lmtt-10x-x-109">weights.<a class="api" href="../api/generated/cocross.weights.transform_matrix.html" title="cocross.weights.transform_matrix in the API reference">transform_matrix</a></span> applied first (section <a href="#x7-1330005.5">5.5</a>). <span class="ec-lmtt-10x-x-109">signed</span>: mirror rule for
-negative links (chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>). <span class="ec-lmtt-10x-x-109">method_kw</span>: <span class="ec-lmtt-10x-x-109">time_limit</span> (<span class="ec-lmtt-10x-x-109">exact</span>), <span class="ec-lmtt-10x-x-109">n_steps</span>,
+negative links (chapter <a href="#x9-2150007">7</a>). <span class="ec-lmtt-10x-x-109">method_kw</span>: <span class="ec-lmtt-10x-x-109">time_limit</span> (<span class="ec-lmtt-10x-x-109">exact</span>), <span class="ec-lmtt-10x-x-109">n_steps</span>,
 <span class="ec-lmtt-10x-x-109">window</span>, <span class="ec-lmtt-10x-x-109">t_ratio</span> (<span class="ec-lmtt-10x-x-109">anneal</span>). Returns the order of the free side as an array of
                                                                      
 
@@ -378,7 +378,7 @@ result.
 <p><img alt="Algorithm" class="algobox" src="main_web47x.svg"/><a id="x7-119001r4"></a><a id="x7-119002r5"></a><a id="x7-119003r1"></a><a id="x7-119004r2"></a><a id="x7-119005r3"></a><a id="x7-119006r4"></a><a id="x7-119007r5"></a><a id="x7-119008r6"></a><a id="x7-119009r7"></a><a id="x7-119010r8"></a>
 </p><!-- l. 167 --><p class="indent">   Figure <a href="#x7-119011r5">5.5</a> follows the crossing ratio of a 30 by 40 table with four noisy
 blocks during alternation, for 20 random starts (grey) and the spectral
-start of chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> (vermilion). Most of the work is done in the first two
+start of chapter <a href="#x6-790004">4</a> (vermilion). Most of the work is done in the first two
 sweeps, which bring the ratio from about one, the value of a random
 order, to below one half. The runs then settle within a few sweeps at
 different fixed points: the barycentre runs from random starts end between
@@ -403,7 +403,7 @@ of the planted order.</span> </span></figcaption><!-- tex4ht:label?: x7-119011r5
 <!-- l. 176 --><p class="noindent">Because different starts end at different fixed points, the simplest improvement is
 to run the alternation several times and keep the best result. The iterated
 barycentre method, which Jünger and Mutzel found to be the heuristic of choice
-for two free layers (section <a href="04-crossings-and-barycentric-coordinates.html#x6-830004.4">4.4</a>), depends on its start, and <a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference"><span class="ec-lmtt-10x-x-109">seriate</span></a> therefore
+for two free layers (section <a href="#x6-830004.4">4.4</a>), depends on its start, and <a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference"><span class="ec-lmtt-10x-x-109">seriate</span></a> therefore
 restarts it by default with <span class="ec-lmtt-10x-x-109">n_init=8</span>: the first start is the spectral one, the others
 are random.
 </p><!-- l. 178 --><p class="indent">   Figure <a href="#x7-120001r6">5.6</a> quantifies the benefit on four kinds of 30 by 40 tables. Each kind was
@@ -517,7 +517,7 @@ exact.
 <!-- l. 220 --><p class="indent"> </p><figure class="float">
 <a id="x7-121015r1"></a>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 5.1. </span></span><span class="content"><span class="ec-lmr-10">Five orders of the running example with link values, evaluated by the
-four crossing counts of chapter </span><a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span></a> <span class="ec-lmr-10">and by bond energy. The first four orders were
+four crossing counts of chapter </span><a href="#x6-790004"><span class="ec-lmr-10">4</span></a> <span class="ec-lmr-10">and by bond energy. The first four orders were
 computed on the link values (counts) or on the binary pattern; the last by the bond
 energy algorithm.</span> </span></figcaption><!-- tex4ht:label?: x7-121015r1  -->
 <div class="tabular">
@@ -534,7 +534,7 @@ energy algorithm.</span> </span></figcaption><!-- tex4ht:label?: x7-121015r1  --
 <h3 class="sectionHead"><span class="titlemark">5.3   </span> <a id="x7-1220005.3"></a>What to count</h3>
 <!-- l. 227 --><p class="noindent">Every ordering method optimises something, and before methods can be
 compared it must be clear what. The crossing count itself comes in several
-variants (chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>): with link values, a crossing of two links can cost
+variants (chapter <a href="#x6-790004">4</a>): with link values, a crossing of two links can cost
 the product of their values (the default), the smaller or the larger of
 the two, or one regardless of the values (the unit count). Seriation adds
 criteria that look only at neighbouring rows and columns. The choice
@@ -588,10 +588,10 @@ each panel: the crossings of the order under all four rules.</span> </span></fig
 <!-- l. 240 --><p class="indent">   Element weights, such as the volume of a part, can enter the count as well:
 the cost of a crossing is then also multiplied by the weights of the elements at the
 ends of the two links (<span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.crossings.html" title="cocross.metrics.crossings in the API reference">crossings</a>(..., row_weights=...,
-col_weights=...)</span>), and chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> discusses when that is appropriate. For a
+col_weights=...)</span>), and chapter <a href="#x9-2150007">7</a> discusses when that is appropriate. For a
 one-mode table, such as the co-appearances of section <a href="#x7-1370005.6.3">5.6.3</a>, rows and columns
 share one order and the crossings are counted on the drawing with that order on
-both layers (chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>).
+both layers (chapter <a href="#x6-790004">4</a>).
 </p><!-- l. 242 --><p class="indent">   The rule to remember is that a method can only minimise what it sees.
 <a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference"><span class="ec-lmtt-10x-x-109">seriate</span></a> reports the weighted (product) crossings of the input table whatever the
 method saw, so that a method run on a transformed or binarised table is judged
@@ -600,7 +600,7 @@ pair=...)</span> evaluates any order under any rule.
 </p>
 <h4 class="subsectionHead"><span class="titlemark">5.3.2   </span> <a id="x7-1240005.3.2"></a>Bond energy and other neighbour criteria</h4>
 <!-- l. 246 --><p class="noindent">McCormick, Schweitzer and White measured the quality of an order by
-the sum of the products of neighbouring entries [<a id="x7-124001"></a><a href="bibliography.html#cite.0@mccormick:1972">7</a>]. With rows in order
+the sum of the products of neighbouring entries [<a id="x7-124001"></a><a href="#cite.0@mccormick:1972">7</a>]. With rows in order
 <!-- l. 246 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>π</mi></math> and columns
 in order <!-- l. 246 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>σ</mi></math>,
 the bond energy is </p><table class="equation"><tr><td>
@@ -628,12 +628,12 @@ similarity <!-- l. 251 --><math display="inline" xmlns="http://www.w3.org/1998/M
 <!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">uj</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">vj</mi></mrow></msub></mrow></math>,
 and the first depends only on the column order. Maximising bond energy is
 therefore two separate travelling salesman problems, one on the rows
-and one on the columns [<a id="x7-124003"></a><a href="bibliography.html#cite.0@arabie:1990">50</a>] (proposition <a href="e-proofs.html#x22-710002r4">E.4</a>). Two other neighbour
-criteria appear in the comparisons of this chapter. Moran’s I [<a id="x7-124004"></a><a href="bibliography.html#cite.0@moran:1950">51</a>] is the
+and one on the columns [<a id="x7-124003"></a><a href="#cite.0@arabie:1990">50</a>] (proposition <a href="#x22-710002r4">E.4</a>). Two other neighbour
+criteria appear in the comparisons of this chapter. Moran’s I [<a id="x7-124004"></a><a href="#cite.0@moran:1950">51</a>] is the
 spatial autocorrelation of the ordered table on its grid: positive when
 neighbouring entries have similar values. For one-mode tables, the number of
 anti-Robinson events counts the triples that violate the Robinson shape, in
-which values fall away from the diagonal [<a id="x7-124005"></a><a href="bibliography.html#cite.0@robinson:1951">6</a>]; <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.bond_energy.html" title="cocross.metrics.bond_energy in the API reference">bond_energy</a></span>,
+which values fall away from the diagonal [<a id="x7-124005"></a><a href="#cite.0@robinson:1951">6</a>]; <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.bond_energy.html" title="cocross.metrics.bond_energy in the API reference">bond_energy</a></span>,
 <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.morans_i.html" title="cocross.metrics.morans_i in the API reference">morans_i</a></span> and <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.anti_robinson_events.html" title="cocross.metrics.anti_robinson_events in the API reference">anti_robinson_events</a></span> compute the
 three.
 </p><!-- l. 254 --><p class="indent">   Figure <a href="#x7-124006r9">5.9</a> shows how neighbour criteria and crossings part ways. A table
@@ -666,7 +666,7 @@ energy, a neighbour criterion, is almost unchanged; the crossings more than doub
 operations research, ecology and cluster analysis, long before crossings were
 counted. Each has a clear idea and optimises its own criterion, often implicitly.
 They are fast, they are widely available (the R package <span class="ec-lmtt-10x-x-109">seriation</span> offers
-most of them [<a id="x7-125001"></a><a href="bibliography.html#cite.0@hahsler:2008">52</a>, <a id="x7-125002"></a><a href="bibliography.html#cite.0@hahsler:2017">53</a>]), and they are the natural reference against which
+most of them [<a id="x7-125001"></a><a href="#cite.0@hahsler:2008">52</a>, <a id="x7-125002"></a><a href="#cite.0@hahsler:2017">53</a>]), and they are the natural reference against which
 crossing minimisation must be judged. Table <a href="#x7-125003r2">5.2</a> lists all fifteen methods of
 <span class="ec-lmtt-10x-x-109">cocross.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a></span>; the six that have not appeared yet follow one by one, each
 with a small illustration and with what it optimises.
@@ -798,7 +798,7 @@ where it is explained.</span> </span></figcaption><!-- tex4ht:label?: x7-125003r
 </div>
 <h4 class="subsectionHead"><span class="titlemark">5.4.1   </span> <a id="x7-1260005.4.1"></a>Rank order clustering</h4>
 <!-- l. 290 --><p class="noindent">King’s rank order clustering was designed for machine–part tables in production
-flow analysis [<a id="x7-126001"></a><a href="bibliography.html#cite.0@king:1980">8</a>], the setting of the running example. It reads every row of the
+flow analysis [<a id="x7-126001"></a><a href="#cite.0@king:1980">8</a>], the setting of the running example. It reads every row of the
 binary table as a binary number whose leading digit is the first column, sorts the
 rows by these numbers in decreasing order, then reads every column as a binary
 number whose leading digit is the first row and sorts the columns, and repeats
@@ -838,7 +838,7 @@ The fixed point after the iterations.</span>
 <!-- l. 308 --><p class="indent">   Rank order clustering optimises no explicit criterion; its fixed point is a
 lexicographic order that pushes the ones towards the upper left corner. This
 makes it fast and easy to compute by hand, which explains its popularity in cell
-formation [<a id="x7-126009"></a><a href="bibliography.html#cite.0@chandrasekharan:1986">54</a>], but it also makes it fragile. The leading columns dominate the
+formation [<a id="x7-126009"></a><a href="#cite.0@chandrasekharan:1986">54</a>], but it also makes it fragile. The leading columns dominate the
 binary words, so a single stray entry in a leading column moves a row far away,
 and link values are ignored entirely. On nested tables the method produces
 the upper-left staircase, which has more crossings than a random order
@@ -846,7 +846,7 @@ the upper-left staircase, which has more crossings than a random order
 </p>
 <h4 class="subsectionHead"><span class="titlemark">5.4.2   </span> <a id="x7-1270005.4.2"></a>The bond energy algorithm</h4>
 <!-- l. 312 --><p class="noindent">The bond energy algorithm of McCormick, Schweitzer and White maximises the bond
-energy (<a href="#x7-124002r5">5.5<!-- tex4ht:ref: eq:single:bond  --></a>) greedily [<a id="x7-127001"></a><a href="bibliography.html#cite.0@mccormick:1972">7</a>]. Since the criterion splits into a row part and a column part,
+energy (<a href="#x7-124002r5">5.5<!-- tex4ht:ref: eq:single:bond  --></a>) greedily [<a id="x7-127001"></a><a href="#cite.0@mccormick:1972">7</a>]. Since the criterion splits into a row part and a column part,
 the two orders are found separately. For the columns, the bond of two columns is
 <!-- l. 312 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">jl</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
 <!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">il</mi></mrow></msub></mrow></math>,
@@ -891,13 +891,13 @@ run in the opposite direction to their parts. The algorithm orders rows
 and columns independently, so nothing aligns the row sequence with the
 column sequence; this is the effect of fig. <a href="#x7-124006r9">5.9</a> on real data. Arabie and
 Hubert showed that the method is a heuristic for two travelling salesman
-problems and that better tours give higher bond energy [<a id="x7-127009"></a><a href="bibliography.html#cite.0@arabie:1990">50</a>]; better tours do
+problems and that better tours give higher bond energy [<a id="x7-127009"></a><a href="#cite.0@arabie:1990">50</a>]; better tours do
 not cure the misalignment, which lies in the criterion and not in the
 heuristic.
 </p>
 <h4 class="subsectionHead"><span class="titlemark">5.4.3   </span> <a id="x7-1280005.4.3"></a>Spectral seriation</h4>
 <!-- l. 336 --><p class="noindent">Spectral seriation replaces the search for an order by an
-eigenvalue problem [<a id="x7-128001"></a><a href="bibliography.html#cite.0@atkins:1998">24</a>]. For the rows, build the similarity
+eigenvalue problem [<a id="x7-128001"></a><a href="#cite.0@atkins:1998">24</a>]. For the rows, build the similarity
 <!-- l. 336 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>S</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mrow><mo fence="true" form="prefix"> |</mo><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mo fence="true" form="postfix">|</mo></mrow><msup><mrow> <mrow><mo fence="true" form="prefix"> |</mo><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mo fence="true" form="postfix">|</mo></mrow></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></mrow></math>, whose entry
 <!-- l. 336 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">uv</mi></mrow></msub></math> is the shared
 weight of rows <!-- l. 336 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> and
@@ -907,7 +907,7 @@ of <!-- l. 336 --><math display="inline" xmlns="http://www.w3.org/1998/Math/Math
 <!-- l. 336 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>D</mi></mstyle></math>. The eigenvector
 <!-- l. 336 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>f</mi></mstyle></math> of the second smallest
 eigenvalue of <!-- l. 336 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>L</mi></mstyle></math>, the Fiedler
-vector [<a id="x7-128002"></a><a href="bibliography.html#cite.0@fiedler:1973">42</a>], minimises <!-- l. 336 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+vector [<a id="x7-128002"></a><a href="#cite.0@fiedler:1973">42</a>], minimises <!-- l. 336 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
 <!-- nolimits --></mrow><mrow><mi>u</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>v</mi></mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">uv</mi></mrow></msub><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>f</mi></mrow><mrow><mi>u</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>f</mi></mrow><mrow><mi>v</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>
 among unit vectors orthogonal to the constant vector, so similar rows get close values; sorting
 the rows by <!-- l. 336 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>f</mi></mstyle></math>
@@ -919,7 +919,7 @@ the rows can be ordered so that the ones of every column are consecutive, the
 Fiedler vector finds such an order, provided its eigenvalue is simple. The package
 handles every connected component separately and orders runs of tied entries of
 the Fiedler vector recursively, as Atkins’ algorithm prescribes. The relaxation of
-the crossing energy in chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> leads to the same kind of eigenvector on the
+the crossing energy in chapter <a href="#x6-790004">4</a> leads to the same kind of eigenvector on the
                                                                      
 
                                                                      
@@ -952,7 +952,7 @@ rows in the found order, without and with noise.</span> </span></figcaption><!--
 </figure>
 <h4 class="subsectionHead"><span class="titlemark">5.4.4   </span> <a id="x7-1290005.4.4"></a>Reciprocal averaging</h4>
 <!-- l. 359 --><p class="noindent">Reciprocal averaging comes from plant ecology, where tables record which species
-grow at which sites [<a id="x7-129001"></a><a href="bibliography.html#cite.0@hill:1973">41</a>]. Every site gets the average score of its species, weighted
+grow at which sites [<a id="x7-129001"></a><a href="#cite.0@hill:1973">41</a>]. Every site gets the average score of its species, weighted
 by abundance, every species the average score of its sites, and the two steps
 repeat: </p><table class="equation"><tr><td>
 <!-- l. 360 --><p class="indent">
@@ -972,7 +972,7 @@ with positions, reciprocal averaging continues with the scores themselves. Hill
 showed that the iteration converges to the first non-trivial axis of correspondence
 analysis, so the method is an eigenvector method in disguise, and the rescaling to
 <!-- l. 364 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> does
-not change the limit order (proposition <a href="e-proofs.html#x22-712001r7">E.7</a> and the remark after it). The
+not change the limit order (proposition <a href="#x22-712001r7">E.7</a> and the remark after it). The
 package computes that axis directly by a singular value decomposition (<span class="ec-lmtt-10x-x-109">"ra"</span>),
 separately for every connected component.
 </p><!-- l. 366 --><p class="indent">   Figure <a href="#x7-129003r13">5.13</a> runs the iteration with the package’s barycentre numerators and
@@ -1004,7 +1004,7 @@ decided by small differences. The result, M5, M3, M1, M4, M6, M2 for the
 machines, is the barycentre’s order and has 87 weighted crossings against the
 optimum of 84. With more groups, the first axis separates one of them from the
 rest and leaves the others mixed; correspondence analysis then needs further
-axes, which a single order cannot show. Chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> returns to correspondence
+axes, which a single order cannot show. Chapter <a href="#x9-2150007">7</a> returns to correspondence
 analysis as a weighting of count tables.
 </p>
 <h4 class="subsectionHead"><span class="titlemark">5.4.5   </span> <a id="x7-1300005.4.5"></a>Optimal leaf ordering</h4>
@@ -1014,14 +1014,14 @@ orders, because the two branches below every inner node can be swapped. The
 heat maps of genomics order rows and columns by such trees, and Bar-Joseph,
 Gifford and Jaakkola showed how to choose, among all leaf orders compatible
 with the tree, the one that minimises the sum of distances between neighbouring
-leaves, in polynomial time by dynamic programming over the tree [<a id="x7-130001"></a><a href="bibliography.html#cite.0@barjoseph:2001">55</a>]. The
+leaves, in polynomial time by dynamic programming over the tree [<a id="x7-130001"></a><a href="#cite.0@barjoseph:2001">55</a>]. The
 package clusters the rows by average linkage on cosine distances, applies the
 optimal leaf ordering of <span class="ec-lmtt-10x-x-109">scipy</span>, does the same for the columns, and chooses the
 column direction by the crossings. Cosine distance is the default because
 Euclidean distance groups sparse rows by their degree rather than by their
 pattern.
 </p><!-- l. 379 --><p class="indent">   Figure <a href="#x7-130003r14">5.14</a> applies the method to the women of Davis’ Southern Women
-table [<a id="x7-130002"></a><a href="bibliography.html#cite.0@davis:1941">12</a>], introduced in chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a>. The left tree is drawn in the leaf order that
+table [<a id="x7-130002"></a><a href="#cite.0@davis:1941">12</a>], introduced in chapter <a href="#x3-60001">1</a>. The left tree is drawn in the leaf order that
 the clustering returns, the middle one in the optimal leaf order; the trees are the
 same, only branches are swapped. The sum of cosine distances between
 neighbouring women falls from 5.172 to 4.694. The heat map on the right shows
@@ -1049,7 +1049,7 @@ women and events in their optimal leaf orders.</span> </span></figcaption><!-- t
 </figure>
 <h4 class="subsectionHead"><span class="titlemark">5.4.6   </span> <a id="x7-1310005.4.6"></a>Simulated annealing</h4>
 <!-- l. 388 --><p class="noindent">Simulated annealing escapes local optima by accepting some moves that make the
-order worse [<a id="x7-131001"></a><a href="bibliography.html#cite.0@kirkpatrick:1983">56</a>]. A move swaps two elements of one side or moves one element to
+order worse [<a id="x7-131001"></a><a href="#cite.0@kirkpatrick:1983">56</a>]. A move swaps two elements of one side or moves one element to
 another slot, both within a window of ten positions; its effect on the crossings,
 <!-- l. 388 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">Δ</mi></math>,
 is read from the crossing matrix of that side. Improving
@@ -1229,7 +1229,7 @@ The normalising transforms keep the weighted ratio low, but <span class="ec-lmtt
 and columns. The practical advice follows: use <span class="ec-lmtt-10x-x-109">log1p</span> or <span class="ec-lmtt-10x-x-109">rank</span> for counts
 with a long tail, <span class="ec-lmtt-10x-x-109">binary</span> only when presence is all that matters, <span class="ec-lmtt-10x-x-109">chi2</span>
 when the table is a contingency table, and compare orders under the
-original values, as <a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference"><span class="ec-lmtt-10x-x-109">seriate</span></a> does by default. Chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> treats weights in
+original values, as <a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference"><span class="ec-lmtt-10x-x-109">seriate</span></a> does by default. Chapter <a href="#x9-2150007">7</a> treats weights in
 multipartite networks, where the relative weight of whole tables enters as
 well.
 </p>
@@ -1238,10 +1238,10 @@ well.
 <span class="ec-lmtt-10x-x-109">benchmarks/seriation.py</span> of the repository; the figures and numbers of this section
 are read from its result files (<span class="ec-lmtt-10x-x-109">benchmarks/results/seriation_patterns.csv</span>
 and <span class="ec-lmtt-10x-x-109">seriation_real.csv</span>). The script draws the eight kinds of bipartite pattern
-of chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> with four groups, five per cent of the entries flipped and rows and
+of chapter <a href="#x5-600003">3</a> with four groups, five per cent of the entries flipped and rows and
 columns shuffled, at two sizes, 30 by 40 and 200 by 300, with 3 seeds each, and
 adds Davis’ Southern Women and the co-appearance table of Les Misérables
-[<a id="x7-134001"></a><a href="bibliography.html#cite.0@knuth:1993">26</a>], both shuffled.
+[<a id="x7-134001"></a><a href="#cite.0@knuth:1993">26</a>], both shuffled.
 </p><!-- l. 460 --><p class="noindent">
 </p>
 <h4 class="subsectionHead"><span class="titlemark">5.6.1   </span> <a id="x7-1350005.6.1"></a>Crossings on the pattern gallery</h4>
@@ -1331,8 +1331,9 @@ elements).
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 5.4. </span></span><span class="content"><span class="ec-lmr-10">Crossing ratio and bond energy relative to the best method on two
 real tables, means over three shuffles (from </span><span class="ec-lmtt-10">benchmarks/seriation.py</span><span class="ec-lmr-10">).</span> </span></figcaption><!-- tex4ht:label?: x7-137001r4  -->
 <div class="tabular">
-<table class="tabular" id="TBL-18"><colgroup id="TBL-18-1g"><col id="TBL-18-1"/><col id="TBL-18-2"/><col id="TBL-18-3"/><col id="TBL-18-4"/><col id="TBL-18-5"/></colgroup><tr id="TBL-18-1-"><td class="td11" id="TBL-18-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" colspan="2" id="TBL-18-1-2" style="text-align:center; white-space:nowrap;"> <div class="multicolumn" style="text-align:center; white-space:nowrap;"><span class="ec-lmr-10">Davis (18 </span><!-- l. 2 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math> <span class="ec-lmr-10">14)</span></div> </td><td class="td11" colspan="2" id="TBL-18-1-4" style="text-align:center; white-space:nowrap;"> <div class="multicolumn" style="text-align:center; white-space:nowrap;"><span class="ec-lmr-10">Les Misérables (77)</span></div>
-</td></tr><tr id="TBL-18-2-"><td class="td11" id="TBL-18-2-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" colspan="2" id="TBL-18-2-2" style="text-align:right; white-space:nowrap;"></td><td class="td11" colspan="2" id="TBL-18-3-4" style="text-align:right; white-space:nowrap;"></td></tr><tr id="TBL-18-4-"><td class="td11" id="TBL-18-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">method                   </span></td><td class="td11" id="TBL-18-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">ratio  </span></td><td class="td11" id="TBL-18-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">bond  </span></td><td class="td11" id="TBL-18-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">ratio  </span></td><td class="td11" id="TBL-18-4-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">bond  </span></td>
+<table class="tabular" id="TBL-18"><colgroup id="TBL-18-1g"><col id="TBL-18-1"/><col id="TBL-18-2"/><col id="TBL-18-3"/><col id="TBL-18-4"/><col id="TBL-18-5"/></colgroup><tr id="TBL-18-1-"><td class="td11" id="TBL-18-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-18-1-2" style="text-align:right; white-space:nowrap;"></td> <div class="multicolumn" style="text-align:center; white-space:nowrap;"><span class="ec-lmr-10">Davis (18 </span><!-- l. 2 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math> <span class="ec-lmr-10">14)</span></div> <td class="td11" id="TBL-18-1-4" style="text-align:right; white-space:nowrap;"></td> <div class="multicolumn" style="text-align:center; white-space:nowrap;"><span class="ec-lmr-10">Les Misérables (77)</span></div>
+</tr><tr id="TBL-18-2-"><td class="td11" id="TBL-18-2-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-18-2-2" style="text-align:right; white-space:nowrap;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span></tr><tr id="TBL-18-3-"><td class="td11" id="TBL-18-3-1" style="text-align:left; white-space:nowrap;"></td> <td class="td11" id="TBL-18-3-4" style="text-align:right; white-space:nowrap;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span>
+</tr><tr id="TBL-18-4-"><td class="td11" id="TBL-18-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">method                   </span></td><td class="td11" id="TBL-18-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">ratio  </span></td><td class="td11" id="TBL-18-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">bond  </span></td><td class="td11" id="TBL-18-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">ratio  </span></td><td class="td11" id="TBL-18-4-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">bond  </span></td>
 </tr><tr id="TBL-18-5-"><td class="td11" id="TBL-18-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">identity                   </span></td><td class="td11" id="TBL-18-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.943  </span></td><td class="td11" id="TBL-18-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.48  </span></td><td class="td11" id="TBL-18-5-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.025  </span></td><td class="td11" id="TBL-18-5-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.20  </span></td>
 </tr><tr id="TBL-18-6-"><td class="td11" id="TBL-18-6-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">random                   </span></td><td class="td11" id="TBL-18-6-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.941  </span></td><td class="td11" id="TBL-18-6-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.59  </span></td><td class="td11" id="TBL-18-6-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.038  </span></td><td class="td11" id="TBL-18-6-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.26  </span></td></tr><tr id="TBL-18-7-"><td class="td11" id="TBL-18-7-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">degree </span></td><td class="td11" id="TBL-18-7-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.208 </span></td><td class="td11" id="TBL-18-7-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.63 </span></td><td class="td11" id="TBL-18-7-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.830 </span></td><td class="td11" id="TBL-18-7-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.54</span></td>
 </tr><tr id="TBL-18-8-"><td class="td11" id="TBL-18-8-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">barycentre               </span></td><td class="td11" id="TBL-18-8-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.358  </span></td><td class="td11" id="TBL-18-8-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.92  </span></td><td class="td11" id="TBL-18-8-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.260  </span></td><td class="td11" id="TBL-18-8-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.58  </span></td>
@@ -1383,7 +1384,7 @@ local search on top, but they still need about a second at that size (0.424 s fo
 barycentre, 0.895 s for annealing); greedy insertion, which evaluates every slot for
 every element in every sweep, is the slowest at 2.89 s. The exact method needed
 0.4 s for 24 by 32 and is not defined beyond sixty elements per side. For tables of
-tens of thousands of elements, chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> adds multilevel coarsening to the
+tens of thousands of elements, chapter <a href="#x8-1610006">6</a> adds multilevel coarsening to the
 sweeps.
 </p>
 <figure class="figure">
@@ -1398,11 +1399,11 @@ method; dashed and dotted: classical methods.</span> </span></figcaption><!-- te
 the box below. They concern one table; with several tables that share
 sets, the same crossing heuristics carry over, while the classical methods
 do not, because they have no way to take a second table into account
-(chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>).
+(chapter <a href="#x8-1610006">6</a>).
 </p><!-- l. 513 --><p class="indent">   Hahsler, Hornik and Buchta’s <span class="ec-lmtt-10x-x-109">seriation</span> package for R offers a much larger
-collection of criteria and methods for single tables and dissimilarity matrices [<a id="x7-139001"></a><a href="bibliography.html#cite.0@hahsler:2008">52</a>,
-<a id="x7-139002"></a><a href="bibliography.html#cite.0@hahsler:2017">53</a>], and the recent ReorderBench collects reordering methods and a benchmark
-of matrices for visualisation [<a id="x7-139003"></a><a href="bibliography.html#cite.0@zhu:2025">57</a>]; <span class="ec-lmtt-10x-x-109">cocross.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a></span> covers the methods
+collection of criteria and methods for single tables and dissimilarity matrices [<a id="x7-139001"></a><a href="#cite.0@hahsler:2008">52</a>,
+<a id="x7-139002"></a><a href="#cite.0@hahsler:2017">53</a>], and the recent ReorderBench collects reordering methods and a benchmark
+of matrices for visualisation [<a id="x7-139003"></a><a href="#cite.0@zhu:2025">57</a>]; <span class="ec-lmtt-10x-x-109">cocross.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a></span> covers the methods
 most often used, with the crossing count as the common yardstick, and
 <span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.compare.html" title="cocross.seriate.compare in the API reference">compare</a></span> runs any selection of them side by side on one’s own
 table.
@@ -1769,11 +1770,11 @@ all.
 <!-- l. 334 --><p class="noindent">
 </p>
 <h4 class="subsectionHead"><span class="titlemark">5.7.11   </span> <a id="x7-1510005.7.11"></a>What next</h4>
-<!-- l. 336 --><p class="noindent">The ordered table is the input of the cell analysis of chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>, which cuts the
+<!-- l. 336 --><p class="noindent">The ordered table is the input of the cell analysis of chapter <a href="#x11-2890009">9</a>, which cuts the
 two circles and their events into cells and names the women who bridge them. If
 a second table about the same women were available, for instance their
 neighbourhoods, the orders would be found jointly with the co-ordering of
-chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> instead of table by table.
+chapter <a href="#x8-1610006">6</a> instead of table by table.
 </p><!-- l. 2 --><p class="noindent">
 </p>
 <h3 class="sectionHead" id="worked-ch05b"><span class="titlemark">5.8   </span> <a id="x7-1520005.8"></a>Worked example: weighting a count table before ordering</h3><p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/cocross/blob/gh-pages/notebooks/auto_examples/book/ch05b_weighting.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/book/ch05b_weighting.html" target="_blank" rel="noopener">This example in the gallery, with its notebook and script: <code>ch05b_weighting.py</code></a></p>
@@ -2030,7 +2031,7 @@ built around the heaviest links, which is right when the values are on a
 meaningful scale and the heavy links are what matters (flows, costs). For counts
 with a long tail <span class="ec-lmtt-10x-x-109">log1p</span> or <span class="ec-lmtt-10x-x-109">rank</span> keep the groups and serve light and heavy links
 alike. Binarising is right only when presence is all that matters, and then
-preferably with a threshold that removes the noise floor. Chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> carries the
+preferably with a threshold that removes the noise floor. Chapter <a href="#x9-2150007">7</a> carries the
 same choice over to schemas of several tables, where the weight of whole tables
 enters too.
 </p>
@@ -2068,7 +2069,7 @@ enters too.
      values.</li></ul>
 </div>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webch5.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='04-crossings-and-barycentric-coordinates.html'><small>Previous</small>Crossings and barycentric coordinates</a><a class='next' href='06-co-ordering-many-tables.html'><small>Next</small>Co-ordering many tables</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x7-1120005.1'>5.1 Fixing one side: the one-sided problem</a></li><li><a href='#x7-1190005.2'>5.2 Both sides free: ordering by alternation</a></li><li><a href='#x7-1220005.3'>5.3 What to count</a></li><li><a href='#x7-1250005.4'>5.4 Classical seriation methods</a></li><li><a href='#x7-1330005.5'>5.5 Weighting the table before ordering</a></li><li><a href='#x7-1340005.6'>5.6 Which method when</a></li><li><a href='#x7-1400005.7'>5.7 Worked example: comparing ordering methods on the Southern

@@ -26,8 +26,8 @@
 <!-- l. 2 -->
 <h2 class="chapterHead"><span class="titlemark">Chapter 4</span><br/><a id="x6-790004"></a>Crossings and barycentric coordinates</h2>
 <div class="box roadmap">
-<!-- l. 5 --><p class="indent">   Chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a> used crossings as an informal measure of how readable an order is,
-and chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> showed which structures tables of linked sets can hold.
+<!-- l. 5 --><p class="indent">   Chapter <a href="#x3-60001">1</a> used crossings as an informal measure of how readable an order is,
+and chapter <a href="#x5-600003">3</a> showed which structures tables of linked sets can hold.
 This chapter makes the measure precise and builds the tools that every
 algorithm of the book uses. After it the reader can count the crossings
 of any drawing by hand and explain why the package counts them in
@@ -40,11 +40,11 @@ to the Fiedler vector and to correspondence analysis; judge a crossing
 count against its expectation under random orders; count crossings of
 one-mode tables, chains, records and uncertain links; and say what is hard
 about crossing minimisation and what is not. Proofs are collected in
-chapter <a href="e-proofs.html#x22-707000E">E</a>.
+chapter <a href="#x22-707000E">E</a>.
 </p>
 </div>
 <h3 class="sectionHead"><span class="titlemark">4.1   </span> <a id="x6-800004.1"></a>When two links cross</h3>
-<!-- l. 10 --><p class="noindent">A two-layer drawing, introduced in section <a href="01-seeing-structure-by-ordering.html#x3-90001.3">1.3</a>, places the elements of one set on
+<!-- l. 10 --><p class="noindent">A two-layer drawing, introduced in section <a href="#x3-90001.3">1.3</a>, places the elements of one set on
 a line in some order and the elements of a second set on a parallel line
 in another order, and draws every link of the table between them as
 a straight segment. Whether two segments cross depends only on the
@@ -150,7 +150,7 @@ so on. Two links cross exactly when the one that comes earlier in this
 sequence has the larger column position, because the earlier link has the
 earlier row. A pair of entries out of order is called an inversion of the
 sequence, and so the crossing number is the number of inversions of the
-sequence of column positions (proposition <a href="e-proofs.html#x22-708001r1">E.1</a>). Equal entries are not
+sequence of column positions (proposition <a href="#x22-708001r1">E.1</a>). Equal entries are not
 inversions, which is what links sharing a column require, and links sharing a
                                                                      
 
@@ -185,8 +185,8 @@ inversions are added. Barth, Mutzel and Jünger turned this
 idea into the accumulator tree that counts two-layer crossings in
 <!-- l. 122 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>E</mi><mtext class="qopname">log</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>n</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> time
 for <!-- l. 122 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
-columns [<a id="x6-81002"></a><a href="bibliography.html#cite.0@barth:2004">33</a>], and their method made the count a routine step of the layered
-drawing framework of Sugiyama, Tagawa and Toda [<a id="x6-81003"></a><a href="bibliography.html#cite.0@sugiyama:1981">34</a>]. With weighted links
+columns [<a id="x6-81002"></a><a href="#cite.0@barth:2004">33</a>], and their method made the count a routine step of the layered
+drawing framework of Sugiyama, Tagawa and Toda [<a id="x6-81003"></a><a href="#cite.0@sugiyama:1981">34</a>]. With weighted links
 each entry carries its weight, and a merge step adds the product of the weight of
 the placed element and the total weight of the waiting larger ones, which gives
 the weighted count of (<a href="#x6-80002r1">4.1<!-- tex4ht:ref: eq:crossings:def  --></a>).
@@ -262,8 +262,8 @@ example, once in the recorded order and once in an optimal order. In the
 recorded order part P6 takes part in 27 crossings and machine M6 in
 23: their links run across the whole drawing. In the optimal order the
 largest count is 6, for machine M6, and the counts of each layer add up
-to 22 instead of 102. The min–max refinement of chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> lowers the
-largest of these counts, and the element scores of chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a> compare
+to 22 instead of 102. The min–max refinement of chapter <a href="#x8-1610006">6</a> lowers the
+largest of these counts, and the element scores of chapter <a href="#x15-42600013">13</a> compare
 them with their expectation to flag elements whose links do not fit the
 order.
 </p>
@@ -280,7 +280,7 @@ links. The pairwise count grows with the square of the number of links and needs
 45.4 ms for two thousand links, where the inversion count needs 0.91 ms, a
 factor of about 50; a hundred thousand links take 0.06 s. Since every
 algorithm of the book evaluates crossings many times, this speed is what
-makes multi-start, local search and the statistical tests of chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a>
+makes multi-start, local search and the statistical tests of chapter <a href="#x15-42600013">13</a>
 affordable.
 </p>
 <h3 class="sectionHead"><span class="titlemark">4.3   </span> <a id="x6-820004.3"></a>Weighted and signed crossings</h3>
@@ -311,7 +311,7 @@ width shows the link value.</span>
 three parallel links of value 1, so a crossing of a 3-link with a 2-link counts as the
 six crossings of their parallel copies; it is the rule that matches the spring
 energy of section <a href="#x6-850004.6">4.6</a> and that Çakıroğlu and co-authors studied as the
-weighted crossing number [<a id="x6-82002"></a><a href="bibliography.html#cite.0@cakiroglu:2007">35</a>], and it is the default of the package. The
+weighted crossing number [<a id="x6-82002"></a><a href="#cite.0@cakiroglu:2007">35</a>], and it is the default of the package. The
 minimum rule charges what the weaker link loses: a strong link crossed by a
 weak one is barely disturbed, and the crossing costs the weak value.
 The maximum rule charges what the stronger link loses and so protects
@@ -398,7 +398,7 @@ of <!-- l. 233 --><math display="inline" xmlns="http://www.w3.org/1998/Math/Math
 which is the first position, it crosses nothing, and the count is 1: the ends of the
 repulsive link are as far apart as they can be, and the order is rewarded for it.
 The option <span class="ec-lmtt-10x-x-109">signed=True</span> of every crossing function applies the rule, and
-chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> discusses signed tables, their drawings and their pitfalls in
+chapter <a href="#x9-2150007">7</a> discusses signed tables, their drawings and their pitfalls in
 detail.
 </p>
 <figure class="figure">
@@ -463,7 +463,7 @@ them, </p><table class="equation"><tr><td>
 </mrow></math></td><td class="eq-no">(4.3)</td></tr></table>
 <!-- l. 269 --><p class="indent">   Finding the order that minimises a sum of this kind is the linear
 ordering problem, one of the classical problems of combinatorial
-optimisation [<a id="x6-83003"></a><a href="bibliography.html#cite.0@marti:2011">36</a>]. In matrix terms: reordering the rows and columns of
+optimisation [<a id="x6-83003"></a><a href="#cite.0@marti:2011">36</a>]. In matrix terms: reordering the rows and columns of
 <!-- l. 269 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>C</mi></mstyle></math> by
 <!-- l. 269 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>π</mi></math>
 and adding the entries above the diagonal gives
@@ -615,9 +615,9 @@ Mutzel solved the one-sided problem in this form by branch and cut,
 concluded that with one layer fixed heuristics are not needed at the sizes
 they tested, and found that for two free layers the iterated barycentre
 method was the heuristic of choice among those they compared with
-the optima [<a id="x6-83025"></a><a href="bibliography.html#cite.0@junger:1997">37</a>]; the exact solver of Jünger, Jünger and Mutzel for
+the optima [<a id="x6-83025"></a><a href="#cite.0@junger:1997">37</a>]; the exact solver of Jünger, Jünger and Mutzel for
 the PACE 2024 challenge on one-sided crossing minimisation also
-starts from this formulation [<a id="x6-83026"></a><a href="bibliography.html#cite.0@junger:2024">38</a>]. Second, it supplies the lower bound
+starts from this formulation [<a id="x6-83026"></a><a href="#cite.0@junger:2024">38</a>]. Second, it supplies the lower bound
 <!-- l. 370 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
 <!-- nolimits --><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">ab</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">ba</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
 which tells how far any order can be from the optimum without knowing the
@@ -626,7 +626,7 @@ Kemeny consensus of several rankings minimises the number of pairwise
 disagreements with them, which is again a linear ordering problem whose costs
 count, for every pair, the rankings that put it the other way round; Biedl,
 Brandenburg and Deng studied crossing minimisation for sets of permutations
-and its close relation to Kemeny aggregation [<a id="x6-83027"></a><a href="bibliography.html#cite.0@biedl:2006">39</a>], and chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a> uses this
+and its close relation to Kemeny aggregation [<a id="x6-83027"></a><a href="#cite.0@biedl:2006">39</a>], and chapter <a href="#x12-33000010">10</a> uses this
 relation to read co-ordered tables as consensus rankings.
                                                                      
 
@@ -635,13 +635,13 @@ relation to read co-ordered tables as consensus rankings.
 <h3 class="sectionHead"><span class="titlemark">4.5   </span> <a id="x6-840004.5"></a>Barycentric coordinates</h3>
 <!-- l. 374 --><p class="noindent">Exact solutions are out of reach for large layers, and the method that every
 chapter of this book relies on instead is the barycentre heuristic of Sugiyama,
-Tagawa and Toda [<a id="x6-84001"></a><a href="bibliography.html#cite.0@sugiyama:1981">34</a>]: place every free element at the average position of its
-neighbours on the fixed layer and sort. Section <a href="01-seeing-structure-by-ordering.html#x3-130001.7">1.7</a> introduced it as the balance
+Tagawa and Toda [<a id="x6-84001"></a><a href="#cite.0@sugiyama:1981">34</a>]: place every free element at the average position of its
+neighbours on the fixed layer and sort. Section <a href="#x3-130001.7">1.7</a> introduced it as the balance
 point of a ruler and carried out one sweep on the running example. The idea is
 more than a recipe: sorting by the barycentre removes crossings for a reason that
 also shows when it goes wrong, and the barycentre minimises an energy that
 carries over from one table to a whole schema.
-</p><!-- l. 376 --><p class="indent">   Recall the definitions of section <a href="01-seeing-structure-by-ordering.html#x3-130001.7">1.7</a>. The fixed layer has its elements at the scaled
+</p><!-- l. 376 --><p class="indent">   Recall the definitions of section <a href="#x3-130001.7">1.7</a>. The fixed layer has its elements at the scaled
 positions <!-- l. 376 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>p</mi></mrow><mrow><mi>σ</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>j</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>n</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>, with
 positions counted from 0, so that the first element sits at 0 and the last at 1. A free element
 <!-- l. 376 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> linked to some of
@@ -734,7 +734,7 @@ when it comes before, so </p><table class="equation"><tr><td>
 <!-- l. 428 --><p class="indent">   where <!-- l. 428 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>a</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
 <!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">aj</mi></mrow></msub></mrow></math> is the
 weighted degree of <!-- l. 428 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math>
-(proposition <a href="e-proofs.html#x22-709002r3">E.3</a>). Both sums run over the same pairs of neighbours. The crossings
+(proposition <a href="#x22-709002r3">E.3</a>). Both sums run over the same pairs of neighbours. The crossings
 look only at the sign of each difference of positions, the barycentres also at its size.
 Placing <!-- l. 428 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math>
 first is right when the left sum is negative, and sorting by barycentres places
@@ -824,7 +824,7 @@ side="row", weighting=None, signed=False, random_state=None,
 **method_kw)</span>
 </p><!-- l. 487 --><p class="indent">   Orders the free side of a table against a fixed order of the other side.
 <span class="ec-lmtt-10x-x-109">method</span>: <span class="ec-lmtt-10x-x-109">"barycenter"</span>, <span class="ec-lmtt-10x-x-109">"median"</span>, or one of the other one-sided methods of
-chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a> (<span class="ec-lmtt-10x-x-109">"exact"</span> solves the linear ordering problem). <span class="ec-lmtt-10x-x-109">side</span>: <span class="ec-lmtt-10x-x-109">"row"</span>
+chapter <a href="#x7-1110005">5</a> (<span class="ec-lmtt-10x-x-109">"exact"</span> solves the linear ordering problem). <span class="ec-lmtt-10x-x-109">side</span>: <span class="ec-lmtt-10x-x-109">"row"</span>
 when the rows are free. <span class="ec-lmtt-10x-x-109">weighting</span>: a transform of the link values used
 only for ordering. <span class="ec-lmtt-10x-x-109">signed</span>: apply the mirror rule. Returns the order of
 the free side. For a whole schema, <span class="ec-lmtt-10x-x-109">order.<a class="api" href="../api/generated/cocross.order.set_pull.html" title="cocross.order.set_pull in the API reference">set_pull</a>(schema, name, x,
@@ -837,7 +837,7 @@ all sets.
 Eades and Wormald proved that the median rule never produces more than three
 times the optimal number of crossings of the one-sided problem, while the
 barycentre rule can be worse than the optimum by a factor that grows with the
-square root of the number of elements [<a id="x6-84008"></a><a href="bibliography.html#cite.0@eades:1994">40</a>]. On typical tables the picture is the
+square root of the number of elements [<a id="x6-84008"></a><a href="#cite.0@eades:1994">40</a>]. On typical tables the picture is the
 reverse. In 300 random tables of eight free rows and ten fixed columns,
 sorting by barycentres found an optimal order in 54% of the cases and was
 on average 1.2% above the optimum, at worst 12%; the median rule
@@ -849,7 +849,7 @@ links and pays for it only when a few far links pull an element out of its
 group. This is why the package uses barycentres by default, offers the
 median as an option (<span class="ec-lmtt-10x-x-109">method="median"</span> in <span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.one_sided.html" title="cocross.seriate.one_sided in the API reference">one_sided</a></span> and
 <span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a></span>), and repairs the remaining mistakes by local search
-(chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a>).
+(chapter <a href="#x7-1110005">5</a>).
 </p>
 <h3 class="sectionHead"><span class="titlemark">4.6   </span> <a id="x6-850004.6"></a>An energy for every schema</h3>
 <!-- l. 495 --><p class="noindent">The barycentre has a second derivation, and it is the one that carries over from a
@@ -913,7 +913,7 @@ and setting its derivative to zero gives </p><table class="equation"><tr><td>
 <!-- l. 524 --><p class="indent">   the weighted average of the coordinates of all neighbours of
 <!-- l. 524 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> over all relations
 in which <!-- l. 524 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math>
-takes part (proposition <a href="e-proofs.html#x22-711001r5">E.5</a>). With one relation this is (<a href="#x6-84002r4">4.4<!-- tex4ht:ref: eq:crossings:bary  --></a>); with
+takes part (proposition <a href="#x22-711001r5">E.5</a>). With one relation this is (<a href="#x6-84002r4">4.4<!-- tex4ht:ref: eq:crossings:bary  --></a>); with
 several it is the barycentre over all tables that share the set of
 <!-- l. 524 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math>, each table
 weighted by <!-- l. 524 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>m</mi></mrow></msub></math>.
@@ -945,7 +945,7 @@ energy over the coordinates of that set with all other sets fixed, because in a
 two-mode relation the elements of one set are not linked to each other and their
 updates do not interact. Sweeping the sets in turn is therefore block coordinate
 descent on (<a href="#x6-85002r6">4.6<!-- tex4ht:ref: eq:crossings:energy  --></a>), the Gauss–Seidel method. This is the sense in which the star
-algorithm of chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> and all its generalisations to chains, trees and cycles are
+algorithm of chapter <a href="#x8-1610006">6</a> and all its generalisations to chains, trees and cycles are
 one algorithm: a star, a chain and a cycle differ only in which terms
 appear in the energy and in the order in which the sets are visited. A
 one-mode relation puts elements of one set on both ends of a spring;
@@ -979,7 +979,7 @@ does not see, so the energy is no longer guaranteed to fall from sweep to sweep,
 and the package therefore monitors the crossings themselves and keeps the best
 orders seen. The second remedy centres the coordinates to mean zero
 and scales them to unit spread after every half-step. This is reciprocal
-averaging, the iterative form of correspondence analysis [<a id="x6-85006"></a><a href="bibliography.html#cite.0@hill:1973">41</a>], and the
+averaging, the iterative form of correspondence analysis [<a id="x6-85006"></a><a href="#cite.0@hill:1973">41</a>], and the
 right panel shows its coordinates converging: the rows end up in exactly
 their planted order along the band (Kendall distance 0), the order that
 <span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a>(W, "ra")</span> computes directly from the first correspondence
@@ -1000,7 +1000,7 @@ is a generalised eigenvalue problem, </p><table class="equation"><tr><td>
 </mrow></math></td><td class="eq-no">(4.8)</td></tr></table>
 <!-- l. 546 --><p class="indent">   where <!-- l. 546 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math>
 is the matrix of the spring stiffnesses of the whole schema, the
-structured block matrix of chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> with each relation scaled by
+structured block matrix of chapter <a href="#x5-600003">3</a> with each relation scaled by
 <!-- l. 546 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>m</mi></mrow></msub></math>,
 <!-- l. 546 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>D</mi></mstyle></math>
 is the diagonal matrix of the weighted degrees and
@@ -1008,10 +1008,10 @@ is the diagonal matrix of the weighted degrees and
 Laplacian. The smallest eigenvalue is zero with a constant eigenvector, the
 collapsed placement, which the centring constraint excludes; the solution is the
 eigenvector of the second smallest eigenvalue, the degree-normalised Fiedler
-vector [<a id="x6-85008"></a><a href="bibliography.html#cite.0@fiedler:1973">42</a>] (proposition <a href="e-proofs.html#x22-712001r7">E.7</a>). For a single two-mode table it gives the first axis of
+vector [<a id="x6-85008"></a><a href="#cite.0@fiedler:1973">42</a>] (proposition <a href="#x22-712001r7">E.7</a>). For a single two-mode table it gives the first axis of
 correspondence analysis, and sorting it is a close relative of the spectral seriation
 of Atkins, Boman and Hendrickson, which sorts the Fiedler vector of a similarity
-matrix of one set [<a id="x6-85009"></a><a href="bibliography.html#cite.0@atkins:1998">24</a>]. For a schema it places the elements of all sets on one line
+matrix of one set [<a id="x6-85009"></a><a href="#cite.0@atkins:1998">24</a>]. For a schema it places the elements of all sets on one line
 at once.
 </p>
 <figure class="figure">
@@ -1034,15 +1034,15 @@ groups and differ only by small moves inside them; the crossing ratios are
 0.997 for random orders. On the running example the sorted Fiedler
 vector alone has 11 crossings, the optimum. This is why the package
 starts its sweeps from the sorted Fiedler vector of the whole schema
-(<span class="ec-lmtt-10x-x-109">order.<a class="api" href="../api/generated/cocross.order.spectral_orders.html" title="cocross.order.spectral_orders in the API reference">spectral_orders</a></span>), and why chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> can treat the spectral
+(<span class="ec-lmtt-10x-x-109">order.<a class="api" href="../api/generated/cocross.order.spectral_orders.html" title="cocross.order.spectral_orders in the API reference">spectral_orders</a></span>), and why chapter <a href="#x8-1610006">6</a> can treat the spectral
 start, the sweeps and the refinement as three stages of minimising one
 energy.
 </p><!-- l. 555 --><p class="indent">   The energy view also explains how the extensions of later chapters enter the algorithm. A
 relation weight <!-- l. 555 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>m</mi></mrow></msub></math>
 makes the springs of one table stiffer, a context coupling softens them, and a
 supplementary relation has no springs at all. An anchor adds a spring from an
-element to a fixed target coordinate (chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>), and a negative link becomes a
-spring to the mirror position (chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>). What changes from one schema
+element to a fixed target coordinate (chapter <a href="#x10-2490008">8</a>), and a negative link becomes a
+spring to the mirror position (chapter <a href="#x9-2150007">7</a>). What changes from one schema
 to another is only which springs exist and in which order the sets are
 updated.
 </p>
@@ -1097,7 +1097,7 @@ exclusion, gives </p><table class="equation"><tr><td>
 <!-- l. 586 --><p class="indent">   with <!-- l. 586 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>S</mi></math> the total
 link weight and <!-- l. 586 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub></math>,
 <!-- l. 586 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
-the row and column sums (proposition <a href="e-proofs.html#x22-713001r8">E.8</a>). In the second form
+the row and column sums (proposition <a href="#x22-713001r8">E.8</a>). In the second form
 <!-- l. 586 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>S</mi></mrow><mrow><mn>2</mn></mrow></msup></math> counts all ordered
 pairs of links, <!-- l. 586 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
 <!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><msubsup><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math> the
@@ -1198,13 +1198,13 @@ few links there is always an order that avoids most crossings; at 120 rows the
 ratio of a random table rises to 0.8. The block tables stay well below,
 from 0.1 to 0.4. A small ratio on a small table is therefore weak evidence
 of structure, and the honest comparison is with random tables of the
-same size and density, which is what the permutation tests of chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a>
+same size and density, which is what the permutation tests of chapter <a href="#x15-42600013">13</a>
 do.
 </p><!-- l. 616 --><p class="indent">   For a one-mode table the formula is only an approximation. Its rows and
 columns are the same elements in the same random order, so the two orders are
 not independent, and a link and its mirror image always cross (section <a href="#x6-870004.8">4.8</a>). For
 the five-element table of fig. <a href="#x6-87001r22">4.22</a> the closed form gives 16.5, while the mean over
-all orders, enumerated exhaustively, is 21; proposition <a href="e-proofs.html#x22-713002r9">E.9</a> gives the exact
+all orders, enumerated exhaustively, is 21; proposition <a href="#x22-713002r9">E.9</a> gives the exact
 expectation. The package uses the closed form for every relation nonetheless,
 because the expectation serves to put relations on a common scale, not to test
 them.
@@ -1231,7 +1231,7 @@ these mirror crossings: there are 5 of them, one per pair of linked elements, an
 no order removes them. The other crossings come in mirror pairs as well, because
 the drawing is symmetric under exchanging the two layers, so the crossing
 number of a symmetric one-mode table without links on its diagonal is the
-number of its linked pairs plus an even number (proposition <a href="e-proofs.html#x22-714001r10">E.10</a>). In the order
+number of its linked pairs plus an even number (proposition <a href="#x22-714001r10">E.10</a>). In the order
 <!-- l. 622 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>c</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>d</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>e</mi></mrow></math> the
 table has 9 crossings, the minimum over all orders, reached by 4 of them; the
 worst order has 31. The package counts a one-mode relation with the same order
@@ -1288,8 +1288,8 @@ Swapping <!-- l. 667 --><math display="inline" xmlns="http://www.w3.org/1998/Mat
 and <!-- l. 667 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
 removes both. The path crossings of the chain above, 87, are far more than the
 16 relation crossings because many paths share every crossed link. They
-are the quantity that storyline and Sankey layouts minimise [<a id="x6-87016"></a><a href="bibliography.html#cite.0@tanahashi:2012">43</a>, <a id="x6-87017"></a><a href="bibliography.html#cite.0@gronemann:2016">44</a>,
-<a id="x6-87018"></a><a href="bibliography.html#cite.0@zarate:2018">45</a>], and <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.path_crossings.html" title="cocross.metrics.path_crossings in the API reference">path_crossings</a>(schema, orders, path)</span> counts
+are the quantity that storyline and Sankey layouts minimise [<a id="x6-87016"></a><a href="#cite.0@tanahashi:2012">43</a>, <a id="x6-87017"></a><a href="#cite.0@gronemann:2016">44</a>,
+<a id="x6-87018"></a><a href="#cite.0@zarate:2018">45</a>], and <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.path_crossings.html" title="cocross.metrics.path_crossings in the API reference">path_crossings</a>(schema, orders, path)</span> counts
 them.
 </p>
 <figure class="figure">
@@ -1308,7 +1308,7 @@ so          two          paths          cross          there.          Right:   
 </figure>
 <!-- l. 689 --><p class="indent">   Records with more than two parts, such as an event with its case, activity
 and resource, are hyperedges. Drawn as polylines across ordered axes, as in
-categorical parallel coordinates and Parallel Sets [<a id="x6-87020"></a><a href="bibliography.html#cite.0@kosara:2006">46</a>], two records cross between
+categorical parallel coordinates and Parallel Sets [<a id="x6-87020"></a><a href="#cite.0@kosara:2006">46</a>], two records cross between
 two neighbouring axes when they swap order there. Figure <a href="#x6-87034r24">4.24</a> draws four
 events of a small process across three axes. In the given orders of the axes the
 polylines cross 3 times between cases and activities and 3 times between
@@ -1335,7 +1335,7 @@ weights. <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/gen
 </span><span class="label"><a id="x6-87033r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">1.0</span></span></pre>
 <!-- l. 707 --><p class="indent"> <span class="ec-lmtt-10x-x-109">context.<a class="api" href="../api/generated/cocross.context.records_schema.html" title="cocross.context.records_schema in the API reference">records_schema</a></span> turns a table of records into a chain of contingency
 tables between neighbouring axes, so that co-ordering the chain orders the values
-on every axis to keep the polylines apart (chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>).
+on every axis to keep the polylines apart (chapter <a href="#x10-2490008">8</a>).
 </p>
 <figure class="figure">
 <!-- l. 710 --><p class="noindent"><img alt="Figure 4.24" src="main_web40x.svg"/>
@@ -1362,7 +1362,7 @@ independently of the others, its expectation is </p><table class="equation"><tr>
 <!-- l. 749 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub></mrow></math>,
 because two distinct links are both present with probability
 <!-- l. 749 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>p</mi></mrow><mrow><mi>f</mi></mrow></msub></mrow></math>
-(section <a href="e-proofs.html#x22-715000E.8">E.8</a>). <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.probabilistic_crossings.html" title="cocross.metrics.probabilistic_crossings in the API reference">probabilistic_crossings</a></span> computes it. Figure <a href="#x6-87048r25">4.25</a>
+(section <a href="#x22-715000E.8">E.8</a>). <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.probabilistic_crossings.html" title="cocross.metrics.probabilistic_crossings in the API reference">probabilistic_crossings</a></span> computes it. Figure <a href="#x6-87048r25">4.25</a>
 applies it to the running example: the 18 observed links are taken to
 be present with probability 0.9, and three links that a model suggests
 between the groups with probability 0.3. In the optimal orders the certain
@@ -1397,8 +1397,8 @@ probabilities, and the expected number computed in closed form (vertical line).<
 orders of the machines in two consecutive months. Drawing the set twice, once in
 each order, and joining every element to itself gives a two-layer drawing whose
 crossings are the pairs of elements that swapped places. Their number is the
-Kendall distance between the two orders [<a id="x6-87049"></a><a href="bibliography.html#cite.0@kendall:1938">47</a>], <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.kendall_distance.html" title="cocross.metrics.kendall_distance in the API reference">kendall_distance</a></span>
-computes it in normalised form, and chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a> uses it to measure how much the
+Kendall distance between the two orders [<a id="x6-87049"></a><a href="#cite.0@kendall:1938">47</a>], <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.kendall_distance.html" title="cocross.metrics.kendall_distance in the API reference">kendall_distance</a></span>
+computes it in normalised form, and chapter <a href="#x10-2490008">8</a> uses it to measure how much the
 orders of a time series of tables drift.
 </p>
 <div class="box apibox">
@@ -1419,9 +1419,9 @@ pairs in opposite order.
 <h3 class="sectionHead"><span class="titlemark">4.9   </span> <a id="x6-880004.9"></a>How hard crossing minimisation is</h3>
 <!-- l. 780 --><p class="noindent">Minimising crossings is NP-hard already in the simplest setting. Garey and
 Johnson showed that deciding whether a graph can be drawn with at most a
-given number of crossings is NP-complete [<a id="x6-88001"></a><a href="bibliography.html#cite.0@garey:1983">48</a>], and Eades and Wormald
+given number of crossings is NP-complete [<a id="x6-88001"></a><a href="#cite.0@garey:1983">48</a>], and Eades and Wormald
 proved that the two-layer problem stays NP-hard even when the order
-of one layer is fixed [<a id="x6-88002"></a><a href="bibliography.html#cite.0@eades:1994">40</a>]. Co-ordering a schema contains this one-sided
+of one layer is fixed [<a id="x6-88002"></a><a href="#cite.0@eades:1994">40</a>]. Co-ordering a schema contains this one-sided
 problem as a special case, a star with one free set, so no polynomial
 algorithm can be expected for it either unless P equals NP. The linear
 ordering form of section <a href="#x6-830004.4">4.4</a> shows where the difficulty lies: in the cycles
@@ -1455,7 +1455,7 @@ among their preferences, as fig. <a href="#x6-83024r10">4.10</a> showed, and th
 <!-- l. 787 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
 <!-- nolimits --><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">ab</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">ba</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> is
 close to the optimum and certifies the quality of a heuristic order. The
-algorithms of chapters <a href="05-ordering-a-single-table.html#x7-1110005">5</a> and <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> combine these facts: a spectral start
+algorithms of chapters <a href="#x7-1110005">5</a> and <a href="#x8-1610006">6</a> combine these facts: a spectral start
 from the relaxation of section <a href="#x6-850004.6">4.6</a>, barycentre or median sweeps, local
 search on the crossing matrix, and exact solutions wherever a free set is
 small.
@@ -1670,7 +1670,7 @@ crossings. This is why the package sweeps with barycentres and repairs the rest
                                                                      
 
                                                                      
-by local search (chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a>).
+by local search (chapter <a href="#x7-1110005">5</a>).
 </p>
 <!-- l. 220 -->
 <pre class="lstlisting" id="listing-123"><span class="label"><a id="x6-96001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-72">import</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">matplotlib.pyplot as plt</span> 
@@ -1725,9 +1725,9 @@ form for every pair rule.
 <h4 class="subsectionHead"><span class="titlemark">4.10.9   </span> <a id="x6-980004.10.9"></a>What to do next</h4>
 <!-- l. 273 --><p class="noindent">The optimal orders have crossing ratios far below one under every pair
 rule, so the table has strong structure. The next steps are to order larger
-tables with the methods of chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a>, to co-order the machine-part table
-with its operators and tools (chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>), and to cut the orders into cells
-(chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>).
+tables with the methods of chapter <a href="#x7-1110005">5</a>, to co-order the machine-part table
+with its operators and tools (chapter <a href="#x8-1610006">6</a>), and to cut the orders into cells
+(chapter <a href="#x11-2890009">9</a>).
 </p><!-- l. 2 --><p class="noindent">
 </p>
 <h3 class="sectionHead" id="worked-ch04b"><span class="titlemark">4.11   </span> <a id="x6-990004.11"></a>Worked example: crossings of chains, records and uncertain
@@ -2053,8 +2053,8 @@ links against their probability, for the order fitted to the certain links and f
 order fitted to the probability table.</span> </span></figcaption><!-- tex4ht:label?: x6-109020r28  -->
 </figure>
 <h4 class="subsectionHead"><span class="titlemark">4.11.11   </span> <a id="x6-1100004.11.11"></a>What to do next</h4>
-<!-- l. 331 --><p class="noindent">Chains are co-ordered in chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>, records and time series of tables in
-chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>, and signed and uncertain weights are treated in chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>.
+<!-- l. 331 --><p class="noindent">Chains are co-ordered in chapter <a href="#x8-1610006">6</a>, records and time series of tables in
+chapter <a href="#x10-2490008">8</a>, and signed and uncertain weights are treated in chapter <a href="#x9-2150007">7</a>.
 </p>
 <div class="box summarybox">
 <!-- l. 793 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Crossings and barycentric coordinates</span>
@@ -2100,7 +2100,7 @@ chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>, and signe
      and the package counts all of them.</li></ul>
 </div>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webch4.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='03-bipartite-and-multipartite-graphs.html'><small>Previous</small>Bipartite and multipartite graphs</a><a class='next' href='05-ordering-a-single-table.html'><small>Next</small>Ordering a single table</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x6-800004.1'>4.1 When two links cross</a></li><li><a href='#x6-810004.2'>4.2 Counting crossings fast</a></li><li><a href='#x6-820004.3'>4.3 Weighted and signed crossings</a></li><li><a href='#x6-830004.4'>4.4 The crossing matrix and the linear ordering problem</a></li><li><a href='#x6-840004.5'>4.5 Barycentric coordinates</a></li><li><a href='#x6-850004.6'>4.6 An energy for every schema</a></li><li><a href='#x6-860004.7'>4.7 How many crossings to expect</a></li><li><a href='#x6-870004.8'>4.8 Crossings beyond two layers</a></li><li><a href='#x6-880004.9'>4.9 How hard crossing minimisation is</a></li><li><a href='#x6-890004.10'>4.10 Worked example: counting crossings and checking the heuristics</a></li><li><a href='#x6-990004.11'>4.11 Worked example: crossings of chains, records and uncertain

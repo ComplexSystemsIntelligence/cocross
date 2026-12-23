@@ -46,7 +46,7 @@ tables have none. Three yardsticks are nevertheless available, and each answers 
 different question. The first is the exact optimum of the crossing objective,
 which tells how far a heuristic is from the best possible order; it can be
 computed only for small problems, but for those it is unambiguous. The
-second is a planted truth: a generator from chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> hides blocks, bands
+second is a planted truth: a generator from chapter <a href="#x5-600003">3</a> hides blocks, bands
 or modules in a table, shuffles the rows and columns, and the method
 is asked to find them again. The third is chance: a table of the same
 size and density without any structure, which shows how good an order
@@ -55,7 +55,7 @@ comes close to the exact optimum on small problems, recovers planted
 structure when there is some, and does not invent structure when there is
 none.
 </p><!-- l. 11 --><p class="indent">   The three yardsticks can be read on the running example of Part I, the table
-of six machines and seven parts of chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a>, which is small enough for the exact
+of six machines and seven parts of chapter <a href="#x3-60001">1</a>, which is small enough for the exact
 solver of <a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference"><span class="ec-lmtt-10x-x-109">seriate</span></a> to prove its optimum. The listing enters the table in its
 recorded order, orders it exactly and by the barycentre, and prints the
                                                                      
@@ -113,8 +113,8 @@ output. <span class="ec-lmtt-10x-x-109">benchmarks/run.py</span> evaluates the c
 chains, cycles, twisted cycles and design structure matrices with planted blocks,
 the one-sided problem against its exact optimum, the runtime of counting and
 fitting as the data grow, and the multilevel scheme. <span class="ec-lmtt-10x-x-109">benchmarks/seriation.py</span>
-evaluates the single-table methods of chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a> on the pattern gallery of
-chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> and on two real tables. Both write their raw results as CSV files
+evaluates the single-table methods of chapter <a href="#x7-1110005">5</a> on the pattern gallery of
+chapter <a href="#x5-600003">3</a> and on two real tables. Both write their raw results as CSV files
 and a report in Markdown to <span class="ec-lmtt-10x-x-109">benchmarks/results</span> (<span class="ec-lmtt-10x-x-109">benchmark.md</span> and
 <span class="ec-lmtt-10x-x-109">seriation.md</span>); the figure script of this chapter reads the CSV files, so the book
 always quotes the last run. Figure <a href="#x17-476021r2">15.2</a> shows the plan that both scripts
@@ -131,7 +131,7 @@ yardsticks before the results are written as CSV files and Markdown reports.</sp
 </span></figcaption><!-- tex4ht:label?: x17-476021r2  -->
 </figure>
 <!-- l. 78 --><p class="indent">   The yardsticks are measured in units that were introduced earlier
-in the book. The crossing ratio of chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> divides the weighted
+in the book. The crossing ratio of chapter <a href="#x6-790004">4</a> divides the weighted
 crossings of an order by their expectation under random orders, so that
 <!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>
 means no better than chance and values far below
@@ -149,7 +149,7 @@ question, and the second half of the chapter shows that the answer is not always
 yes.
 </p>
 <h3 class="sectionHead"><span class="titlemark">15.2   </span> <a id="x17-47700015.2"></a>How close the heuristics come to the optimum</h3>
-<!-- l. 82 --><p class="noindent">The cleanest test of a heuristic is the one-sided problem of chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>: one
+<!-- l. 82 --><p class="noindent">The cleanest test of a heuristic is the one-sided problem of chapter <a href="#x6-790004">4</a>: one
 side of a table fixed, the other free, and the exact optimum computable
 as a linear ordering problem. The benchmark draws tables with
 <!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn></mrow></math> to
@@ -173,7 +173,7 @@ instance, 11.54 %. A pass of adjacent exchanges after the barycentre leaves at
 most 1.22 %, and sifting after the barycentre reaches the optimum in every run
 (worst case 0 %), as does sifting from a random start. Two lessons follow.
 The barycentre is a very good first step but rarely the last one, and
-the cheap local searches of chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> close almost the whole remaining
+the cheap local searches of chapter <a href="#x8-1610006">6</a> close almost the whole remaining
 gap. Noise does not make the problem harder for the heuristics: with
 <!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>20</mn></mrow></math> %
 noise the barycentre is closer to the optimum than with
@@ -191,7 +191,7 @@ random start reach the optimum in every instance.</span> </span></figcaption><!-
 </figure>
 <!-- l. 91 --><p class="indent">   The one-sided result does not carry over to whole schemas without a caveat.
 In a schema every set is free, the objective couples many relations, and no exact
-solver is practical beyond small cases (chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> explains why the problem is
+solver is practical beyond small cases (chapter <a href="#x6-790004">4</a> explains why the problem is
 NP-hard). The proved optimality of the one-sided steps therefore guarantees only
 that each step of a sweep is close to the best response to the other orders, not
 that the sweep ends at the global optimum. For whole schemas the planted
@@ -200,7 +200,7 @@ section.
 </p>
 <h3 class="sectionHead"><span class="titlemark">15.3   </span> <a id="x17-47800015.3"></a>Co-ordering planted schemas</h3>
 <!-- l. 95 --><p class="noindent">The benchmark of schemas generates five kinds of instance
-with the generators of chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a>: a star with a centre of
+with the generators of chapter <a href="#x5-600003">3</a>: a star with a centre of
 <!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>60</mn></mrow></math> elements
 and three leaves, a chain of four sets, a cycle of four sets, a twisted cycle in which
 the blocks of the last relation do not match those of the first, and a design structure
@@ -250,7 +250,7 @@ instance against 0.29 s for eight starts and 0.42 s with sifting, but on 3
 combinations it ends worse than the spectral start alone; restarts and the
 spectral start are insurance against bad local optima rather than a source of
 large average gains. The median beats the barycentre on 6 of the fifteen
-combinations, which agrees with its robustness to stray links (chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>). The
+combinations, which agrees with its robustness to stray links (chapter <a href="#x6-790004">4</a>). The
 spectral start itself takes about 3.4 ms, so there is no reason ever to skip
 it.
 </p><!-- l. 106 --><p class="indent">   The relative objective says nothing about whether the planted blocks were found.
@@ -326,7 +326,7 @@ on the structured tables (horizontal axis) and its bond energy relative to the b
 bond energy any method reached on the same table (vertical axis); open circles
 are the small tables, filled circles the large ones, and a thin line joins the two
 points of a method. Bond energy, the sum of products of neighbouring entries of
-chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a>, rewards neighbouring rows and columns that look alike, whatever
+chapter <a href="#x7-1110005">5</a>, rewards neighbouring rows and columns that look alike, whatever
 happens elsewhere in the table. The two criteria pull apart. Bond energy
 ordering reaches 0.999 of the best bond energy on the small tables, as it
 should, but ranks 11th of 14 by crossings; annealing on crossings is first
@@ -380,7 +380,7 @@ are drawn at 0.03 %). Blue: crossing heuristics; green: spectral and corresponde
 methods; vermilion: classical seriation; grey: random order and order by degree.</span> </span></figcaption><!-- tex4ht:label?: x17-481001r7  -->
 </figure>
 <!-- l. 143 --><p class="indent">   The two real tables of the benchmark tell the same story at a smaller scale.
-On the Southern Women table of chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a> the barycentre and the local searches
+On the Southern Women table of chapter <a href="#x3-60001">1</a> the barycentre and the local searches
 reach a crossing ratio of 0.358, bond energy 0.527 and optimal leaf ordering
 0.697. On the Les Misérables co-appearance table, which is one-mode,
 annealing reaches 0.254, the barycentre 0.26 and reciprocal averaging 0.263,
@@ -394,7 +394,7 @@ matters.
 <!-- l. 147 --><p class="noindent">The cost of co-ordering is dominated by two operations, and both grow with
 the number of links rather than with the number of elements. Counting
 the weighted crossings of a relation sorts its links and counts the
-inversions of their column positions by merging (chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>), which needs
+inversions of their column positions by merging (chapter <a href="#x6-790004">4</a>), which needs
 <!-- l. 147 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>E</mi><mtext class="qopname">log</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>E</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> operations for
 <!-- l. 147 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>E</mi></math> links in the
 classical form and <!-- l. 147 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>E</mi><msup><mrow><mtext class="qopname">log</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msup><mi>E</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
@@ -428,7 +428,7 @@ eight starts on the full schema against the multilevel scheme on a chain and a s
 more than a hundred thousand links; the numbers above the bars are the objectives
 reached.</span> </span></figcaption><!-- tex4ht:label?: x17-482001r8  -->
 </figure>
-<!-- l. 156 --><p class="indent">   The multilevel scheme of chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> attacks the factor of eight. It cuts every
+<!-- l. 156 --><p class="indent">   The multilevel scheme of chapter <a href="#x8-1610006">6</a> attacks the factor of eight. It cuts every
 large set into runs of its spectral order, runs the restarts on the coarse schema,
 expands the best coarse orders and finishes with sweeps on the full schema. The
 right panel of fig. <a href="#x17-482001r8">15.8</a> compares it with the default on a chain of 132 388 links
@@ -448,7 +448,7 @@ programmes; the cell-preserving order and the classical seriation methods, which
 work on dense copies of the tables; and the static views, which draw
 every cell and every link and bin the elements of sets with more than
 <!-- l. 158 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1200</mn></mrow></math>
-elements by default (chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a>). What does not scale at all is the eye.
+elements by default (chapter <a href="#x14-40200012">12</a>). What does not scale at all is the eye.
 A co-ordered table of a hundred thousand rows has to be aggregated
 before it can be seen, and the aggregation decides what is shown; for such
 data the cells and the measures of the package are more useful than any
@@ -497,7 +497,7 @@ cannot be told apart by their ratios at all. A crossing ratio is therefore
 meaningful only against the ratio of random tables of the same size and
 density.
 </p><!-- l. 171 --><p class="indent">   The remedy is cheap and should be routine. The permutation test of
-chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a> shuffles the entries of every row of a relation, co-orders the shuffled
+chapter <a href="#x15-42600013">13</a> shuffles the entries of every row of a relation, co-orders the shuffled
 tables with the same settings, and compares the observed crossing ratio with
 theirs; it answers exactly the question of the figure for the table at hand. For a
 schema with several tables the test should be run per relation, because one
@@ -505,7 +505,7 @@ strongly structured table can make the whole objective look good while another
 contributes only noise. The same caution applies to small differences between
 orders. Two orders with nearly equal objectives can look quite different,
 because blocks can be listed in any order and the order inside a block is
-arbitrary; the rank intervals of chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> show how much of an order is
+arbitrary; the rank intervals of chapter <a href="#x9-2150007">7</a> show how much of an order is
 determined by the data. A finding that rests on the exact position of an
 element inside a block says more about the optimiser than about the
 data.
@@ -517,7 +517,7 @@ dense diagonal blocks of components that interact strongly, and expect every
                                                                      
 
                                                                      
-module to be one run of consecutive components [<a id="x17-484001"></a><a href="bibliography.html#cite.0@steward:1981">16</a>, <a id="x17-484002"></a><a href="bibliography.html#cite.0@eppinger:2012">25</a>]. The crossing objective
+module to be one run of consecutive components [<a id="x17-484001"></a><a href="#cite.0@steward:1981">16</a>, <a id="x17-484002"></a><a href="#cite.0@eppinger:2012">25</a>]. The crossing objective
 does not insist on this. Figure <a href="#x17-484003r10">15.10</a> shows a generated DSM of 40 components
 with 4 modules and 2 bus components that interface with every module, in three
 orders; the coloured strips along the edges give the planted module of
@@ -576,7 +576,7 @@ are sparse this force is weak next to the pull of noise links and buses. A bus i
 extreme case: it interfaces with every module, so no position is good for it, and
 the optimiser puts it wherever its crossings are cheapest, often in the middle of a
 module.
-</p><!-- l. 191 --><p class="indent">   The remedy, introduced in chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> and detailed in chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>, is to make
+</p><!-- l. 191 --><p class="indent">   The remedy, introduced in chapter <a href="#x8-1610006">6</a> and detailed in chapter <a href="#x11-2890009">9</a>, is to make
 the modules part of the search. <span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference">cohesive_order</a></span> alternates an exact
 segmentation of the current order into cells, moves of single components between
 cells, an ordering of the cells as units by block-level barycentres, and an
@@ -618,7 +618,7 @@ of the function, and it is the default objective of <a class="api" href="../api/
 design structure matrices, and for any table whose groups must stay
 together, the recommendation is therefore to fit CoCross first and then call
 <span class="ec-lmtt-10x-x-109">cohesive_order(model)</span>. On noisy chains the same effect appears in a milder
-form, and there the median update of chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> is a second remedy,
+form, and there the median update of chapter <a href="#x8-1610006">6</a> is a second remedy,
 because a single stray link moves the median of a component less than its
 barycentre.
 </p>
@@ -666,17 +666,17 @@ does not mean that the table has no structure; it means that the ratio is the
 wrong scale, and the comparison must be made with a random table of the same
 fill, as in the left panel. Second, transforms that remove the background are no
 cure on their own. On the tables of the figure the <span class="ec-lmtt-10x-x-109">chi2</span> transform of
-<span class="ec-lmtt-10x-x-109">weights.<a class="api" href="../api/generated/cocross.weights.transform_matrix.html" title="cocross.weights.transform_matrix in the API reference">transform_matrix</a></span> (chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>) gives a recovery of 0.74 at a fill of 0.2,
+<span class="ec-lmtt-10x-x-109">weights.<a class="api" href="../api/generated/cocross.weights.transform_matrix.html" title="cocross.weights.transform_matrix in the API reference">transform_matrix</a></span> (chapter <a href="#x9-2150007">7</a>) gives a recovery of 0.74 at a fill of 0.2,
 against 0.77 without it, and the <span class="ec-lmtt-10x-x-109">residual</span> transform 0.59, falling to 0.1 at a fill of
 <!-- l. 213 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.5</mn></mrow></math>,
 because the signed residuals of a dense binary table are dominated by noise.
 What helps is information that the dense table does not hold by itself: a
 threshold on link strengths that a domain expert can defend, or a second, sparser
 table that carries the same groups and can enter as a context relation
-(chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>). Third, dense real-valued tables, such as performance scores or
+(chapter <a href="#x10-2490008">8</a>). Third, dense real-valued tables, such as performance scores or
 correlations, are often better served by methods made for dissimilarity
-matrices, collected in the R package <span class="ec-lmtt-10x-x-109">seriation</span> [<a id="x17-485002"></a><a href="bibliography.html#cite.0@hahsler:2008">52</a>, <a id="x17-485003"></a><a href="bibliography.html#cite.0@hahsler:2017">53</a>]; co-ordering still
-works on them, as the university ranking of chapter <a href="14-case-studies.html#x16-44200014">14</a> shows, but its
+matrices, collected in the R package <span class="ec-lmtt-10x-x-109">seriation</span> [<a id="x17-485002"></a><a href="#cite.0@hahsler:2008">52</a>, <a id="x17-485003"></a><a href="#cite.0@hahsler:2017">53</a>]; co-ordering still
+works on them, as the university ranking of chapter <a href="#x16-44200014">14</a> shows, but its
 result is then often close to sorting by the first axis of correspondence
 analysis.
 </p>
@@ -714,8 +714,8 @@ belong to two groups. When overlap is the point of the analysis, as with modules
 that share components or customers in several segments, a method that
 finds overlapping blocks should find the groups, and co-ordering should
 only draw them. The multi-block clustering of Kosztyán, Telcs and
-Abonyi [<a id="x17-486002"></a><a href="bibliography.html#cite.0@kosztyan:2022">2</a>], Boolean matrix factorisation [<a id="x17-486003"></a><a href="bibliography.html#cite.0@marette:2023">100</a>] and biclustering by greedy
-deletion [<a id="x17-486004"></a><a href="bibliography.html#cite.0@cheng:2000">71</a>] or by crossing minimisation in bipartite graphs [<a id="x17-486005"></a><a href="bibliography.html#cite.0@erten:2009">101</a>] are such
+Abonyi [<a id="x17-486002"></a><a href="#cite.0@kosztyan:2022">2</a>], Boolean matrix factorisation [<a id="x17-486003"></a><a href="#cite.0@marette:2023">100</a>] and biclustering by greedy
+deletion [<a id="x17-486004"></a><a href="#cite.0@cheng:2000">71</a>] or by crossing minimisation in bipartite graphs [<a id="x17-486005"></a><a href="#cite.0@erten:2009">101</a>] are such
 methods.
 </p><!-- l. 226 --><p class="indent">   The package connects to them through <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.from_blockclust.html" title="cocross.io.from_blockclust in the API reference">from_blockclust</a></span>, which turns
 the blocks found by any of these methods into a new hub set of a star: every
@@ -726,7 +726,7 @@ Co-ordering it cannot change the geometry of the line (the hub group still
 spreads by 1.62), but the hub set is now drawn as a layer of its own, and every
 membership is visible as a link to a block element instead of being hidden by the
 cut into runs. A picture in the style of the hub layer, of set-based views such as
-Parallel Sets [<a id="x17-486006"></a><a href="bibliography.html#cite.0@kosara:2006">46</a>] or of bicluster views [<a id="x17-486007"></a><a href="bibliography.html#cite.0@sun:2016">88</a>, <a id="x17-486008"></a><a href="bibliography.html#cite.0@sun:2022">89</a>], is the honest way to show
+Parallel Sets [<a id="x17-486006"></a><a href="#cite.0@kosara:2006">46</a>] or of bicluster views [<a id="x17-486007"></a><a href="#cite.0@sun:2016">88</a>, <a id="x17-486008"></a><a href="#cite.0@sun:2022">89</a>], is the honest way to show
 overlap.
 </p>
 <h3 class="sectionHead"><span class="titlemark">15.10   </span> <a id="x17-48700015.10"></a>When the pattern is a band</h3>
@@ -734,12 +734,12 @@ overlap.
 that the ones of every row are consecutive; banded and staircase tables are the
 typical examples, and Robinson matrices are their one-mode relatives. Such
 tables have a known exact solution without noise: spectral seriation recovers the
-consecutive-ones order from the Fiedler vector [<a id="x17-487001"></a><a href="bibliography.html#cite.0@atkins:1998">24</a>]. One might expect the joint
+consecutive-ones order from the Fiedler vector [<a id="x17-487001"></a><a href="#cite.0@atkins:1998">24</a>]. One might expect the joint
 spectral start of CoCross, which works on all relations at once, to be weaker on
 such tables than Atkins’ method, which looks at one table only. It is not:
 on noise-free banded and staircase tables the joint spectral start and
 <span class="ec-lmtt-10x-x-109">seriate(method="spectral")</span> both recover a consecutive-ones order
-in every instance tried (chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>), and so do the barycentre, sifting,
+in every instance tried (chapter <a href="#x8-1610006">6</a>), and so do the barycentre, sifting,
 reciprocal averaging and optimal leaf ordering in every one of the 10 seeds of
 fig. <a href="#x17-487002r14">15.14</a>.
                                                                      
@@ -812,30 +812,30 @@ leads back to the first, cannot be drawn on a line without cutting it
 somewhere. The co-ordered table then shows a band that folds back on itself or
 two gradients interleaved. Correspondence analysis with two or more
 axes, or a two-dimensional layout of the elements, is the better tool, and
-comparing the first correspondence axis with the order (chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>) detects the
+comparing the first correspondence axis with the order (chapter <a href="#x9-2150007">7</a>) detects the
 case.
 </p><!-- l. 256 --><p class="indent">   The second is tables that disagree. Co-ordering finds a compromise between
 tables, and a compromise between tables that group the same set differently
 shows each grouping only in part. The tension of the relations and the bending of
-contextual orders (chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>) diagnose the situation; the remedy is a decision
+contextual orders (chapter <a href="#x10-2490008">8</a>) diagnose the situation; the remedy is a decision
 about which table leads, expressed by roles and couplings, or a separate order for
 each table. Relation weights, couplings and transforms are choices of
 the analyst, and the package cannot tell which is right; they should be
 reported with every published figure, like the parameters of any statistical
 model.
-</p><!-- l. 258 --><p class="indent">   The third is a claim of optimality. The algorithms of chapters <a href="05-ordering-a-single-table.html#x7-1110005">5</a> and <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> are
+</p><!-- l. 258 --><p class="indent">   The third is a claim of optimality. The algorithms of chapters <a href="#x7-1110005">5</a> and <a href="#x8-1610006">6</a> are
                                                                      
 
                                                                      
 heuristics for an NP-hard problem, and a claim that an order is the best possible
 needs an exact solver, which is available only for one-sided problems and small
 tables. Where optimality matters, as in a consensus ranking that decides a
-prize, the exact Kemeny ranking of chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a> or the one-sided exact
+prize, the exact Kemeny ranking of chapter <a href="#x12-33000010">10</a> or the one-sided exact
 solution should be computed, with the heuristic order as a start. The
 fourth is prediction. Co-ordering describes the tables at hand and says
 nothing about new data: a cell found in last year’s routing sheets is a
 hypothesis about next year’s production, and a link with a high crossing
-score in chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a> is a suspect that someone has to check. Prediction,
+score in chapter <a href="#x15-42600013">13</a> is a suspect that someone has to check. Prediction,
 classification and causal questions need models of their own; co-ordering
 helps to choose their variables, to group their inputs and to show their
 results.
@@ -846,7 +846,7 @@ results.
 that the rest of the book could be written with a small vocabulary. The first is
 that the data model is a schema: a set of named entity sets and a set of relations
 between them, each relation a sparse matrix with a role, a coupling and
-a weight (chapter <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a>). Every input format of <span class="ec-lmtt-10x-x-109">cocross.io</span> produces a
+a weight (chapter <a href="#x4-290002">2</a>). Every input format of <span class="ec-lmtt-10x-x-109">cocross.io</span> produces a
 schema and every analysis consumes one, so a reader of RDF triples, a
 reader of event logs and a hand-built table meet in the same object.
 The second is that an order is a dictionary from set names to arrays of
@@ -855,12 +855,12 @@ element indices, listed from first to last; positions are their inverse, and
 estimator follows the conventions of scikit-learn: its parameters are set in the
 constructor and returned by <span class="ec-lmtt-10x-x-109">get_params</span>, <span class="ec-lmtt-10x-x-109">fit</span> returns the estimator, results are
 attributes with a trailing underscore, and a fit is deterministic for a given
-<span class="ec-lmtt-10x-x-109">random_state</span>. The module map and the full list of functions are in chapters <a href="a-software-overview.html#x18-500000A">A</a>
-and <a href="b-every-function-at-a-glance.html#x19-506000B">B</a>.
+<span class="ec-lmtt-10x-x-109">random_state</span>. The module map and the full list of functions are in chapters <a href="#x18-500000A">A</a>
+and <a href="#x19-506000B">B</a>.
 </p><!-- l. 264 --><p class="indent">   These three choices make the package open at well-defined points, which
 fig. <a href="#x17-489001r15">15.15</a> draws along the life of a fit. A schema can be built by hand, by
 any reader, or by a user’s own code; relation roles, couplings, weights,
-element weights and anchors of chapters <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> and <a href="08-context-anchors-and-time.html#x10-2490008">8</a> change what the fit
+element weights and anchors of chapters <a href="#x9-2150007">7</a> and <a href="#x10-2490008">8</a> change what the fit
 optimises without changing the algorithm. A fit can start from any orders
 through <span class="ec-lmtt-10x-x-109">CoCross(init=orders)</span>. The default start is available on its own
                                                                      
@@ -879,7 +879,7 @@ accepts any object that has two attributes, <span class="ec-lmtt-10x-x-109">orde
 <span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference">cohesive_order</a></span> is such an object, and so is any order computed
 elsewhere once it is wrapped with its schema. Results that hold their orders
 under another name are wrapped in the same way: the <a class="api" href="../api/generated/cocross.context.ContextualOrders.html" title="cocross.context.ContextualOrders in the API reference"><span class="ec-lmtt-10x-x-109">ContextualOrders</span></a>
-returned by <span class="ec-lmtt-10x-x-109">context.<a class="api" href="../api/generated/cocross.context.contextual_orders.html" title="cocross.context.contextual_orders in the API reference">contextual_orders</a></span> (chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>) keeps a consensus order of
+returned by <span class="ec-lmtt-10x-x-109">context.<a class="api" href="../api/generated/cocross.context.contextual_orders.html" title="cocross.context.contextual_orders in the API reference">contextual_orders</a></span> (chapter <a href="#x10-2490008">8</a>) keeps a consensus order of
 every set in <a class="api" href="../api/generated/cocross.rank.consensus.html" title="cocross.rank.consensus in the API reference"><span class="ec-lmtt-10x-x-109">consensus</span></a> and the local orders of every relation in <span class="ec-lmtt-10x-x-109">local</span>, and a
 namespace with <span class="ec-lmtt-10x-x-109">orders_=result.consensus</span> and the schema passes the
 consensus to the cells and the views.
@@ -945,7 +945,7 @@ function that returns a schema or takes a model is part of the ecosystem by
 construction.
 </p>
 <h3 class="sectionHead"><span class="titlemark">15.13   </span> <a id="x17-49000015.13"></a>How cocross relates to other software</h3>
-<!-- l. 323 --><p class="noindent">Ordering tables is an old problem with a large literature [<a id="x17-490001"></a><a href="bibliography.html#cite.0@liiv:2010">9</a>, <a id="x17-490002"></a><a href="bibliography.html#cite.0@behrisch:2016">10</a>], and several kinds
+<!-- l. 323 --><p class="noindent">Ordering tables is an old problem with a large literature [<a id="x17-490001"></a><a href="#cite.0@liiv:2010">9</a>, <a id="x17-490002"></a><a href="#cite.0@behrisch:2016">10</a>], and several kinds
 of software address parts of what <span class="ec-lmtt-10x-x-109">cocross</span> does. Table <a href="#x17-490003r2">15.2</a> compares them by
 what they take as input, what they produce and what they optimise. The
 comparison concerns the scope of each tool, and each of them is the better choice
@@ -962,8 +962,8 @@ objective.</span> </span></figcaption><!-- tex4ht:label?: x17-490003r2  -->
 </tr><tr id="TBL-72-2-"><td class="td01" id="TBL-72-2-1" style="text-align:left;"><!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">R
 package
 </span><span class="ec-lmtt-10">seriation
-</span><span class="ec-lmr-10">[</span><a href="bibliography.html#cite.0@hahsler:2008"><span class="ec-lmr-10">52</span></a><span class="ec-lmr-10">,</span>
-<a href="bibliography.html#cite.0@hahsler:2017"><span class="ec-lmr-10">53</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-2-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">one
+</span><span class="ec-lmr-10">[</span><a href="#cite.0@hahsler:2008"><span class="ec-lmr-10">52</span></a><span class="ec-lmr-10">,</span>
+<a href="#cite.0@hahsler:2017"><span class="ec-lmr-10">53</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-2-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">one
  dissimilarity
  matrix
  or
@@ -988,7 +988,7 @@ package
  single
  tables</span> </p></td>
 </tr><tr id="TBL-72-3-"><td class="td01" id="TBL-72-3-1" style="text-align:left;"><!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">ReorderBench
-[</span><a href="bibliography.html#cite.0@zhu:2025"><span class="ec-lmr-10">57</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-3-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">benchmark
+[</span><a href="#cite.0@zhu:2025"><span class="ec-lmr-10">57</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-3-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">benchmark
  matrices
  with
  labelled
@@ -1007,7 +1007,7 @@ package
  tool</span> </p></td>
 </tr><tr id="TBL-72-4-"><td class="td01" id="TBL-72-4-1" style="text-align:left;"><!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">Multi-block
 clustering
-[</span><a href="bibliography.html#cite.0@kosztyan:2022"><span class="ec-lmr-10">2</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-4-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">high-dimensional
+[</span><a href="#cite.0@kosztyan:2022"><span class="ec-lmr-10">2</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-4-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">high-dimensional
  binarised
  sparse
  data</span> </p></td><td class="td11" id="TBL-72-4-3" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">overlapping
@@ -1022,9 +1022,9 @@ clustering
 and
 MDM
 tools
-[</span><a href="bibliography.html#cite.0@browning:2016"><span class="ec-lmr-10">17</span></a><span class="ec-lmr-10">,</span>
-<a href="bibliography.html#cite.0@lindemann:2009"><span class="ec-lmr-10">21</span></a><span class="ec-lmr-10">,</span>
-<a href="bibliography.html#cite.0@eppinger:2012"><span class="ec-lmr-10">25</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-5-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">design
+[</span><a href="#cite.0@browning:2016"><span class="ec-lmr-10">17</span></a><span class="ec-lmr-10">,</span>
+<a href="#cite.0@lindemann:2009"><span class="ec-lmr-10">21</span></a><span class="ec-lmr-10">,</span>
+<a href="#cite.0@eppinger:2012"><span class="ec-lmr-10">25</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-5-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">design
  structure
  and
  multiple-domain
@@ -1045,9 +1045,9 @@ tools
 </tr><tr id="TBL-72-6-"><td class="td01" id="TBL-72-6-1" style="text-align:left;"><!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">Layered
 graph
 drawing
-[</span><a href="bibliography.html#cite.0@sugiyama:1981"><span class="ec-lmr-10">34</span></a><span class="ec-lmr-10">,</span>
-<a href="bibliography.html#cite.0@junger:1997"><span class="ec-lmr-10">37</span></a><span class="ec-lmr-10">,</span>
-<a href="bibliography.html#cite.0@matuszewski:1999"><span class="ec-lmr-10">49</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-6-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">layered
+[</span><a href="#cite.0@sugiyama:1981"><span class="ec-lmr-10">34</span></a><span class="ec-lmr-10">,</span>
+<a href="#cite.0@junger:1997"><span class="ec-lmr-10">37</span></a><span class="ec-lmr-10">,</span>
+<a href="#cite.0@matuszewski:1999"><span class="ec-lmr-10">49</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-6-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">layered
  (directed)
  graphs</span> </p></td><td class="td11" id="TBL-72-6-3" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">coordinates
  of
@@ -1064,10 +1064,10 @@ drawing
 and
 multi-table
 views
-[</span><a href="bibliography.html#cite.0@lex:2012"><span class="ec-lmr-10">90</span></a><span class="ec-lmr-10">,</span>
-<a href="bibliography.html#cite.0@gratzl:2014"><span class="ec-lmr-10">91</span></a><span class="ec-lmr-10">,</span>
-<a href="bibliography.html#cite.0@henry:2006"><span class="ec-lmr-10">95</span></a><span class="ec-lmr-10">,</span>
-<a href="bibliography.html#cite.0@henry:2007"><span class="ec-lmr-10">96</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-7-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">networks,
+[</span><a href="#cite.0@lex:2012"><span class="ec-lmr-10">90</span></a><span class="ec-lmr-10">,</span>
+<a href="#cite.0@gratzl:2014"><span class="ec-lmr-10">91</span></a><span class="ec-lmr-10">,</span>
+<a href="#cite.0@henry:2006"><span class="ec-lmr-10">95</span></a><span class="ec-lmr-10">,</span>
+<a href="#cite.0@henry:2007"><span class="ec-lmr-10">96</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-72-7-2" style="text-align:left;"> <!-- l. 340 --><p class="noindent"><span class="ec-lmr-10">networks,
  linked
  tabular
  data
@@ -1128,18 +1128,18 @@ reordering methods in visualisation and complements the pattern gallery of
 order cannot: overlapping blocks in sparse data with many modes. The two tools
 are complementary, and <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.from_blockclust.html" title="cocross.io.from_blockclust in the API reference">from_blockclust</a></span> turns its blocks into a hub set
 that co-ordering can draw (section <a href="#x17-48600015.9">15.9</a>). DSM and MDM tools address
-the engineering matrices of chapter <a href="14-case-studies.html#x16-44200014">14</a> with objectives made for them,
+the engineering matrices of chapter <a href="#x16-44200014">14</a> with objectives made for them,
 clustering components into modules with interface costs and sequencing
 tasks so that as few marks as possible remain on the feedback side of the
 diagonal; <span class="ec-lmtt-10x-x-109">cocross</span> reads and writes multiple-domain matrices as spreadsheets
 (<span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.from_excel_mdm.html" title="cocross.io.from_excel_mdm in the API reference">from_excel_mdm</a></span>, <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.to_excel_mdm.html" title="cocross.io.to_excel_mdm in the API reference">to_excel_mdm</a></span>) and adds the co-ordering of all
 domains at once, while <a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference"><span class="ec-lmtt-10x-x-109">cohesive_order</span></a> gives it a module-preserving mode.
-Layered graph drawing is where the barycentre heuristic comes from [<a id="x17-490018"></a><a href="bibliography.html#cite.0@sugiyama:1981">34</a>, <a id="x17-490019"></a><a href="bibliography.html#cite.0@eades:1994">40</a>]; its
+Layered graph drawing is where the barycentre heuristic comes from [<a id="x17-490018"></a><a href="#cite.0@sugiyama:1981">34</a>, <a id="x17-490019"></a><a href="#cite.0@eades:1994">40</a>]; its
 software draws graphs rather than tables and takes the layers as given,
 whereas <span class="ec-lmtt-10x-x-109">cocross</span> treats each table as a pair of layers and the schema as
 the graph of layers. Interactive systems for matrices and linked tables
 put the reordering into the hands of the analyst; the interactive page of
-chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a>, with its pinning and re-sorting in the browser, borrows that
+chapter <a href="#x14-40200012">12</a>, with its pinning and re-sorting in the browser, borrows that
 idea.
 </p><!-- l. 347 --><p class="indent">   What none of these tools does, and what <span class="ec-lmtt-10x-x-109">cocross</span> was written for, is to order
 every set of a schema of many linked tables at once by one objective,
@@ -1487,7 +1487,7 @@ apply.
      with every downstream function.</li></ul>
 </div>
 <!-- l. 43 -->
-<!-- l. 43 --><p class="indent"> <a id="tailmain_webch15.html"></a> </p>
+<!-- l. 43 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='14-case-studies.html'><small>Previous</small>Case studies</a><a class='next' href='a-software-overview.html'><small>Next</small>Software overview</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x17-47600015.1'>15.1 Three yardsticks for an order</a></li><li><a href='#x17-47700015.2'>15.2 How close the heuristics come to the optimum</a></li><li><a href='#x17-47800015.3'>15.3 Co-ordering planted schemas</a></li><li><a href='#x17-47900015.4'>15.4 Single-table methods side by side</a></li><li><a href='#x17-48200015.5'>15.5 Runtime, memory and scale</a></li><li><a href='#x17-48300015.6'>15.6 When there is nothing to see</a></li><li><a href='#x17-48400015.7'>15.7 When modules must stay whole</a></li><li><a href='#x17-48500015.8'>15.8 When the table is very dense</a></li><li><a href='#x17-48600015.9'>15.9 When groups overlap</a></li><li><a href='#x17-48700015.10'>15.10 When the pattern is a band</a></li><li><a href='#x17-48800015.11'>15.11 Other limits in brief</a></li><li><a href='#x17-48900015.12'>15.12 The design of the programming interface</a></li><li><a href='#x17-49000015.13'>15.13 How cocross relates to other software</a></li><li><a href='#x17-49100015.14'>15.14 Worked example: a benchmark of your own</a></li></ul></nav></aside>
