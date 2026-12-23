@@ -50,7 +50,7 @@ schema of linked tables, co-orders it, and reads the result through one or two o
 the analyses of Parts II and III: cells under a capacity, defects of a chain,
 rankings and conflicts, families of a graph, communities and bridges, signed
 blocks, drift over time. Figure <a href="#x16-443001r1">14.1</a> draws the seven schemas side by side. They
-cover every shape of chapter <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a>: two stars (tools, ranking), a chain with two
+cover every shape of chapter <a href="#x4-290002">2</a>: two stars (tools, ranking), a chain with two
 one-mode relations (traceability), a tree with a one-mode relation (the
 knowledge graph), a single one-mode table (Les Misérables), a signed
 one-mode table (the interaction table), and a sequence of pairs over time
@@ -70,7 +70,7 @@ generators and data sets of <span class="ec-lmtt-10x-x-109">cocross.datasets</sp
 the shape of real data (the tools, the traceability model, the ranking, the
 knowledge graph, the interaction table and the suppliers) and two classical real
 data sets (Les Misérables, used here, and Davis’ Southern Women, used in
-chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a>). Synthetic data have one advantage for a book: the truth is known, so
+chapter <a href="#x3-60001">1</a>). Synthetic data have one advantage for a book: the truth is known, so
 every result can be checked against it, and the evaluation can say not
 only that a picture looks good but how much of the planted structure
 it recovers. Every number in the chapter is computed by the chapter
@@ -155,9 +155,9 @@ and to sequence them so that few tools are exchanged between consecutive
 products. A good grouping keeps the number of groups small and duplicates few
 tools across magazines; a good sequence keeps the tools of consecutive products
 alike. Darányi and co-authors approached the grouping with a multi-objective
-hierarchical clustering [<a id="x16-444001"></a><a href="bibliography.html#cite.0@daranyi:2023">3</a>]; the sequencing is the tool switching problem, whose
+hierarchical clustering [<a id="x16-444001"></a><a href="#cite.0@daranyi:2023">3</a>]; the sequencing is the tool switching problem, whose
 cost for a fixed sequence is computed exactly by the Keep Tool Needed
-Soonest policy of Tang and Denardo [<a id="x16-444002"></a><a href="bibliography.html#cite.0@tang:1988">73</a>]. Co-ordering offers one picture for
+Soonest policy of Tang and Denardo [<a id="x16-444002"></a><a href="#cite.0@tang:1988">73</a>]. Co-ordering offers one picture for
 both: the order of the products is a sequence, its cells are the groups,
 and the crossings of the product–tool table are tool changes waiting to
 happen.
@@ -175,8 +175,8 @@ question. The product–tool table is the core relation, because the product
 families should decide the order of the tools. The tool–machine table is a context
 relation with a weak coupling (0.1), because the holder type of a tool cuts across
 the families and should not pull the tool order away from them. Co-ordering runs
-with the defaults of chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> (barycentre sweeps, spectral start, eight
-starts). The groups are cut with the exact segmentation of chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>,
+with the defaults of chapter <a href="#x8-1610006">6</a> (barycentre sweeps, spectral start, eight
+starts). The groups are cut with the exact segmentation of chapter <a href="#x11-2890009">9</a>,
 with the magazine as capacity on the number of distinct tools per group
 (<span class="ec-lmtt-10x-x-109">capacity=40</span>, <span class="ec-lmtt-10x-x-109">capacity_relation="uses"</span>). The implementation is short:
 </p><!-- l. 110 -->
@@ -266,7 +266,7 @@ the point is Pareto optimal.</span> </span></figcaption><!-- tex4ht:label?: x16-
 production sequence, and the tool switching count answers it. Figure <a href="#x16-444016r5">14.5</a>
 compares five sequences at four magazine sizes: the recorded order, random
 orders (mean of twenty), the planted families, the co-ordered order and the
-cell-preserving order of <a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference"><span class="ec-lmtt-10x-x-109">cohesive_order</span></a> (chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>). With the magazine of 40,
+cell-preserving order of <a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference"><span class="ec-lmtt-10x-x-109">cohesive_order</span></a> (chapter <a href="#x8-1610006">6</a>). With the magazine of 40,
 the recorded sequence needs 259 switches and random sequences 254; the
 planted, co-ordered and cell-preserving sequences all need 80, which is
 the lower bound: every one of the 120 tools must enter the magazine
@@ -308,7 +308,7 @@ planted families along the co-ordered product order, however, is only 0.361 on
 average: co-ordering minimises crossings, and to do so it splits some families and
 interleaves them with neighbours that share tools. The cell-preserving
 order repairs this completely (contiguity 1 on every instance) at the same
-crossing ratio, which is the behaviour chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> promised for modular
+crossing ratio, which is the behaviour chapter <a href="#x8-1610006">6</a> promised for modular
 data. For a production planner the difference matters: a family split in
 two is two set-ups of the fixture, even when the tool count does not see
 it.
@@ -343,9 +343,9 @@ size.
 <!-- l. 173 --><p class="noindent">Systems engineering keeps track of why every part of a design exists.
 Requirements are allocated to functions, functions are realised by components,
 components are verified by tests, and the components interact through interfaces
-recorded in a design structure matrix [<a id="x16-445001"></a><a href="bibliography.html#cite.0@steward:1981">16</a>, <a id="x16-445002"></a><a href="bibliography.html#cite.0@browning:2016">17</a>, <a id="x16-445003"></a><a href="bibliography.html#cite.0@eppinger:2012">25</a>, <a id="x16-445004"></a><a href="bibliography.html#cite.0@pimmler:1994">97</a>]. On the customer side, a
+recorded in a design structure matrix [<a id="x16-445001"></a><a href="#cite.0@steward:1981">16</a>, <a id="x16-445002"></a><a href="#cite.0@browning:2016">17</a>, <a id="x16-445003"></a><a href="#cite.0@eppinger:2012">25</a>, <a id="x16-445004"></a><a href="#cite.0@pimmler:1994">97</a>]. On the customer side, a
 house of quality links the requirements to engineering characteristics, and its roof
-records which characteristics support or conflict with each other [<a id="x16-445005"></a><a href="bibliography.html#cite.0@chan:2002">30</a>].
+records which characteristics support or conflict with each other [<a id="x16-445005"></a><a href="#cite.0@chan:2002">30</a>].
 The task of this case is a traceability review: show the subsystems from
 requirements to tests, find requirements that no test covers and tests that verify
 nothing, and explain the crossings that remain, because each of them
@@ -367,13 +367,13 @@ the design. The interface matrix also contains a planted bus, the wiring
 
                                                                      
 harness.
-</p><!-- l. 178 --><p class="indent">   The algorithm is the co-ordering of chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> with weighted median sweeps
+</p><!-- l. 178 --><p class="indent">   The algorithm is the co-ordering of chapter <a href="#x8-1610006">6</a> with weighted median sweeps
 instead of barycentres (<span class="ec-lmtt-10x-x-109">method="median"</span>), which are robust to the few long links
 of a sparse chain (the worked example of section <a href="#x16-45900014.11">14.11</a> compares the two and
 finds slightly lower ratios with barycentres on this small model), followed by a
 joint segmentation of the components over all their relations into four cells, the
 number of subsystems. The roof is signed, so its negative links follow the mirror
-rule of chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>: two conflicting characteristics are pulled to opposite ends of
+rule of chapter <a href="#x9-2150007">7</a>: two conflicting characteristics are pulled to opposite ends of
 the characteristic order. The implementation and the crossing ratio of every
 relation: </p><!-- l. 179 -->
 <pre class="lstlisting" id="listing-486"><span class="label"><a id="x16-445006r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">truth = datasets.<a class="api" href="../api/generated/cocross.datasets.traceability_qfd.html" title="cocross.datasets.traceability_qfd in the API reference">traceability_qfd</a>(random_state=0)</span> 
@@ -456,7 +456,7 @@ table (components by tests) in their co-ordered orders; the untested requirement
 and the unverified component sit at the edges of the blocks.</span> </span></figcaption><!-- tex4ht:label?: x16-445020r9  -->
 </figure>
 <!-- l. 235 --><p class="indent">   The house of quality adds a weighting. Propagating the customer importance
-of the requirements through the house (<span class="ec-lmtt-10x-x-109">mcdm.<a class="api" href="../api/generated/cocross.mcdm.qfd_propagate.html" title="cocross.mcdm.qfd_propagate in the API reference">qfd_propagate</a></span>, chapter <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011">11</a>) gives
+of the requirements through the house (<span class="ec-lmtt-10x-x-109">mcdm.<a class="api" href="../api/generated/cocross.mcdm.qfd_propagate.html" title="cocross.mcdm.qfd_propagate in the API reference">qfd_propagate</a></span>, chapter <a href="#x13-36200011">11</a>) gives
 the technical importance of every characteristic, drawn in fig. <a href="#x16-445021r10">14.10</a> in the
 co-ordered characteristic order. The most important characteristic is C01
 (battery capacity), followed by C03 (motor torque, 0.831 of the largest) and
@@ -474,7 +474,7 @@ the co-ordered order of the characteristics.</span> </span></figcaption><!-- tex
 </figure>
 <!-- l. 242 --><p class="indent">   The interface matrix deserves a second look, because a design structure
 matrix is the classic case in which crossing minimisation breaks modules
-(chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>). Figure <a href="#x16-445022r11">14.11</a> compares the interface matrix in the co-ordered order
+(chapter <a href="#x8-1610006">6</a>). Figure <a href="#x16-445022r11">14.11</a> compares the interface matrix in the co-ordered order
 (ratio 0.472) with the cell-preserving order of <a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference"><span class="ec-lmtt-10x-x-109">cohesive_order</span></a> with the
 modularity objective (ratio 0.516, 6 cells). The cell-preserving order costs some
 crossings and in exchange shows the modules as square blocks on the diagonal
@@ -597,8 +597,8 @@ the profiles nudge the order of the universities without dominating it; the
 indicator weights of four stakeholders (prospective student, research funder,
 industry partner, policy maker) are a supplementary relation, which is drawn in
 the same orders but does not influence them. Co-ordering runs with the defaults.
-The conflict analysis of chapter <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011">11</a> uses the performance table alone,
-and the leagues of chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a> are cells cut on the university order. The
+The conflict analysis of chapter <a href="#x13-36200011">11</a> uses the performance table alone,
+and the leagues of chapter <a href="#x12-33000010">10</a> are cells cut on the university order. The
                                                                      
 
                                                                      
@@ -646,7 +646,7 @@ and openness shares stand apart from both. The largest conflict is between P and
 PP_top10, which order 51% of the pairs of universities differently: as much as
 two unrelated rankings. Size and size-independent impact are different
 questions, and a single ranking that mixes them answers neither. The conflict
-index of the whole table is 0.823 (chapter <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011">11</a>), and the axis order that
+index of the whole table is 0.823 (chapter <a href="#x13-36200011">11</a>), and the axis order that
 minimises the conflict between neighbouring indicators is PP_industry,
 PP_OA, PP_int_collab, PP_collab, P, P_top10, P_top1, PP_top1,
 PP_top10.
@@ -663,7 +663,7 @@ four resulting rankings as a bump chart. The industry partner disagrees most
 with the others (mean normalised Kendall distance 0.256, against 0.177 for the
 most typical stakeholder); 6 universities move by thirty places or more between
 two rankings, the largest move being 39 places. A consensus can be computed
-with the rank aggregation methods of chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a>, and table <a href="#x16-446015r7">14.7</a> compares six
+with the rank aggregation methods of chapter <a href="#x12-33000010">10</a>, and table <a href="#x16-446015r7">14.7</a> compares six
 of them by their Kemeny cost, the number of pairwise disagreements
 with the four stakeholder rankings, out of 1770 pairs per ranking. The
 Kemeny search (an insertion search from Borda for 60 items, since the
@@ -722,7 +722,7 @@ period co-ordered on its own and oriented by the mean of the indicators
 (<span class="ec-lmtt-10x-x-109">rank.<a class="api" href="../api/generated/cocross.rank.oriented.html" title="cocross.rank.oriented in the API reference">oriented</a></span>). Universities enter and leave the top fifteen and are
 labelled where they do; the swaps between periods are counted below the
 columns, and the mean drift of the full order is 0.11 of all pairs per period, a
-slow drift, as the generator intends. A temporal coupling (chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>)
+slow drift, as the generator intends. A temporal coupling (chapter <a href="#x10-2490008">8</a>)
 would smooth the flows further, at the risk discussed in the supplier case
 below.
 </p>
@@ -794,10 +794,10 @@ leagues.
 <h3 class="sectionHead"><span class="titlemark">14.5   </span> <a id="x16-44700014.5"></a>Ordering a product knowledge graph read from RDF</h3>
 <!-- l. 344 --><p class="noindent">Knowledge graphs store linked data as triples of subject, predicate and object,
 and many enterprise data sets (product catalogues, bills of materials,
-supplier networks) are published in RDF [<a id="x16-447001"></a><a href="bibliography.html#cite.0@cyganiak:2014">20</a>]. The task of this case is to see
+supplier networks) are published in RDF [<a id="x16-447001"></a><a href="#cite.0@cyganiak:2014">20</a>]. The task of this case is to see
 the structure of such a graph without writing a query: which products,
 components and suppliers belong together, and which links cross between
-families. Chapter <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a> showed how a typed graph becomes a schema; this case
+families. Chapter <a href="#x4-290002">2</a> showed how a typed graph becomes a schema; this case
 runs the whole pipeline on the product knowledge graph shipped with
 the package, a synthetic graph of 250 triples. A manufacturer makes
 four families of products (bicycles, electric scooters, kitchen appliances
@@ -812,7 +812,7 @@ a symmetric <span class="ec-lmtt-10x-x-109">substitutes</span> predicate. The Tu
 </span><span class="label"><a id="x16-447005r4"></a></span><span style="color:#000000">                    <span class="ec-lmtt-9">ex:ComfortSaddle ;</span> 
 </span><span class="label"><a id="x16-447006r5"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ex:compliesWith ex:CycleSafety ;</span> 
 </span><span class="label"><a id="x16-447007r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ex:soldIn ex:Netherlands, ex:Denmark .</span></span></pre>
-<!-- l. 354 --><p class="indent">   The algorithm is the RDF reader of chapter <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a> followed by co-ordering
+<!-- l. 354 --><p class="indent">   The algorithm is the RDF reader of chapter <a href="#x4-290002">2</a> followed by co-ordering
 with the defaults. Every class reached by <span class="ec-lmtt-10x-x-109">rdf:type</span> becomes a set, every
 (class, predicate, class) combination a relation, and numeric literals of
 <span class="ec-lmtt-10x-x-109">ex:annualVolume</span> become element weights; the reverse function <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.to_triples.html" title="cocross.io.to_triples in the API reference">to_triples</a></span>
@@ -903,7 +903,7 @@ estimator and with ten runs from a single random start each. Of the
 10 default fits, 9 end at the same objective, 1.587, with every family
 whole. The remaining fit reaches a slightly lower objective, 1.57, and
 splits the families of the components (contiguity 0.6): fewer crossings
-do not guarantee whole families, the effect that chapter <a href="15-evaluation-limits-and-software-design.html#x17-47500015">15</a> studies on
+do not guarantee whole families, the effect that chapter <a href="#x17-47500015">15</a> studies on
 design structure matrices. Runs from a single random start end between
 1.725 and 3.367, with a mean contiguity between 0.679 and 0.892; the
 spectral start and the restarts of the default are what make the result
@@ -917,7 +917,7 @@ default fits of the knowledge graph (squares, nine of them on one point) and for
 runs from a single random start (circles).</span> </span></figcaption><!-- tex4ht:label?: x16-447022r21  -->
 </figure>
 <!-- l. 403 --><p class="indent">   The low crossing ratios of the schema graph need the caution of
-chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a>, and table <a href="#x16-447023r10">14.10</a> applies the structure test to every relation
+chapter <a href="#x15-42600013">13</a>, and table <a href="#x16-447023r10">14.10</a> applies the structure test to every relation
 fitted alone. Only the product–component relation is clearly structured
 (<!-- l. 403 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.01</mn></mrow></math>,
 effect 0.337). The relations <span class="ec-lmtt-10x-x-109">madeOf</span> and <span class="ec-lmtt-10x-x-109">suppliedBy</span> reach a ratio of zero alone
@@ -956,12 +956,12 @@ and effect (the observed ratio as a share of the mean ratio of the shuffled tabl
 </figure>
 </div>
 <!-- l. 410 --><p class="indent">   The cross-family links are the facts that a data steward wants to see, and the
-crossing scores of chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a> offer one way to list them. Of the 147 links of the
+crossing scores of chapter <a href="#x15-42600013">13</a> offer one way to list them. Of the 147 links of the
 graph, 13 join two different families, and only 2 of them are among the 13 links
 with the largest crossing ratio: SeatedScooter–ComfortSaddle (ratio 0.808) and
 CargoBike–HubMotor (0.4). The others have been accommodated by the order,
 which puts the families they join next to each other, and 4 of them have ratios
-below 0.05. The lesson of chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a> holds here as well: a crossing score finds the
+below 0.05. The lesson of chapter <a href="#x15-42600013">13</a> holds here as well: a crossing score finds the
 links that the order could not make short, while a complete list of cross-family
 links comes from comparing the families or the cells of the two ends of every
 link.
@@ -977,7 +977,7 @@ lines.
 </p>
 <h3 class="sectionHead"><span class="titlemark">14.6   </span> <a id="x16-44800014.6"></a>Finding communities and bridges in Les Misérables</h3>
 <!-- l. 416 --><p class="noindent">The co-appearance network of the characters of Victor Hugo’s <span class="ec-lmri-10x-x-109">Les Misérables</span>,
-compiled by Knuth [<a id="x16-448001"></a><a href="bibliography.html#cite.0@knuth:1993">26</a>], is a classical test of community detection and
+compiled by Knuth [<a id="x16-448001"></a><a href="#cite.0@knuth:1993">26</a>], is a classical test of community detection and
 of matrix reordering. It is a single one-mode table, and the task is the
 one of every one-mode table: find the groups of characters who appear
 together, and find the characters who bridge the groups. The data set
@@ -985,9 +985,9 @@ together, and find the characters who bridge the groups. The data set
 (the number of chapters in which two characters appear together); the
 recorded order is the order of first appearance in the novel. The algorithm is
 co-ordering of a one-mode relation (one order for rows and columns,
-chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>), compared with the classical seriation methods of chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a>,
+chapter <a href="#x8-1610006">6</a>), compared with the classical seriation methods of chapter <a href="#x7-1110005">5</a>,
 followed by the cell-preserving order with the modularity objective for the
-communities and the per-element crossings of chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a> for the bridges.
+communities and the per-element crossings of chapter <a href="#x15-42600013">13</a> for the bridges.
 </p><!-- l. 417 -->
 <pre class="lstlisting" id="listing-493"><span class="label"><a id="x16-448002r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= datasets.<a class="api" href="../api/generated/cocross.datasets.les_miserables.html" title="cocross.datasets.les_miserables in the API reference">les_miserables</a>()</span> 
 </span><span class="label"><a id="x16-448003r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= CoCross(random_state=0).fit(s)</span> 
@@ -1026,7 +1026,7 @@ dendrogram, at 0.501, no better than the novel. The bond energy algorithm has
 the highest bond energy (13472 against 7866 for the barycentre) and the highest
 Moran’s I, as it should: it maximises the similarity of adjacent rows,
 which is a different goal from few crossings. The table is the reminder of
-chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a> in one line: there is no best order, only orders that are best for a
+chapter <a href="#x7-1110005">5</a> in one line: there is no best order, only orders that are best for a
 criterion.
 </p>
 <div class="table">
@@ -1075,7 +1075,7 @@ crossings largely follow degree, and the characters furthest above the trend,
 Enjolras and Marius, are the ones whose partners are spread over more episodes
 than their degree suggests. Per-element crossings are thus a bridging
 score that comes free with the order, a cousin of betweenness centrality
-[<a id="x16-448016"></a><a href="bibliography.html#cite.0@newman:2010">15</a>].
+[<a id="x16-448016"></a><a href="#cite.0@newman:2010">15</a>].
 </p>
 <figure class="figure">
 <!-- l. 457 --><p class="noindent"><img alt="Figure 14.24" class="exfig" src="figures/ch14_lesmis_bridges.png"/> <a id="x16-448017r24"></a>
@@ -1085,9 +1085,9 @@ in the co-ordered order (left), and crossings against the number of co-appearing
 characters (right).</span> </span></figcaption><!-- tex4ht:label?: x16-448017r24  -->
 </figure>
 <!-- l. 461 --><p class="indent">   Community detection has methods of its own, and table <a href="#x16-448022r12">14.12</a> compares
-the cells with two of them, the greedy agglomeration of modularity [<a id="x16-448018"></a><a href="bibliography.html#cite.0@clauset:2004">98</a>]
-and the Louvain method [<a id="x16-448019"></a><a href="bibliography.html#cite.0@blondel:2008">99</a>], both run with NetworkX on the weighted
-co-appearance graph [<a id="x16-448020"></a><a href="bibliography.html#cite.0@hagberg:2008">19</a>, <a id="x16-448021"></a><a href="bibliography.html#cite.0@newman:2006">64</a>]. The greedy method finds 5 communities with a
+the cells with two of them, the greedy agglomeration of modularity [<a id="x16-448018"></a><a href="#cite.0@clauset:2004">98</a>]
+and the Louvain method [<a id="x16-448019"></a><a href="#cite.0@blondel:2008">99</a>], both run with NetworkX on the weighted
+co-appearance graph [<a id="x16-448020"></a><a href="#cite.0@hagberg:2008">19</a>, <a id="x16-448021"></a><a href="#cite.0@newman:2006">64</a>]. The greedy method finds 5 communities with a
 modularity of 0.547, and they are the cells exactly, except that Valjean
 and Javert stay inside the community of 33 characters from which the
 cell-preserving order separates them as a bus (adjusted Rand index 0.944).
@@ -1117,11 +1117,11 @@ index with the cells, and contiguity of the groups along the cell-preserving ord
 measure of Pigler and co-authors, <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.q_measure.html" title="cocross.metrics.q_measure in the API reference">q_measure</a></span>, combines the
 concentration of the links near the diagonal with the similarity of neighbouring
 rows and columns; it is 0 for a random order and 1 for a perfect block
-diagonal [<a id="x16-448023"></a><a href="bibliography.html#cite.0@pigler:2016">1</a>]. It rises from 0.511 in the order of the novel to 0.62 after
+diagonal [<a id="x16-448023"></a><a href="#cite.0@pigler:2016">1</a>]. It rises from 0.511 in the order of the novel to 0.62 after
 co-ordering and 0.631 in the cell-preserving order, in step with the
 crossing ratio. The result is also stable and significant. Ten seeds of the
 estimator give crossing ratios between 0.259 and 0.26 and the same six
-cells in 10 of the ten runs, and the structure test of chapter <a href="13-anomalies-and-statistical-tests.html#x15-42600013">13</a> gives
+cells in 10 of the ten runs, and the structure test of chapter <a href="#x15-42600013">13</a> gives
 <!-- l. 468 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.01</mn></mrow></math> with
 99 shuffles, the smallest value they allow: the observed ratio of 0.26 lies far below
 the 0.526 that the best shuffled table reaches.
@@ -1139,7 +1139,7 @@ counts rank them.
 interactions between the Sustainable Development Goals, from
 <!-- l. 474 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn></mrow></math> (cancelling)
 to <!-- l. 474 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>3</mn></mrow></math>
-(indivisible) [<a id="x16-449001"></a><a href="bibliography.html#cite.0@nilsson:2016">66</a>]. A table of such scores is signed and one-mode, and the task of
+(indivisible) [<a id="x16-449001"></a><a href="#cite.0@nilsson:2016">66</a>]. A table of such scores is signed and one-mode, and the task of
 reading it is to find the groups of goals that reinforce each other and the pairs of
 groups in conflict. The data of this case are generated, not taken from an
 assessment: <span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.make_signed.html" title="cocross.datasets.make_signed in the API reference">make_signed</a></span> with <span class="ec-lmtt-10x-x-109">one_mode=True</span> plants three groups of
@@ -1151,7 +1151,7 @@ labelled G01 to G17 without reference to any real goal, 29 positive and
 
                                                                      
 11 negative pairs. The algorithm is co-ordering with the mirror rule of
-chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>: a negative link pulls its two elements to mirrored positions, so
+chapter <a href="#x9-2150007">7</a>: a negative link pulls its two elements to mirrored positions, so
 conflicting goals end up at opposite ends of the order and synergetic goals
 together.
 </p><!-- l. 476 --><p class="indent">   Figure <a href="#x16-449002r25">14.25</a> shows the table in three orders. In the order of the goal numbers
@@ -1192,7 +1192,7 @@ mirror-rule order: positive links blue, negative links dashed vermilion; dots ma
 the crossings of positive links.</span> </span></figcaption><!-- tex4ht:label?: x16-449003r26  -->
 </figure>
 <!-- l. 490 --><p class="indent">   The cells of a signed table are cut on the positive links only (negative links
-are ignored when forming cells, chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>), and table <a href="#x16-449004r13">14.13</a> compares cuts into
+are ignored when forming cells, chapter <a href="#x11-2890009">9</a>), and table <a href="#x16-449004r13">14.13</a> compares cuts into
 two to five cells. Three cells, the planted number, raise the density from 0.368 to
 0.589 and the grouping efficacy from 0.309 to 0.463, the largest gain of the series,
 and give the highest modularity (0.385); more cells add little efficacy
@@ -1242,7 +1242,7 @@ contiguity of the planted groups. The bars show one standard error.</span> </spa
 with its signs, or conflicts will be drawn as closeness. A crossing in the signed
 table is then a trade-off kept close, which the order avoids where it can. The
 same reading applies to the roof of a house of quality (section <a href="#x16-44500014.3">14.3</a>) and to
-DEMATEL influence tables (chapter <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011">11</a>).
+DEMATEL influence tables (chapter <a href="#x13-36200011">11</a>).
 </p>
 <h3 class="sectionHead"><span class="titlemark">14.8   </span> <a id="x16-45000014.8"></a>Following suppliers and parts over time</h3>
 <!-- l. 508 --><p class="noindent">A purchasing department records every period which supplier delivered which
@@ -1255,7 +1255,7 @@ suppliers and 40 parts in four families arranged on a line (most links outside a
 family go to the neighbouring family), with delivery counts as link values, slow
 drift of parts and volumes, and one supplier (supplier_23) that jumps two
 families at period 4.
-</p><!-- l. 510 --><p class="indent">   The algorithm is the co-ordering of a sequence of schemas of chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>:
+</p><!-- l. 510 --><p class="indent">   The algorithm is the co-ordering of a sequence of schemas of chapter <a href="#x10-2490008">8</a>:
 <a class="api" href="../api/generated/cocross.dynamic.fit_sequence.html" title="cocross.dynamic.fit_sequence in the API reference"><span class="ec-lmtt-10x-x-109">fit_sequence</span></a> co-orders every period with a soft anchor to the orders of the
 previous one, whose strength is the temporal coupling. Without coupling every
 period is ordered on its own, and the orders may change, or simply flip direction,
@@ -1316,7 +1316,7 @@ the supplier that changes its business at the fourth period is highlighted.</spa
 </figure>
 <!-- l. 544 --><p class="indent">   New suppliers appear between refits, and <span class="ec-lmtt-10x-x-109">dynamic.<a class="api" href="../api/generated/cocross.dynamic.insert_elements.html" title="cocross.dynamic.insert_elements in the API reference">insert_elements</a></span> places
 them at their barycentres in the current orders without refitting, the incremental
-insertion of chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>. A newcomer that delivers the parts of two existing
+insertion of chapter <a href="#x10-2490008">8</a>. A newcomer that delivers the parts of two existing
 suppliers lands between them: </p><!-- l. 545 -->
 <pre class="lstlisting" id="listing-497"><span class="label"><a id="x16-450013r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">last</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= cpl[-1]</span> 
 </span><span class="label"><a id="x16-450014r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">W</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= last.schema_.relations[0].matrix.toarray()</span> 
@@ -1339,7 +1339,7 @@ from 0.176 to 0.21 over the same range, so a strong coupling buys stability with
 worse fit to every period. Between 0.05 and 0.2 both curves are flat: this is the
 range to use, stable enough to read and loose enough to show the break at
 once. With a coupling of 0.5 and more, the switching supplier lagged
-behind its new family for a period in some runs, the effect chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a>
+behind its new family for a period in some runs, the effect chapter <a href="#x14-40200012">12</a>
 showed for small multiples, where a strong coupling froze the orders
 altogether.
 </p>
@@ -1572,7 +1572,7 @@ tools.
 <!-- l. 42 --><p class="noindent">
 </p>
 <h4 class="subsectionHead"><span class="titlemark">14.10.2   </span> <a id="x16-45400014.10.2"></a>Co-ordering and the capacity cut</h4>
-<!-- l. 44 --><p class="noindent">The default estimator orders all three sets. The segmentation of chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a> then
+<!-- l. 44 --><p class="noindent">The default estimator orders all three sets. The segmentation of chapter <a href="#x11-2890009">9</a> then
 cuts the product order into groups whose distinct tools fit the magazine
 (<span class="ec-lmtt-10x-x-109">capacity</span> counts distinct linked tools of the <span class="ec-lmtt-10x-x-109">capacity_relation</span>).
 </p>
@@ -1705,7 +1705,7 @@ the dashed line is the lower bound.</span> </span></figcaption><!-- tex4ht:label
 <h4 class="subsectionHead"><span class="titlemark">14.10.5   </span> <a id="x16-45700014.10.5"></a>Families kept whole</h4>
 <!-- l. 184 --><p class="noindent">The switches cannot tell whether a family is split in two. The contiguity of the
 planted families along the product order can, and the cell-preserving order of
-chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> keeps them whole at the same crossing ratio.
+chapter <a href="#x8-1610006">6</a> keeps them whole at the same crossing ratio.
 </p>
 <!-- l. 189 -->
 <pre class="lstlisting" id="listing-509"><span class="label"><a id="x16-457001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">lab</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= np.asarray(truth[</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">labels</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">][</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">product</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">])</span></span> 
@@ -2002,7 +2002,7 @@ supplementary table.
 <!-- l. 39 --><p class="noindent">
 </p>
 <h4 class="subsectionHead"><span class="titlemark">14.12.2   </span> <a id="x16-47000014.12.2"></a>Conflicts between indicators</h4>
-<!-- l. 41 --><p class="noindent">The conflict matrix of chapter <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011">11</a> is the share of pairs of universities that two
+<!-- l. 41 --><p class="noindent">The conflict matrix of chapter <a href="#x13-36200011">11</a> is the share of pairs of universities that two
 indicators order differently. The three pairs of indicators with the largest conflict
 are printed.
 </p>
@@ -2184,7 +2184,7 @@ data.
      the latent impact of a ranking.</li></ul>
 </div>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webch14.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='13-anomalies-and-statistical-tests.html'><small>Previous</small>Anomalies and statistical tests</a><a class='next' href='15-evaluation-limits-and-software-design.html'><small>Next</small>Evaluation, limits and software design</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x16-44300014.1'>14.1 How the cases are told</a></li><li><a href='#x16-44400014.2'>14.2 Assigning tools to magazines in a flexible manufacturing cell</a></li><li><a href='#x16-44500014.3'>14.3 Tracing requirements to tests through a house of quality</a></li><li><a href='#x16-44600014.4'>14.4 Reading a university ranking through its conflicts</a></li><li><a href='#x16-44700014.5'>14.5 Ordering a product knowledge graph read from RDF</a></li><li><a href='#x16-44800014.6'>14.6 Finding communities and bridges in Les Misérables</a></li><li><a href='#x16-44900014.7'>14.7 Synergies and trade-offs in a signed interaction table</a></li><li><a href='#x16-45000014.8'>14.8 Following suppliers and parts over time</a></li><li><a href='#x16-45100014.9'>14.9 Lessons across the cases</a></li><li><a href='#x16-45200014.10'>14.10 Worked example: tool magazines: groups, Pareto front and

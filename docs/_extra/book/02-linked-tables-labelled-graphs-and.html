@@ -26,7 +26,7 @@
 <!-- l. 1 -->
 <h2 class="chapterHead"><span class="titlemark">Chapter 2</span><br/><a id="x4-290002"></a>Linked tables, labelled graphs and schemas</h2>
 <div class="box roadmap">
-<!-- l. 4 --><p class="indent">   Chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a> looked at tables as drawings. This chapter gives the vocabulary
+<!-- l. 4 --><p class="indent">   Chapter <a href="#x3-60001">1</a> looked at tables as drawings. This chapter gives the vocabulary
 that the rest of the book uses for collections of such tables. After reading it you
 will be able to move freely between a table and the graph it encodes, for
 two-mode and one-mode tables with weighted, signed and missing entries; to
@@ -53,7 +53,7 @@ tables.
 </p>
 <h3 class="sectionHead"><span class="titlemark">2.1   </span> <a id="x4-300002.1"></a>From a table to a graph and back</h3>
 <!-- l. 11 --><p class="noindent">A table with rows from one set and columns from another set is called <span class="ec-lmri-10x-x-109">two-mode</span>,
-because it relates two kinds of things [<a id="x4-30001"></a><a href="bibliography.html#cite.0@wasserman:1994">14</a>]. The running example of chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a>
+because it relates two kinds of things [<a id="x4-30001"></a><a href="#cite.0@wasserman:1994">14</a>]. The running example of chapter <a href="#x3-60001">1</a>
 is such a table: six machines in the rows, seven parts in the columns,
 and a one wherever a part visits a machine. Its 42 squares hold 18 ones,
 a density of 0.43. Every one is a <span class="ec-lmri-10x-x-109">link </span>between a machine and a part,
@@ -62,7 +62,7 @@ and the whole table is therefore a <span class="ec-lmri-10x-x-109">bipartite gra
 
                                                                      
 machine, one node for every part, and one edge for every link, with no edge
-between two machines or between two parts [<a id="x4-30002"></a><a href="bibliography.html#cite.0@newman:2010">15</a>]. The matrix of link values
+between two machines or between two parts [<a id="x4-30002"></a><a href="#cite.0@newman:2010">15</a>]. The matrix of link values
 <!-- l. 11 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle> <mo class="MathClass-rel" stretchy="false">∈</mo> <msup><mrow><mi>ℝ</mi></mrow><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>A</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">×</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>B</mi></mrow></msub></mrow></msup></mrow></math> is the
 biadjacency matrix of this graph, and the graph is nothing but a list of the non-zero
 entries of <!-- l. 11 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>W</mi></mstyle></math>.
@@ -71,7 +71,7 @@ entries of <!-- l. 11 --><math display="inline" xmlns="http://www.w3.org/1998/Ma
 <!-- l. 14 --><p class="noindent"><img alt="Figure 2.1" src="main_web10x.svg"/>
 <a id="x4-30003r1"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.1. </span></span><span class="content"><span class="ec-lmr-10">The running example of chapter </span><a href="01-seeing-structure-by-ordering.html#x3-60001"><span class="ec-lmr-10">1</span></a> <span class="ec-lmr-10">in three forms. The table (a) and
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.1. </span></span><span class="content"><span class="ec-lmr-10">The running example of chapter </span><a href="#x3-60001"><span class="ec-lmr-10">1</span></a> <span class="ec-lmr-10">in three forms. The table (a) and
 the bipartite graph (b) hold the same 18 links; the graph is drawn with linked
 elements close together, as a force-directed layout would place them. The two-layer
 drawing (c) is the graph drawn with the rows on one line and the columns on
@@ -95,7 +95,7 @@ table is right, the edges of the drawing run nearly parallel and cross
 rarely.
 </p><!-- l. 50 --><p class="indent">   A table whose rows and columns are the same set is called <span class="ec-lmri-10x-x-109">one-mode</span>. A design
 structure matrix, which records which component of a product exchanges energy,
-material or information with which other component [<a id="x4-30004"></a><a href="bibliography.html#cite.0@steward:1981">16</a>, <a id="x4-30005"></a><a href="bibliography.html#cite.0@browning:2016">17</a>], is the classic
+material or information with which other component [<a id="x4-30004"></a><a href="#cite.0@steward:1981">16</a>, <a id="x4-30005"></a><a href="#cite.0@browning:2016">17</a>], is the classic
 example; a co-occurrence table of characters in a novel and an input–output table
 of industries are others. A one-mode table is the adjacency matrix of an ordinary
 graph. When the table is symmetric, as for components that share an
@@ -127,13 +127,13 @@ the upper left corner, and the chain from C3 to C5 is a band along the diagonal.
 In the asymmetric table (b) every arrow of the graph is one entry; the cycle
 C1 <!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math> C2 <!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math> C3 <!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math> C1
 shows up as three entries that no order of the rows can bring all below the
-diagonal, which is how design structure matrices reveal coupled tasks [<a id="x4-30007"></a><a href="bibliography.html#cite.0@steward:1981">16</a>]. The
+diagonal, which is how design structure matrices reveal coupled tasks [<a id="x4-30007"></a><a href="#cite.0@steward:1981">16</a>]. The
 diagonal squares are drawn grey because an element normally has no link to
 itself; when it does, the entry is a weight on the element rather than a
 link.
 </p>
 <h4 class="subsectionHead"><span class="titlemark">2.1.1   </span> <a id="x4-310002.1.1"></a>Link values: counts, signs and missing entries</h4>
-<!-- l. 99 --><p class="noindent">The entries of a table need not be ones. Chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a> distinguished binary links,
+<!-- l. 99 --><p class="noindent">The entries of a table need not be ones. Chapter <a href="#x3-60001">1</a> distinguished binary links,
 counts, intensities and signed links; here we see what each becomes in the graph.
 A count or an intensity is an <span class="ec-lmri-10x-x-109">edge weight</span>, drawn as the width of the edge and as
 the shade of the square. A negative entry is a signed edge: it says that two
@@ -167,7 +167,7 @@ would claim that r1 and c4 are <span class="ec-lmri-10x-x-109">known </span>not 
 count the two are alike, since neither draws a link, but for the reading of
 the result they are not: an empty square inside a group is evidence of a
 missing link only if it is a true zero, and a gap made of unobserved pairs
-says nothing. Sections <a href="07-weights-signs-and-uncertainty-in.html#x9-2240007.4">7.4</a> and <a href="07-weights-signs-and-uncertainty-in.html#x9-2280007.5">7.5</a> treat signed and missing entries in
+says nothing. Sections <a href="#x9-2240007.4">7.4</a> and <a href="#x9-2280007.5">7.5</a> treat signed and missing entries in
 detail.
 </p>
 <h4 class="subsectionHead"><span class="titlemark">2.1.2   </span> <a id="x4-320002.1.2"></a>Parallel relations between the same two sets</h4>
@@ -209,7 +209,7 @@ components. A <span class="ec-lmri-10x-x-109">relation </span>is a table between
 together with what the analyst knows about it: its name, its role, its weight,
 whether it is signed, and which entries are observed. The <span class="ec-lmri-10x-x-109">schema </span>is the
 collection of sets and relations. The running example becomes a schema in a
-few lines; the element weights are the machine capacities of chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a>.
+few lines; the element weights are the machine capacities of chapter <a href="#x3-60001">1</a>.
 </p><!-- l. 186 -->
 <pre class="lstlisting" id="listing-26"><span class="label"><a id="x4-33001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">numpy as np</span> 
 </span><span class="label"><a id="x4-33002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Schema</span> 
@@ -261,7 +261,7 @@ element weights and returns the <a class="api" href="../api/generated/cocross.sc
 </p>
 </div>
 <!-- l. 217 --><p class="indent">   Several relations around one set make a larger schema. The star schema of
-chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a> adds to the machine–part table a machine–operator table and a
+chapter <a href="#x3-60001">1</a> adds to the machine–part table a machine–operator table and a
 machine–tool table, so that the machines are shared by three relations; the
 methods <span class="ec-lmtt-10x-x-109">neighbours</span> and <span class="ec-lmtt-10x-x-109">incident</span> answer which sets and which relations touch
 a given set. </p><!-- l. 218 -->
@@ -289,7 +289,7 @@ relation with its name. The machines are the centre of the star because all thre
 tables share them.</span> </span></figcaption><!-- tex4ht:label?: x4-33036r5  -->
 </figure>
 <!-- l. 242 --><p class="indent">   The schema of this example is itself a graph, the one drawn by hand in
-fig. <a href="01-seeing-structure-by-ordering.html#x3-12001r12">1.12</a>, and the package draws it with <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.schema_graph.html" title="cocross.viz.schema_graph in the API reference">schema_graph</a></span>. In fig. <a href="#x4-33036r5">2.5</a> the four
+fig. <a href="#x3-12001r12">1.12</a>, and the package draws it with <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.schema_graph.html" title="cocross.viz.schema_graph in the API reference">schema_graph</a></span>. In fig. <a href="#x4-33036r5">2.5</a> the four
 boxes are the entity sets, 22 elements in all, and the three lines are the relations,
 which hold 43 links between them in the running example. The picture says
 nothing about the content of the tables; it says which orders depend on which
@@ -305,12 +305,12 @@ standards. In such a graph every node carries a <span class="ec-lmri-10x-x-109">
 <span class="ec-lmri-10x-x-109">type</span>, the kind of thing it is; every edge carries a <span class="ec-lmri-10x-x-109">relation name </span>that says
 what the link means. Graphs of this kind are called labelled, typed or
 heterogeneous graphs, and the data-mining literature calls them heterogeneous
-information networks [<a id="x4-34001"></a><a href="bibliography.html#cite.0@sun:2009b">18</a>]. They are linked tables in disguise. Group the
+information networks [<a id="x4-34001"></a><a href="#cite.0@sun:2009b">18</a>]. They are linked tables in disguise. Group the
 nodes by type and every type becomes an entity set; group the edges by
 relation name and the pair of types they join, and every group becomes a
 relation. When every edge joins nodes of two fixed types, the graph is a
 <span class="ec-lmri-10x-x-109">multipartite graph</span>, whose parts are the types, and the small graph of
-types and relation names is what Sun and co-authors [<a href="bibliography.html#cite.0@sun:2009b">18</a>] call its <span class="ec-lmri-10x-x-109">network
+types and relation names is what Sun and co-authors [<a href="#cite.0@sun:2009b">18</a>] call its <span class="ec-lmri-10x-x-109">network
 schema</span>.
 </p>
 <figure class="figure">
@@ -337,7 +337,7 @@ schema graph of these tables. It has a loop, because citations join papers to
 papers, and it is a star around the papers, because every relation touches
 them.
 </p><!-- l. 298 --><p class="indent">   The package turns a schema into such a typed graph and back.
-<span class="ec-lmtt-10x-x-109">Schema.to_multipartite</span> returns a <span class="ec-lmtt-10x-x-109">networkx</span> graph [<a id="x4-34003"></a><a href="bibliography.html#cite.0@hagberg:2008">19</a>] with one node per
+<span class="ec-lmtt-10x-x-109">Schema.to_multipartite</span> returns a <span class="ec-lmtt-10x-x-109">networkx</span> graph [<a id="x4-34003"></a><a href="#cite.0@hagberg:2008">19</a>] with one node per
 element, named <span class="ec-lmtt-10x-x-109">"set:label"</span>, and node attributes <span class="ec-lmtt-10x-x-109">set</span>, <span class="ec-lmtt-10x-x-109">label</span>, <span class="ec-lmtt-10x-x-109">index</span> and
 <span class="ec-lmtt-10x-x-109">subset</span>; the last one is what <span class="ec-lmtt-10x-x-109">networkx.multipartite_layout</span> needs to draw the
 graph in layers. Every edge carries the name of its relation and its weight. In the
@@ -368,13 +368,13 @@ layer is an entity set in its recorded order, and the edges between neighbouring
 layers are the three tables of the chain: the green <span class="ec-lmtt-10x-x-109">runs</span> edges between
 operators and machines, the blue <span class="ec-lmtt-10x-x-109">uses</span> edges between machines and parts,
 and the orange <span class="ec-lmtt-10x-x-109">madeof</span> edges between parts and materials. The layered
-drawing is exactly the multi-layer drawing of chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a>, and its many
+drawing is exactly the multi-layer drawing of chapter <a href="#x3-60001">1</a>, and its many
 crossings are the reason for the rest of the book: they are what co-ordering
 removes.
 </p>
 <h3 class="sectionHead"><span class="titlemark">2.4   </span> <a id="x4-350002.4"></a>RDF: knowledge graphs as linked tables</h3>
 <!-- l. 322 --><p class="noindent">The Resource Description Framework (RDF) is the standard way of publishing
-labelled, typed graphs on the web and in enterprise knowledge graphs [<a id="x4-35001"></a><a href="bibliography.html#cite.0@cyganiak:2014">20</a>]. An
+labelled, typed graphs on the web and in enterprise knowledge graphs [<a id="x4-35001"></a><a href="#cite.0@cyganiak:2014">20</a>]. An
 RDF graph is a set of <span class="ec-lmri-10x-x-109">triples </span>(subject, predicate, object). The subject is a
 resource, identified by an IRI such as <span class="ec-lmtt-10x-x-109">http://example.org/shop#CityBike</span>; the
 predicate is a resource that names the relation, such as <span class="ec-lmtt-10x-x-109">ex:hasComponent</span>; the
@@ -606,7 +606,7 @@ table appears twice, once as it is and once transposed; the empty grey
 blocks are pairs of sets without a relation. Because every set has one
 order, the families form a staircase in every block: the product–component
 block and the component–material and component–supplier blocks all
-descend from the upper left to the lower right. Chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> explains how the
+descend from the upper left to the lower right. Chapter <a href="#x5-600003">3</a> explains how the
 pattern of filled blocks reflects the shape of the schema; here it is enough
 to see that one picture holds the whole knowledge graph and that its
 structure is readable only because all six relations share one order per
@@ -633,7 +633,7 @@ collection of linked tables has one node for every entity set and one edge for e
 relation; a one-mode relation is a loop, and parallel relations are parallel edges.
 The schema graph is small, a handful of nodes even when the tables
 hold thousands of elements, and it decides how the orders of the sets
-depend on each other. Its shape matters for the algorithm of chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>: on
+depend on each other. Its shape matters for the algorithm of chapter <a href="#x8-1610006">6</a>: on
 a pair or a star a sweep can visit every set in turn and reach a stable
                                                                      
 
@@ -655,7 +655,7 @@ several cycles.</span>
 <!-- l. 568 --><p class="indent">   Figure <a href="#x4-37001r14">2.14</a> collects the shapes that occur in practice. A <span class="ec-lmri-10x-x-109">pair </span>is a single table,
 the subject of classical seriation. A <span class="ec-lmri-10x-x-109">star </span>has one central set and attribute tables
 around it; it is the shape of the machine shop seen from the machines, of a
-decision matrix seen from the alternatives, and of the 2016 algorithm [<a id="x4-37002"></a><a href="bibliography.html#cite.0@pigler:2016">1</a>]. A <span class="ec-lmri-10x-x-109">chain</span>
+decision matrix seen from the alternatives, and of the 2016 algorithm [<a id="x4-37002"></a><a href="#cite.0@pigler:2016">1</a>]. A <span class="ec-lmri-10x-x-109">chain</span>
 links sets one after the other: requirements to functions to components to
 tests, or the houses of quality function deployment. A <span class="ec-lmri-10x-x-109">tree </span>is a chain that
 branches, such as a bill of materials or an analytic hierarchy. A <span class="ec-lmri-10x-x-109">cycle</span>
@@ -694,8 +694,8 @@ remaining graph unchanged.</span> </span></figcaption><!-- tex4ht:label?: x4-370
 still a pair, and two parallel relations between the same sets are still a pair; the
 loop and the second relation change the objective, not the schedule. And the
 names are nested: a chain of three sets is reported as a star, because its middle
-set touches both others, and a star is a special tree. The algorithm of chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>
-uses the most specific name to choose its sweep schedule, and chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> shows
+set touches both others, and a star is a special tree. The algorithm of chapter <a href="#x8-1610006">6</a>
+uses the most specific name to choose its sweep schedule, and chapter <a href="#x5-600003">3</a> shows
 that each shape gives the structured block matrix of its tables a characteristic
 pattern.
 </p>
@@ -748,8 +748,8 @@ it is what the algorithm uses: the context relation pulls with strength 0.3 and 
 supplementary one with strength zero, so it does not count in the shape of the
 active schema either. A context relation with coupling 0.3 therefore acts like a
 core relation with weight 0.3; the difference lies in what the analyst states
-and in how the views draw it. Chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> discusses relation weights and
-chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a> uses context relations, supplementary tables and anchors in
+and in how the views draw it. Chapter <a href="#x9-2150007">7</a> discusses relation weights and
+chapter <a href="#x10-2490008">8</a> uses context relations, supplementary tables and anchors in
 full.
 </p>
 <h3 class="sectionHead"><span class="titlemark">2.7   </span> <a id="x4-390002.7"></a>Getting data in and out</h3>
@@ -790,16 +790,16 @@ in its found order.</span>
 </span></figcaption><!-- tex4ht:label?: x4-39014r16  -->
 </figure>
 <!-- l. 661 --><p class="indent">   Figure <a href="#x4-39014r16">2.16</a> summarises the routes, and table <a href="#x4-39019r2">2.2</a> names the functions.
-Engineers who work with multiple-domain matrices [<a id="x4-39015"></a><a href="bibliography.html#cite.0@lindemann:2009">21</a>, <a id="x4-39016"></a><a href="bibliography.html#cite.0@danilovic:2007">22</a>] keep them in a
+Engineers who work with multiple-domain matrices [<a id="x4-39015"></a><a href="#cite.0@lindemann:2009">21</a>, <a id="x4-39016"></a><a href="#cite.0@danilovic:2007">22</a>] keep them in a
 spreadsheet with one sheet per matrix; <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.from_excel_mdm.html" title="cocross.io.from_excel_mdm in the API reference">from_excel_mdm</a></span> reads such a
 workbook, with the set names in the sheet names, and <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.to_excel_mdm.html" title="cocross.io.to_excel_mdm in the API reference">to_excel_mdm</a></span> writes a
 fitted model back with every matrix in its found orders, ready to be formatted
 and shared. Graphs with typed nodes enter through <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.from_networkx.html" title="cocross.io.from_networkx in the API reference">from_networkx</a></span>, and
 leave through <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.to_networkx.html" title="cocross.io.to_networkx in the API reference">to_networkx</a></span> and <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.to_graphml.html" title="cocross.io.to_graphml in the API reference">to_graphml</a></span>, which graph tools such as
 Gephi or yEd open directly. Object-centric event logs, in which every event
-touches several objects of several types [<a id="x4-39017"></a><a href="bibliography.html#cite.0@aalst:2019">23</a>], enter through <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.from_ocel.html" title="cocross.io.from_ocel in the API reference">from_ocel</a></span>; the
+touches several objects of several types [<a id="x4-39017"></a><a href="#cite.0@aalst:2019">23</a>], enter through <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.from_ocel.html" title="cocross.io.from_ocel in the API reference">from_ocel</a></span>; the
 overlapping blocks of the multi-block clustering of Kosztyán, Telcs and
-Abonyi [<a id="x4-39018"></a><a href="bibliography.html#cite.0@kosztyan:2022">2</a>] enter through <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.from_blockclust.html" title="cocross.io.from_blockclust in the API reference">from_blockclust</a></span>, which chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a> uses, and
+Abonyi [<a id="x4-39018"></a><a href="#cite.0@kosztyan:2022">2</a>] enter through <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.from_blockclust.html" title="cocross.io.from_blockclust in the API reference">from_blockclust</a></span>, which chapter <a href="#x11-2890009">9</a> uses, and
 <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.to_hatvis.html" title="cocross.io.to_hatvis in the API reference">to_hatvis</a></span> exports a schema as a hypergraph.
 </p>
 <div class="table">
@@ -867,7 +867,7 @@ object and an activity, occur in the same event, and produces the schema of
 fig. <a href="#x4-39020r17">2.17</a> with 5 sets and 9 relations. Unlike the tidy star of the machine shop,
 this schema contains several cycles: orders are linked to customers and to items,
 items to packages, and the activities to every object type. The package handles
-such general schemas, and chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> shows the event log again as a block
+such general schemas, and chapter <a href="#x5-600003">3</a> shows the event log again as a block
 matrix.
 </p>
 <h3 class="sectionHead" id="worked-ch02a"><span class="titlemark">2.8   </span> <a id="x4-400002.8"></a>Worked example: from a Turtle file to a co-ordered knowledge
@@ -1026,7 +1026,7 @@ The fourth reaches a slightly lower objective by splitting a component
 
                                                                      
 family: fewer crossings do not always mean cleaner families, a point that
-chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> and chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a> take up. The model fitted with seed 0 is read
+chapter <a href="#x8-1610006">6</a> and chapter <a href="#x11-2890009">9</a> take up. The model fitted with seed 0 is read
 below.
 </p><!-- l. 169 --><p class="noindent">
 </p>
@@ -1389,7 +1389,7 @@ who receives the file sees.
 </p>
 <h4 class="subsectionHead"><span class="titlemark">2.9.8   </span> <a id="x4-590002.9.8"></a>What to do next</h4>
 <!-- l. 224 --><p class="noindent">The reordered matrix of a relation is also available directly, for a report or a
-further analysis; chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a> turns the orders into cells.
+further analysis; chapter <a href="#x11-2890009">9</a> turns the orders into cells.
 </p>
 <!-- l. 227 -->
 <pre class="lstlisting" id="listing-76"><span class="label"><a id="x4-59001r1"></a></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">w</span></span><span style="color:#000000"> <span class="ec-lmtt-8x-x-90">= model.reordered(</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">part</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">-</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">machine</span></span><span style="color:#008662"><span class="ec-lmtt-8x-x-90">"</span></span><span style="color:#000000"><span class="ec-lmtt-8x-x-90">)</span></span> 
@@ -1437,7 +1437,7 @@ further analysis; chapter <a href="09-from-orders-to-cells.html#x11-2890009">9<
      graphs, triples, hypergraphs and views.</li></ul>
 </div>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webch2.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='01-seeing-structure-by-ordering.html'><small>Previous</small>Seeing structure by ordering</a><a class='next' href='03-bipartite-and-multipartite-graphs.html'><small>Next</small>Bipartite and multipartite graphs</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x4-300002.1'>2.1 From a table to a graph and back</a></li><li><a href='#x4-330002.2'>2.2 Entity sets and relations in code</a></li><li><a href='#x4-340002.3'>2.3 Labelled and typed graphs</a></li><li><a href='#x4-350002.4'>2.4 RDF: knowledge graphs as linked tables</a></li><li><a href='#x4-370002.5'>2.5 The schema graph and its shapes</a></li><li><a href='#x4-380002.6'>2.6 Roles of relations</a></li><li><a href='#x4-390002.7'>2.7 Getting data in and out</a></li><li><a href='#x4-400002.8'>2.8 Worked example: from a Turtle file to a co-ordered knowledge

@@ -33,7 +33,7 @@ return the truth together with the data, so that an ordering can be scored
 against what was put in. Two real tables, the Southern Women and the Les
 Misérables co-appearances, are classical examples of social network analysis and
 of seriation. Six flagship instances are synthetic but realistic models of
-the applications of chapter <a href="14-case-studies.html#x16-44200014">14</a>: a product knowledge graph in RDF, a
+the applications of chapter <a href="#x16-44200014">14</a>: a product knowledge graph in RDF, a
 flexible manufacturing cell, a systems-engineering traceability model, a
 bibliometric ranking, a flavour network and an object-centric event log.
 This appendix describes what each function plants, its default size, its
@@ -186,13 +186,13 @@ the number of label changes between neighbours along the order:
 every block is one run, whatever the sequence of the blocks, and smaller as
 misplaced elements split the runs. It suits blocks and modules, where only the
 grouping matters; elements with a negative label (buses, shared elements) are
-skipped. Chapter <a href="15-evaluation-limits-and-software-design.html#x17-47500015">15</a> uses both and shows that they can disagree with the
+skipped. Chapter <a href="#x17-47500015">15</a> uses both and shows that they can disagree with the
 crossing count.
 </p><!-- l. 16 --><p class="noindent">
 </p>
 <h3 class="sectionHead"><span class="titlemark">C.2   </span> <a id="x20-509000C.2"></a>Patterns of one table</h3>
 <!-- l. 18 --><p class="noindent"><span class="ec-lmtt-10x-x-109">bipartite_pattern(kind, n_rows=30, n_cols=40)</span> draws one table of one of
-the 10 classical kinds of bipartite structure of chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a>. With <span class="ec-lmtt-10x-x-109">"blocks"</span> it plants
+the 10 classical kinds of bipartite structure of chapter <a href="#x5-600003">3</a>. With <span class="ec-lmtt-10x-x-109">"blocks"</span> it plants
 <!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> diagonal blocks with
                                                                      
 
@@ -211,7 +211,7 @@ probability <!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/M
 and has nothing to find; <span class="ec-lmtt-10x-x-109">"powerlaw"</span> draws links between rows and columns with
 power-law degrees, hubs and a long tail; and <span class="ec-lmtt-10x-x-109">"robinson"</span> returns a one-mode
 symmetric matrix whose values fall away from the diagonal, the shape
-described by Robinson [<a id="x20-509001"></a><a href="bibliography.html#cite.0@robinson:1951">6</a>]. The argument <span class="ec-lmtt-10x-x-109">noise</span> flips every entry with the
+described by Robinson [<a id="x20-509001"></a><a href="#cite.0@robinson:1951">6</a>]. The argument <span class="ec-lmtt-10x-x-109">noise</span> flips every entry with the
 given probability, and <span class="ec-lmtt-10x-x-109">weights</span> turns the binary pattern into counts or
 log-normal intensities. The truth holds the planted row and column orders and
 labels, the crossings of the planted order and, for the checkerboard, the
@@ -220,7 +220,7 @@ kinds.
 </p><!-- l. 20 --><p class="noindent">
 </p>
 <h3 class="sectionHead"><span class="titlemark">C.3   </span> <a id="x20-510000C.3"></a>Schemas with planted blocks</h3>
-<!-- l. 22 --><p class="noindent">The schema generators cover the shapes of chapter <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a>. <a class="api" href="../api/generated/cocross.datasets.make_star.html" title="cocross.datasets.make_star in the API reference"><span class="ec-lmtt-10x-x-109">make_star</span></a>,
+<!-- l. 22 --><p class="noindent">The schema generators cover the shapes of chapter <a href="#x4-290002">2</a>. <a class="api" href="../api/generated/cocross.datasets.make_star.html" title="cocross.datasets.make_star in the API reference"><span class="ec-lmtt-10x-x-109">make_star</span></a>,
 <a class="api" href="../api/generated/cocross.datasets.make_chain.html" title="cocross.datasets.make_chain in the API reference"><span class="ec-lmtt-10x-x-109">make_chain</span></a> and <a class="api" href="../api/generated/cocross.datasets.make_cycle.html" title="cocross.datasets.make_cycle in the API reference"><span class="ec-lmtt-10x-x-109">make_cycle</span></a> build a star with a central set of
 <!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>60</mn></mrow></math>
 elements and three leaves, a chain of four sets and a cycle of four
@@ -229,9 +229,9 @@ a link inside matching blocks occurs with probability <span class="ec-lmtt-10x-x
 (<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.6</mn></mrow></math>) and outside them with
 probability <span class="ec-lmtt-10x-x-109">noise</span> (<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.05</mn></mrow></math>),
 and the weights are binary, counts or log-normal. The star is the case of the
-original co-crossing algorithm [<a id="x20-510001"></a><a href="bibliography.html#cite.0@pigler:2016">1</a>]. A cycle built with <span class="ec-lmtt-10x-x-109">twist=True</span> has
+original co-crossing algorithm [<a id="x20-510001"></a><a href="#cite.0@pigler:2016">1</a>]. A cycle built with <span class="ec-lmtt-10x-x-109">twist=True</span> has
 blocks in its last relation that do not match those of the first, so that
-no order can satisfy all relations and the tension of chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a> becomes
+no order can satisfy all relations and the tension of chapter <a href="#x10-2490008">8</a> becomes
 visible. <a class="api" href="../api/generated/cocross.datasets.make_multipartite.html" title="cocross.datasets.make_multipartite in the API reference"><span class="ec-lmtt-10x-x-109">make_multipartite</span></a> generalises these three to any schema graph,
                                                                      
 
@@ -246,17 +246,17 @@ one-mode relation and repeated edges become parallel relations.
 matrix of <!-- l. 24 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>40</mn></mrow></math>
 components in four modules with dense internal interfaces and two bus
 components that interface with most components of every module, in the style of
-the DSM literature [<a id="x20-510002"></a><a href="bibliography.html#cite.0@steward:1981">16</a>, <a id="x20-510003"></a><a href="bibliography.html#cite.0@eppinger:2012">25</a>]; the buses get a label of their own and are planted at
+the DSM literature [<a id="x20-510002"></a><a href="#cite.0@steward:1981">16</a>, <a id="x20-510003"></a><a href="#cite.0@eppinger:2012">25</a>]; the buses get a label of their own and are planted at
 the end of the order, and <span class="ec-lmtt-10x-x-109">symmetric=False</span> gives directed interfaces.
 <a class="api" href="../api/generated/cocross.datasets.make_signed.html" title="cocross.datasets.make_signed in the API reference"><span class="ec-lmtt-10x-x-109">make_signed</span></a> builds a signed relation with positive links inside the blocks and
 negative links between opposite blocks, so that under the mirror rule of
-chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> both kinds of link agree with the planted order; <span class="ec-lmtt-10x-x-109">one_mode=True</span> gives
+chapter <a href="#x9-2150007">7</a> both kinds of link agree with the planted order; <span class="ec-lmtt-10x-x-109">one_mode=True</span> gives
 a signed one-mode table such as a QFD roof. <a class="api" href="../api/generated/cocross.datasets.make_overlapping.html" title="cocross.datasets.make_overlapping in the API reference"><span class="ec-lmtt-10x-x-109">make_overlapping</span></a> builds a table
 whose neighbouring blocks share a quarter of their rows and columns and returns
 the blocks in the format of <span class="ec-lmtt-10x-x-109">io.<a class="api" href="../api/generated/cocross.io.from_blockclust.html" title="cocross.io.from_blockclust in the API reference">from_blockclust</a></span>, together with a membership
 matrix. <a class="api" href="../api/generated/cocross.datasets.make_cell_formation.html" title="cocross.datasets.make_cell_formation in the API reference"><span class="ec-lmtt-10x-x-109">make_cell_formation</span></a> builds a machine–part incidence matrix with
 cells, voids inside the cells and exceptional parts outside them, in the
-style of the cell formation literature [<a id="x20-510004"></a><a href="bibliography.html#cite.0@king:1980">8</a>, <a id="x20-510005"></a><a href="bibliography.html#cite.0@goncalves:2004">102</a>]; it plants instances of that
+style of the cell formation literature [<a id="x20-510004"></a><a href="#cite.0@king:1980">8</a>, <a id="x20-510005"></a><a href="#cite.0@goncalves:2004">102</a>]; it plants instances of that
 kind and does not reproduce published benchmark matrices, and with
 <span class="ec-lmtt-10x-x-109">n_operators</span> it adds a machine–operator relation that makes a star around the
 machines.
@@ -270,7 +270,7 @@ elements in every period. <a class="api" href="../api/generated/cocross.datasets
 whose row blocks drift: from one period to the next a share <span class="ec-lmtt-10x-x-109">drift</span> of the rows
 moves to a neighbouring block, so that a good sequence of orders changes a
 little, not completely; the truth lists the rows that moved at every step.
-<a class="api" href="../api/generated/cocross.datasets.supplier_timeline.html" title="cocross.datasets.supplier_timeline in the API reference"><span class="ec-lmtt-10x-x-109">supplier_timeline</span></a> tells a richer story for chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>. Suppliers and parts belong
+<a class="api" href="../api/generated/cocross.datasets.supplier_timeline.html" title="cocross.datasets.supplier_timeline in the API reference"><span class="ec-lmtt-10x-x-109">supplier_timeline</span></a> tells a richer story for chapter <a href="#x10-2490008">8</a>. Suppliers and parts belong
 to part families that lie on a line of related technologies, so that a supplier
                                                                      
 
@@ -299,8 +299,8 @@ that cross it join neighbouring families of the chain bicycles–scooters–gard
 tools–kitchen appliances, so that a co-ordering shows the families as blocks with
 bridges at their borders. All names are invented. With <span class="ec-lmtt-10x-x-109">as_triples=True</span>
 the function returns the triples instead of the schema, for the reader of
-chapter <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a>.
-</p><!-- l. 34 --><p class="indent"> <span class="ec-lmtt-10x-x-109">tool_assignment()</span> is a flexible manufacturing cell in the style of Darányi and co-authors [<a id="x20-512001"></a><a href="bibliography.html#cite.0@daranyi:2023">3</a>]:
+chapter <a href="#x4-290002">2</a>.
+</p><!-- l. 34 --><p class="indent"> <span class="ec-lmtt-10x-x-109">tool_assignment()</span> is a flexible manufacturing cell in the style of Darányi and co-authors [<a id="x20-512001"></a><a href="#cite.0@daranyi:2023">3</a>]:
 <!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>60</mn></mrow></math> products in families
 that share tool kits, <!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>120</mn></mrow></math>
 tools of which a few are common and some special,
@@ -323,7 +323,7 @@ industry and international collaboration; no value comes from a real
 ranking.
 </p><!-- l. 36 --><p class="indent"> <span class="ec-lmtt-10x-x-109">flavour_network_synthetic()</span> is a small chain of recipes, ingredients and
 flavour compounds for teaching, shaped after the flavour network of Ahn and
-co-authors [<a id="x20-512002"></a><a href="bibliography.html#cite.0@ahn:2011">103</a>]; the recipes are synthetic and the ingredient–compound links are
+co-authors [<a id="x20-512002"></a><a href="#cite.0@ahn:2011">103</a>]; the recipes are synthetic and the ingredient–compound links are
 an illustrative selection, not measured data. <span class="ec-lmtt-10x-x-109">make_ocel_log()</span> writes an
 object-centric event log in the OCEL 2.0 JSON layout, with customers of three
 segments, orders following three process variants, items and packages;
@@ -335,7 +335,7 @@ segments, orders following three process variants, items and packages;
 <!-- l. 40 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>18</mn></mrow></math> women
 at <!-- l. 40 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>14</mn></mrow></math>
 social events, recorded by Davis, Gardner and Gardner in a town of the
-American South [<a id="x20-513001"></a><a href="bibliography.html#cite.0@davis:1941">12</a>] and reanalysed many times since [<a id="x20-513002"></a><a href="bibliography.html#cite.0@breiger:1974">13</a>]; the table has
+American South [<a id="x20-513001"></a><a href="#cite.0@davis:1941">12</a>] and reanalysed many times since [<a id="x20-513002"></a><a href="#cite.0@breiger:1974">13</a>]; the table has
 89 links. The recorded order already shows two groups of women with
 partly shared events, and <span class="ec-lmtt-10x-x-109">shuffle=True</span> hides it. The metadata give the
 recorded order and the groups: the women of the first and the second
@@ -344,10 +344,10 @@ least two thirds of its guests, with the two events shared by both groups
 marked separately. <span class="ec-lmtt-10x-x-109">les_miserables()</span> returns the co-appearances of the
 <!-- l. 40 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>77</mn></mrow></math>
 characters of Victor Hugo’s novel, the number of chapters in which two
-characters appear together, compiled by Knuth for the Stanford GraphBase [<a id="x20-513003"></a><a href="bibliography.html#cite.0@knuth:1993">26</a>];
+characters appear together, compiled by Knuth for the Stanford GraphBase [<a id="x20-513003"></a><a href="#cite.0@knuth:1993">26</a>];
 the symmetric one-mode table has 254 pairs, and its recorded order is roughly
 the order in which the characters enter the novel. Both tables are read from
-NetworkX [<a id="x20-513004"></a><a href="bibliography.html#cite.0@hagberg:2008">19</a>], which ships them with its source code, so that the package
+NetworkX [<a id="x20-513004"></a><a href="#cite.0@hagberg:2008">19</a>], which ships them with its source code, so that the package
 does not keep a copy of its own; the sources cited above are the original
 records.
                                                                      
@@ -359,7 +359,7 @@ personal data, and the names of products, suppliers and institutions in them are
 invented. The two real tables are historical, published records, and the package
 reads them from NetworkX instead of shipping a copy of its own. Real data of
 one’s own can be used wherever its licence allows: the readers of <span class="ec-lmtt-10x-x-109">cocross.io</span> take
-long tables, spreadsheets, graphs, event logs and RDF (chapter <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a>), and for data
+long tables, spreadsheets, graphs, event logs and RDF (chapter <a href="#x4-290002">2</a>), and for data
 that may not be redistributed a loader that downloads the original is preferable
 to a copy in a repository.
                                                                      
@@ -367,7 +367,7 @@ to a copy in a repository.
                                                                      
 </p>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webap3.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='b-every-function-at-a-glance.html'><small>Previous</small>Every function at a glance</a><a class='next' href='d-parameter-reference.html'><small>Next</small>Parameter reference</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x20-508000C.1'>C.1 The truth and how to score against it</a></li><li><a href='#x20-509000C.2'>C.2 Patterns of one table</a></li><li><a href='#x20-510000C.3'>C.3 Schemas with planted blocks</a></li><li><a href='#x20-511000C.4'>C.4 Tables over time</a></li><li><a href='#x20-512000C.5'>C.5 Flagship instances</a></li><li><a href='#x20-513000C.6'>C.6 Real tables and licences</a></li></ul></nav></aside>

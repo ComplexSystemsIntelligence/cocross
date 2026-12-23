@@ -40,8 +40,8 @@ index.
 </div>
 <h3 class="sectionHead"><span class="titlemark">7.1   </span> <a id="x9-2160007.1"></a>Three places for a weight</h3>
 <!-- l. 9 --><p class="noindent">A number can sit in three places of a linked-table schema, and each place acts
-differently on the orders. Chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a> introduced link values and element weights
-on the running example, and chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> showed how a link value enters the
+differently on the orders. Chapter <a href="#x3-60001">1</a> introduced link values and element weights
+on the running example, and chapter <a href="#x6-790004">4</a> showed how a link value enters the
 cost of a crossing. The third place, the relation itself, matters as soon as
 several tables with very different values meet at a shared set. Figure <a href="#x9-216001r1">7.1</a>
 puts the three places side by side on the running example. A link weight
@@ -75,7 +75,7 @@ here machine capacity in shifts and part volume per week, drawn as node sizes.</
 </span></figcaption><!-- tex4ht:label?: x9-216001r1  -->
 </figure>
 <!-- l. 49 --><p class="indent">   What link and element weights do to a table with a clear structure was shown
-on the running example in section <a href="01-seeing-structure-by-ordering.html#x3-110001.5">1.5</a>: they decide between orders that are
+on the running example in section <a href="#x3-110001.5">1.5</a>: they decide between orders that are
 equally good in the binary view. Co-ordered with the counts of operations and
 with the machine capacities and part volumes, the running example keeps its
 two groups and its 11 plain crossings, but puts the parts in the order
@@ -188,11 +188,11 @@ missing</span> </p></td><td class="td11" id="TBL-24-6-2" style="text-align:left;
 the same voice. In a star around the machines, the machine–part table may hold
 ninety parts and thousands of operations, while the machine–operator and
 machine–tool tables hold a handful of zeros and ones. The barycentre of a
-machine is a weighted mean over all its neighbours in all its tables (chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>),
+machine is a weighted mean over all its neighbours in all its tables (chapter <a href="#x8-1610006">6</a>),
 so a table with many heavy links outvotes a table with few light ones unless the
 relations are rescaled. Which scaling is right depends on the question, and
 the package offers four answers: no scaling, the inverse size of Pigler,
-Fogarassy-Vathy and Abonyi [<a id="x9-217001"></a><a href="bibliography.html#cite.0@pigler:2016">1</a>], equal mass (the default) and balanced
+Fogarassy-Vathy and Abonyi [<a id="x9-217001"></a><a href="#cite.0@pigler:2016">1</a>], equal mass (the default) and balanced
 tension.
 </p><!-- l. 74 --><p class="noindent">
 </p>
@@ -355,7 +355,7 @@ whose orders were returned and the number of sweeps of the best run.</span> </sp
 </div>
 <!-- l. 159 --><p class="indent">   The formal statement is short. With strength
 <!-- l. 159 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>s</mi></mrow><mrow><mi>m</mi></mrow></msub></math>
-(weight times coupling, chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>) and scale factor
+(weight times coupling, chapter <a href="#x10-2490008">8</a>) and scale factor
 <!-- l. 159 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>c</mi></mrow><mrow><mi>m</mi></mrow></msub></math>, the pull
 of relation <!-- l. 159 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>
 is <!-- l. 159 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>λ</mi></mrow><mrow><mi>m</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>s</mi></mrow><mrow><mi>m</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></math>
@@ -364,50 +364,51 @@ with </p><table class="equation"><tr><td>
 </p><!-- l. 160 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
 <mstyle class="label" id="x9-220002r1"></mstyle><!-- endlabel --><msub><mrow><mi>c</mi></mrow><mrow><mi>m</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mrow class="cases"> <mrow><mo fence="true" form="prefix"> {</mo><mrow> <mtable align="axis" class="array" columnlines="none" displaystyle="true" equalcolumns="false" equalrows="false" style=""> <mtr class="array-row"><mtd class="array-td" columnalign="left"><mn>1</mn> <mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left"><mstyle class="text"><mtext>none</mtext></mstyle><mo class="MathClass-punc" stretchy="false">,</mo> </mtd>
 </mtr> <mtr class="array-row"><mtd class="array-td" columnalign="left"><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>B</mi></mrow></msub> <mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left"><mstyle class="text"><mtext>inverse size</mtext></mstyle><mo class="MathClass-punc" stretchy="false">,</mo></mtd>
-</mtr> <!-- @{}l@{\quad }l@{} --></mtable> </mrow><mo fence="true" form="postfix"></mo></mrow></mrow>
+</mtr> <mtr class="array-row"><mtd class="array-td" columnalign="left"><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>A</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>n</mi></mrow><mrow><mi>B</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> /</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mo>∑</mo>
+</mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left"><mstyle class="text"><mtext>equal mass</mtext></mstyle><mo class="MathClass-punc" stretchy="false">,</mo></mtd></mtr> <!-- @{}l@{\quad }l@{} --></mtable> </mrow><mo fence="true" form="postfix"></mo></mrow></mrow>
 </mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
-<!-- l. 167 --><p class="indent">   for a relation stored from set <!-- l. 167 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math>
-to set <!-- l. 167 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>;
+<!-- l. 166 --><p class="indent">   for a relation stored from set <!-- l. 166 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math>
+to set <!-- l. 166 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>;
 the inverse size uses the size of the target set
-<!-- l. 167 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>
+<!-- l. 166 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>
 whichever side is updated, which in a star stored from the centre is the size of the
 leaf, and a one-mode relation counts its set once. The barycentre of an element
-<!-- l. 167 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> of a shared
-set is then <!-- l. 167 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- l. 166 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> of a shared
+set is then <!-- l. 166 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
 <!-- nolimits --></mrow><mrow><mi>m</mi></mrow></msub><msub><mrow><mi>λ</mi></mrow><mrow><mi>m</mi></mrow></msub><msub><mrow><mo> ∑</mo>
 <!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub><msubsup><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></msubsup><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> /</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mo> ∑</mo>
 <!-- nolimits --></mrow><mrow><mi>m</mi></mrow></msub><msub><mrow><mi>λ</mi></mrow><mrow><mi>m</mi></mrow></msub><msub><mrow><mo> ∑</mo>
 <!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><msubsup><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></msubsup><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math>,
 the weighted mean over all its tables. The objective is
-<!-- l. 167 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- l. 166 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
 <!-- nolimits --></mrow><mrow><mi>m</mi></mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mi>m</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>C</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></math> with raw
-crossings or <!-- l. 167 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+crossings or <!-- l. 166 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
 <!-- nolimits --></mrow><mrow><mi>m</mi></mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mi>m</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>C</mi></mrow><mrow><mi>m</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mi>𝔼</mi><mo class="MathClass-open" stretchy="false">[</mo><msub><mrow><mi>C</mi></mrow><mrow><mi>m</mi></mrow></msub><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>
 with ratios; the scale factor does not enter it, so the relation weight
-<!-- l. 167 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>s</mi></mrow><mrow><mi>m</mi></mrow></msub></math> is the
+<!-- l. 166 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>s</mi></mrow><mrow><mi>m</mi></mrow></msub></math> is the
 only lever that acts on both.
 </p>
 <h4 class="subsectionHead"><span class="titlemark">7.2.4   </span> <a id="x9-2210007.2.4"></a>Balancing the tension</h4>
-<!-- l. 171 --><p class="noindent">Balanced tension adjusts the relation weights until no table carries
+<!-- l. 170 --><p class="noindent">Balanced tension adjusts the relation weights until no table carries
 much more than its share of the crossings. The tension of relation
-<!-- l. 171 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math> is its
+<!-- l. 170 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math> is its
 crossing ratio divided by the strength-weighted mean ratio of all active relations,
 </p><table class="equation"><tr><td>
-<!-- l. 172 --><p class="indent">
-</p><!-- l. 172 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<!-- l. 171 --><p class="indent">
+</p><!-- l. 171 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
 <mstyle class="label" id="x9-221001r2"></mstyle><!-- endlabel --><msub><mrow><mi>t</mi></mrow><mrow><mi>m</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><msub><mrow><mi>ρ</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow>
 <mrow><msub><mrow><mo> ∑</mo>
 </mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>ρ</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mo>∑</mo>
 </mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></mfrac><mo class="MathClass-punc" stretchy="false">,</mo>
 </mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
-<!-- l. 175 --><p class="indent">   so that <!-- l. 175 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>m</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math> is an
-average share and <!-- l. 175 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>m</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">&gt;</mo> <mn>1</mn></mrow></math>
+<!-- l. 174 --><p class="indent">   so that <!-- l. 174 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>m</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math> is an
+average share and <!-- l. 174 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>m</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">&gt;</mo> <mn>1</mn></mrow></math>
 means that the table suffers from the compromise. <span class="ec-lmtt-10x-x-109">context.<a class="api" href="../api/generated/cocross.context.tension.html" title="cocross.context.tension in the API reference">tension</a></span> computes it
 for any orders; <span class="ec-lmtt-10x-x-109">context.<a class="api" href="../api/generated/cocross.context.balance_weights.html" title="cocross.context.balance_weights in the API reference">balance_weights</a></span> repeats a fit and a multiplicative
 update of the weights (algorithm <a href="#x9-221002r1">7.1</a>).
 </p>
 <p><img alt="Algorithm" class="algobox" src="main_web75x.svg"/><a id="x9-221002r1"></a><a id="x9-221003r15"></a><a id="x9-221004r1"></a><a id="x9-221005r2"></a><a id="x9-221006r3"></a><a id="x9-221007r4"></a><a id="x9-221008r5"></a><a id="x9-221009r6"></a><a id="x9-221010r7"></a>
-</p><!-- l. 189 --><p class="indent">   Figure <a href="#x9-221011r5">7.5</a> follows the algorithm on the dominant star, starting from equal
+</p><!-- l. 188 --><p class="indent">   Figure <a href="#x9-221011r5">7.5</a> follows the algorithm on the dominant star, starting from equal
 mass. At the start the tensions spread by 0.95: the parts table carries 1.61
 times the average share, the small tables less than one. Every step moves
 weight to the strained table; after 4 steps the weights are about 1.76, 0.66
@@ -416,7 +417,7 @@ change happens in the first step, so the default of three steps is enough in
 practice.
 </p>
 <figure class="figure">
-<!-- l. 192 --><p class="noindent"><img alt="Figure 7.5" class="exfig" src="figures/ch07_balance.png"/> <a id="x9-221011r5"></a>
+<!-- l. 191 --><p class="noindent"><img alt="Figure 7.5" class="exfig" src="figures/ch07_balance.png"/> <a id="x9-221011r5"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.5. </span></span><span class="content"><span class="ec-lmr-10">Balancing the dominant-table star from equal mass. Left: relation
 weights after every step. Right: tensions; the dotted line is an average share. The
@@ -424,26 +425,26 @@ strained parts table gains weight until all three tables carry a similar share o
 crossings.</span> </span></figcaption><!-- tex4ht:label?: x9-221011r5  -->
 </figure>
 <div class="box apibox">
-<!-- l. 196 --><p class="noindent"><span class="ec-lmtk-10x-x-109">CoCross(relation_weighting="equal_mass", objective="normalized",
+<!-- l. 195 --><p class="noindent"><span class="ec-lmtk-10x-x-109">CoCross(relation_weighting="equal_mass", objective="normalized",
 ...)</span>
-</p><!-- l. 197 --><p class="indent"> <span class="ec-lmtt-10x-x-109">relation_weighting</span>: <span class="ec-lmtt-10x-x-109">"equal_mass"</span> (default), <span class="ec-lmtt-10x-x-109">"inverse_size"</span> or <span class="ec-lmtt-10x-x-109">"none"</span>, the
-factor <!-- l. 197 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>c</mi></mrow><mrow><mi>m</mi></mrow></msub></math>
+</p><!-- l. 196 --><p class="indent"> <span class="ec-lmtt-10x-x-109">relation_weighting</span>: <span class="ec-lmtt-10x-x-109">"equal_mass"</span> (default), <span class="ec-lmtt-10x-x-109">"inverse_size"</span> or <span class="ec-lmtt-10x-x-109">"none"</span>, the
+factor <!-- l. 196 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>c</mi></mrow><mrow><mi>m</mi></mrow></msub></math>
 of eq. (<a href="#x9-220002r1">7.1</a>) in every barycentre update. <span class="ec-lmtt-10x-x-109">objective</span>: <span class="ec-lmtt-10x-x-109">"normalized"</span>
 (sum of strength times crossing ratio, default) or <span class="ec-lmtt-10x-x-109">"weighted"</span> (sum
 of strength times raw crossings); pair <span class="ec-lmtt-10x-x-109">"none"</span> with <span class="ec-lmtt-10x-x-109">"weighted"</span>.
 <span class="ec-lmtt-10x-x-109">context.<a class="api" href="../api/generated/cocross.context.tension.html" title="cocross.context.tension in the API reference">tension</a>(schema, orders, normalized=True)</span> returns
-<!-- l. 197 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>t</mi></mrow><mrow><mi>m</mi></mrow></msub></math> per
+<!-- l. 196 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>t</mi></mrow><mrow><mi>m</mi></mrow></msub></math> per
 relation; <span class="ec-lmtt-10x-x-109">context.<a class="api" href="../api/generated/cocross.context.balance_weights.html" title="cocross.context.balance_weights in the API reference">balance_weights</a>(schema, n_iter=3, eta=1.0,
 **cocross_kw)</span> returns a copy of the schema with balanced weights
 (algorithm <a href="#x9-221002r1">7.1</a>).
 </p>
 </div>
-<!-- l. 200 --><p class="indent">   The choice among the schemes follows from the question. If the tables
+<!-- l. 199 --><p class="indent">   The choice among the schemes follows from the question. If the tables
 are pieces of evidence of equal value, equal mass is right, and it is the
 default because a modeller who adds a small table usually wants it to be
 heard. If one table is the subject and the others are background, the
 background tables should get the role of context with a coupling below one
-(chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>) rather than a different scaling. If the values of different tables are
+(chapter <a href="#x10-2490008">8</a>) rather than a different scaling. If the values of different tables are
 on a common scale, such as hours in every table, no scaling with the
 weighted objective respects that scale. Balanced tension is a fair compromise
 when no table may be sacrificed, but it hides which table would have
@@ -451,7 +452,7 @@ liked a different picture; the tensions before balancing are the honest
 report.
 </p>
 <h3 class="sectionHead"><span class="titlemark">7.3   </span> <a id="x9-2220007.3"></a>Transforms and correspondence analysis</h3>
-<!-- l. 204 --><p class="noindent">Heavy-tailed link values need taming before they are averaged. One link of weight
+<!-- l. 203 --><p class="noindent">Heavy-tailed link values need taming before they are averaged. One link of weight
 a hundred among links of weight one to five pulls its row almost entirely
 to its column, so that a single entry decides where a whole row goes.
 The function <span class="ec-lmtt-10x-x-109">weights.<a class="api" href="../api/generated/cocross.weights.transform_matrix.html" title="cocross.weights.transform_matrix in the API reference">transform_matrix</a></span> offers the usual remedies, and
@@ -462,7 +463,7 @@ returns a new schema. The listing shows the first row of a small count table
                                                                      
 under four of them.
 </p>
-<!-- l. 206 -->
+<!-- l. 205 -->
 <pre class="lstlisting" id="listing-231"><span class="label"><a id="x9-222001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">numpy as np</span> 
 </span><span class="label"><a id="x9-222002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">weights</span> 
 </span><span class="label"><a id="x9-222003r3"></a></span> 
@@ -472,12 +473,12 @@ under four of them.
 </span><span class="label"><a id="x9-222007r7"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">how</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">log1p</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">rank</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">binary</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">chi2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]:</span></span> 
 <span class="label"><a id="x9-222008r8"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">T = weights.<a class="api" href="../api/generated/cocross.weights.transform_matrix.html" title="cocross.weights.transform_matrix in the API reference">transform_matrix</a>(W, how)</span> 
 </span><span class="label"><a id="x9-222009r9"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">how</span></span><span style="color:#008662"><span class="ec-lmtt-9">:7</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">asarray</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">T</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2))</span></span></pre>
-<!-- l. 217 -->
+<!-- l. 216 -->
 <pre class="lstlisting" id="listing-232"><span class="label"><a id="x9-222010r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">log1p</span></span><span style="color:#000000">   <span class="ec-lmtt-9">[0.   1.1  0.69 3.71]</span> 
 </span><span class="label"><a id="x9-222011r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rank</span></span><span style="color:#000000">    <span class="ec-lmtt-9">[0.   0.56 0.25 1.  ]</span> 
 </span><span class="label"><a id="x9-222012r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">binary</span></span><span style="color:#000000">  <span class="ec-lmtt-9">[0. 1. 1. 1.]</span> 
 </span><span class="label"><a id="x9-222013r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">chi2</span></span><span style="color:#000000">    <span class="ec-lmtt-9">[ 0.    1.97  1.84 16.07]</span></span></pre>
-<!-- l. 224 --><p class="indent">   The logarithm shrinks the outlier from forty times the next value to about
+<!-- l. 223 --><p class="indent">   The logarithm shrinks the outlier from forty times the next value to about
 three times; the rank transform keeps only the order of the values among all links
 of the table; the binary transform keeps only presence; the chi-square transform
 divides each entry by the square root of its row and column totals and leaves the
@@ -485,8 +486,8 @@ outlier large, because its row and column are light. Two further transforms,
 <span class="ec-lmtt-10x-x-109">"row"</span> and <span class="ec-lmtt-10x-x-109">"col"</span>, divide by row or column sums, and <span class="ec-lmtt-10x-x-109">"residual"</span> replaces each
 entry by its deviation from independence, which turns a count table into a signed
 one (section <a href="#x9-2240007.4">7.4</a>).
-</p><!-- l. 226 --><p class="indent">   Figure <a href="#x9-222014r6">7.6</a> applies six transforms to a noisy table of three planted blocks,
-<!-- l. 226 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>24</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>30</mn></mrow></math>
+</p><!-- l. 225 --><p class="indent">   Figure <a href="#x9-222014r6">7.6</a> applies six transforms to a noisy table of three planted blocks,
+<!-- l. 225 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>24</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>30</mn></mrow></math>
 counts with a median of 3 and six entries up to 109, and orders each
 version with the barycentre method of <span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a></span>. All panels
 show the same values on a logarithmic shade, so that only the order
@@ -500,7 +501,7 @@ away too much (0.25) because the noise links count as much as the block
 links.
 </p>
 <figure class="figure">
-<!-- l. 229 --><p class="noindent"><img alt="Figure 7.6" class="exfig" src="figures/ch07_transforms.png"/> <a id="x9-222014r6"></a>
+<!-- l. 228 --><p class="noindent"><img alt="Figure 7.6" class="exfig" src="figures/ch07_transforms.png"/> <a id="x9-222014r6"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.6. </span></span><span class="content"><span class="ec-lmr-10">One heavy-tailed count table with three planted blocks, ordered after
 six transforms. Every panel shows the original values on a logarithmic shade; the
@@ -508,7 +509,7 @@ title gives the crossing ratio of the original values and the block contiguity. 
 heavy  cells  decide  the  order  without  a  transform;  the  logarithm  and  the  rank
 transform let the blocks decide.</span> </span></figcaption><!-- tex4ht:label?: x9-222014r6  -->
 </figure>
-<!-- l. 233 --><p class="indent">   The comparison is easy to run for any table with <span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.compare.html" title="cocross.seriate.compare in the API reference">compare</a></span>, which
+<!-- l. 232 --><p class="indent">   The comparison is easy to run for any table with <span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.compare.html" title="cocross.seriate.compare in the API reference">compare</a></span>, which
 accepts a dictionary of method settings. Table <a href="#x9-222015r3">7.3</a> reports the crossings and ratio
 of the original values, the bond energy and Moran’s I of the ordered table for the
 six transforms and for reciprocal averaging. The weighted crossing count of the
@@ -519,7 +520,7 @@ judged on a transformed or binarised copy, or by the contiguity of known groups
 when they exist.
 </p>
 <div class="table">
-<!-- l. 235 --><p class="indent"> </p><figure class="float">
+<!-- l. 234 --><p class="indent"> </p><figure class="float">
 <a id="x9-222015r3"></a>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 7.3. </span></span><span class="content"><span class="ec-lmr-10">The heavy-tailed table of fig. </span><a href="#x9-222014r6"><span class="ec-lmr-10">7.6</span></a> <span class="ec-lmr-10">ordered by the barycentre method
 after six transforms and by reciprocal averaging: crossings and crossing ratio of the
@@ -536,33 +537,33 @@ original values, bond energy and Moran’s I of the ordered table.</span> </span
 </figure>
 </div>
 <h4 class="subsectionHead"><span class="titlemark">7.3.1   </span> <a id="x9-2230007.3.1"></a>The barycentre is a discrete reciprocal averaging</h4>
-<!-- l. 242 --><p class="noindent">The weighted barycentre has a long history outside graph drawing. In ecology,
-Hill’s reciprocal averaging [<a id="x9-223001"></a><a href="bibliography.html#cite.0@hill:1973">41</a>] gives every site the weighted average score of
+<!-- l. 241 --><p class="noindent">The weighted barycentre has a long history outside graph drawing. In ecology,
+Hill’s reciprocal averaging [<a id="x9-223001"></a><a href="#cite.0@hill:1973">41</a>] gives every site the weighted average score of
 the species found there and every species the weighted average score of
 the sites where it occurs, and repeats until the scores settle. For a table
-<!-- l. 242 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>W</mi></mstyle></math> with row
-sums <!-- l. 242 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub></math> and
-column sums <!-- l. 242 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
+<!-- l. 241 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>W</mi></mstyle></math> with row
+sums <!-- l. 241 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub></math> and
+column sums <!-- l. 241 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
 one round is </p><table class="equation"><tr><td>
-<!-- l. 243 --><p class="indent">
-</p><!-- l. 243 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<!-- l. 242 --><p class="indent">
+</p><!-- l. 242 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
 <mstyle class="label" id="x9-223002r3"></mstyle><!-- endlabel --><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">←</mo> <mfrac><mrow><mn>1</mn></mrow>
 <mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></mfrac><msub><mrow><mo> ∑</mo>
 </mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">←</mo> <mfrac><mrow><mn>1</mn></mrow>
 <mrow><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></mfrac><msub><mrow><mo> ∑</mo>
 </mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo>
 </mrow></math></td><td class="eq-no">(7.3)</td></tr></table>
-<!-- l. 246 --><p class="indent">   followed by centring and rescaling, and its fixed point is the first non-trivial
-axis of correspondence analysis (chapter <a href="e-proofs.html#x22-707000E">E</a>). This is the barycentre update of
-chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a> for one table, except that the barycentre method replaces the scores by
+<!-- l. 245 --><p class="indent">   followed by centring and rescaling, and its fixed point is the first non-trivial
+axis of correspondence analysis (chapter <a href="#x22-707000E">E</a>). This is the barycentre update of
+chapter <a href="#x7-1110005">5</a> for one table, except that the barycentre method replaces the scores by
 their ranks after every step. Co-ordering one table is therefore a rank-normalised
 reciprocal averaging, and co-ordering a star of tables is a discrete relative of
 multiple correspondence analysis. The chi-square transform scales by the
 same row and column totals and is the metric in which correspondence
 analysis works, which is why it is the natural transform for contingency
 tables.
-</p><!-- l. 248 --><p class="indent">   Figure <a href="#x9-223003r7">7.7</a> compares the two methods on two count tables of
-<!-- l. 248 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>40</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>50</mn></mrow></math>, a
+</p><!-- l. 247 --><p class="indent">   Figure <a href="#x9-223003r7">7.7</a> compares the two methods on two count tables of
+<!-- l. 247 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>40</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>50</mn></mrow></math>, a
 noisy band and four noisy blocks. Every dot is a row, placed at its position along
 the first correspondence-analysis axis (<span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a>(..., "ra")</span>) and at its
                                                                      
@@ -578,7 +579,7 @@ normalisation and the crossing count make every local neighbourhood
 count.
 </p>
 <figure class="figure">
-<!-- l. 251 --><p class="noindent"><img alt="Figure 7.7" class="exfig" src="figures/ch07_ca.png"/> <a id="x9-223003r7"></a>
+<!-- l. 250 --><p class="noindent"><img alt="Figure 7.7" class="exfig" src="figures/ch07_ca.png"/> <a id="x9-223003r7"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.7. </span></span><span class="content"><span class="ec-lmr-10">Rows of two count tables placed by reciprocal averaging (horizontal
 axis) and by the barycentre method (vertical axis), coloured by planted group. On
@@ -586,58 +587,58 @@ a band the two orders coincide; on blocks they agree on the large scale but the 
 correspondence-analysis axis mixes neighbouring blocks at their borders.</span> </span></figcaption><!-- tex4ht:label?: x9-223003r7  -->
 </figure>
 <h3 class="sectionHead"><span class="titlemark">7.4   </span> <a id="x9-2240007.4"></a>Signed tables and the mirror rule</h3>
-<!-- l. 257 --><p class="noindent">Some links say that two elements should be far apart. In the roof of a house of
+<!-- l. 256 --><p class="noindent">Some links say that two elements should be far apart. In the roof of a house of
 quality a negative entry marks two engineering characteristics in conflict, such as
 battery capacity and total mass of an electric bicycle; in an influence
 matrix a negative entry means that improving one factor worsens another;
 the interaction scale of the Sustainable Development Goals runs from
-<!-- l. 257 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn></mrow></math> to
-<!-- l. 257 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>3</mn></mrow></math> [<a id="x9-224001"></a><a href="bibliography.html#cite.0@nilsson:2016">66</a>].
+<!-- l. 256 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn></mrow></math> to
+<!-- l. 256 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>3</mn></mrow></math> [<a id="x9-224001"></a><a href="#cite.0@nilsson:2016">66</a>].
 A negative link cannot simply enter the barycentre with a negative weight:
 the denominator of the weighted mean can then vanish or change sign,
 positions are pushed outside the range of the set, and the sweeps become
 unstable.
-</p><!-- l. 259 --><p class="noindent">
+</p><!-- l. 258 --><p class="noindent">
 </p>
 <h4 class="subsectionHead"><span class="titlemark">7.4.1   </span> <a id="x9-2250007.4.1"></a>Repulsion as attraction to the mirror point</h4>
-<!-- l. 261 --><p class="noindent">The package turns repulsion into attraction. A negative link from
-<!-- l. 261 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> to
-<!-- l. 261 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>v</mi></math> pulls
-<!-- l. 261 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> towards the
-mirror position of <!-- l. 261 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>v</mi></math>,
-<!-- l. 261 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub></mrow></math>, with
+<!-- l. 260 --><p class="noindent">The package turns repulsion into attraction. A negative link from
+<!-- l. 260 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> to
+<!-- l. 260 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>v</mi></math> pulls
+<!-- l. 260 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> towards the
+mirror position of <!-- l. 260 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>v</mi></math>,
+<!-- l. 260 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub></mrow></math>, with
 the absolute value of the weight. Figure <a href="#x9-225001r8">7.8</a> shows the rule on one element:
-<!-- l. 261 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> has a positive link
-of weight two to <!-- l. 261 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math> at
-position <!-- l. 261 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.2</mn></mrow></math> and a negative
-link of weight one to <!-- l. 261 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math> at
-position <!-- l. 261 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.1</mn></mrow></math>. The negative
-link pulls <!-- l. 261 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> towards the
-mirror point <!-- l. 261 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.9</mn></mrow></math>, and
-the barycentre is <!-- l. 261 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>2</mn> <mo class="MathClass-bin" stretchy="false">⋅</mo><mn>0.2</mn> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn> <mo class="MathClass-bin" stretchy="false">⋅</mo><mn>0.9</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mn>3</mn> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.433</mn></mrow></math>.
+<!-- l. 260 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> has a positive link
+of weight two to <!-- l. 260 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math> at
+position <!-- l. 260 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.2</mn></mrow></math> and a negative
+link of weight one to <!-- l. 260 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math> at
+position <!-- l. 260 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.1</mn></mrow></math>. The negative
+link pulls <!-- l. 260 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> towards the
+mirror point <!-- l. 260 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.9</mn></mrow></math>, and
+the barycentre is <!-- l. 260 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>2</mn> <mo class="MathClass-bin" stretchy="false">⋅</mo><mn>0.2</mn> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn> <mo class="MathClass-bin" stretchy="false">⋅</mo><mn>0.9</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mn>3</mn> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.433</mn></mrow></math>.
 </p>
 <figure class="figure">
-<!-- l. 264 --><p class="noindent"><img alt="Figure 7.8" src="main_web76x.svg"/>
+<!-- l. 263 --><p class="noindent"><img alt="Figure 7.8" src="main_web76x.svg"/>
 <a id="x9-225001r8"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.8. </span></span><span class="content"><span class="ec-lmr-10">The mirror rule. Element </span><!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math>
-<span class="ec-lmr-10">has a positive link to </span><!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
-<span class="ec-lmr-10">at position </span><!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.2</mn></mrow></math>
-<span class="ec-lmr-10">and a negative link to </span><!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
-<span class="ec-lmr-10">at position </span><!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.1</mn></mrow></math><span class="ec-lmr-10">.
-The negative link pulls </span><!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math>
-<span class="ec-lmr-10">towards the mirror point </span><!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow><mrow><mi>′</mi></mrow></msubsup></math>
-<span class="ec-lmr-10">at </span><!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mn>0.1</mn> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.9</mn></mrow></math><span class="ec-lmr-10">,
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.8. </span></span><span class="content"><span class="ec-lmr-10">The mirror rule. Element </span><!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math>
+<span class="ec-lmr-10">has a positive link to </span><!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+<span class="ec-lmr-10">at position </span><!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.2</mn></mrow></math>
+<span class="ec-lmr-10">and a negative link to </span><!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
+<span class="ec-lmr-10">at position </span><!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.1</mn></mrow></math><span class="ec-lmr-10">.
+The negative link pulls </span><!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math>
+<span class="ec-lmr-10">towards the mirror point </span><!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow><mrow><mi>′</mi></mrow></msubsup></math>
+<span class="ec-lmr-10">at </span><!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mn>0.1</mn> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.9</mn></mrow></math><span class="ec-lmr-10">,
 so        the        barycentre        is        a        convex        combination        of</span>
-<!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.2</mn></mrow></math>
-<span class="ec-lmr-10">and </span><!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.9</mn></mrow></math>
-<span class="ec-lmr-10">and </span><!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math>
-<span class="ec-lmr-10">is pushed away from </span><!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math><span class="ec-lmr-10">.</span>
+<!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.2</mn></mrow></math>
+<span class="ec-lmr-10">and </span><!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.9</mn></mrow></math>
+<span class="ec-lmr-10">and </span><!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math>
+<span class="ec-lmr-10">is pushed away from </span><!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math><span class="ec-lmr-10">.</span>
 </span></figcaption><!-- tex4ht:label?: x9-225001r8  -->
 </figure>
-<!-- l. 283 --><p class="indent">   The package computes the same number:
+<!-- l. 282 --><p class="indent">   The package computes the same number:
 </p>
-<!-- l. 285 -->
+<!-- l. 284 -->
 <pre class="lstlisting" id="listing-233"><span class="label"><a id="x9-225002r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">numpy as np</span> 
 </span><span class="label"><a id="x9-225003r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Schema, order</span> 
 </span><span class="label"><a id="x9-225004r3"></a></span> 
@@ -646,41 +647,41 @@ so        the        barycentre        is        a        convex        combinat
 </span><span class="label"><a id="x9-225007r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">row</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.array([0.5]),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">col</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.array([0.2, 0.1, 0.9])}</span> 
 </span><span class="label"><a id="x9-225008r7"></a></span><span style="color:#000000"><span class="ec-lmtt-9">num</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">den = order.<a class="api" href="../api/generated/cocross.order.set_pull.html" title="cocross.order.set_pull in the API reference">set_pull</a>(s,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">row</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x)</span> 
 </span><span class="label"><a id="x9-225009r8"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">barycentre</span></span><span style="color:#008662"> <span class="ec-lmtt-9">of u:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">num</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">/ den[0], 3))</span></span></pre>
-<!-- l. 295 -->
+<!-- l. 294 -->
 <pre class="lstlisting" id="listing-234"><span class="label"><a id="x9-225010r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">barycentre</span></span><span style="color:#000000"> <span class="ec-lmtt-9">of u: 0.433</span></span></pre>
-<!-- l. 299 --><p class="indent">   In general the signed barycentre is </p><table class="equation"><tr><td>
-<!-- l. 300 --><p class="indent">
-</p><!-- l. 300 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<!-- l. 298 --><p class="indent">   In general the signed barycentre is </p><table class="equation"><tr><td>
+<!-- l. 299 --><p class="indent">
+</p><!-- l. 299 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
 <mstyle class="label" id="x9-225011r4"></mstyle><!-- endlabel --><msub><mrow><mi>b</mi></mrow><mrow><mi>u</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><msub><mrow><mo>∑</mo>
 </mrow><mrow><mi>v</mi><mo class="MathClass-punc" stretchy="false">:</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">uv</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">&gt;</mo><mn>0</mn></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">uv</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo><msub><mrow><mo> ∑</mo>
 </mrow><mrow><mi>v</mi><mo class="MathClass-punc" stretchy="false">:</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">uv</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">&lt;</mo><mn>0</mn></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">uv</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mspace class="thinspace" width="0.17em"></mspace><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow>
 <mrow><msub><mrow><mo>∑</mo>
 </mrow><mrow><mi>v</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">uv</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo></mrow></mfrac> <mo class="MathClass-punc" stretchy="false">,</mo>
 </mrow></math></td><td class="eq-no">(7.4)</td></tr></table>
-<!-- l. 303 --><p class="indent">   a convex combination of positions in
-<!-- l. 303 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>,
+<!-- l. 302 --><p class="indent">   a convex combination of positions in
+<!-- l. 302 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>,
 so the update is as stable as the unsigned one. In the quadratic
-energy of chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> the term of a negative link becomes
-<!-- l. 303 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">uv</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mspace class="thinspace" width="0.17em"></mspace><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>u</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>, a
+energy of chapter <a href="#x6-790004">4</a> the term of a negative link becomes
+<!-- l. 302 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">uv</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mspace class="thinspace" width="0.17em"></mspace><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>u</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>, a
 spring to the mirror point, and the signed barycentre is its exact minimiser
-(chapter <a href="e-proofs.html#x22-707000E">E</a>). The crossing count is mirrored in the same way, as fig. <a href="04-crossings-and-barycentric-coordinates.html#x6-82015r8">4.8</a>
+(chapter <a href="#x22-707000E">E</a>). The crossing count is mirrored in the same way, as fig. <a href="#x6-82015r8">4.8</a>
 showed, so a crossing involving a negative link signals a repulsion that
 the order does not respect. The rule has one blind spot: two elements
 that repel each other and both sit in the middle are each other’s mirror
 points, so neither the update nor the count pushes them apart, and their
 other links decide where they go. Spectral methods for signed graphs
 treat negative edges in the same way, as attraction to the opposite pole
-[<a id="x9-225012"></a><a href="bibliography.html#cite.0@kunegis:2010">67</a>].
+[<a id="x9-225012"></a><a href="#cite.0@kunegis:2010">67</a>].
                                                                      
 
                                                                      
-</p><!-- l. 305 --><p class="indent">   The helpers of <span class="ec-lmtt-10x-x-109">cocross.weights</span> prepare signed data. <a class="api" href="../api/generated/cocross.weights.split_signed.html" title="cocross.weights.split_signed in the API reference"><span class="ec-lmtt-10x-x-109">split_signed</span></a> returns
+</p><!-- l. 304 --><p class="indent">   The helpers of <span class="ec-lmtt-10x-x-109">cocross.weights</span> prepare signed data. <a class="api" href="../api/generated/cocross.weights.split_signed.html" title="cocross.weights.split_signed in the API reference"><span class="ec-lmtt-10x-x-109">split_signed</span></a> returns
 the positive and the negative part, <a class="api" href="../api/generated/cocross.weights.negative_share.html" title="cocross.weights.negative_share in the API reference"><span class="ec-lmtt-10x-x-109">negative_share</span></a> the share of the absolute
 weight that is negative, and <a class="api" href="../api/generated/cocross.weights.to_signed.html" title="cocross.weights.to_signed in the API reference"><span class="ec-lmtt-10x-x-109">to_signed</span></a> centres an unsigned table by rows,
 columns, both or globally, which turns preferences or scores into signed
 links:
 </p>
-<!-- l. 307 -->
+<!-- l. 306 -->
 <pre class="lstlisting" id="listing-235"><span class="label"><a id="x9-225013r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">numpy as np</span> 
 </span><span class="label"><a id="x9-225014r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">weights</span> 
 </span><span class="label"><a id="x9-225015r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">W</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([[ 3, -2,  0],</span> 
@@ -690,17 +691,17 @@ links:
 </span><span class="label"><a id="x9-225019r7"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">positive</span></span><span style="color:#008662"> <span class="ec-lmtt-9">links"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pos.nnz,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">negative links"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">neg.nnz)</span> 
 </span><span class="label"><a id="x9-225020r8"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">negative</span></span><span style="color:#008662"> <span class="ec-lmtt-9">share:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">weights</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/cocross.weights.negative_share.html" title="cocross.weights.negative_share in the API reference"><span class="ec-lmtt-9">negative_share</span></a></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">W</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2))</span> 
 </span><span class="label"><a id="x9-225021r9"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">weights</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><a class="api" href="../api/generated/cocross.weights.to_signed.html" title="cocross.weights.to_signed in the API reference"><span class="ec-lmtt-9">to_signed</span></a></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">array</span></span><span style="color:#000000"><span class="ec-lmtt-9">([[1,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3, 5], [2, 2, 5]]), center=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">row</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
-<!-- l. 318 -->
+<!-- l. 317 -->
 <pre class="lstlisting" id="listing-236"><span class="label"><a id="x9-225022r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">positive</span></span><span style="color:#000000"> <span class="ec-lmtt-9">links 3  negative links 3</span> 
 </span><span class="label"><a id="x9-225023r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">negative</span></span><span style="color:#000000"> <span class="ec-lmtt-9">share: 0.5</span> 
 </span><span class="label"><a id="x9-225024r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">[[-2.</span></span><span style="color:#000000">  <span class="ec-lmtt-9">0.  2.]</span> 
 </span><span class="label"><a id="x9-225025r4"></a></span><span style="color:#000000"> <span class="ec-lmtt-9">[-1. -1.  2.]]</span></span></pre>
 <h4 class="subsectionHead"><span class="titlemark">7.4.2   </span> <a id="x9-2260007.4.2"></a>A signed one-mode table, drawn with one order</h4>
-<!-- l. 327 --><p class="noindent">A signed one-mode table must be drawn with one order on both
+<!-- l. 326 --><p class="noindent">A signed one-mode table must be drawn with one order on both
 axes, because rows and columns are the same elements. Figure <a href="#x9-226001r9">7.9</a>
 shows 18 goals in three camps with interactions on a scale from
-<!-- l. 327 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn></mrow></math> to
-<!-- l. 327 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>3</mn></mrow></math>,
+<!-- l. 326 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn></mrow></math> to
+<!-- l. 326 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>3</mn></mrow></math>,
 positive within camps and negative between them; 0.37 of the absolute weight
 is negative. Blue cells are synergies and vermilion cells conflicts, with
 the shade giving the strength. As recorded, the signed crossing ratio is
@@ -713,7 +714,7 @@ rule intends: the camps that repel each other most are put at opposite
 ends.
 </p>
 <figure class="figure">
-<div class="minipage"><!-- l. 330 --><p class="noindent"><img alt="Figure 7.9" class="exfig" src="figures/ch07_signed_onemode_a.png"/> </p></div> <div class="minipage"><img alt="Figure 7.9" class="exfig" src="figures/ch07_signed_onemode_b.png"/> </div>
+<div class="minipage"><!-- l. 329 --><p class="noindent"><img alt="Figure 7.9" class="exfig" src="figures/ch07_signed_onemode_a.png"/> </p></div> <div class="minipage"><img alt="Figure 7.9" class="exfig" src="figures/ch07_signed_onemode_b.png"/> </div>
 <a id="x9-226001r9"></a>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.9. </span></span><span class="content"><span class="ec-lmr-10">A signed one-mode table of goals in three camps (synergies blue,
 conflicts vermilion, shade = strength from 1 to 3), drawn with one order on both
@@ -722,7 +723,7 @@ diagonal blocks of synergies, and the strongest conflicts, between the first and
 last camp, sit in the far corners.</span>
 </span></figcaption><!-- tex4ht:label?: x9-226001r9  -->
 </figure>
-<!-- l. 335 --><p class="indent">   Figure <a href="#x9-226002r10">7.10</a> draws a small signed two-mode table as a bipartite graph, with
+<!-- l. 334 --><p class="indent">   Figure <a href="#x9-226002r10">7.10</a> draws a small signed two-mode table as a bipartite graph, with
 14 positive links solid and 6 negative links dashed. The panel titles and
 the dots count only the crossings between positive links, 30 as recorded
 and 3 after co-ordering; the signed count of the mirror rule, which also
@@ -733,7 +734,7 @@ mirrored count these diagonals are short links, which is why they add few
 crossings.
 </p>
 <figure class="figure">
-<!-- l. 338 --><p class="noindent"><img alt="Figure 7.10" class="exfig" src="figures/ch07_signed_bipartite.png"/> <a id="x9-226002r10"></a>
+<!-- l. 337 --><p class="noindent"><img alt="Figure 7.10" class="exfig" src="figures/ch07_signed_bipartite.png"/> <a id="x9-226002r10"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.10.  </span></span><span class="content"><span class="ec-lmr-10">A  signed  two-mode  table  of  seven  factors  and  eight  outcomes,
 positive links solid and negative links dashed. Left: as recorded. Right: co-ordered
@@ -741,41 +742,41 @@ with the mirror rule; positive links become short, negative links join the oppos
 ends of the two layers. The panel titles count the crossings between positive links.</span></span></figcaption><!-- tex4ht:label?: x9-226002r10  -->
 </figure>
 <h4 class="subsectionHead"><span class="titlemark">7.4.3   </span> <a id="x9-2270007.4.3"></a>A signed roof inside a QFD chain</h4>
-<!-- l. 344 --><p class="noindent">Signed tables are most useful as one table among several. The traceability chain
+<!-- l. 343 --><p class="noindent">Signed tables are most useful as one table among several. The traceability chain
 of <span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.traceability_qfd.html" title="cocross.datasets.traceability_qfd in the API reference">traceability_qfd</a></span> links customer requirements of an electric
 bicycle to engineering characteristics (the house of quality, importance
 ratings from 1 to 9), the characteristics to each other (the roof, from
-<!-- l. 344 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn></mrow></math> to
-<!-- l. 344 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>3</mn></mrow></math>),
+<!-- l. 343 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn></mrow></math> to
+<!-- l. 343 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>3</mn></mrow></math>),
 requirements to functions, functions to components, components to each other
 and components to tests. The roof has 4 synergies and 6 conflicts among 11
 characteristics and enters the chain as a context relation with coupling
-<!-- l. 344 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.5</mn></mrow></math>.
+<!-- l. 343 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.5</mn></mrow></math>.
 Figure <a href="#x9-227001r11">7.11</a> shows the house and the roof in the characteristic order of the fitted
 chain. The house becomes a staircase with a crossing ratio of 0.197; in
 the roof the conflicts of total mass with battery capacity (the strongest,
-<!-- l. 344 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn></mrow></math>),
+<!-- l. 343 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn></mrow></math>),
 motor torque, ingress protection and lock resistance stand out as the vermilion
 row and column of C07, which the order places between the groups of
 characteristics it is in conflict with; the second strong conflict, between motor
 torque and motor noise, is a vermilion pair further down.
 </p>
 <figure class="figure">
-<!-- l. 347 --><p class="noindent"><img alt="Figure 7.11" class="exfig" src="figures/ch07_qfd.png"/> <a id="x9-227001r11"></a>
+<!-- l. 346 --><p class="noindent"><img alt="Figure 7.11" class="exfig" src="figures/ch07_qfd.png"/> <a id="x9-227001r11"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.11. </span></span><span class="content"><span class="ec-lmr-10">The house of quality (requirements by engineering characteristics,
 importance  1  to  9)  and  its  signed  roof  (characteristics  by  characteristics,</span>
-<!-- l. 348 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn></mrow></math>
-<span class="ec-lmr-10">to </span><!-- l. 348 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>3</mn></mrow></math><span class="ec-lmr-10">)
+<!-- l. 347 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn></mrow></math>
+<span class="ec-lmr-10">to </span><!-- l. 347 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>3</mn></mrow></math><span class="ec-lmr-10">)
 in  the  characteristic  order  of  the  co-ordered  traceability  chain.  The  roof  is  a
 context relation with coupling 0.5.</span> </span></figcaption><!-- tex4ht:label?: x9-227001r11  -->
 </figure>
-<!-- l. 351 --><p class="indent">   How much the roof should pull is a modelling decision, and
+<!-- l. 350 --><p class="indent">   How much the roof should pull is a modelling decision, and
 table <a href="#x9-227002r4">7.4</a> shows its price. The columns give the crossing ratios of the
 house, the roof and two further tables of the chain, and the mean
 distance in positions between characteristics joined by a synergy (gap
-<!-- l. 351 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">+</mo></math>) and by a
-conflict (gap <!-- l. 351 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math>).
+<!-- l. 350 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">+</mo></math>) and by a
+conflict (gap <!-- l. 350 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math>).
 With the roof supplementary, the house is cleanest (0.124) but the roof is close to
 random (0.632). As a core relation the roof becomes clean (0.377) and conflicting
 characteristics are 3 positions apart on average against 1.25 for synergies, while
@@ -785,13 +786,13 @@ structure. The rest of the chain is hardly affected, because the roof touches on
 one set.
 </p>
 <div class="table">
-<!-- l. 353 --><p class="indent"> </p><figure class="float">
+<!-- l. 352 --><p class="indent"> </p><figure class="float">
 <a id="x9-227002r4"></a>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 7.4.  </span></span><span class="content"><span class="ec-lmr-10">The  roof  of  the  QFD  chain  as  a  supplementary,  context  and
 core  relation:  crossing  ratios  of  four  tables  of  the  chain,  and  the  mean
 distance   in   positions   between   characteristics   linked   by   a   synergy   (gap</span>
-<!-- l. 354 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">+</mo></math><span class="ec-lmr-10">)
-or a conflict (gap </span><!-- l. 354 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math><span class="ec-lmr-10">).</span></span></figcaption><!-- tex4ht:label?: x9-227002r4  -->
+<!-- l. 353 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">+</mo></math><span class="ec-lmr-10">)
+or a conflict (gap </span><!-- l. 353 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math><span class="ec-lmr-10">).</span></span></figcaption><!-- tex4ht:label?: x9-227002r4  -->
 <div class="tabular">
 <table class="tabular" id="TBL-28"><colgroup id="TBL-28-1g"><col id="TBL-28-1"/><col id="TBL-28-2"/><col id="TBL-28-3"/><col id="TBL-28-4"/><col id="TBL-28-5"/><col id="TBL-28-6"/><col id="TBL-28-7"/></colgroup><tr id="TBL-28-1-"><td class="td11" id="TBL-28-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">roof as           </span></td><td class="td11" id="TBL-28-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">house  </span></td><td class="td11" id="TBL-28-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">roof  </span></td><td class="td11" id="TBL-28-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">allocation  </span></td><td class="td11" id="TBL-28-1-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">realisation  </span></td><td class="td11" id="TBL-28-1-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">gap </span><!-- l. 3 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">+</mo></math> </td><td class="td11" id="TBL-28-1-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">gap </span><!-- l. 3 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td>
 </tr><tr id="TBL-28-2-"><td class="td11" id="TBL-28-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">supplementary  </span></td><td class="td11" id="TBL-28-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.12  </span></td><td class="td11" id="TBL-28-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.63  </span></td><td class="td11" id="TBL-28-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.31  </span></td><td class="td11" id="TBL-28-2-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.13  </span></td><td class="td11" id="TBL-28-2-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.8  </span></td><td class="td11" id="TBL-28-2-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">3.0  </span></td>
@@ -801,7 +802,7 @@ or a conflict (gap </span><!-- l. 354 --><math display="inline" xmlns="http://ww
 </figure>
 </div>
 <h3 class="sectionHead"><span class="titlemark">7.5   </span> <a id="x9-2280007.5"></a>Ordinal and missing values</h3>
-<!-- l. 360 --><p class="noindent">Ordinal values, such as answers on a five-point scale, are a mild form of
+<!-- l. 359 --><p class="noindent">Ordinal values, such as answers on a five-point scale, are a mild form of
 uncertainty: the order of the values is known, their spacing is not. A barycentre
 averages the values as if the spacing were known, so the safe transforms are those
 that depend only on the order of the values: the rank transform, which replaces
@@ -812,7 +813,7 @@ the latent respondent order is 0.96 for the raw answers, 0.97 for the rank
 transform and 0.94 for the threshold at four. With a clear gradient the three
 choices agree; the rank transform is the one to prefer when a few answers are
 extreme.
-</p><!-- l. 362 --><p class="indent">   Missing values are not weights at all, and the difference matters as
+</p><!-- l. 361 --><p class="indent">   Missing values are not weights at all, and the difference matters as
 soon as values are transformed. For crossings and barycentres a missing
 entry and a zero entry are the same: neither is a link, and a relation
 stores only links. The package therefore keeps a mask of observed entries
@@ -823,7 +824,7 @@ answers to make them signed, as <a class="api" href="../api/generated/cocross.we
 and if missing answers are zeros they pull the mean down and become
 strongly negative links, as if the respondent had rejected every item they
 skipped.
-</p><!-- l. 364 --><p class="indent">   Figure <a href="#x9-228018r12">7.12</a> shows a table with missing answers and measures the effect. The
+</p><!-- l. 363 --><p class="indent">   Figure <a href="#x9-228018r12">7.12</a> shows a table with missing answers and measures the effect. The
 heat map on the left draws unobserved entries as hatched cells, which
 <span class="ec-lmtt-10x-x-109">viz.<a class="api" href="../api/generated/cocross.viz.heatmap.html" title="cocross.viz.heatmap in the API reference">heatmap</a></span> does for the entries outside the mask of a relation or for NaN
 entries of a plain table, so that a missing answer is never mistaken for a low one.
@@ -841,7 +842,7 @@ before the table enters the schema, because <a class="api" href="../api/generate
 entry as observed; the mask keeps the information which entries were
 answered:
 </p>
-<!-- l. 366 -->
+<!-- l. 365 -->
 <pre class="lstlisting" id="listing-237"><span class="label"><a id="x9-228001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">numpy as np</span> 
 </span><span class="label"><a id="x9-228002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Schema</span> 
 </span><span class="label"><a id="x9-228003r3"></a></span> 
@@ -855,18 +856,18 @@ answered:
 <span class="label"><a id="x9-228011r11"></a></span><span style="color:#000000">                   <span class="ec-lmtt-9">np.where(observed, centred, 0.0), mask=observed)</span> 
 </span><span class="label"><a id="x9-228012r12"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">r</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">matrix</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">toarray</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2))</span> 
 </span><span class="label"><a id="x9-228013r13"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">signed</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">r.signed,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">observed entries:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">r.mask.nnz)</span></span></pre>
-<!-- l. 381 -->
+<!-- l. 380 -->
 <pre class="lstlisting" id="listing-238"><span class="label"><a id="x9-228014r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.67  0.67  0.   -2.33]</span> 
 </span><span class="label"><a id="x9-228015r2"></a></span><span style="color:#000000"> <span class="ec-lmtt-9">[ 0.   -1.   -1.    2.  ]</span> 
 </span><span class="label"><a id="x9-228016r3"></a></span><span style="color:#000000"> <span class="ec-lmtt-9">[ 1.    0.    0.   -1.  ]]</span> 
 </span><span class="label"><a id="x9-228017r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">signed</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">True  observed entries: 9</span></span></pre>
-<!-- l. 388 --><p class="noindent">The centred answers become signed links, so that answers above a respondent’s
+<!-- l. 387 --><p class="noindent">The centred answers become signed links, so that answers above a respondent’s
 own mean attract and answers below repel by the mirror rule of section <a href="#x9-2240007.4">7.4</a>,
 while the third answer of the third respondent, which equals the respondent’s
 mean, and the missing answers both carry no link.
 </p>
 <figure class="figure">
-<!-- l. 391 --><p class="noindent"><img alt="Figure 7.12" class="exfig" src="figures/ch07_missing.png"/> <a id="x9-228018r12"></a>
+<!-- l. 390 --><p class="noindent"><img alt="Figure 7.12" class="exfig" src="figures/ch07_missing.png"/> <a id="x9-228018r12"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.12. </span></span><span class="content"><span class="ec-lmr-10">Missing answers in a Likert table. Left: the table with 30 % of the
 answers missing (hatched), ordered after centring on the observed answers; darker
@@ -876,36 +877,36 @@ centring. Treating missing as neutral after centring on the observed answers kee
 more of the structure than treating missing as zero.</span> </span></figcaption><!-- tex4ht:label?: x9-228018r12  -->
 </figure>
 <h3 class="sectionHead"><span class="titlemark">7.6   </span> <a id="x9-2290007.6"></a>Element weights</h3>
-<!-- l. 397 --><p class="noindent">Element weights say that some elements matter more than others, regardless of
+<!-- l. 396 --><p class="noindent">Element weights say that some elements matter more than others, regardless of
 their links. A product made forty thousand times a year should not lose its tools
 to a product made once; a large university should weigh more than a small
 one in a ranking. Element weights are given with a set, <span class="ec-lmtt-10x-x-109">add_set(name,
 weights=...)</span>, and <a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference"><span class="ec-lmtt-10x-x-109">CoCross</span></a> uses them by default. The estimator divides the
 weights of every set by their mean, so that the average element weighs one
 and a set without weights counts one everywhere, and gives every link
-<!-- l. 397 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>j</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> the
+<!-- l. 396 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>j</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> the
 weight </p><table class="equation"><tr><td>
-<!-- l. 398 --><p class="indent">
-</p><!-- l. 398 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<!-- l. 397 --><p class="indent">
+</p><!-- l. 397 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
 <mstyle class="label" id="x9-229001r5"></mstyle><!-- endlabel --><msub><mrow><mover accent="true"><mrow><mi>w</mi></mrow><mo accent="true">~</mo></mover></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo>
 </mrow></math></td><td class="eq-no">(7.5)</td></tr></table>
-<!-- l. 401 --><p class="indent">   with <!-- l. 401 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
-and <!-- l. 401 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
+<!-- l. 400 --><p class="indent">   with <!-- l. 400 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+and <!-- l. 400 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
 the normalised weights of the two ends. In the barycentre of element
-<!-- l. 401 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> its own
-weight <!-- l. 401 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
-appears in the numerator and in the denominator and cancels (chapter <a href="e-proofs.html#x22-707000E">E</a>), so a
+<!-- l. 400 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> its own
+weight <!-- l. 400 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+appears in the numerator and in the denominator and cancels (chapter <a href="#x22-707000E">E</a>), so a
 link to a heavy neighbour pulls harder. In the objective a crossing of the links
-<!-- l. 401 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> and
-<!-- l. 401 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>c</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>d</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> costs
-<!-- l. 401 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">ab</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">cd</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>v</mi></mrow><mrow><mi>a</mi></mrow></msub><msub><mrow><mi>u</mi></mrow><mrow><mi>b</mi></mrow></msub><msub><mrow><mi>v</mi></mrow><mrow><mi>c</mi></mrow></msub><msub><mrow><mi>u</mi></mrow><mrow><mi>d</mi></mrow></msub></mrow></math>; with
+<!-- l. 400 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> and
+<!-- l. 400 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>c</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>d</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> costs
+<!-- l. 400 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">ab</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">cd</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>v</mi></mrow><mrow><mi>a</mi></mrow></msub><msub><mrow><mi>u</mi></mrow><mrow><mi>b</mi></mrow></msub><msub><mrow><mi>v</mi></mrow><mrow><mi>c</mi></mrow></msub><msub><mrow><mi>u</mi></mrow><mrow><mi>d</mi></mrow></msub></mrow></math>; with
 weights on one set only, a crossing at a heavy element costs more than one at a
 light element.
                                                                      
 
                                                                      
-</p><!-- l. 403 --><p class="indent">   The reported numbers keep the two views apart. <span class="ec-lmtt-10x-x-109">crossings_</span> and
-<span class="ec-lmtt-10x-x-109">crossing_ratios_</span> of a fitted model are the plain counts of chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>,
+</p><!-- l. 402 --><p class="indent">   The reported numbers keep the two views apart. <span class="ec-lmtt-10x-x-109">crossings_</span> and
+<span class="ec-lmtt-10x-x-109">crossing_ratios_</span> of a fitted model are the plain counts of chapter <a href="#x6-790004">4</a>,
 comparable across fits and methods; <span class="ec-lmtt-10x-x-109">objective_</span> and <span class="ec-lmtt-10x-x-109">history_</span> are element
 weighted, because they are what the fit minimised. The metric functions take the
 weights explicitly (<span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.crossings.html" title="cocross.metrics.crossings in the API reference">crossings</a>(W, rows, cols, row_weights=...,
@@ -914,13 +915,13 @@ element_weights=True)</span>), <span class="ec-lmtt-10x-x-109">CoCross(element_w
 off, and <span class="ec-lmtt-10x-x-109">weights.<a class="api" href="../api/generated/cocross.weights.apply_element_weights.html" title="cocross.weights.apply_element_weights in the API reference">apply_element_weights</a>(schema, sets=None, power=1.0,
 normalize=False)</span> returns the weighted schema itself, with an optional power
 that sharpens or softens the weights.
-</p><!-- l. 405 --><p class="indent">   The tool assignment data of <span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.tool_assignment.html" title="cocross.datasets.tool_assignment in the API reference">tool_assignment</a></span> show the trade-off.
+</p><!-- l. 404 --><p class="indent">   The tool assignment data of <span class="ec-lmtt-10x-x-109">datasets.<a class="api" href="../api/generated/cocross.datasets.tool_assignment.html" title="cocross.datasets.tool_assignment in the API reference">tool_assignment</a></span> show the trade-off.
 60 products with volumes from 320 to 6200 units are linked to the 120 tools they
 need, and the order of the products and tools decides which products share a tool
 magazine. The listing fits the star with and without the volumes and measures
 the product–tool table in both currencies.
 </p>
-<!-- l. 407 -->
+<!-- l. 406 -->
 <pre class="lstlisting" id="listing-239"><span class="label"><a id="x9-229002r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">CoCross, datasets, metrics</span> 
 </span><span class="label"><a id="x9-229003r2"></a></span> 
 <span class="label"><a id="x9-229004r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">truth = datasets.<a class="api" href="../api/generated/cocross.datasets.tool_assignment.html" title="cocross.datasets.tool_assignment in the API reference">tool_assignment</a>(random_state=0)</span> 
@@ -933,15 +934,15 @@ the product–tool table in both currencies.
 </span><span class="label"><a id="x9-229011r10"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">heavy = metrics.<a class="api" href="../api/generated/cocross.metrics.crossing_ratio.html" title="cocross.metrics.crossing_ratio in the API reference">crossing_ratio</a>(W, p, t, row_weights=vol / vol.mean())</span> 
 </span><span class="label"><a id="x9-229012r11"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">element_weights</span></span><span style="color:#008662"><span class="ec-lmtt-9">={</span></span><span style="color:#008662"><span class="ec-lmtt-9">ew</span></span><span style="color:#008662"><span class="ec-lmtt-9">!</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">:5}</span></span><span style="color:#008662">  <span class="ec-lmtt-9">plain {plain:.3f}"</span> 
 </span><span class="label"><a id="x9-229013r12"></a></span><span style="color:#000000">          <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662">  <span class="ec-lmtt-9">volume-weighted {heavy:.3f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
-<!-- l. 421 -->
+<!-- l. 420 -->
 <pre class="lstlisting" id="listing-240"><span class="label"><a id="x9-229014r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">element_weights</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#000000"><span class="ec-lmtt-9">False</span></span><span style="color:#000000">  <span class="ec-lmtt-9">plain 0.333  volume-weighted 0.351</span> 
 </span><span class="label"><a id="x9-229015r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">element_weights</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#000000"><span class="ec-lmtt-9">True</span></span><span style="color:#000000">   <span class="ec-lmtt-9">plain 0.350  volume-weighted 0.336</span></span></pre>
-<!-- l. 426 --><p class="indent">   Each fit wins in its own currency, which is the expected trade-off. Figure <a href="#x9-229017r13">7.13</a>
+<!-- l. 425 --><p class="indent">   Each fit wins in its own currency, which is the expected trade-off. Figure <a href="#x9-229017r13">7.13</a>
 shows where the difference goes. The left panel plots, for every product, the
 change of the crossings on its links between the unweighted and the weighted fit
 against its volume. The light products on the left gain crossings (on average 304
 for the lightest fifth), the heavy products on the right lose some (on average
-<!-- l. 426 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math>50 for
+<!-- l. 425 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math>50 for
 the heaviest fifth): the weighted fit moves the clutter from the important
 products to the unimportant ones. The right panel varies the power of the
 volume weights and plots the plain ratio against the volume-weighted ratio.
@@ -952,7 +953,7 @@ the numbers for four powers, with the crossings on the links of the heaviest fif
 of the products as a third currency.
 </p>
 <div class="table">
-<!-- l. 428 --><p class="indent"> </p><figure class="float">
+<!-- l. 427 --><p class="indent"> </p><figure class="float">
 <a id="x9-229016r5"></a>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 7.5.  </span></span><span class="content"><span class="ec-lmr-10">Power  of  the  volume  weights  in  tool  assignment:  plain  and
 volume-weighted crossing ratio of the product–tool table, and the crossings on the
@@ -968,7 +969,7 @@ links of the twenty per cent heaviest products. Power 0 ignores the volumes, pow
 </figure>
 </div>
 <figure class="figure">
-<!-- l. 434 --><p class="noindent"><img alt="Figure 7.13" class="exfig" src="figures/ch07_elements.png"/> <a id="x9-229017r13"></a>
+<!-- l. 433 --><p class="noindent"><img alt="Figure 7.13" class="exfig" src="figures/ch07_elements.png"/> <a id="x9-229017r13"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.13. </span></span><span class="content"><span class="ec-lmr-10">Product volumes as element weights in tool assignment. Left: change
 of the crossings on each product’s links (weighted minus unweighted fit) against the
@@ -977,7 +978,7 @@ plain against volume-weighted crossing ratio as the power of the volume weights
 grows from 0 to 3 (labels).</span> </span></figcaption><!-- tex4ht:label?: x9-229017r13  -->
 </figure>
 <h3 class="sectionHead"><span class="titlemark">7.7   </span> <a id="x9-2300007.7"></a>Uncertain weights</h3>
-<!-- l. 440 --><p class="noindent">Weights are often estimates. An expert scores an influence as about two, a count
+<!-- l. 439 --><p class="noindent">Weights are often estimates. An expert scores an influence as about two, a count
 comes from a sample, a fuzzy number gives a range with a most likely value. An
 order computed from one set of weights hides how much of it is supported by the
 data. The package answers with an ensemble: draw many perturbed
@@ -987,22 +988,22 @@ how="lognormal", rng=None, relations=None, bounds=None)</span> draws
 mean-preserving log-normal noise (<span class="ec-lmtt-10x-x-109">scale</span> is the log standard deviation),
 bootstrap resamples of the links (<span class="ec-lmtt-10x-x-109">"bootstrap"</span>), values uniform in
 intervals (<span class="ec-lmtt-10x-x-109">"interval"</span>) or triangular fuzzy numbers through random
-<!-- l. 440 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math>-cuts
+<!-- l. 439 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math>-cuts
 (<span class="ec-lmtt-10x-x-109">"fuzzy"</span>); <span class="ec-lmtt-10x-x-109">bounds</span> gives explicit intervals or supports per relation.
 <span class="ec-lmtt-10x-x-109">weights.<a class="api" href="../api/generated/cocross.weights.alpha_cut.html" title="cocross.weights.alpha_cut in the API reference">alpha_cut</a>(low, mode, high, alpha)</span> returns the interval of an
-<!-- l. 440 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math>-cut, for example
-<!-- l. 440 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mn>1.5</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>3</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> for the triangular
-number <!-- l. 440 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>2</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>4</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
-at <!-- l. 440 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>α</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.5</mn></mrow></math>.
+<!-- l. 439 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math>-cut, for example
+<!-- l. 439 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mn>1.5</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>3</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> for the triangular
+number <!-- l. 439 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>2</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>4</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+at <!-- l. 439 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>α</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.5</mn></mrow></math>.
 Since an order and its reverse are the same seriation, every sampled order is
 turned to agree with a reference before positions are compared.
-</p><!-- l. 442 --><p class="indent"> <span class="ec-lmtt-10x-x-109">rank.<a class="api" href="../api/generated/cocross.rank.rank_intervals.html" title="cocross.rank.rank_intervals in the API reference">rank_intervals</a></span> runs the procedure for one set and returns one
+</p><!-- l. 441 --><p class="indent"> <span class="ec-lmtt-10x-x-109">rank.<a class="api" href="../api/generated/cocross.rank.rank_intervals.html" title="cocross.rank.rank_intervals in the API reference">rank_intervals</a></span> runs the procedure for one set and returns one
 row per element with its median position and an interval between two
 percentiles. The listing applies it to the centre set of a star of 24 units, thirty
 indicators and sixteen resources with count weights and three planted
 blocks.
 </p>
-<!-- l. 444 -->
+<!-- l. 443 -->
 <pre class="lstlisting" id="listing-241"><span class="label"><a id="x9-230001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cocross</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">datasets, rank</span> 
 </span><span class="label"><a id="x9-230002r2"></a></span> 
 <span class="label"><a id="x9-230003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_ = datasets.<a class="api" href="../api/generated/cocross.datasets.make_star.html" title="cocross.datasets.make_star in the API reference">make_star</a>(n_centre=24, leaf_sizes=(30, 16), n_blocks=3,</span> 
@@ -1013,7 +1014,7 @@ blocks.
 </span><span class="label"><a id="x9-230008r8"></a></span><span style="color:#000000">                         <span class="ec-lmtt-9">random_state=0, n_init=2)</span> 
 </span><span class="label"><a id="x9-230009r9"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">df</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
 <span class="label"><a id="x9-230010r10"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">df</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">tail</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">header=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
-<!-- l. 456 -->
+<!-- l. 455 -->
 <pre class="lstlisting" id="listing-242"><span class="label"><a id="x9-230011r1"></a></span><span style="color:#000000"> <span class="ec-lmtt-9">element   label  rank  median  lower  upper  mean  width</span> 
 </span><span class="label"><a id="x9-230012r2"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">13 unit_13     1     1.0    1.0   15.0  3.02   14.0</span> 
 </span><span class="label"><a id="x9-230013r3"></a></span><span style="color:#000000">       <span class="ec-lmtt-9">5  unit_5     2     2.0    1.0   11.0  3.45   10.0</span> 
@@ -1022,7 +1023,7 @@ blocks.
 </span><span class="label"><a id="x9-230016r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">12</span></span><span style="color:#000000"> <span class="ec-lmtt-9">unit_12 22 22.0 21.00 23.05 22.23 2.05</span> 
 </span><span class="label"><a id="x9-230017r7"></a></span><span style="color:#000000"><span class="ec-lmtt-9">21</span></span><span style="color:#000000"> <span class="ec-lmtt-9">unit_21 23 23.0 21.95 24.00 22.50 2.05</span> 
 </span><span class="label"><a id="x9-230018r8"></a></span><span style="color:#000000"> <span class="ec-lmtt-9">0  unit_0 24 24.0 23.00 24.00 23.72 1.00</span></span></pre>
-<!-- l. 467 --><p class="indent">   Figure <a href="#x9-230019r14">7.14</a> draws all 24 intervals from 60 perturbed co-orderings. The mean
+<!-- l. 466 --><p class="indent">   Figure <a href="#x9-230019r14">7.14</a> draws all 24 intervals from 60 perturbed co-orderings. The mean
                                                                      
 
                                                                      
@@ -1035,22 +1036,22 @@ enough that the noise decides which of them comes first, and the ensemble
 shows that no order of them is better supported than its reverse. The
 intervals thus carry information about the data that one order cannot:
 which boundaries are stable and which elements are interchangeable.
-Chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a> uses rank intervals to decide which differences in a ranking deserve
+Chapter <a href="#x12-33000010">10</a> uses rank intervals to decide which differences in a ranking deserve
 attention.
 </p>
 <figure class="figure">
-<!-- l. 470 --><p class="noindent"><img alt="Figure 7.14" class="exfig" src="figures/ch07_intervals.png"/> <a id="x9-230019r14"></a>
+<!-- l. 469 --><p class="noindent"><img alt="Figure 7.14" class="exfig" src="figures/ch07_intervals.png"/> <a id="x9-230019r14"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.14.  </span></span><span class="content"><span class="ec-lmr-10">Rank  intervals  of  the  units  of  a  star  from  60  co-orderings  with
 multiplicative noise on every weight: the bar spans the 5th to the 95th percentile of
 the position, the dot is the median. One block of eight units is pinned to the end;
 the other two blocks trade places, so their units have wide intervals.</span> </span></figcaption><!-- tex4ht:label?: x9-230019r14  -->
 </figure>
-<!-- l. 474 --><p class="indent">   Figure <a href="#x9-230020r15">7.15</a> summarises an ensemble in one number, the stability of
+<!-- l. 473 --><p class="indent">   Figure <a href="#x9-230020r15">7.15</a> summarises an ensemble in one number, the stability of
 <span class="ec-lmtt-10x-x-109">metrics.<a class="api" href="../api/generated/cocross.metrics.stability.html" title="cocross.metrics.stability in the API reference">stability</a></span>: one minus the mean pairwise Kendall distance of the orders,
 ignoring their direction. It falls as the noise level grows, at a rate that depends on
 the kind of uncertainty. Log-normal noise with a log standard deviation of
-<!-- l. 474 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.8</mn></mrow></math>
+<!-- l. 473 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.8</mn></mrow></math>
 changes weights by factors of two and more and brings the stability of the unit
 order down from 0.93 to 0.74; intervals of the same relative half-width keep it at
 0.82, and triangular fuzzy numbers, which concentrate near their mode, at 0.87.
@@ -1060,7 +1061,7 @@ uncertain: the size of known links (log-normal, intervals, fuzzy numbers) or the
 existence (bootstrap).
 </p>
 <figure class="figure">
-<!-- l. 477 --><p class="noindent"><img alt="Figure 7.15" class="exfig" src="figures/ch07_stability.png"/> <a id="x9-230020r15"></a>
+<!-- l. 476 --><p class="noindent"><img alt="Figure 7.15" class="exfig" src="figures/ch07_stability.png"/> <a id="x9-230020r15"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.15. </span></span><span class="content"><span class="ec-lmr-10">Stability of the unit order of the star (one minus the mean pairwise
 Kendall  distance  over  16  perturbed  co-orderings)  against  the  noise  level,  for
@@ -1291,7 +1292,7 @@ machine-part, machine-operator and machine-tool tables share the machine order
 <!-- l. 232 --><p class="noindent">The choice is a modelling decision, not a tuning problem. If every table is
 one piece of evidence, keep the default equal mass. If the part table is
 the subject and the others are background, give the small tables the
-role of context (chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>) instead of changing the scaling. Report the
+role of context (chapter <a href="#x10-2490008">8</a>) instead of changing the scaling. Report the
 tensions in either case: they show which table would have liked a different
 picture.
 </p><!-- l. 2 --><p class="noindent">
@@ -1536,11 +1537,11 @@ chain under fuzzy ratings: median position (dot) and 90 per cent interval (bar).
 they serve and the conflicts they are part of; those with wide intervals
 sit between two groups and could be discussed with either. If the order
 of a pair matters for a decision, check whether their intervals overlap
-before acting on it. Chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a> turns the same intervals into leagues of a
+before acting on it. Chapter <a href="#x12-33000010">10</a> turns the same intervals into leagues of a
 ranking.
 </p>
 <div class="box summarybox">
-<!-- l. 484 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Weights, signs and uncertainty</span>
+<!-- l. 483 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Weights, signs and uncertainty</span>
 </p>
 <ul class="itemize1">
 <li class="itemize">A weight can sit on a link, on a relation or on an element; each acts
@@ -1556,7 +1557,7 @@ ranking.
      the chi-square transform is the metric of correspondence analysis, of
      which the barycentre is a rank-normalised discrete relative.
      </li>
-<li class="itemize">A negative link pulls towards the mirror position <!-- l. 489 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>x</mi></mrow></math>;
+<li class="itemize">A negative link pulls towards the mirror position <!-- l. 488 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>x</mi></mrow></math>;
      signed one-mode tables are drawn with one order on both axes, and a
      signed roof can be a context relation inside a chain.
      </li>
@@ -1567,7 +1568,7 @@ ranking.
      uncertain weights give rank intervals and a stability index.</li></ul>
 </div>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webch7.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='06-co-ordering-many-tables.html'><small>Previous</small>Co-ordering many tables</a><a class='next' href='08-context-anchors-and-time.html'><small>Next</small>Context, anchors and time</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x9-2160007.1'>7.1 Three places for a weight</a></li><li><a href='#x9-2170007.2'>7.2 Relation weights in a multipartite network</a></li><li><a href='#x9-2220007.3'>7.3 Transforms and correspondence analysis</a></li><li><a href='#x9-2240007.4'>7.4 Signed tables and the mirror rule</a></li><li><a href='#x9-2280007.5'>7.5 Ordinal and missing values</a></li><li><a href='#x9-2290007.6'>7.6 Element weights</a></li><li><a href='#x9-2300007.7'>7.7 Uncertain weights</a></li><li><a href='#x9-2310007.8'>7.8 Worked example: relation weights in a star with a dominant
