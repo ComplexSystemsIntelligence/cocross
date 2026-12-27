@@ -1,0 +1,15 @@
+﻿cocross.datasets.block\_contiguity
+==================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: block_contiguity
+
+.. include:: /api/book_links/cocross.datasets.block_contiguity.rst
+
+.. minigallery:: cocross.datasets.block_contiguity cocross.block_contiguity
+   :add-heading: Examples that use block_contiguity
+
+.. raw:: html
+
+    <div class="clearer"></div>

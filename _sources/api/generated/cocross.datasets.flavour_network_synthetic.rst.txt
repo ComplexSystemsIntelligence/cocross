@@ -1,0 +1,15 @@
+﻿cocross.datasets.flavour\_network\_synthetic
+============================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: flavour_network_synthetic
+
+.. include:: /api/book_links/cocross.datasets.flavour_network_synthetic.rst
+
+.. minigallery:: cocross.datasets.flavour_network_synthetic cocross.flavour_network_synthetic
+   :add-heading: Examples that use flavour_network_synthetic
+
+.. raw:: html
+
+    <div class="clearer"></div>

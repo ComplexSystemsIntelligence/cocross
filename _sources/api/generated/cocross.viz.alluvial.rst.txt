@@ -1,0 +1,15 @@
+﻿cocross.viz.alluvial
+====================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: alluvial
+
+.. include:: /api/book_links/cocross.viz.alluvial.rst
+
+.. minigallery:: cocross.viz.alluvial cocross.alluvial
+   :add-heading: Examples that use alluvial
+
+.. raw:: html
+
+    <div class="clearer"></div>

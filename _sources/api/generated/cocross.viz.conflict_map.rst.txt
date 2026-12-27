@@ -1,0 +1,15 @@
+﻿cocross.viz.conflict\_map
+=========================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: conflict_map
+
+.. include:: /api/book_links/cocross.viz.conflict_map.rst
+
+.. minigallery:: cocross.viz.conflict_map cocross.conflict_map
+   :add-heading: Examples that use conflict_map
+
+.. raw:: html
+
+    <div class="clearer"></div>

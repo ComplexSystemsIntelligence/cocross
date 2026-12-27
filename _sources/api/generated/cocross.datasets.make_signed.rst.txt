@@ -1,0 +1,15 @@
+﻿cocross.datasets.make\_signed
+=============================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: make_signed
+
+.. include:: /api/book_links/cocross.datasets.make_signed.rst
+
+.. minigallery:: cocross.datasets.make_signed cocross.make_signed
+   :add-heading: Examples that use make_signed
+
+.. raw:: html
+
+    <div class="clearer"></div>

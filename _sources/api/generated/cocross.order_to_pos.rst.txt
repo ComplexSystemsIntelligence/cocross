@@ -1,0 +1,15 @@
+﻿cocross.order\_to\_pos
+======================
+
+.. currentmodule:: cocross
+
+.. autofunction:: order_to_pos
+
+.. include:: /api/book_links/cocross.order_to_pos.rst
+
+.. minigallery:: cocross.order_to_pos cocross.order_to_pos
+   :add-heading: Examples that use order_to_pos
+
+.. raw:: html
+
+    <div class="clearer"></div>

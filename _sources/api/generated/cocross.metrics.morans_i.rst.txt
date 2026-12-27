@@ -1,0 +1,15 @@
+﻿cocross.metrics.morans\_i
+=========================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: morans_i
+
+.. include:: /api/book_links/cocross.metrics.morans_i.rst
+
+.. minigallery:: cocross.metrics.morans_i cocross.morans_i
+   :add-heading: Examples that use morans_i
+
+.. raw:: html
+
+    <div class="clearer"></div>

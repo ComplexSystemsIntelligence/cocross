@@ -1,0 +1,15 @@
+﻿cocross.io.to\_excel\_mdm
+=========================
+
+.. currentmodule:: cocross.io
+
+.. autofunction:: to_excel_mdm
+
+.. include:: /api/book_links/cocross.io.to_excel_mdm.rst
+
+.. minigallery:: cocross.io.to_excel_mdm cocross.to_excel_mdm
+   :add-heading: Examples that use to_excel_mdm
+
+.. raw:: html
+
+    <div class="clearer"></div>

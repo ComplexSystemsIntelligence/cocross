@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="description" content="Co-ordering many linked matrices by crossing minimisation: one order per entity set so that every relation of a star, chain, cycle or any schema shows its blocks; cells, rankings, decision conflicts and views.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cocross · Complex Systems Intelligence">
+<meta property="og:title" content="cocross: co-ordering many linked matrices">
+<meta property="og:description" content="Co-ordering many linked matrices by crossing minimisation: one order per entity set so that every relation of a star, chain, cycle or any schema shows its blocks; cells, rankings, decision conflicts and views.">
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/cocross/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="cocross: co-ordering many linked matrices by crossing minimisation">
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/cocross/index.md">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/cocross/_static/banner.png">
+<meta name="citation_author" content="János Abonyi">
+<meta name="citation_doi" content="10.5281/zenodo.25237855">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://complexsystemsintelligence.github.io/cocross/#website","url":"https://complexsystemsintelligence.github.io/cocross/","name":"cocross documentation","inLanguage":"en","publisher":{"@id":"https://complexsystemsintelligence.github.io/#group"},"about":{"@id":"https://complexsystemsintelligence.github.io/cocross/#software"}},{"@id":"https://complexsystemsintelligence.github.io/cocross/#software","@type":["SoftwareSourceCode","SoftwareApplication"],"name":"cocross","alternateName":"cocross: co-ordering many linked matrices by crossing minimisation","description":"Co-ordering many linked matrices by crossing minimisation: one order per entity set so that every relation of a star, chain, cycle or any schema shows its blocks; cells, rankings, decision conflicts and views.","url":"https://complexsystemsintelligence.github.io/cocross/","codeRepository":"https://github.com/ComplexSystemsIntelligence/cocross","downloadUrl":"https://pypi.org/project/cocross/","sameAs":["https://doi.org/10.5281/zenodo.25237855","https://pypi.org/project/cocross/","https://github.com/ComplexSystemsIntelligence/cocross"],"identifier":"https://doi.org/10.5281/zenodo.25237855","programmingLanguage":{"@type":"ComputerLanguage","name":"Python","url":"https://www.python.org/"},"runtimePlatform":"Python >=3.10","operatingSystem":"Linux, macOS, Windows","applicationCategory":"DeveloperApplication","applicationSubCategory":"Scientific Python library","softwareVersion":"1.0","datePublished":"2026-12-15","license":"https://spdx.org/licenses/MIT.html","keywords":["seriation","matrix reordering","crossing minimisation","co-clustering","multi-relational data","block diagonal form","cell formation","design structure matrix","ranking","multi-criteria decision making","visualisation","biclustering","heterogeneous information network","Kemeny consensus","scikit-learn"],"author":[{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}],"maintainer":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}},"publisher":{"@id":"https://complexsystemsintelligence.github.io/#group"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"softwareHelp":{"@type":"CreativeWork","url":"https://complexsystemsintelligence.github.io/cocross/"},"installUrl":"https://pypi.org/project/cocross/","subjectOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/cocross/book/#book","url":"https://complexsystemsintelligence.github.io/cocross/book/","name":"Seeing Structure in Linked Tables","isAccessibleForFree":true},"citation":[{"@type":"ScholarlyArticle","name":"Scalable co-clustering using a crossing minimization – Application to production flow analysis","author":[{"@type":"Person","name":"Pigler","familyName":"Pigler"},{"@type":"Person","name":"Fogarassy-Vathy","familyName":"Fogarassy-Vathy"},{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi"}],"identifier":"https://doi.org/10.12700/aph.13.2.2016.2.12","url":"https://doi.org/10.12700/aph.13.2.2016.2.12","datePublished":"2016","isPartOf":{"@type":"Periodical","name":"Acta Polytechnica Hungarica"}},{"@type":"ScholarlyArticle","name":"Simultaneous Matrix Orderings for Graph Collections","author":[{"@type":"Person","name":"van Beusekom","familyName":"van Beusekom"},{"@type":"Person","name":"Meulemans","familyName":"Meulemans"},{"@type":"Person","name":"Speckmann","familyName":"Speckmann"}],"identifier":"https://doi.org/10.1109/tvcg.2021.3114773","url":"https://doi.org/10.1109/tvcg.2021.3114773","datePublished":"2022","isPartOf":{"@type":"Periodical","name":"IEEE Transactions on Visualization and Computer Graphics"}},{"@type":"ScholarlyArticle","name":"2-Layer Straightline Crossing Minimization: Performance of Exact and Heuristic Algorithms","author":[{"@type":"Person","name":"Jünger","familyName":"Jünger"},{"@type":"Person","name":"Mutzel","familyName":"Mutzel"}],"identifier":"https://doi.org/10.7155/jgaa.00001","url":"https://doi.org/10.7155/jgaa.00001","datePublished":"1997","isPartOf":{"@type":"Periodical","name":"Journal of Graph Algorithms and Applications"}}]},{"@type":"ResearchOrganization","@id":"https://complexsystemsintelligence.github.io/#group","name":"HUN-REN–PE Complex Systems Monitoring Research Group (AbonyiLab)","url":"https://www.abonyilab.com/","sameAs":["https://complexsystemsintelligence.github.io/","https://github.com/ComplexSystemsIntelligence"],"parentOrganization":{"@type":"CollegeOrUniversity","name":"University of Pannonia","url":"https://uni-pannon.hu/","address":{"@type":"PostalAddress","addressLocality":"Veszprém","addressCountry":"HU"}}}]}</script>
+    <title>cocross: co-ordering many linked matrices &#8212; cocross</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=fff36ec1" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://complexsystemsintelligence.github.io/cocross/" />
+    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation" href="installation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">cocross</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="choosing.html">
+    Reordering linked matrices in Python: choosing a package
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/cocross/book/">
+    The book
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/cocross" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/cocross/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="choosing.html">
+    Reordering linked matrices in Python: choosing a package
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/cocross/book/">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/cocross" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/cocross/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="cocross-co-ordering-many-linked-matrices">
+<h1>cocross: co-ordering many linked matrices<a class="headerlink" href="#cocross-co-ordering-many-linked-matrices" title="Link to this heading">#</a></h1>
+<img alt="cocross" class="fc-banner" src="_images/banner.png" />
+<p><strong>cocross</strong> orders many linked tables at once. Parts use tools, tools fit
+machines; requirements map to functions, functions to components; alternatives
+are scored on criteria that stakeholders weigh. Each table shows its structure
+only when its rows and columns are in a good order, and because the tables share
+their entity sets, one order has to serve all of them. The package gives every
+entity set one order so that every relation of the schema, a star, a chain, a
+cycle, a design structure matrix or any graph, shows its blocks with as few
+crossing links as possible. It generalises the co-crossing minimisation of a
+star schema (Pigler, Fogarassy-Vathy and Abonyi, 2016) through one weighted
+placement energy whose set-wise minimiser is the barycentre.</p>
+<p>The same ideas work at both ends of the scale. A single table can be ordered by
+fifteen methods, from crossing minimisation to spectral orders and the bond
+energy algorithm, and the methods can be compared side by side. A knowledge
+graph read from RDF triples becomes a schema of linked tables, which can be laid
+out as one block matrix or drawn layer by layer. The orders can then be cut into
+cells and measured, kept whole when the groups matter, read as rankings and
+merged with other rankings, interpreted as the conflicts of a decision problem,
+tested, and drawn as linked views.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cocross</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cx</span>
+
+<span class="n">s</span> <span class="o">=</span> <span class="n">cx</span><span class="o">.</span><span class="n">Schema</span><span class="p">()</span>
+<span class="n">s</span><span class="o">.</span><span class="n">add_relation</span><span class="p">(</span><span class="s2">"part"</span><span class="p">,</span> <span class="s2">"tool"</span><span class="p">,</span> <span class="n">uses</span><span class="p">)</span>               <span class="c1"># any two-mode table</span>
+<span class="n">s</span><span class="o">.</span><span class="n">add_relation</span><span class="p">(</span><span class="s2">"tool"</span><span class="p">,</span> <span class="s2">"machine"</span><span class="p">,</span> <span class="n">fits</span><span class="p">)</span>            <span class="c1"># a second table that shares the tools</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">cx</span><span class="o">.</span><span class="n">CoCross</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">orders_</span><span class="p">[</span><span class="s2">"tool"</span><span class="p">]</span>                              <span class="c1"># one order per entity set</span>
+<span class="n">model</span><span class="o">.</span><span class="n">reordered</span><span class="p">(</span><span class="s2">"uses"</span><span class="p">)</span>                            <span class="c1"># the table in that order</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>                             <span class="c1"># crossings and ratios per relation</span>
+
+<span class="n">cx</span><span class="o">.</span><span class="n">seriate</span><span class="o">.</span><span class="n">compare</span><span class="p">(</span><span class="n">uses</span><span class="p">,</span> <span class="p">[</span><span class="s2">"barycenter"</span><span class="p">,</span> <span class="s2">"spectral"</span><span class="p">,</span> <span class="s2">"bea"</span><span class="p">])</span>   <span class="c1"># one table, several methods</span>
+</pre></div>
+</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-3 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Co-ordering many tables</div>
+<p class="sd-card-text">The estimator that gives every entity set one order at once, for any
+shape of schema, with restarts, local refinement and an exact solution
+for small sets.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="api/estimator.html"><span class="doc">Co-ordering</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Ordering one table</div>
+<p class="sd-card-text">Fifteen methods for a single table: crossing minimisation, spectral and
+correspondence orders, rank order clustering, bond energy and optimal
+leaf ordering, with a table that compares them.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="api/seriate.html"><span class="doc">Ordering a single table</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Schemas and block matrices</div>
+<p class="sd-card-text">Entity sets and weighted, signed or one-mode relations. A whole schema
+can be laid out as one structured block matrix or turned into a
+multipartite graph.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="api/schema.html"><span class="doc">Schemas</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Knowledge graphs and files</div>
+<p class="sd-card-text">RDF triples and Turtle files in and out, so that a knowledge graph is
+read as linked tables; Excel, NetworkX, GraphML and event logs as well.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="api/io.html"><span class="doc">Input and output</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Weights and context</div>
+<p class="sd-card-text">Transforms of the weights and resampling; context and supplementary
+tables, anchors, contextual orders, derived relations and orders over
+time.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="api/weights.html"><span class="doc">Weights, signs and uncertainty</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Cells</div>
+<p class="sd-card-text">Cutting an order into cells, a catalogue of measures of how good the
+cells are, capacity limits, and orders that keep given groups whole
+while removing crossings.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="api/cells.html"><span class="doc">Cells</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Rankings</div>
+<p class="sd-card-text">An order as a ranking: Kemeny refinement, rank intervals and leagues;
+merging the rankings of several judges by six methods and comparing
+the results.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="api/rank.html"><span class="doc">Rankings</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Decisions</div>
+<p class="sd-card-text">AHP with its consistency check, ANP, DEMATEL, QFD, PROMETHEE and TOPSIS
+as linked tables; crossings between criteria read as trade-offs.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="api/mcdm.html"><span class="doc">Decisions</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Views</div>
+<p class="sd-card-text">Two-layer drawings, heatmaps, block matrices, multipartite and alluvial
+drawings, the steps of a sweep, rank and decision views, captions, and
+self-contained interactive pages.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="api/viz.html"><span class="doc">Views</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Data sets</div>
+<p class="sd-card-text">The Southern Women, Les Misérables and a product knowledge graph; the
+cases of the book; generators with planted blocks for every pattern and
+every shape of schema.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="api/datasets.html"><span class="doc">Data sets</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Anomalies and tests</div>
+<p class="sd-card-text">The crossing contribution of every link and a permutation test of
+whether a block structure exists at all.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="api/anomaly.html"><span class="doc">Anomalies and tests</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+The book</div>
+<p class="sd-card-text"><em>Seeing Structure in Linked Tables</em>: four parts and fifteen chapters,
+with worked examples in every chapter, online, as PDF and as EPUB.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="book.html"><span class="doc">The book</span></a></div>
+</div>
+</div>
+</div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="right-next"
+       href="installation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Installation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/index.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

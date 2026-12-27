@@ -1,0 +1,15 @@
+﻿cocross.viz.component\_order
+============================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: component_order
+
+.. include:: /api/book_links/cocross.viz.component_order.rst
+
+.. minigallery:: cocross.viz.component_order cocross.component_order
+   :add-heading: Examples that use component_order
+
+.. raw:: html
+
+    <div class="clearer"></div>

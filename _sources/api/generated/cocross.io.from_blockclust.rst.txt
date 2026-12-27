@@ -1,0 +1,15 @@
+﻿cocross.io.from\_blockclust
+===========================
+
+.. currentmodule:: cocross.io
+
+.. autofunction:: from_blockclust
+
+.. include:: /api/book_links/cocross.io.from_blockclust.rst
+
+.. minigallery:: cocross.io.from_blockclust cocross.from_blockclust
+   :add-heading: Examples that use from_blockclust
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.dynamic.temporal\_drift
+===============================
+
+.. currentmodule:: cocross.dynamic
+
+.. autofunction:: temporal_drift
+
+.. include:: /api/book_links/cocross.dynamic.temporal_drift.rst
+
+.. minigallery:: cocross.dynamic.temporal_drift cocross.temporal_drift
+   :add-heading: Examples that use temporal_drift
+
+.. raw:: html
+
+    <div class="clearer"></div>

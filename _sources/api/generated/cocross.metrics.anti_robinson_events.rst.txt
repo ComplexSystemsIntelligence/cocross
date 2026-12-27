@@ -1,0 +1,15 @@
+﻿cocross.metrics.anti\_robinson\_events
+======================================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: anti_robinson_events
+
+.. include:: /api/book_links/cocross.metrics.anti_robinson_events.rst
+
+.. minigallery:: cocross.metrics.anti_robinson_events cocross.anti_robinson_events
+   :add-heading: Examples that use anti_robinson_events
+
+.. raw:: html
+
+    <div class="clearer"></div>

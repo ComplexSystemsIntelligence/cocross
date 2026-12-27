@@ -1,0 +1,15 @@
+﻿cocross.datasets.order\_agreement
+=================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: order_agreement
+
+.. include:: /api/book_links/cocross.datasets.order_agreement.rst
+
+.. minigallery:: cocross.datasets.order_agreement cocross.order_agreement
+   :add-heading: Examples that use order_agreement
+
+.. raw:: html
+
+    <div class="clearer"></div>

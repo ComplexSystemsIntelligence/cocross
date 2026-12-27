@@ -1,0 +1,15 @@
+﻿cocross.io.to\_triples
+======================
+
+.. currentmodule:: cocross.io
+
+.. autofunction:: to_triples
+
+.. include:: /api/book_links/cocross.io.to_triples.rst
+
+.. minigallery:: cocross.io.to_triples cocross.to_triples
+   :add-heading: Examples that use to_triples
+
+.. raw:: html
+
+    <div class="clearer"></div>

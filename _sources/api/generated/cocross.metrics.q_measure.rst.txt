@@ -1,0 +1,15 @@
+﻿cocross.metrics.q\_measure
+==========================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: q_measure
+
+.. include:: /api/book_links/cocross.metrics.q_measure.rst
+
+.. minigallery:: cocross.metrics.q_measure cocross.q_measure
+   :add-heading: Examples that use q_measure
+
+.. raw:: html
+
+    <div class="clearer"></div>

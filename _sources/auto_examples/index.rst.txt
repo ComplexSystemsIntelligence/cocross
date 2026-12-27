@@ -1,0 +1,769 @@
+:orphan:
+
+Examples
+========
+
+Twelve runnable scripts go through the package from a first fit to the
+flagship applications: the quickstart, weighted and signed links, context
+tables and anchors, cyclic schemas, design structure and multi-domain
+matrices, cells under a capacity limit (tool assignment), rankings and
+consensus, the conflict map of a decision problem, goal-oriented component
+maps, anomalies and tests, and orders over time. Every script generates its
+own data with :mod:`cocross.datasets`, prints its results, and with
+``--plot`` saves its figures to ``examples/output``; the recorded text
+outputs are in ``examples/output`` as well. The scripts run as Jupyter
+notebooks too.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Objects described by three attribute tables form a star schema. CoCross orders the objects and the elements of every attribute set at once, so that the three tables show their blocks side by side. The example compares the crossings before and after, the two update rules and the effect of the starting orders.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_01_quickstart_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_quickstart`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Quickstart: one order per set, blocks in every table</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Real links carry weights: quantities in a bill of materials, flows, counts of co-occurrence. The barycentre of a weighted link pulls in proportion to its weight, so a handful of very heavy links can drag an order away from the blocks. The example plants blocks with log-normal weights, adds a few extreme links, and compares the weight transforms of cocross.weights. It then shows how the relation weighting decides how much a small table counts next to a large one.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_02_weighted_links_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_weighted_links`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Weighted links: transforms, heavy tails and relation weights</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A negative link says &quot;keep these apart&quot;: a conflict between two engineering characteristics in a QFD roof, a trade-off between two goals, a drug that counteracts a symptom. Averaging the positions of negative neighbours makes no sense, so cocross pulls an element towards the mirrored position of a negatively linked partner. The example plants attraction inside blocks and repulsion between opposite blocks, and compares three ways to treat the signs.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_03_signed_relations_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_signed_relations`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Signed relations: attraction, repulsion and the mirror rule</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Not every table should shape the orders equally. The question decides which tables are core; background tables enter as context with a coupling strength between 0 and 1; tables kept only for reading are supplementary and are placed after the fit. An anchor pulls one set towards a target order, which turns a neutral ordering into a goal-oriented view. The example uses a machine x part routing table as the core, a machine x operator table whose groups cut across the cells as context, and a machine age as the goal.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_04_context_and_anchors_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_context_and_anchors`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Context tables and anchors: who shapes the order</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Authors write papers, papers use concepts, concepts belong to journals and journals are where authors publish: the schema graph closes a cycle. In a tree every relation can be made block diagonal at once; in a cycle this is possible only when the block structures agree all the way round. The example builds a consistent cycle and a frustrated one, whose closing relation pairs every block with its opposite, and shows what the method does when no order can satisfy every table.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_05_cyclic_schema_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_cyclic_schema`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cyclic schemas: when the tables close a loop</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A design structure matrix (DSM) is a one-mode relation: the components of a product on both axes, an entry for every interface. Ordering it reveals the modules as blocks on the diagonal and the buses (a wiring harness, a frame) as rows and columns linked to everything. A multi-domain matrix (MDM) puts several DSMs and the two-mode tables between them into one picture. The example orders a planted DSM, then the MDM of an electric bicycle drive (requirements, characteristics, functions, components and tests), and writes it to an Excel workbook, the format engineers exchange.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_06_dsm_mdm_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_dsm_mdm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Design structure matrices and multi-domain matrices</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A flexible manufacturing system makes sixty products with 120 cutting tools on six machines, each with a tool magazine of 40 pockets. Products that run on the same machine must find all their tools in its magazine, so the question is how to group the products into cells whose tool needs fit the magazine while few tools have to be duplicated. Ordering the product x tool table brings the product families together; cutting the order into cells by dynamic programming then respects the capacity exactly. The data follow the tool assignment setting of Daranyi et al. (2023).">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_07_cells_and_capacity_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_cells_and_capacity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cells under a capacity limit: assigning tools to machines</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A university x indicator table ordered by crossing minimisation gives an order of the universities in which similar profiles sit together. Turned in the direction of a reference it reads as a ranking that uses all indicators, without choosing weights for them. The example reads the order of a synthetic bibliometric ranking (shaped like the CWTS Leiden Ranking) as a ranking, compares it with the indicator rankings by the sum of ranking differences, cuts it into leagues, attaches bootstrap rank intervals, and builds a consensus over five periods.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_08_ranking_and_consensus_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_ranking_and_consensus`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Orders as rankings: leagues, intervals and consensus</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In a multi-criteria decision every crossing has a meaning. Two criteria whose axes cross for a pair of alternatives rank that pair in opposite directions: a trade-off. Two stakeholders whose weight profiles cross value the criteria differently: a disagreement. The example takes twelve universities of the synthetic ranking as alternatives, the nine indicators as criteria and four stakeholder groups with their weights, orders the stakeholder - criterion - alternative chain, draws the conflict map of the criteria, and compares the crossing-optimal ranking of every stakeholder with the PROMETHEE II ranking.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_09_mcdm_conflict_map_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_mcdm_conflict_map`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Crossings as conflicts: a decision chain and its conflict map</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A component map draws every variable as its own panel along one common order of the objects, so variables that move together look alike. Two orders decide what the reader sees: the order of the objects (rows) and the order of the panels. cocross gives the object order; the panels are placed around a goal variable by the angle-based method of Ipkovich, Heberger and Abonyi (2021): the nearer a variable&#x27;s ranking is to the goal&#x27;s, the closer its panel sits to the centre. The example builds the map of the synthetic university ranking with the top-10 per cent share as the goal.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_10_component_maps_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_component_maps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Goal-oriented component maps</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="After ordering, most links sit inside blocks; the few that cross many others are the exceptions: an exceptional part in cell formation, a mislabelled record, an element that belongs nowhere. The crossing contribution of a link is how much the crossings would drop without it, compared with its expectation under random orders. The example scores the links of a cell formation instance with planted exceptional entries, the elements of a table with planted rogue rows, and finally asks whether an ordered picture shows more structure than ordered noise would.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_11_anomalies_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_anomalies`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Anomalies and tests: which links do not fit, is there structure at all</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When the same tables are observed period after period, each period can be ordered on its own, but then the pictures jump: an order and its reversal are equally good, and small changes in the data reshuffle whole blocks. Tying every period to the previous one with a temporal coupling keeps the orders stable and lets the real changes show. The example plants blocks whose members drift between periods and compares independent fits with coupled ones; it ends by inserting new elements into a fitted order.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_12_temporal_orders_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/12_temporal_orders`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Orders over time: stable pictures of drifting blocks</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/01_quickstart
+   /auto_examples/02_weighted_links
+   /auto_examples/03_signed_relations
+   /auto_examples/04_context_and_anchors
+   /auto_examples/05_cyclic_schema
+   /auto_examples/06_dsm_mdm
+   /auto_examples/07_cells_and_capacity
+   /auto_examples/08_ranking_and_consensus
+   /auto_examples/09_mcdm_conflict_map
+   /auto_examples/10_component_maps
+   /auto_examples/11_anomalies
+   /auto_examples/12_temporal_orders
+
+Worked examples of the book
+---------------------------
+
+The worked examples of *Seeing Structure in Linked Tables*, one to three per chapter. Each takes
+one algorithm or analysis and goes through it step by step: the data, the
+call, a small study of the parameters that matter, and how to read the
+results. The same scripts are printed in the book as the closing sections
+of their chapters, so a page here and a section there show the same code
+and the same numbers.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Davis, Gardner and Gardner recorded in the 1930s which of eighteen women of a Southern town attended which of fourteen social events. This example takes the table from the shipped data, measures how readable it is in two given orders, co-orders it, compares the co-ordered result with other ways of ordering one table, cuts it into cells and reads the groups and the women who bridge them. It repeats in code the analysis of the last section of Chapter 1 of the book.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch01a_first_look_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch01a_first_look`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A first look at the Southern Women</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example takes the product knowledge graph shipped with the package from its Turtle file to a co-ordered schema, and reads the result: which products form families, which components and suppliers belong to them, and which elements bridge two families. It uses the built-in Turtle reader, so no RDF library is needed; with rdflib installed, io.from_rdf gives the same schema from any RDF syntax.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch02a_knowledge_graph_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch02a_knowledge_graph`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From a Turtle file to a co-ordered knowledge graph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Operational data usually arrive as long tables, one record per line: which part was routed to which machine and for how many minutes, which operator is qualified on which machine. This example builds a schema from such records with Schema.from_long, co-orders it, writes it to an Excel workbook with one sheet per matrix in the found orders, reads the workbook back, and checks that nothing was lost.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch02b_long_tables_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch02b_long_tables`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Long tables and a spreadsheet round trip</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example generates multipartite graphs of three shapes, a star, a chain and a cycle, writes each as a supra-adjacency (block) matrix, checks that the pattern of non-zero blocks is the adjacency matrix of the schema graph, co-orders the schemas and measures how well the planted groups are recovered as the noise grows. It ends with the permutation by groups that turns a co-ordered block matrix into a block-diagonal one.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch03a_structured_matrices_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch03a_structured_matrices`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Structured block matrices of generated schemas</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example walks through the measures of Chapter 4 of the book on one small count table and on many random ones. It counts crossings in several orders, splits them over the elements, compares the four pair rules, builds the crossing matrix of one layer and solves its linear ordering problem exactly, measures how far the barycentre and median rules stay from the optimum as the tables get denser, and checks the closed-form expectation of the crossings against random orders.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch04a_counting_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch04a_counting`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Counting crossings and checking the heuristics</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example counts the kinds of crossings of Chapter 4 of the book that go beyond one table: the crossings of every relation of a chain and their weighted sum, the crossings of the paths that run through the chain, the crossings of records drawn as polylines across parallel axes, and the expected crossings of links that exist only with a probability. Each part ends with a small parameter study.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch04b_beyond_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch04b_beyond`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Crossings of chains, records and uncertain links</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Davis&#x27; Southern Women table records which of eighteen women attended which of fourteen social events. This example orders it with all fifteen methods of cocross.seriate, reads the comparison table, looks at three orders side by side, studies two parameters (the number of restarts of the barycentre and the length of an annealing run) and checks how well each method recovers the two circles of women that the original study found.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch05a_methods_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch05a_methods`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Comparing ordering methods on the Southern Women</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Count tables often have a long tail: a few links carry most of the weight. This example builds such a table with four planted groups, orders it under the transforms of weights.transform_matrix, measures each order on the original values, on the binary pattern and against the planted groups, studies the threshold of the binary transform, and checks whether the choice of transform matters equally for every ordering method.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch05b_weighting_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch05b_weighting`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Weighting a count table before ordering</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A star schema has one central set linked to several attribute sets, the shape for which the co-ordering algorithm of Chapter 6 of the book was first written. This example builds a noisy star of eighty objects and three attribute sets, computes one centre update by hand with the building blocks of cocross.order, compares the 2016 settings with the defaults of CoCross, studies the relation weighting, the start and the number of runs in one table, and reads the fitted model.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch06a_star_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch06a_star`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Co-ordering a star, from the 2016 rule to the defaults</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A chain passes the structure of one end to the other through the sets in between, and a cycle can send a change around and back to where it started. This example co-orders a chain of four sets and a consistent and a twisted cycle, prints their sweep schedules, compares a random with the spectral start, studies the damping on twisted cycles, measures the local refinements, and runs one multilevel step by hand.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch06b_chain_cycle_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch06b_chain_cycle`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Co-ordering chains and cycles</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A design structure matrix (DSM) records which components of a product interact. Engineers look for modules, dense groups of components, and for buses, components linked to almost every module. Crossing minimisation alone tends to interleave the modules. This example measures the breakup, repairs it with cells.cohesive_order, studies its cell objective and tolerance over several DSMs, applies it to a star, and finishes with the min-max refinement.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch06c_dsm_modules_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch06c_dsm_modules`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Keeping the modules of a DSM whole</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Thirty machines share three tables: a large, dense machine-part table of operation counts and two small binary tables, machine-operator and machine-tool. The large table groups the machines one way, the two small tables another way. This example asks which table should decide the machine order, compares the four relation weightings of Chapter 7 of the book, studies the parameters of the tension balancing and ends with a recommendation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch07a_relation_weights_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch07a_relation_weights`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Relation weights in a star with a dominant table</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The traceability chain of an electric bicycle links customer requirements to engineering characteristics (the house of quality, with importance ratings from 1 to 9), the characteristics to each other (the roof, with synergies and conflicts from -3 to +3), and further to functions, components and tests. This example co-orders the chain with the signed roof, studies how strongly the roof should pull, and then asks how much of the characteristic order survives when the ratings of the house are treated as uncertain, as Chapter 7 of the book recommends.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch07b_signed_uncertain_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch07b_signed_uncertain`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A signed roof and uncertain ratings in a QFD chain</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The product knowledge graph of Chapter 2 of the book links fourteen products of four families to their components, standards and markets, and the components to materials, suppliers and substitutes. This example gives the tables the roles of Chapter 8 of the book: the bill of materials is core, the standards are context, the markets are only shown. It tests whether the markets agree with the order, anchors the products to their annual volume and reads which products resist the goal.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch08a_context_anchor_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch08a_context_anchor`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Roles, a supplementary test and a goal in a product knowledge graph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A table of fifty units and thirty features is recorded in five periods. Between two periods five units change their group; everything else stays, apart from noise. This example co-orders the periods as a sequence, as Chapter 8 of the book explains, and asks a question with a known answer: do the largest jumps in the linked orders point at the units that really moved? The temporal coupling is chosen by that criterion, and a unit that arrives late is placed without a refit.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch08b_time_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch08b_time`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Finding the elements that move</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chapter 9 of the book defines the cell measures and cuts orders into cells. This example takes a cell formation instance with known cells, scores the planted cells with every measure, gives the links values and compares the weighted and the binarised measures, studies how the measures react to voids and exceptional elements, and finally cuts the co-ordered table with the four objectives of the segmentation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch09a_metrics_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch09a_metrics`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cell measures and objectives, weighted and binarised</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chapter 9 of the book adds a capacity to the segmentation and reads an order as a production sequence. This example follows the tool assignment problem: products need tools, every cell of products must fit a machine&#x27;s tool magazine, and the products of a cell are made one after another, so the number of tool switches depends on their order. It co-orders the product--tool table, cuts it with and without the magazine, computes the Pareto front between the number of cells and the magazine, and counts the tool switches of several sequences.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch09b_capacity_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch09b_capacity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Tool magazines: capacity, Pareto front and tool switches</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chapter 10 of the book aggregates the rankings of several judges into one. This example plants a true ranking, lets noisy judges rank the items, and compares the six rules of rank.aggregate as the noise grows. It then builds the classical Condorcet profile where Borda disagrees with the pairwise rules, studies the effect of judge weights, and checks the co-ordering consensus against the exact Kemeny ranking.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch10a_aggregation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch10a_aggregation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Aggregating rankings: six rules compared</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chapter 10 of the book asks how certain the places of a ranking are, which elements are comparable, and how far a ranking lies from a reference. This example takes the synthetic university data, orients the co-ordered order, computes rank intervals under growing noise, cuts the ranking into leagues and compares the indicators and two aggregations by the sum of ranking differences with its randomisation test.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch10b_intervals_srd_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch10b_intervals_srd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Rank intervals, leagues and SRD for a university ranking</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chapter 11 of the book introduces the classical methods of multi-criteria decision making one by one on four machine-tool offers. This example applies all of them to a larger problem, the choice among ten suppliers of a cast part judged on six criteria, and asks the practical questions: how consistent must pairwise judgements be, how far do the methods agree, and how much do the PROMETHEE thresholds matter?">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch11a_methods_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch11a_methods`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Six decision methods on one supplier selection</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chapter 11 of the book reads decision tables through crossings: crossings between criterion axes are trade-offs, crossings between a ranking and the criteria are disagreements, and the ranking with the fewest of them is a linear ordering problem whose row-sum heuristic is the PROMETHEE net flow. This example takes a regional council&#x27;s choice among fourteen public investment projects, scored on seven criteria, and walks through the conflict analysis, a stakeholder chain and the comparison of the two rankings, with two parameter studies.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch11b_conflicts_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch11b_conflicts`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Conflicts, decision chains and the least contradictory ranking</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chapter 12 of the book is a catalogue of views. This example draws one co-ordered model, a cell-formation star of machines, parts and operators, in a view of every family: a two-layer drawing, a heat map with cells, the compact and the full mosaic, a multipartite drawing and a schema graph. It then measures how far each view scales, by counting the labels a heat map can still print as the table grows, and ends with the aggregated view and the interactive page for a table too large for any static view.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch12a_views_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch12a_views`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">One model, every family of view</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chapter 13 of the book turns crossings into evidence: a structure test first, then crossing scores for links and elements. This example audits a table of order volumes between 24 suppliers and 40 parts, into which mis-keyed orders and one corrupted supplier record were planted. It asks whether the table has a structure, which links and suppliers do not fit it, how the answer depends on the number and the size of the errors, and how the crossing scores compare with a residual against the cells.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch13a_anomalies_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch13a_anomalies`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Auditing a supplier-part table</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The first case of Chapter 14 of the book assigns 60 products to the tool magazines of a flexible manufacturing cell. This example repeats the analysis step by step: it co-orders the product--tool and tool--machine tables, cuts the products into groups that fit a magazine, lists the Pareto front of groups against magazine size, and studies how the number of groups and the tool switches of the co-ordered production sequence change with the magazine.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch14a_tools_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch14a_tools`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Tool magazines: groups, Pareto front and switches</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The second case of Chapter 14 of the book follows the requirements of an electric bicycle drive through functions and components to tests, with a house of quality and its signed roof on the customer side. This example fits the model, reads the crossing ratios, cuts the components into cells, finds the planted defects, propagates the customer importance through the house of quality, and studies how the coupling of the roof and the sweep method change the result.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch14b_traceability_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch14b_traceability`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Traceability with a house of quality</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The third case of Chapter 14 of the book reads a synthetic bibliometric ranking of 60 universities on nine indicators. This example computes the conflicts between the indicators, the rankings of four stakeholders and their consensus, the uncertainty of the places, and leagues of comparable universities, with a parameter study of the number of leagues and of the size of the perturbation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch14c_ranking_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch14c_ranking`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A university ranking: conflicts, consensus and leagues</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The benchmark reports of the package answer general questions on generated data. Before trusting co-ordering on a new kind of data it is worth running a small benchmark that looks like that data: the same schema shape, similar sizes and a plausible amount of noise. This example builds such a benchmark for chains of four sets, applies the three yardsticks of the chapter (chance, the planted truth and the blocks), compares four settings of the estimator, repairs the blocks with the cell-preserving order, studies the number of restarts, and ends with the settings to use.">
+
+.. only:: html
+
+  .. image:: /auto_examples/book/images/thumb/sphx_glr_ch15a_benchmark_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/book/ch15a_benchmark`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A benchmark of your own</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /auto_examples/book/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: auto_examples_python.zip </auto_examples/auto_examples_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: auto_examples_jupyter.zip </auto_examples/auto_examples_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

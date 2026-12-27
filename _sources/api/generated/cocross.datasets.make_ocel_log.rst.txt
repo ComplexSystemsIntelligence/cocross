@@ -1,0 +1,15 @@
+﻿cocross.datasets.make\_ocel\_log
+================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: make_ocel_log
+
+.. include:: /api/book_links/cocross.datasets.make_ocel_log.rst
+
+.. minigallery:: cocross.datasets.make_ocel_log cocross.make_ocel_log
+   :add-heading: Examples that use make_ocel_log
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.cells.tool\_switches
+============================
+
+.. currentmodule:: cocross.cells
+
+.. autofunction:: tool_switches
+
+.. include:: /api/book_links/cocross.cells.tool_switches.rst
+
+.. minigallery:: cocross.cells.tool_switches cocross.tool_switches
+   :add-heading: Examples that use tool_switches
+
+.. raw:: html
+
+    <div class="clearer"></div>

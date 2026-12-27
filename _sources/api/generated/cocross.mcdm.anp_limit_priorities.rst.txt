@@ -1,0 +1,15 @@
+﻿cocross.mcdm.anp\_limit\_priorities
+===================================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: anp_limit_priorities
+
+.. include:: /api/book_links/cocross.mcdm.anp_limit_priorities.rst
+
+.. minigallery:: cocross.mcdm.anp_limit_priorities cocross.anp_limit_priorities
+   :add-heading: Examples that use anp_limit_priorities
+
+.. raw:: html
+
+    <div class="clearer"></div>

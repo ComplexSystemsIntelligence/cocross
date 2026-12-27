@@ -1,0 +1,15 @@
+﻿cocross.weights.negative\_share
+===============================
+
+.. currentmodule:: cocross.weights
+
+.. autofunction:: negative_share
+
+.. include:: /api/book_links/cocross.weights.negative_share.rst
+
+.. minigallery:: cocross.weights.negative_share cocross.negative_share
+   :add-heading: Examples that use negative_share
+
+.. raw:: html
+
+    <div class="clearer"></div>

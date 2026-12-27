@@ -1,0 +1,15 @@
+﻿cocross.seriate.seriate
+=======================
+
+.. currentmodule:: cocross.seriate
+
+.. autofunction:: seriate
+
+.. include:: /api/book_links/cocross.seriate.seriate.rst
+
+.. minigallery:: cocross.seriate.seriate cocross.seriate
+   :add-heading: Examples that use seriate
+
+.. raw:: html
+
+    <div class="clearer"></div>

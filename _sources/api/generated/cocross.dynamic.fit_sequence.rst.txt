@@ -1,0 +1,15 @@
+﻿cocross.dynamic.fit\_sequence
+=============================
+
+.. currentmodule:: cocross.dynamic
+
+.. autofunction:: fit_sequence
+
+.. include:: /api/book_links/cocross.dynamic.fit_sequence.rst
+
+.. minigallery:: cocross.dynamic.fit_sequence cocross.fit_sequence
+   :add-heading: Examples that use fit_sequence
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.rank.consensus
+======================
+
+.. currentmodule:: cocross.rank
+
+.. autofunction:: consensus
+
+.. include:: /api/book_links/cocross.rank.consensus.rst
+
+.. minigallery:: cocross.rank.consensus cocross.consensus
+   :add-heading: Examples that use consensus
+
+.. raw:: html
+
+    <div class="clearer"></div>

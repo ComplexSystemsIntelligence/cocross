@@ -1,0 +1,15 @@
+﻿cocross.viz.small\_multiples
+============================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: small_multiples
+
+.. include:: /api/book_links/cocross.viz.small_multiples.rst
+
+.. minigallery:: cocross.viz.small_multiples cocross.small_multiples
+   :add-heading: Examples that use small_multiples
+
+.. raw:: html
+
+    <div class="clearer"></div>

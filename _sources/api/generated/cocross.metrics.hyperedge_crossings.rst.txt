@@ -1,0 +1,15 @@
+﻿cocross.metrics.hyperedge\_crossings
+====================================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: hyperedge_crossings
+
+.. include:: /api/book_links/cocross.metrics.hyperedge_crossings.rst
+
+.. minigallery:: cocross.metrics.hyperedge_crossings cocross.hyperedge_crossings
+   :add-heading: Examples that use hyperedge_crossings
+
+.. raw:: html
+
+    <div class="clearer"></div>

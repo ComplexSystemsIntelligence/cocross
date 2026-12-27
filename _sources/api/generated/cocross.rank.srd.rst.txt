@@ -1,0 +1,15 @@
+﻿cocross.rank.srd
+================
+
+.. currentmodule:: cocross.rank
+
+.. autofunction:: srd
+
+.. include:: /api/book_links/cocross.rank.srd.rst
+
+.. minigallery:: cocross.rank.srd cocross.srd
+   :add-heading: Examples that use srd
+
+.. raw:: html
+
+    <div class="clearer"></div>

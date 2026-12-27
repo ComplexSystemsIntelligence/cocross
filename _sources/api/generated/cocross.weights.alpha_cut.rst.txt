@@ -1,0 +1,15 @@
+﻿cocross.weights.alpha\_cut
+==========================
+
+.. currentmodule:: cocross.weights
+
+.. autofunction:: alpha_cut
+
+.. include:: /api/book_links/cocross.weights.alpha_cut.rst
+
+.. minigallery:: cocross.weights.alpha_cut cocross.alpha_cut
+   :add-heading: Examples that use alpha_cut
+
+.. raw:: html
+
+    <div class="clearer"></div>

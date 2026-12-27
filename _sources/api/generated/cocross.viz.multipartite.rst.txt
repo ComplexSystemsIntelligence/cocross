@@ -1,0 +1,15 @@
+﻿cocross.viz.multipartite
+========================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: multipartite
+
+.. include:: /api/book_links/cocross.viz.multipartite.rst
+
+.. minigallery:: cocross.viz.multipartite cocross.multipartite
+   :add-heading: Examples that use multipartite
+
+.. raw:: html
+
+    <div class="clearer"></div>

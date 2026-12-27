@@ -1,0 +1,15 @@
+﻿cocross.seriate.compare
+=======================
+
+.. currentmodule:: cocross.seriate
+
+.. autofunction:: compare
+
+.. include:: /api/book_links/cocross.seriate.compare.rst
+
+.. minigallery:: cocross.seriate.compare cocross.compare
+   :add-heading: Examples that use compare
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.seriate.one\_sided
+==========================
+
+.. currentmodule:: cocross.seriate
+
+.. autofunction:: one_sided
+
+.. include:: /api/book_links/cocross.seriate.one_sided.rst
+
+.. minigallery:: cocross.seriate.one_sided cocross.one_sided
+   :add-heading: Examples that use one_sided
+
+.. raw:: html
+
+    <div class="clearer"></div>

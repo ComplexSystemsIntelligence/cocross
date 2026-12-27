@@ -1,0 +1,15 @@
+﻿cocross.io.read\_turtle
+=======================
+
+.. currentmodule:: cocross.io
+
+.. autofunction:: read_turtle
+
+.. include:: /api/book_links/cocross.io.read_turtle.rst
+
+.. minigallery:: cocross.io.read_turtle cocross.read_turtle
+   :add-heading: Examples that use read_turtle
+
+.. raw:: html
+
+    <div class="clearer"></div>

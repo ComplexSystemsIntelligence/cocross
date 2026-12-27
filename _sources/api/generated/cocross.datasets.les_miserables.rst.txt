@@ -1,0 +1,15 @@
+﻿cocross.datasets.les\_miserables
+================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: les_miserables
+
+.. include:: /api/book_links/cocross.datasets.les_miserables.rst
+
+.. minigallery:: cocross.datasets.les_miserables cocross.les_miserables
+   :add-heading: Examples that use les_miserables
+
+.. raw:: html
+
+    <div class="clearer"></div>

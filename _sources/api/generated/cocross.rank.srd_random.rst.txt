@@ -1,0 +1,15 @@
+﻿cocross.rank.srd\_random
+========================
+
+.. currentmodule:: cocross.rank
+
+.. autofunction:: srd_random
+
+.. include:: /api/book_links/cocross.rank.srd_random.rst
+
+.. minigallery:: cocross.rank.srd_random cocross.srd_random
+   :add-heading: Examples that use srd_random
+
+.. raw:: html
+
+    <div class="clearer"></div>

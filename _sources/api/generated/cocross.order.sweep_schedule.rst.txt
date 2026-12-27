@@ -1,0 +1,15 @@
+﻿cocross.order.sweep\_schedule
+=============================
+
+.. currentmodule:: cocross.order
+
+.. autofunction:: sweep_schedule
+
+.. include:: /api/book_links/cocross.order.sweep_schedule.rst
+
+.. minigallery:: cocross.order.sweep_schedule cocross.sweep_schedule
+   :add-heading: Examples that use sweep_schedule
+
+.. raw:: html
+
+    <div class="clearer"></div>

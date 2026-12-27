@@ -1,0 +1,15 @@
+﻿cocross.metrics.crossing\_ratio
+===============================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: crossing_ratio
+
+.. include:: /api/book_links/cocross.metrics.crossing_ratio.rst
+
+.. minigallery:: cocross.metrics.crossing_ratio cocross.crossing_ratio
+   :add-heading: Examples that use crossing_ratio
+
+.. raw:: html
+
+    <div class="clearer"></div>

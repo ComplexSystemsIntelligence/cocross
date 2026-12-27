@@ -1,0 +1,15 @@
+﻿cocross.metrics.crossings\_bruteforce
+=====================================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: crossings_bruteforce
+
+.. include:: /api/book_links/cocross.metrics.crossings_bruteforce.rst
+
+.. minigallery:: cocross.metrics.crossings_bruteforce cocross.crossings_bruteforce
+   :add-heading: Examples that use crossings_bruteforce
+
+.. raw:: html
+
+    <div class="clearer"></div>

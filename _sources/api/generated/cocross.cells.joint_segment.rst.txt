@@ -1,0 +1,15 @@
+﻿cocross.cells.joint\_segment
+============================
+
+.. currentmodule:: cocross.cells
+
+.. autofunction:: joint_segment
+
+.. include:: /api/book_links/cocross.cells.joint_segment.rst
+
+.. minigallery:: cocross.cells.joint_segment cocross.joint_segment
+   :add-heading: Examples that use joint_segment
+
+.. raw:: html
+
+    <div class="clearer"></div>

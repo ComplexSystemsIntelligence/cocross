@@ -1,0 +1,15 @@
+﻿cocross.viz.component\_maps
+===========================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: component_maps
+
+.. include:: /api/book_links/cocross.viz.component_maps.rst
+
+.. minigallery:: cocross.viz.component_maps cocross.component_maps
+   :add-heading: Examples that use component_maps
+
+.. raw:: html
+
+    <div class="clearer"></div>

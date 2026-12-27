@@ -1,0 +1,15 @@
+﻿cocross.order.relation\_scale
+=============================
+
+.. currentmodule:: cocross.order
+
+.. autofunction:: relation_scale
+
+.. include:: /api/book_links/cocross.order.relation_scale.rst
+
+.. minigallery:: cocross.order.relation_scale cocross.relation_scale
+   :add-heading: Examples that use relation_scale
+
+.. raw:: html
+
+    <div class="clearer"></div>

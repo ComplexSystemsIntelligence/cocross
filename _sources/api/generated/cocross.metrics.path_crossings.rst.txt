@@ -1,0 +1,15 @@
+﻿cocross.metrics.path\_crossings
+===============================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: path_crossings
+
+.. include:: /api/book_links/cocross.metrics.path_crossings.rst
+
+.. minigallery:: cocross.metrics.path_crossings cocross.path_crossings
+   :add-heading: Examples that use path_crossings
+
+.. raw:: html
+
+    <div class="clearer"></div>

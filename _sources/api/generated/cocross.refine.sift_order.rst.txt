@@ -1,0 +1,15 @@
+﻿cocross.refine.sift\_order
+==========================
+
+.. currentmodule:: cocross.refine
+
+.. autofunction:: sift_order
+
+.. include:: /api/book_links/cocross.refine.sift_order.rst
+
+.. minigallery:: cocross.refine.sift_order cocross.sift_order
+   :add-heading: Examples that use sift_order
+
+.. raw:: html
+
+    <div class="clearer"></div>

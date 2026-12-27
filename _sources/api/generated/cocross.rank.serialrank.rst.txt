@@ -1,0 +1,15 @@
+﻿cocross.rank.serialrank
+=======================
+
+.. currentmodule:: cocross.rank
+
+.. autofunction:: serialrank
+
+.. include:: /api/book_links/cocross.rank.serialrank.rst
+
+.. minigallery:: cocross.rank.serialrank cocross.serialrank
+   :add-heading: Examples that use serialrank
+
+.. raw:: html
+
+    <div class="clearer"></div>

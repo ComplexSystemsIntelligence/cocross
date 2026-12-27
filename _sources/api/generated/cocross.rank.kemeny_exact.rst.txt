@@ -1,0 +1,15 @@
+﻿cocross.rank.kemeny\_exact
+==========================
+
+.. currentmodule:: cocross.rank
+
+.. autofunction:: kemeny_exact
+
+.. include:: /api/book_links/cocross.rank.kemeny_exact.rst
+
+.. minigallery:: cocross.rank.kemeny_exact cocross.kemeny_exact
+   :add-heading: Examples that use kemeny_exact
+
+.. raw:: html
+
+    <div class="clearer"></div>

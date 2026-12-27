@@ -1,0 +1,15 @@
+﻿cocross.cells.cell\_metrics
+===========================
+
+.. currentmodule:: cocross.cells
+
+.. autofunction:: cell_metrics
+
+.. include:: /api/book_links/cocross.cells.cell_metrics.rst
+
+.. minigallery:: cocross.cells.cell_metrics cocross.cell_metrics
+   :add-heading: Examples that use cell_metrics
+
+.. raw:: html
+
+    <div class="clearer"></div>

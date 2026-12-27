@@ -1,0 +1,15 @@
+﻿cocross.datasets.make\_multipartite
+===================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: make_multipartite
+
+.. include:: /api/book_links/cocross.datasets.make_multipartite.rst
+
+.. minigallery:: cocross.datasets.make_multipartite cocross.make_multipartite
+   :add-heading: Examples that use make_multipartite
+
+.. raw:: html
+
+    <div class="clearer"></div>

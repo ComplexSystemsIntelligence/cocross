@@ -1,0 +1,15 @@
+﻿cocross.io.to\_hatvis
+=====================
+
+.. currentmodule:: cocross.io
+
+.. autofunction:: to_hatvis
+
+.. include:: /api/book_links/cocross.io.to_hatvis.rst
+
+.. minigallery:: cocross.io.to_hatvis cocross.to_hatvis
+   :add-heading: Examples that use to_hatvis
+
+.. raw:: html
+
+    <div class="clearer"></div>

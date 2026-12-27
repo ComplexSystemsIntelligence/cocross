@@ -1,0 +1,15 @@
+﻿cocross.metrics.total\_objective
+================================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: total_objective
+
+.. include:: /api/book_links/cocross.metrics.total_objective.rst
+
+.. minigallery:: cocross.metrics.total_objective cocross.total_objective
+   :add-heading: Examples that use total_objective
+
+.. raw:: html
+
+    <div class="clearer"></div>

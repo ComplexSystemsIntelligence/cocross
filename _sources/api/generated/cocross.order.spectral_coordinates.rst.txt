@@ -1,0 +1,15 @@
+﻿cocross.order.spectral\_coordinates
+===================================
+
+.. currentmodule:: cocross.order
+
+.. autofunction:: spectral_coordinates
+
+.. include:: /api/book_links/cocross.order.spectral_coordinates.rst
+
+.. minigallery:: cocross.order.spectral_coordinates cocross.spectral_coordinates
+   :add-heading: Examples that use spectral_coordinates
+
+.. raw:: html
+
+    <div class="clearer"></div>

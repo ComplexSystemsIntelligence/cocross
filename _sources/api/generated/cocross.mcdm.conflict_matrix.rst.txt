@@ -1,0 +1,15 @@
+﻿cocross.mcdm.conflict\_matrix
+=============================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: conflict_matrix
+
+.. include:: /api/book_links/cocross.mcdm.conflict_matrix.rst
+
+.. minigallery:: cocross.mcdm.conflict_matrix cocross.conflict_matrix
+   :add-heading: Examples that use conflict_matrix
+
+.. raw:: html
+
+    <div class="clearer"></div>

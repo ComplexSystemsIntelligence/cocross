@@ -1,0 +1,15 @@
+﻿cocross.mcdm.decision\_chain
+============================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: decision_chain
+
+.. include:: /api/book_links/cocross.mcdm.decision_chain.rst
+
+.. minigallery:: cocross.mcdm.decision_chain cocross.decision_chain
+   :add-heading: Examples that use decision_chain
+
+.. raw:: html
+
+    <div class="clearer"></div>

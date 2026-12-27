@@ -1,0 +1,15 @@
+﻿cocross.metrics.weighted\_inversions
+====================================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: weighted_inversions
+
+.. include:: /api/book_links/cocross.metrics.weighted_inversions.rst
+
+.. minigallery:: cocross.metrics.weighted_inversions cocross.weighted_inversions
+   :add-heading: Examples that use weighted_inversions
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="description" content="Goal-oriented component maps: one panel per variable, ordered panels. Every panel shows one variable along the common object order (top to bottom), so variables that move together look alike.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="cocross · Complex Systems Intelligence">
+<meta property="og:title" content="cocross.viz.component_maps — cocross">
+<meta property="og:description" content="Goal-oriented component maps: one panel per variable, ordered panels. Every panel shows one variable along the common object order (top to bottom), so variables that move together look alike.">
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.component_maps.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.component_maps.md">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/cocross/_static/banner.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.component_maps.html#page","url":"https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.component_maps.html","headline":"cocross.viz.component_maps","description":"Goal-oriented component maps: one panel per variable, ordered panels. Every panel shows one variable along the common object order (top to bottom), so variables that move together look alike.","inLanguage":"en","isPartOf":{"@id":"https://complexsystemsintelligence.github.io/cocross/#website"},"about":{"@id":"https://complexsystemsintelligence.github.io/cocross/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}},"isAccessibleForFree":true,"proficiencyLevel":"Expert"},{"@id":"https://complexsystemsintelligence.github.io/cocross/#software","@type":["SoftwareSourceCode","SoftwareApplication"],"name":"cocross","url":"https://complexsystemsintelligence.github.io/cocross/"}]}</script>
+    <title>cocross.viz.component_maps &#8212; cocross</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=fff36ec1" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/cocross.viz.component_maps';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://complexsystemsintelligence.github.io/cocross/api/generated/cocross.viz.component_maps.html" />
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="cocross.viz.component_order" href="cocross.viz.component_order.html" />
+    <link rel="prev" title="cocross.viz.conflict_map" href="cocross.viz.conflict_map.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">cocross</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../choosing.html">
+    Reordering linked matrices in Python: choosing a package
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/cocross/book/">
+    The book
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/cocross" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/cocross/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../choosing.html">
+    Reordering linked matrices in Python: choosing a package
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/cocross/book/">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/cocross" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/cocross/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../schema.html">Schemas</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.schema.EntitySet.html">cocross.schema.EntitySet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.schema.Relation.html">cocross.schema.Relation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.schema.Anchor.html">cocross.schema.Anchor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.schema.Schema.html">cocross.schema.Schema</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../estimator.html">Co-ordering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.estimator.CoCross.html">cocross.estimator.CoCross</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../seriate.html">Ordering a single table</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.seriate.SeriationResult.html">cocross.seriate.SeriationResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.seriate.seriate.html">cocross.seriate.seriate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.seriate.one_sided.html">cocross.seriate.one_sided</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.seriate.compare.html">cocross.seriate.compare</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../order.html">Update rules and starts</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.order.relation_scale.html">cocross.order.relation_scale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.order.set_pull.html">cocross.order.set_pull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.order.barycenter_update.html">cocross.order.barycenter_update</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.order.median_update.html">cocross.order.median_update</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.order.spectral_orders.html">cocross.order.spectral_orders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.order.spectral_coordinates.html">cocross.order.spectral_coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.order.random_orders.html">cocross.order.random_orders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.order.sweep_schedule.html">cocross.order.sweep_schedule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.order.coarsen.html">cocross.order.coarsen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.order.expand_orders.html">cocross.order.expand_orders</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../metrics.html">Crossings and measures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.crossings.html">cocross.metrics.crossings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.crossings_bruteforce.html">cocross.metrics.crossings_bruteforce</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.weighted_inversions.html">cocross.metrics.weighted_inversions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.expected_crossings.html">cocross.metrics.expected_crossings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.crossing_ratio.html">cocross.metrics.crossing_ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.per_element_crossings.html">cocross.metrics.per_element_crossings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.bond_energy.html">cocross.metrics.bond_energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.relation_crossings.html">cocross.metrics.relation_crossings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.total_objective.html">cocross.metrics.total_objective</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.anchor_cost.html">cocross.metrics.anchor_cost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.probabilistic_crossings.html">cocross.metrics.probabilistic_crossings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.hyperedge_crossings.html">cocross.metrics.hyperedge_crossings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.path_crossings.html">cocross.metrics.path_crossings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.q_measure.html">cocross.metrics.q_measure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.grouping_efficacy.html">cocross.metrics.grouping_efficacy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.morans_i.html">cocross.metrics.morans_i</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.bandwidth.html">cocross.metrics.bandwidth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.anti_robinson_events.html">cocross.metrics.anti_robinson_events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.msr.html">cocross.metrics.msr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.kendall_distance.html">cocross.metrics.kendall_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.metrics.stability.html">cocross.metrics.stability</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../refine.html">Local refinement</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.refine.refine_orders.html">cocross.refine.refine_orders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.refine.pairwise_cost.html">cocross.refine.pairwise_cost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.refine.sift_order.html">cocross.refine.sift_order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.refine.adjacent_exchange.html">cocross.refine.adjacent_exchange</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.refine.element_crossings.html">cocross.refine.element_crossings</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../exact.html">Exact one-sided ordering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.exact.crossing_matrix.html">cocross.exact.crossing_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.exact.solve_lop.html">cocross.exact.solve_lop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.exact.one_sided_exact.html">cocross.exact.one_sided_exact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.exact.one_sided_bruteforce.html">cocross.exact.one_sided_bruteforce</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.exact.order_cost.html">cocross.exact.order_cost</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../weights.html">Weights, signs and uncertainty</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.weights.transform_matrix.html">cocross.weights.transform_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.weights.apply_transform.html">cocross.weights.apply_transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.weights.apply_element_weights.html">cocross.weights.apply_element_weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.weights.split_signed.html">cocross.weights.split_signed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.weights.to_signed.html">cocross.weights.to_signed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.weights.negative_share.html">cocross.weights.negative_share</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.weights.alpha_cut.html">cocross.weights.alpha_cut</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.weights.sample_weights.html">cocross.weights.sample_weights</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../context.html">Context and derived relations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.context.ContextualOrders.html">cocross.context.ContextualOrders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.context.contextual_orders.html">cocross.context.contextual_orders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.context.tension.html">cocross.context.tension</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.context.derived_relation.html">cocross.context.derived_relation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.context.add_derived.html">cocross.context.add_derived</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.context.balance_weights.html">cocross.context.balance_weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.context.records_schema.html">cocross.context.records_schema</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dynamic.html">Orders over time</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.dynamic.fit_sequence.html">cocross.dynamic.fit_sequence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.dynamic.temporal_drift.html">cocross.dynamic.temporal_drift</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.dynamic.temporal_crossings.html">cocross.dynamic.temporal_crossings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.dynamic.insert_elements.html">cocross.dynamic.insert_elements</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../cells.html">Cells</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.cells.Cells.html">cocross.cells.Cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.cells.CohesiveOrder.html">cocross.cells.CohesiveOrder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.cells.segment.html">cocross.cells.segment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.cells.joint_segment.html">cocross.cells.joint_segment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.cells.pareto_front.html">cocross.cells.pareto_front</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.cells.tool_switches.html">cocross.cells.tool_switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.cells.cell_metrics.html">cocross.cells.cell_metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.cells.cohesive_order.html">cocross.cells.cohesive_order</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../rank.html">Rankings</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.Aggregation.html">cocross.rank.Aggregation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.oriented.html">cocross.rank.oriented</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.crossing_matrix.html">cocross.rank.crossing_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.linear_ordering_cost.html">cocross.rank.linear_ordering_cost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.kemeny_refine.html">cocross.rank.kemeny_refine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.kemeny_exact.html">cocross.rank.kemeny_exact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.consensus.html">cocross.rank.consensus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.rank_intervals.html">cocross.rank.rank_intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.leagues.html">cocross.rank.leagues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.serialrank.html">cocross.rank.serialrank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.srd.html">cocross.rank.srd</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.srd_random.html">cocross.rank.srd_random</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.kendall_tau_distance.html">cocross.rank.kendall_tau_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.aggregate.html">cocross.rank.aggregate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.rank.compare_aggregations.html">cocross.rank.compare_aggregations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../mcdm.html">Decisions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.PrometheeComparison.html">cocross.mcdm.PrometheeComparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.decision_chain.html">cocross.mcdm.decision_chain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.ahp_priorities.html">cocross.mcdm.ahp_priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.consistency_ratio.html">cocross.mcdm.consistency_ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.ahp_tree.html">cocross.mcdm.ahp_tree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.ahp_global_priorities.html">cocross.mcdm.ahp_global_priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.anp_supermatrix.html">cocross.mcdm.anp_supermatrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.anp_limit_priorities.html">cocross.mcdm.anp_limit_priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.qfd_houses.html">cocross.mcdm.qfd_houses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.qfd_propagate.html">cocross.mcdm.qfd_propagate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.dematel.html">cocross.mcdm.dematel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.preference_matrix.html">cocross.mcdm.preference_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.promethee_flows.html">cocross.mcdm.promethee_flows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.topsis.html">cocross.mcdm.topsis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.promethee_vs_crossing.html">cocross.mcdm.promethee_vs_crossing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.conflict_matrix.html">cocross.mcdm.conflict_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.conflict_index.html">cocross.mcdm.conflict_index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.axis_order.html">cocross.mcdm.axis_order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.mcdm.trade_off_pairs.html">cocross.mcdm.trade_off_pairs</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../anomaly.html">Anomalies and tests</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.anomaly.StructureTest.html">cocross.anomaly.StructureTest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.anomaly.link_crossings.html">cocross.anomaly.link_crossings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.anomaly.link_scores.html">cocross.anomaly.link_scores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.anomaly.element_scores.html">cocross.anomaly.element_scores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.anomaly.structure_test.html">cocross.anomaly.structure_test</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../viz.html">Views</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.Theme.html">cocross.viz.Theme</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.bipartite.html">cocross.viz.bipartite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.bipartite_compare.html">cocross.viz.bipartite_compare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.sweep_steps.html">cocross.viz.sweep_steps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.heatmap.html">cocross.viz.heatmap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.block_matrix.html">cocross.viz.block_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.multipartite.html">cocross.viz.multipartite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.alluvial.html">cocross.viz.alluvial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.mosaic.html">cocross.viz.mosaic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.chain.html">cocross.viz.chain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.star.html">cocross.viz.star</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.parallel_lists.html">cocross.viz.parallel_lists</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.radial.html">cocross.viz.radial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.schema_graph.html">cocross.viz.schema_graph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.convergence.html">cocross.viz.convergence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.before_after.html">cocross.viz.before_after</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.rank_bump.html">cocross.viz.rank_bump</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.rank_intervals.html">cocross.viz.rank_intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.conflict_map.html">cocross.viz.conflict_map</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">cocross.viz.component_maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.component_order.html">cocross.viz.component_order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.srd.html">cocross.viz.srd</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.small_multiples.html">cocross.viz.small_multiples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.aggregated.html">cocross.viz.aggregated</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.to_html.html">cocross.viz.to_html</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.caption.html">cocross.viz.caption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.show_captions.html">cocross.viz.show_captions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.viz.get_theme.html">cocross.viz.get_theme</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../datasets.html">Data sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.make_star.html">cocross.datasets.make_star</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.make_chain.html">cocross.datasets.make_chain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.make_cycle.html">cocross.datasets.make_cycle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.make_dsm.html">cocross.datasets.make_dsm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.make_signed.html">cocross.datasets.make_signed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.make_temporal.html">cocross.datasets.make_temporal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.make_overlapping.html">cocross.datasets.make_overlapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.make_cell_formation.html">cocross.datasets.make_cell_formation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.tool_assignment.html">cocross.datasets.tool_assignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.traceability_qfd.html">cocross.datasets.traceability_qfd</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.university_ranking.html">cocross.datasets.university_ranking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.flavour_network_synthetic.html">cocross.datasets.flavour_network_synthetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.make_ocel_log.html">cocross.datasets.make_ocel_log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.order_agreement.html">cocross.datasets.order_agreement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.block_contiguity.html">cocross.datasets.block_contiguity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.davis_southern_women.html">cocross.datasets.davis_southern_women</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.les_miserables.html">cocross.datasets.les_miserables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.product_knowledge_graph.html">cocross.datasets.product_knowledge_graph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.bipartite_pattern.html">cocross.datasets.bipartite_pattern</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.make_multipartite.html">cocross.datasets.make_multipartite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.datasets.supplier_timeline.html">cocross.datasets.supplier_timeline</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../io.html">Input and output</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.io.from_excel_mdm.html">cocross.io.from_excel_mdm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.io.to_excel_mdm.html">cocross.io.to_excel_mdm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.io.from_networkx.html">cocross.io.from_networkx</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.io.to_networkx.html">cocross.io.to_networkx</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.io.to_graphml.html">cocross.io.to_graphml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.io.from_ocel.html">cocross.io.from_ocel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.io.to_hatvis.html">cocross.io.to_hatvis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.io.from_blockclust.html">cocross.io.from_blockclust</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.io.from_triples.html">cocross.io.from_triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.io.to_triples.html">cocross.io.to_triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.io.from_rdf.html">cocross.io.from_rdf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.io.read_turtle.html">cocross.io.read_turtle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.io.write_turtle.html">cocross.io.write_turtle</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../utilities.html">Top-level helpers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cocross.order_to_pos.html">cocross.order_to_pos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cocross.pos_to_order.html">cocross.pos_to_order</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">API reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../viz.html" class="nav-link">Views</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">cocross.viz.component_maps</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="cocross-viz-component-maps">
+<h1>cocross.viz.component_maps<a class="headerlink" href="#cocross-viz-component-maps" title="Link to this heading">#</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="cocross.viz.component_maps">
+<span class="sig-prename descclassname"><span class="pre">cocross.viz.</span></span><span class="sig-name descname"><span class="pre">component_maps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ncols</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">on</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">second</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">object_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">balance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_panels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theme</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/cocross/viz/static.html#component_maps"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cocross.viz.component_maps" title="Link to this definition">#</a></dt>
+<dd><p>Goal-oriented component maps: one panel per variable, ordered panels.</p>
+<p>Every panel shows one variable along the common object order (top to
+bottom), so variables that move together look alike.  Panels are ordered
+so that neighbours have few crossings between their rank orders; with a
+goal the goal panel is in the centre and the others sit left or right of
+it by their SRD distance (see <a class="reference internal" href="cocross.viz.component_order.html#cocross.viz.component_order" title="cocross.viz.component_order"><code class="xref py py-func docutils literal notranslate"><span class="pre">component_order()</span></code></a>).  Context panels
+(<code class="docutils literal notranslate"><span class="pre">extra</span></code>) use the same object order and a lighter dashed frame; cell
+boundaries are drawn identically on every panel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>X</strong><span class="classifier">DataFrame, array of shape (n_objects, n_variables), (array, labels) pair, or CoCross</span></dt><dd><p>The data.  A fitted model with <code class="docutils literal notranslate"><span class="pre">on</span></code> gives the matrices of every
+relation of set <code class="docutils literal notranslate"><span class="pre">on</span></code> side by side (one variable per element of the
+other sets).</p>
+</dd>
+<dt><strong>labels</strong><span class="classifier">sequence of str, optional</span></dt><dd><p>Variable names for an array.</p>
+</dd>
+<dt><strong>goal</strong><span class="classifier">str or int, optional</span></dt><dd><p>Goal variable: centre panel, and the default object order.</p>
+</dd>
+<dt><strong>row_order</strong><span class="classifier">sequence of int, optional</span></dt><dd><p>Common object order; default the model order of <code class="docutils literal notranslate"><span class="pre">on</span></code>, else the goal
+ranking (highest first), else the first principal component.</p>
+</dd>
+<dt><strong>cells</strong><span class="classifier">Cells or dict or array, optional</span></dt><dd><p>Cells of the objects: an assignment per object or cut positions.</p>
+</dd>
+<dt><strong>ncols</strong><span class="classifier">int, optional</span></dt><dd><p>Panels per row; default all in one row up to 9 panels.</p>
+</dd>
+<dt><strong>extra</strong><span class="classifier">DataFrame or array, optional</span></dt><dd><p>Context variables (same objects), drawn after the ordered panels.</p>
+</dd>
+<dt><strong>on</strong><span class="classifier">str, optional</span></dt><dd><p>Set of the objects when <code class="docutils literal notranslate"><span class="pre">X</span></code> is a model.</p>
+</dd>
+<dt><strong>second</strong><span class="classifier">dict of str to array of shape (n_objects, m), optional</span></dt><dd><p>A second axis per variable (time, another set): the panel becomes a
+heat strip with <code class="docutils literal notranslate"><span class="pre">m</span></code> columns.</p>
+</dd>
+<dt><strong>object_labels</strong><span class="classifier">sequence of str, optional</span></dt><dd><p>Object names (default the DataFrame index).</p>
+</dd>
+<dt><strong>balance</strong><span class="classifier">bool, default True</span></dt><dd><p>Even split of panels around the goal.</p>
+</dd>
+<dt><strong>max_panels</strong><span class="classifier">int, default 40</span></dt><dd><p>Keep at most this many variables: those nearest the goal (by SRD),
+or the most variable ones without a goal.</p>
+</dd>
+<dt><strong>title</strong><span class="classifier">str, optional</span></dt><dd><p>Figure title.</p>
+</dd>
+<dt><strong>figsize</strong><span class="classifier">(float, float), optional</span></dt><dd><p>Figure size in inches; the panels fill it, and titles and labels
+shrink to the panel size (at least 5 points, else not written).</p>
+</dd>
+<dt><strong>theme</strong><span class="classifier">{“default”, “pe”} or Theme, optional</span></dt><dd><p>Colour theme.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>matplotlib.figure.Figure</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<div class="seealso admonition">
+<p class="admonition-title">In the book</p>
+<p>Explained in <a class="reference external" href="../../book/12-a-catalogue-of-views.html">Chapter 12, A catalogue of views</a>. All parameters are tabulated in Appendix D, <em>Parameter reference</em>, of the <a class="reference external" href="../../cocross-book.pdf">PDF</a>.</p>
+</div>
+<section id="examples-that-use-component-maps">
+<h2>Examples that use component_maps<a class="headerlink" href="#examples-that-use-component-maps" title="Link to this heading">#</a></h2>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A component map draws every variable as its own panel along one common order of the objects, so variables that move together look alike. Two orders decide what the reader sees: the order of the objects (rows) and the order of the panels. cocross gives the object order; the panels are placed around a goal variable by the angle-based method of Ipkovich, Heberger and Abonyi (2021): the nearer a variable&#x27;s ranking is to the goal&#x27;s, the closer its panel sits to the centre. The example builds the map of the synthetic university ranking with the top-10 per cent share as the goal."><img alt="" src="../../_images/sphx_glr_10_component_maps_thumb.png" />
+<p><a class="reference internal" href="../../auto_examples/10_component_maps.html"><span class="doc">Goal-oriented component maps</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Goal-oriented component maps</div>
+</div></div><div class="clearer"></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cocross.viz.conflict_map.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">cocross.viz.conflict_map</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cocross.viz.component_order.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">cocross.viz.component_order</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cocross.viz.component_maps"><code class="docutils literal notranslate"><span class="pre">component_maps()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-that-use-component-maps">Examples that use component_maps</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/api/generated/cocross.viz.component_maps.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

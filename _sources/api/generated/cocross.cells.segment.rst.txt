@@ -1,0 +1,15 @@
+﻿cocross.cells.segment
+=====================
+
+.. currentmodule:: cocross.cells
+
+.. autofunction:: segment
+
+.. include:: /api/book_links/cocross.cells.segment.rst
+
+.. minigallery:: cocross.cells.segment cocross.segment
+   :add-heading: Examples that use segment
+
+.. raw:: html
+
+    <div class="clearer"></div>

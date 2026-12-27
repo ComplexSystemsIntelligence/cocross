@@ -1,0 +1,15 @@
+﻿cocross.mcdm.promethee\_vs\_crossing
+====================================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: promethee_vs_crossing
+
+.. include:: /api/book_links/cocross.mcdm.promethee_vs_crossing.rst
+
+.. minigallery:: cocross.mcdm.promethee_vs_crossing cocross.promethee_vs_crossing
+   :add-heading: Examples that use promethee_vs_crossing
+
+.. raw:: html
+
+    <div class="clearer"></div>

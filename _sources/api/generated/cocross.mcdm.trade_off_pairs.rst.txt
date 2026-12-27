@@ -1,0 +1,15 @@
+﻿cocross.mcdm.trade\_off\_pairs
+==============================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: trade_off_pairs
+
+.. include:: /api/book_links/cocross.mcdm.trade_off_pairs.rst
+
+.. minigallery:: cocross.mcdm.trade_off_pairs cocross.trade_off_pairs
+   :add-heading: Examples that use trade_off_pairs
+
+.. raw:: html
+
+    <div class="clearer"></div>

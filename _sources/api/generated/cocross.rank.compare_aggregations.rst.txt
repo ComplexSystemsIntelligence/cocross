@@ -1,0 +1,15 @@
+﻿cocross.rank.compare\_aggregations
+==================================
+
+.. currentmodule:: cocross.rank
+
+.. autofunction:: compare_aggregations
+
+.. include:: /api/book_links/cocross.rank.compare_aggregations.rst
+
+.. minigallery:: cocross.rank.compare_aggregations cocross.compare_aggregations
+   :add-heading: Examples that use compare_aggregations
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.rank.kemeny\_refine
+===========================
+
+.. currentmodule:: cocross.rank
+
+.. autofunction:: kemeny_refine
+
+.. include:: /api/book_links/cocross.rank.kemeny_refine.rst
+
+.. minigallery:: cocross.rank.kemeny_refine cocross.kemeny_refine
+   :add-heading: Examples that use kemeny_refine
+
+.. raw:: html
+
+    <div class="clearer"></div>

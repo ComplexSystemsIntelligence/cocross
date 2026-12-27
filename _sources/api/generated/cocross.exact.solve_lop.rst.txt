@@ -1,0 +1,15 @@
+﻿cocross.exact.solve\_lop
+========================
+
+.. currentmodule:: cocross.exact
+
+.. autofunction:: solve_lop
+
+.. include:: /api/book_links/cocross.exact.solve_lop.rst
+
+.. minigallery:: cocross.exact.solve_lop cocross.solve_lop
+   :add-heading: Examples that use solve_lop
+
+.. raw:: html
+
+    <div class="clearer"></div>

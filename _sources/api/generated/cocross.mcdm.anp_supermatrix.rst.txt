@@ -1,0 +1,15 @@
+﻿cocross.mcdm.anp\_supermatrix
+=============================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: anp_supermatrix
+
+.. include:: /api/book_links/cocross.mcdm.anp_supermatrix.rst
+
+.. minigallery:: cocross.mcdm.anp_supermatrix cocross.anp_supermatrix
+   :add-heading: Examples that use anp_supermatrix
+
+.. raw:: html
+
+    <div class="clearer"></div>

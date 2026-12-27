@@ -1,0 +1,60 @@
+\begin{tikzpicture}[x=0.78cm,y=0.72cm]
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (C) at (0,0) {C};
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (L1) at (-0.95,0.85) {L1};
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (L2) at (0.95,0.85) {L2};
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (L3) at (0,-1.05) {L3};
+\draw[rel] (C) -- (L1);
+\draw[rel] (C) -- (L2);
+\draw[rel] (C) -- (L3);
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, right=1pt of C] {1, 7};
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, left=1pt of L1] {2, 6};
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, right=1pt of L2] {3, 5};
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, right=1pt of L3] {4};
+\node[font=\footnotesize\sffamily, text=fcink] at (0,-1.75) {star};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=0.78cm,y=0.72cm]
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (A) at (0,1.2) {A};
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (B) at (0,0.4) {B};
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (C) at (0,-0.4) {C};
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (D) at (0,-1.2) {D};
+\draw[rel] (A) -- (B);
+\draw[rel] (B) -- (C);
+\draw[rel] (C) -- (D);
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, right=1pt of A] {2, 6};
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, right=1pt of B] {1, 7};
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, right=1pt of C] {3, 5};
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, right=1pt of D] {4};
+\node[font=\footnotesize\sffamily, text=fcink] at (0,-1.75) {chain};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=0.78cm,y=0.72cm]
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (R) at (0,1.05) {R};
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (X) at (-0.55,0.0) {X};
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (Y) at (0.75,0.0) {Y};
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (Z) at (-1.05,-1.05) {Z};
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (W) at (0.0,-1.05) {W};
+\draw[rel] (R) -- (X);
+\draw[rel] (R) -- (Y);
+\draw[rel] (X) -- (Z);
+\draw[rel] (X) -- (W);
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, right=1pt of R] {2, 8};
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, left=1pt of X] {1, 9};
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, right=1pt of Y] {5};
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, left=1pt of Z] {3, 7};
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, right=1pt of W] {4, 6};
+\node[font=\footnotesize\sffamily, text=fcink] at (0,-1.75) {tree};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=0.78cm,y=0.72cm]
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (A) at (-0.65,0.65) {A};
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (B) at (0.65,0.65) {B};
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (C) at (0.65,-0.65) {C};
+\node[setn, minimum width=6mm, minimum height=4.6mm, inner sep=1.5pt, font=\scriptsize\sffamily] (D) at (-0.65,-0.65) {D};
+\draw[rel] (A) -- (B);
+\draw[rel] (B) -- (C);
+\draw[rel] (C) -- (D);
+\draw[rel] (D) -- (A);
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, left=1pt of A] {1, 7};
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, right=1pt of B] {2, 6};
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, right=1pt of C] {4};
+\node[font=\scriptsize\sffamily\bfseries, text=fcverm, left=1pt of D] {3, 5};
+\node[font=\footnotesize\sffamily, text=fcink] at (0,-1.75) {cycle};
+\end{tikzpicture}

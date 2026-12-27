@@ -1,0 +1,15 @@
+﻿cocross.datasets.make\_cell\_formation
+======================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: make_cell_formation
+
+.. include:: /api/book_links/cocross.datasets.make_cell_formation.rst
+
+.. minigallery:: cocross.datasets.make_cell_formation cocross.make_cell_formation
+   :add-heading: Examples that use make_cell_formation
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.metrics.anchor\_cost
+============================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: anchor_cost
+
+.. include:: /api/book_links/cocross.metrics.anchor_cost.rst
+
+.. minigallery:: cocross.metrics.anchor_cost cocross.anchor_cost
+   :add-heading: Examples that use anchor_cost
+
+.. raw:: html
+
+    <div class="clearer"></div>

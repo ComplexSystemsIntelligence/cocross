@@ -1,0 +1,15 @@
+﻿cocross.metrics.relation\_crossings
+===================================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: relation_crossings
+
+.. include:: /api/book_links/cocross.metrics.relation_crossings.rst
+
+.. minigallery:: cocross.metrics.relation_crossings cocross.relation_crossings
+   :add-heading: Examples that use relation_crossings
+
+.. raw:: html
+
+    <div class="clearer"></div>

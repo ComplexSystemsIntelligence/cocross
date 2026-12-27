@@ -1,0 +1,15 @@
+﻿cocross.metrics.grouping\_efficacy
+==================================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: grouping_efficacy
+
+.. include:: /api/book_links/cocross.metrics.grouping_efficacy.rst
+
+.. minigallery:: cocross.metrics.grouping_efficacy cocross.grouping_efficacy
+   :add-heading: Examples that use grouping_efficacy
+
+.. raw:: html
+
+    <div class="clearer"></div>

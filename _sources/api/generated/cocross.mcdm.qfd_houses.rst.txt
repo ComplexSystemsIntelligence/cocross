@@ -1,0 +1,15 @@
+﻿cocross.mcdm.qfd\_houses
+========================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: qfd_houses
+
+.. include:: /api/book_links/cocross.mcdm.qfd_houses.rst
+
+.. minigallery:: cocross.mcdm.qfd_houses cocross.qfd_houses
+   :add-heading: Examples that use qfd_houses
+
+.. raw:: html
+
+    <div class="clearer"></div>

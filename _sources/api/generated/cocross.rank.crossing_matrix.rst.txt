@@ -1,0 +1,15 @@
+﻿cocross.rank.crossing\_matrix
+=============================
+
+.. currentmodule:: cocross.rank
+
+.. autofunction:: crossing_matrix
+
+.. include:: /api/book_links/cocross.rank.crossing_matrix.rst
+
+.. minigallery:: cocross.rank.crossing_matrix cocross.crossing_matrix
+   :add-heading: Examples that use crossing_matrix
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.order.expand\_orders
+============================
+
+.. currentmodule:: cocross.order
+
+.. autofunction:: expand_orders
+
+.. include:: /api/book_links/cocross.order.expand_orders.rst
+
+.. minigallery:: cocross.order.expand_orders cocross.expand_orders
+   :add-heading: Examples that use expand_orders
+
+.. raw:: html
+
+    <div class="clearer"></div>

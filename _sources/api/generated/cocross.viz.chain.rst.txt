@@ -1,0 +1,15 @@
+﻿cocross.viz.chain
+=================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: chain
+
+.. include:: /api/book_links/cocross.viz.chain.rst
+
+.. minigallery:: cocross.viz.chain cocross.chain
+   :add-heading: Examples that use chain
+
+.. raw:: html
+
+    <div class="clearer"></div>

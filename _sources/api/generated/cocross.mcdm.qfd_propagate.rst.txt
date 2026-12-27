@@ -1,0 +1,15 @@
+﻿cocross.mcdm.qfd\_propagate
+===========================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: qfd_propagate
+
+.. include:: /api/book_links/cocross.mcdm.qfd_propagate.rst
+
+.. minigallery:: cocross.mcdm.qfd_propagate cocross.qfd_propagate
+   :add-heading: Examples that use qfd_propagate
+
+.. raw:: html
+
+    <div class="clearer"></div>

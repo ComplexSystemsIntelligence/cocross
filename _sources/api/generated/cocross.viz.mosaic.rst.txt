@@ -1,0 +1,15 @@
+﻿cocross.viz.mosaic
+==================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: mosaic
+
+.. include:: /api/book_links/cocross.viz.mosaic.rst
+
+.. minigallery:: cocross.viz.mosaic cocross.mosaic
+   :add-heading: Examples that use mosaic
+
+.. raw:: html
+
+    <div class="clearer"></div>

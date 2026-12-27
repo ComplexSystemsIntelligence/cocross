@@ -1,0 +1,18 @@
+﻿cocross.viz.Theme
+=================
+
+.. currentmodule:: cocross.viz
+
+.. autoclass:: Theme
+   :members:
+   :inherited-members:
+   :exclude-members: set_fit_request, set_predict_request, set_score_request, set_transform_request, set_partial_fit_request, set_output
+
+.. include:: /api/book_links/cocross.viz.Theme.rst
+
+.. minigallery:: cocross.viz.Theme cocross.Theme
+   :add-heading: Examples that use Theme
+
+.. raw:: html
+
+    <div class="clearer"></div>

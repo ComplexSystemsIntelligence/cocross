@@ -1,0 +1,15 @@
+﻿cocross.io.from\_rdf
+====================
+
+.. currentmodule:: cocross.io
+
+.. autofunction:: from_rdf
+
+.. include:: /api/book_links/cocross.io.from_rdf.rst
+
+.. minigallery:: cocross.io.from_rdf cocross.from_rdf
+   :add-heading: Examples that use from_rdf
+
+.. raw:: html
+
+    <div class="clearer"></div>

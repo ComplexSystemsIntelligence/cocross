@@ -1,0 +1,15 @@
+﻿cocross.weights.sample\_weights
+===============================
+
+.. currentmodule:: cocross.weights
+
+.. autofunction:: sample_weights
+
+.. include:: /api/book_links/cocross.weights.sample_weights.rst
+
+.. minigallery:: cocross.weights.sample_weights cocross.sample_weights
+   :add-heading: Examples that use sample_weights
+
+.. raw:: html
+
+    <div class="clearer"></div>

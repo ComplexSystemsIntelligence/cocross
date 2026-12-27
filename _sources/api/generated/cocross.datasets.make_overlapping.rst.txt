@@ -1,0 +1,15 @@
+﻿cocross.datasets.make\_overlapping
+==================================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: make_overlapping
+
+.. include:: /api/book_links/cocross.datasets.make_overlapping.rst
+
+.. minigallery:: cocross.datasets.make_overlapping cocross.make_overlapping
+   :add-heading: Examples that use make_overlapping
+
+.. raw:: html
+
+    <div class="clearer"></div>

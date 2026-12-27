@@ -1,0 +1,15 @@
+﻿cocross.order.spectral\_orders
+==============================
+
+.. currentmodule:: cocross.order
+
+.. autofunction:: spectral_orders
+
+.. include:: /api/book_links/cocross.order.spectral_orders.rst
+
+.. minigallery:: cocross.order.spectral_orders cocross.spectral_orders
+   :add-heading: Examples that use spectral_orders
+
+.. raw:: html
+
+    <div class="clearer"></div>

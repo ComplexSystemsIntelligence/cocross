@@ -1,0 +1,15 @@
+﻿cocross.datasets.make\_cycle
+============================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: make_cycle
+
+.. include:: /api/book_links/cocross.datasets.make_cycle.rst
+
+.. minigallery:: cocross.datasets.make_cycle cocross.make_cycle
+   :add-heading: Examples that use make_cycle
+
+.. raw:: html
+
+    <div class="clearer"></div>

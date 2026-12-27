@@ -1,0 +1,15 @@
+﻿cocross.metrics.bandwidth
+=========================
+
+.. currentmodule:: cocross.metrics
+
+.. autofunction:: bandwidth
+
+.. include:: /api/book_links/cocross.metrics.bandwidth.rst
+
+.. minigallery:: cocross.metrics.bandwidth cocross.bandwidth
+   :add-heading: Examples that use bandwidth
+
+.. raw:: html
+
+    <div class="clearer"></div>

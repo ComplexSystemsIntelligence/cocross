@@ -1,0 +1,15 @@
+﻿cocross.exact.order\_cost
+=========================
+
+.. currentmodule:: cocross.exact
+
+.. autofunction:: order_cost
+
+.. include:: /api/book_links/cocross.exact.order_cost.rst
+
+.. minigallery:: cocross.exact.order_cost cocross.order_cost
+   :add-heading: Examples that use order_cost
+
+.. raw:: html
+
+    <div class="clearer"></div>

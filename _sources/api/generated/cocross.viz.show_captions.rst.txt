@@ -1,0 +1,15 @@
+﻿cocross.viz.show\_captions
+==========================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: show_captions
+
+.. include:: /api/book_links/cocross.viz.show_captions.rst
+
+.. minigallery:: cocross.viz.show_captions cocross.show_captions
+   :add-heading: Examples that use show_captions
+
+.. raw:: html
+
+    <div class="clearer"></div>

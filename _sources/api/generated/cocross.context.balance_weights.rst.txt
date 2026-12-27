@@ -1,0 +1,15 @@
+﻿cocross.context.balance\_weights
+================================
+
+.. currentmodule:: cocross.context
+
+.. autofunction:: balance_weights
+
+.. include:: /api/book_links/cocross.context.balance_weights.rst
+
+.. minigallery:: cocross.context.balance_weights cocross.balance_weights
+   :add-heading: Examples that use balance_weights
+
+.. raw:: html
+
+    <div class="clearer"></div>

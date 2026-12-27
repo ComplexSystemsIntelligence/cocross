@@ -1,0 +1,15 @@
+﻿cocross.context.records\_schema
+===============================
+
+.. currentmodule:: cocross.context
+
+.. autofunction:: records_schema
+
+.. include:: /api/book_links/cocross.context.records_schema.rst
+
+.. minigallery:: cocross.context.records_schema cocross.records_schema
+   :add-heading: Examples that use records_schema
+
+.. raw:: html
+
+    <div class="clearer"></div>

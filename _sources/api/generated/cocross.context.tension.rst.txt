@@ -1,0 +1,15 @@
+﻿cocross.context.tension
+=======================
+
+.. currentmodule:: cocross.context
+
+.. autofunction:: tension
+
+.. include:: /api/book_links/cocross.context.tension.rst
+
+.. minigallery:: cocross.context.tension cocross.tension
+   :add-heading: Examples that use tension
+
+.. raw:: html
+
+    <div class="clearer"></div>

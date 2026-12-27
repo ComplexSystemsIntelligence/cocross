@@ -1,0 +1,15 @@
+﻿cocross.refine.pairwise\_cost
+=============================
+
+.. currentmodule:: cocross.refine
+
+.. autofunction:: pairwise_cost
+
+.. include:: /api/book_links/cocross.refine.pairwise_cost.rst
+
+.. minigallery:: cocross.refine.pairwise_cost cocross.pairwise_cost
+   :add-heading: Examples that use pairwise_cost
+
+.. raw:: html
+
+    <div class="clearer"></div>

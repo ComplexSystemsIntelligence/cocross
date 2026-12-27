@@ -1,0 +1,15 @@
+﻿cocross.viz.srd
+===============
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: srd
+
+.. include:: /api/book_links/cocross.viz.srd.rst
+
+.. minigallery:: cocross.viz.srd cocross.srd
+   :add-heading: Examples that use srd
+
+.. raw:: html
+
+    <div class="clearer"></div>

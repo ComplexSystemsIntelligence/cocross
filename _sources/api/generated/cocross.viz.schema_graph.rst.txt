@@ -1,0 +1,15 @@
+﻿cocross.viz.schema\_graph
+=========================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: schema_graph
+
+.. include:: /api/book_links/cocross.viz.schema_graph.rst
+
+.. minigallery:: cocross.viz.schema_graph cocross.schema_graph
+   :add-heading: Examples that use schema_graph
+
+.. raw:: html
+
+    <div class="clearer"></div>

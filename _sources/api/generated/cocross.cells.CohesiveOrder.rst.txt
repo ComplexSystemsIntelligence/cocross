@@ -1,0 +1,18 @@
+﻿cocross.cells.CohesiveOrder
+===========================
+
+.. currentmodule:: cocross.cells
+
+.. autoclass:: CohesiveOrder
+   :members:
+   :inherited-members:
+   :exclude-members: set_fit_request, set_predict_request, set_score_request, set_transform_request, set_partial_fit_request, set_output
+
+.. include:: /api/book_links/cocross.cells.CohesiveOrder.rst
+
+.. minigallery:: cocross.cells.CohesiveOrder cocross.CohesiveOrder
+   :add-heading: Examples that use CohesiveOrder
+
+.. raw:: html
+
+    <div class="clearer"></div>

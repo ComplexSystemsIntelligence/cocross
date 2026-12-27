@@ -1,0 +1,15 @@
+﻿cocross.viz.aggregated
+======================
+
+.. currentmodule:: cocross.viz
+
+.. autofunction:: aggregated
+
+.. include:: /api/book_links/cocross.viz.aggregated.rst
+
+.. minigallery:: cocross.viz.aggregated cocross.aggregated
+   :add-heading: Examples that use aggregated
+
+.. raw:: html
+
+    <div class="clearer"></div>

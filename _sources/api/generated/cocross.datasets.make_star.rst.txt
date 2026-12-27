@@ -1,0 +1,15 @@
+﻿cocross.datasets.make\_star
+===========================
+
+.. currentmodule:: cocross.datasets
+
+.. autofunction:: make_star
+
+.. include:: /api/book_links/cocross.datasets.make_star.rst
+
+.. minigallery:: cocross.datasets.make_star cocross.make_star
+   :add-heading: Examples that use make_star
+
+.. raw:: html
+
+    <div class="clearer"></div>

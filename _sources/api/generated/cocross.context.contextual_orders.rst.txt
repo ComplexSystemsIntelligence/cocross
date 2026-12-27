@@ -1,0 +1,15 @@
+﻿cocross.context.contextual\_orders
+==================================
+
+.. currentmodule:: cocross.context
+
+.. autofunction:: contextual_orders
+
+.. include:: /api/book_links/cocross.context.contextual_orders.rst
+
+.. minigallery:: cocross.context.contextual_orders cocross.contextual_orders
+   :add-heading: Examples that use contextual_orders
+
+.. raw:: html
+
+    <div class="clearer"></div>

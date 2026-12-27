@@ -1,0 +1,15 @@
+﻿cocross.mcdm.dematel
+====================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: dematel
+
+.. include:: /api/book_links/cocross.mcdm.dematel.rst
+
+.. minigallery:: cocross.mcdm.dematel cocross.dematel
+   :add-heading: Examples that use dematel
+
+.. raw:: html
+
+    <div class="clearer"></div>

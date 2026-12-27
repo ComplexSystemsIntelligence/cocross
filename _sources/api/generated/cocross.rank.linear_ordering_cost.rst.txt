@@ -1,0 +1,15 @@
+﻿cocross.rank.linear\_ordering\_cost
+===================================
+
+.. currentmodule:: cocross.rank
+
+.. autofunction:: linear_ordering_cost
+
+.. include:: /api/book_links/cocross.rank.linear_ordering_cost.rst
+
+.. minigallery:: cocross.rank.linear_ordering_cost cocross.linear_ordering_cost
+   :add-heading: Examples that use linear_ordering_cost
+
+.. raw:: html
+
+    <div class="clearer"></div>

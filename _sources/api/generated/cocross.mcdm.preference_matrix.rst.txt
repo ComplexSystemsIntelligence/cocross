@@ -1,0 +1,15 @@
+﻿cocross.mcdm.preference\_matrix
+===============================
+
+.. currentmodule:: cocross.mcdm
+
+.. autofunction:: preference_matrix
+
+.. include:: /api/book_links/cocross.mcdm.preference_matrix.rst
+
+.. minigallery:: cocross.mcdm.preference_matrix cocross.preference_matrix
+   :add-heading: Examples that use preference_matrix
+
+.. raw:: html
+
+    <div class="clearer"></div>

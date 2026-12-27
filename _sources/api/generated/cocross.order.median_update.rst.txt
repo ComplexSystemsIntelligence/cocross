@@ -1,0 +1,15 @@
+﻿cocross.order.median\_update
+============================
+
+.. currentmodule:: cocross.order
+
+.. autofunction:: median_update
+
+.. include:: /api/book_links/cocross.order.median_update.rst
+
+.. minigallery:: cocross.order.median_update cocross.median_update
+   :add-heading: Examples that use median_update
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.anomaly.element\_scores
+===============================
+
+.. currentmodule:: cocross.anomaly
+
+.. autofunction:: element_scores
+
+.. include:: /api/book_links/cocross.anomaly.element_scores.rst
+
+.. minigallery:: cocross.anomaly.element_scores cocross.element_scores
+   :add-heading: Examples that use element_scores
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,15 @@
+﻿cocross.context.derived\_relation
+=================================
+
+.. currentmodule:: cocross.context
+
+.. autofunction:: derived_relation
+
+.. include:: /api/book_links/cocross.context.derived_relation.rst
+
+.. minigallery:: cocross.context.derived_relation cocross.derived_relation
+   :add-heading: Examples that use derived_relation
+
+.. raw:: html
+
+    <div class="clearer"></div>
