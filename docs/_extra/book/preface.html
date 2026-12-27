@@ -36,9 +36,6 @@ another. A ranking agency scores universities on indicators, groups the
 indicators into areas, and repeats the exercise every year. A knowledge
 graph links products, components, materials, suppliers and markets in
 one web of typed relations. Each table on its own is easy to read once
-                                                                     
-
-                                                                     
 its rows and columns are put in a sensible order. The tables together
 are not, because a good order for one of them is rarely a good order
 for its neighbours, and the sets they share must be shown in one order
@@ -51,10 +48,13 @@ the blocks, bands and exceptions of every table at once, and the same
 orders can be cut into cells, read as rankings, or used to reveal where
 the data contradict themselves. The method grew out of a co-clustering
 algorithm for production flow analysis that the author published with
-Csaba Pigler and Ágnes Fogarassy-Vathy in 2016 [<a id="x2-1001"></a><a href="bibliography.html#cite.0@pigler:2016">1</a>]. That algorithm
+Csaba Pigler and Ágnes Fogarassy-Vathy in 2016 [<a id="x2-1001"></a><a href="#cite.0@pigler:2016">1</a>]. That algorithm
 handled a star: one central set and a few attribute tables around it. The
 <span class="ec-lmtt-10x-x-109">cocross</span> package generalises it to any schema of linked tables, with chains,
 cycles, one-mode tables such as design structure matrices, signed and
+                                                                     
+
+                                                                     
 uncertain link values, element weights, context tables that only nudge the
 order, anchors that point it towards a goal, and sequences of tables over
 time.
@@ -70,28 +70,28 @@ Extensions, deals with weights, signs and uncertainty, context tables, anchors a
 time, the cutting of orders into cells, rankings, multi-criteria decisions,
 the catalogue of views, and anomalies and tests. Part IV, Applications
 and evaluation, presents case studies and evaluates the method and its
-software. Section <a href="01-seeing-structure-by-ordering.html#x3-280001.11">1.11</a> draws this map chapter by chapter. Five appendices
-give an overview of the software (chapter <a href="a-software-overview.html#x18-500000A">A</a>), every function at a glance
-(chapter <a href="b-every-function-at-a-glance.html#x19-506000B">B</a>), the data and generators (chapter <a href="c-data-and-generators.html#x20-507000C">C</a>), the parameters of every
-function (chapter <a href="d-parameter-reference.html#x21-514000D">D</a>) and the proofs of the results that the chapters use
-(chapter <a href="e-proofs.html#x22-707000E">E</a>).
-                                                                     
-
-                                                                     
+software. Section <a href="#x3-280001.11">1.11</a> draws this map chapter by chapter. Five appendices
+give an overview of the software (chapter <a href="#x18-500000A">A</a>), every function at a glance
+(chapter <a href="#x19-506000B">B</a>), the data and generators (chapter <a href="#x20-507000C">C</a>), the parameters of every
+function (chapter <a href="#x21-514000D">D</a>) and the proofs of the results that the chapters use
+(chapter <a href="#x22-707000E">E</a>).
 </p><!-- l. 13 --><p class="noindent">
 </p>
 <h3 class="likesectionHead"><a id="x2-3000"></a>How to read the book</h3>
 <!-- l. 15 --><p class="noindent">The chapters are written to be read in order, but several shorter paths lead
 through them. A reader who wants to use the package on data of their own can
-read chapters <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a> and <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a>, skim chapters <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> and <a href="05-ordering-a-single-table.html#x7-1110005">5</a>, read chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>, and then go
+read chapters <a href="#x3-60001">1</a> and <a href="#x4-290002">2</a>, skim chapters <a href="#x6-790004">4</a> and <a href="#x7-1110005">5</a>, read chapter <a href="#x8-1610006">6</a>, and then go
 straight to the chapter of Part III that fits the question at hand, to the views of
-chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a> and to the case study closest to the data; chapter <a href="15-evaluation-limits-and-software-design.html#x17-47500015">15</a> tells
+chapter <a href="#x14-40200012">12</a> and to the case study closest to the data; chapter <a href="#x17-47500015">15</a> tells
 when to distrust the result. A reader interested in the theory will find
-the definitions in chapters <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a> and <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>, the algorithms in chapters <a href="05-ordering-a-single-table.html#x7-1110005">5</a> and <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>
-and the derivations in chapter <a href="e-proofs.html#x22-707000E">E</a>. Readers from ranking and decision
-analysis can follow chapters <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a>, <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>, <a href="10-orders-as-rankings.html#x12-33000010">10</a> and <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011">11</a>, and engineers who work
-with design structure and multiple-domain matrices chapters 1 to 3, <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>
-and <a href="09-from-orders-to-cells.html#x11-2890009">9</a>.
+the definitions in chapters <a href="#x5-600003">3</a> and <a href="#x6-790004">4</a>, the algorithms in chapters <a href="#x7-1110005">5</a> and <a href="#x8-1610006">6</a>
+and the derivations in chapter <a href="#x22-707000E">E</a>. Readers from ranking and decision
+analysis can follow chapters <a href="#x3-60001">1</a>, <a href="#x6-790004">4</a>, <a href="#x12-33000010">10</a> and <a href="#x13-36200011">11</a>, and engineers who work
+with design structure and multiple-domain matrices chapters 1 to 3, <a href="#x8-1610006">6</a>
+and <a href="#x11-2890009">9</a>.
+                                                                     
+
+                                                                     
 </p><!-- l. 17 --><p class="indent">   Every chapter follows the same plan. It opens with a short roadmap of what
 the reader will be able to do after it. The method chapters then start from a
 small example that can be checked by hand, drawn with the numbers written on
@@ -113,9 +113,6 @@ elements, a relation between two sets is a matrix
 values <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></math>,
 and the element weights of the row and column sets are
 <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>v</mi></mstyle></math> and
-                                                                     
-
-                                                                     
 <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>u</mi></mstyle></math>. An order of a
 set is written <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>π</mi></math> or
 <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>σ</mi></math> and the position
@@ -125,12 +122,15 @@ start at <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math
 code and at <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>
 in the hand-worked examples, and the text says which. Vectors are set in bold
 lower case and matrices in bold upper case. Small results are stated as equations
-in the text; longer derivations are collected in chapter <a href="e-proofs.html#x22-707000E">E</a>.
+in the text; longer derivations are collected in chapter <a href="#x22-707000E">E</a>.
 </p><!-- l. 23 --><p class="indent">   Algorithms are given in numbered boxes and the calls and parameters of the
 main functions in boxes of their own, so that a reader who only wants to
 use the package can skip the derivations. Hints for practice appear in
 orange boxes. Code is set in a typewriter font; listings are short, have
 been run, and are followed by their real output. In the drawings, the
+                                                                     
+
+                                                                     
 elements of the first set are dark circles and those of the second set rounded
 squares, crossings are marked by small vermilion dots, and the layer
 that has just been re-sorted is green, as in the views of the package.
@@ -140,7 +140,7 @@ exceptional entry and a void, so that the reader meets familiar numbers in new
 settings.
 </p><!-- l. 25 --><p class="indent">   Every number that is quoted from a computation, every computed
 figure and every worked example is produced by scripts in the repository
-that call the package (chapter <a href="a-software-overview.html#x18-500000A">A</a>); the book cannot disagree with the
+that call the package (chapter <a href="#x18-500000A">A</a>); the book cannot disagree with the
 software it describes. Several statements connect co-ordering to older
 methods: the barycentre update as an exact step of coordinate descent on a
 quadratic energy, reciprocal averaging and correspondence analysis, the
@@ -155,9 +155,9 @@ not.
 <!-- l. 29 --><p class="noindent">The co-ordering method started from the joint work with Csaba Pigler and
 Ágnes Fogarassy-Vathy, and several chapters build on papers written with
 colleagues: the multi-block clustering with Zsolt T. Kosztyán and András Telcs
-[<a id="x2-5001"></a><a href="bibliography.html#cite.0@kosztyan:2022">2</a>], the tool assignment problem with András Darányi, Tímea Czvetkó,
-Alex Kummer and Tamás Ruppert [<a id="x2-5002"></a><a href="bibliography.html#cite.0@daranyi:2023">3</a>], and the visualisation of rankings with
-Ádám Ipkovich and Károly Héberger [<a id="x2-5003"></a><a href="bibliography.html#cite.0@ipkovich:2021">4</a>]. The author thanks them, and the
+[<a id="x2-5001"></a><a href="#cite.0@kosztyan:2022">2</a>], the tool assignment problem with András Darányi, Tímea Czvetkó,
+Alex Kummer and Tamás Ruppert [<a id="x2-5002"></a><a href="#cite.0@daranyi:2023">3</a>], and the visualisation of rankings with
+Ádám Ipkovich and Károly Héberger [<a id="x2-5003"></a><a href="#cite.0@ipkovich:2021">4</a>]. The author thanks them, and the
 students and colleagues at the University of Pannonia whose questions shaped
 the presentation.
 </p><!-- l. 31 --><p class="indent">   The research was supported by the National Research, Development and
@@ -169,7 +169,7 @@ Abonyi
                                                                      
 </p>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webli1.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='index.html'><small>Previous</small>Title page</a><a class='next' href='01-seeing-structure-by-ordering.html'><small>Next</small>Seeing structure by ordering</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x2-2000'>How the book is organised</a></li><li><a href='#x2-3000'>How to read the book</a></li><li><a href='#x2-4000'>Conventions</a></li><li><a href='#x2-5000'>Acknowledgements</a></li></ul></nav></aside>

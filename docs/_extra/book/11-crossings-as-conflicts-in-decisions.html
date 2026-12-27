@@ -83,7 +83,7 @@ PROMETHEE with a table of alternatives against alternatives, and quality
 function deployment with a chain of tables from customer needs through
 engineering characteristics to parts and processes. In the language of this book,
 all of these are relations between entity sets, and a decision model is a schema
-(chapter <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a>).
+(chapter <a href="#x4-290002">2</a>).
 </p><!-- l. 30 --><p class="indent">   The methods reduce the tables to one number per alternative, and in doing so
 they hide the disagreement that the tables contain. Two criteria that order the
 offers in opposite directions, two stakeholders who weigh the criteria
@@ -224,7 +224,7 @@ alternative).
 </div>
 <h3 class="sectionHead"><span class="titlemark">11.3   </span> <a id="x13-36500011.3"></a>Pairwise comparisons and priorities: AHP</h3>
 <!-- l. 136 --><p class="noindent">Weights are hard to state directly, and the analytic hierarchy process of Saaty
-[<a id="x13-365001"></a><a href="bibliography.html#cite.0@saaty:1977">79</a>, <a id="x13-365002"></a><a href="bibliography.html#cite.0@saaty:1990">80</a>] asks for something easier: for every pair of criteria, how many times more
+[<a id="x13-365001"></a><a href="#cite.0@saaty:1977">79</a>, <a id="x13-365002"></a><a href="#cite.0@saaty:1990">80</a>] asks for something easier: for every pair of criteria, how many times more
 important is the first than the second? The answers are given on a scale from 1
 (equally important) to 9 (extremely more important), with the reciprocal values
 for the reverse direction (table <a href="#x13-365003r2">11.2</a>). They fill a positive reciprocal matrix
@@ -292,7 +292,7 @@ the principal eigenvector, </p><table class="equation"><tr><td>
 again and rescaling it to sum one. From equal weights, one multiplication gives the row
 sums of <!-- l. 198 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math>,
 which rescale to 0.446, 0.29, 0.171 and 0.093, already near the eigenvector 0.467,
-0.277, 0.16, 0.095. The geometric-mean method of Crawford and Williams [<a id="x13-365006"></a><a href="bibliography.html#cite.0@crawford:1985">81</a>]
+0.277, 0.16, 0.095. The geometric-mean method of Crawford and Williams [<a id="x13-365006"></a><a href="#cite.0@crawford:1985">81</a>]
 takes the geometric mean of every row and rescales: the row of price gives
 <!-- l. 198 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">⋅</mo><mn>2</mn> <mo class="MathClass-bin" stretchy="false">⋅</mo><mn>3</mn> <mo class="MathClass-bin" stretchy="false">⋅</mo><mn>4</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>4</mn></mrow></msup> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2.213</mn></mrow></math>, and
 dividing the four row means by their sum 4.741 gives the priorities in fig. <a href="#x13-365004r2">11.2</a>. It
@@ -470,7 +470,7 @@ multiplies the levels and returns the global priorities of the last level.
 </p>
 </div>
 <h3 class="sectionHead"><span class="titlemark">11.5   </span> <a id="x13-36700011.5"></a>Feedback between clusters: ANP</h3>
-<!-- l. 299 --><p class="noindent">The analytic network process [<a id="x13-367001"></a><a href="bibliography.html#cite.0@saaty:2004">82</a>] drops the assumption that influence flows only
+<!-- l. 299 --><p class="noindent">The analytic network process [<a id="x13-367001"></a><a href="#cite.0@saaty:2004">82</a>] drops the assumption that influence flows only
 downwards. Its elements are grouped in clusters, and any cluster may influence
 any other, itself included. The purchase becomes a network with two clusters,
 the criteria and the offers, and influence in both directions. The offers
@@ -573,7 +573,7 @@ one set per cluster and one relation per block, here two parallel relations
 between the same two sets; inner dependence within a cluster becomes a
 one-mode relation, and feedback among three or more clusters makes
 the schema a cycle or a general graph, which co-ordering handles as in
-chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>.
+chapter <a href="#x8-1610006">6</a>.
 </p>
 <div class="box apibox">
 <!-- l. 385 --><p class="noindent"><span class="ec-lmtk-10x-x-109">mcdm.<a class="api" href="../api/generated/cocross.mcdm.anp_limit_priorities.html" title="cocross.mcdm.anp_limit_priorities in the API reference">anp_limit_priorities</a>(clusters, blocks, cluster_weights=None,
@@ -597,7 +597,7 @@ role.
 <h3 class="sectionHead"><span class="titlemark">11.6   </span> <a id="x13-36800011.6"></a>Cause and effect among factors: DEMATEL</h3>
 <!-- l. 391 --><p class="noindent">DEMATEL (decision making trial and evaluation laboratory) looks at a
 different question: not which alternative is best, but which of several
-interrelated factors are causes and which are effects [<a id="x13-368001"></a><a href="bibliography.html#cite.0@si:2018">83</a>]. Experts rate
+interrelated factors are causes and which are effects [<a id="x13-368001"></a><a href="#cite.0@si:2018">83</a>]. Experts rate
 the direct influence of every factor on every other on a scale from 0
 (none) to 4 (very strong), which gives a square direct influence matrix
 <!-- l. 391 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math>.
@@ -696,7 +696,7 @@ factor.
 </p>
 </div>
 <h3 class="sectionHead"><span class="titlemark">11.7   </span> <a id="x13-36900011.7"></a>Outranking by pairwise preferences: PROMETHEE</h3>
-<!-- l. 464 --><p class="noindent">PROMETHEE [<a id="x13-369001"></a><a href="bibliography.html#cite.0@brans:1985">84</a>] compares the alternatives in pairs, criterion by
+<!-- l. 464 --><p class="noindent">PROMETHEE [<a id="x13-369001"></a><a href="#cite.0@brans:1985">84</a>] compares the alternatives in pairs, criterion by
 criterion, instead of scoring each alternative on its own. For a criterion
 <!-- l. 464 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> and two
 alternatives <!-- l. 464 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi></mrow></math>,
@@ -836,7 +836,7 @@ largest Kendall distance between any two of the six rankings is 4 of the 66 pair
 and the first place goes to one of O06, O10, depending on the function. The
 choice of function matters less than the weights, but it decides close calls, and the
 close calls are often what the decision maker cares about. Mareschal
-and Brans [<a id="x13-369020"></a><a href="bibliography.html#cite.0@mareschal:1988">85</a>] complement the flows with the GAIA plane, a projection
+and Brans [<a id="x13-369020"></a><a href="#cite.0@mareschal:1988">85</a>] complement the flows with the GAIA plane, a projection
 of the alternatives and criteria that shows which criteria pull in which
 direction; the conflict maps of section <a href="#x13-37300011.11">11.11</a> give a related picture through
 crossings.
@@ -857,7 +857,7 @@ Returns <span class="ec-lmtt-10x-x-109">phi_plus</span>, <span class="ec-lmtt-10
 </p>
 </div>
 <h3 class="sectionHead"><span class="titlemark">11.8   </span> <a id="x13-37000011.8"></a>Distance to the ideal: TOPSIS</h3>
-<!-- l. 552 --><p class="noindent">TOPSIS [<a id="x13-370001"></a><a href="bibliography.html#cite.0@hwang:1981">86</a>] ranks alternatives by their distance to an ideal and an anti-ideal alternative.
+<!-- l. 552 --><p class="noindent">TOPSIS [<a id="x13-370001"></a><a href="#cite.0@hwang:1981">86</a>] ranks alternatives by their distance to an ideal and an anti-ideal alternative.
 It normalises every column by its Euclidean length, multiplies it by its weight,
                                                                      
 
@@ -924,7 +924,7 @@ alternative.
 </div>
 <h3 class="sectionHead"><span class="titlemark">11.9   </span> <a id="x13-37100011.9"></a>The house of quality: QFD</h3>
 <!-- l. 584 --><p class="noindent">Quality function deployment translates what customers want into what engineers
-design [<a id="x13-371001"></a><a href="bibliography.html#cite.0@chan:2002">30</a>, <a id="x13-371002"></a><a href="bibliography.html#cite.0@akao:1990">87</a>]. Its central table, the house of quality, lists the customer needs in
+design [<a id="x13-371001"></a><a href="#cite.0@chan:2002">30</a>, <a id="x13-371002"></a><a href="#cite.0@akao:1990">87</a>]. Its central table, the house of quality, lists the customer needs in
 rows with their importance, the engineering characteristics in columns, and in
 every entry how strongly a characteristic serves a need, conventionally on the
 scale 9 (strong), 3 (medium), 1 (weak) and 0 (none). A triangular roof above the
@@ -988,7 +988,7 @@ house after house:
 other three parts are almost equal. <a class="api" href="../api/generated/cocross.mcdm.qfd_houses.html" title="cocross.mcdm.qfd_houses in the API reference"><span class="ec-lmtt-10x-x-109">qfd_houses</span></a> turns the chain into a
 schema: the houses are the core relations of a chain of sets, and the roof
 is a signed one-mode relation on the characteristics with the context
-role. Section <a href="#x13-37600011.14">11.14</a> co-orders such a chain, and chapter <a href="14-case-studies.html#x16-44200014">14</a> follows a
+role. Section <a href="#x13-37600011.14">11.14</a> co-orders such a chain, and chapter <a href="#x16-44200014">14</a> follows a
 requirement–function–component–test chain with a house of quality at its
 head.
 </p>
@@ -1171,7 +1171,7 @@ are scaled; it depends only on the two orders that the criteria induce. For crit
 <mstyle class="label" id="x13-373002r11"></mstyle><!-- endlabel --><msub><mrow><mi>K</mi></mrow><mrow><mi mathvariant="italic">kl</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>#</mi><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">{</mo><mrow><mo class="MathClass-open" stretchy="false">{</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-punc" stretchy="false">:</mo><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><msub><mrow><mi>g</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>a</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>g</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>b</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><msub><mrow><mi>g</mi></mrow><mrow><mi>l</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>a</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>g</mi></mrow><mrow><mi>l</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>b</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow> <mo class="MathClass-rel" stretchy="false">&lt;</mo> <mn>0</mn></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">}</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo>
 </mrow></math></td><td class="eq-no">(11.11)</td></tr></table>
 <!-- l. 721 --><p class="indent">   the number of discordant pairs of alternatives, which is the Kendall distance
-between the two rankings (chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a>); ties on either criterion are not conflicts. The
+between the two rankings (chapter <a href="#x12-33000010">10</a>); ties on either criterion are not conflicts. The
 matrix <!-- l. 721 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>K</mi></mstyle></math>
 is the conflict matrix of the decision problem. For the four offers it is the
 matrix on the right of fig. <a href="#x13-373001r14">11.14</a>: price conflicts with throughput on all 6
@@ -1238,7 +1238,7 @@ Dark cells are strong trade-offs.</span> </span></figcaption><!-- tex4ht:label?:
 </figure>
 <!-- l. 754 --><p class="indent">   A conflict map is the conflict matrix with its criteria ordered so that criteria
 that agree sit together, which makes the blocks of mutual conflict visible
-(chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a>). Figure <a href="#x13-373016r15">11.15</a> shows it for a larger purchase decision: 20 offers
+(chapter <a href="#x14-40200012">12</a>). Figure <a href="#x13-373016r15">11.15</a> shows it for a larger purchase decision: 20 offers
 judged on 8 criteria, generated so that better machines are also dearer to buy
 and to run, while delivery time, service and warranty vary independently. The
 cost-like criteria, price and running cost, form one block, the performance criteria
@@ -1365,7 +1365,7 @@ strong on them. The orders are not rankings. The order of the offers says
 which offers are alike in the eyes of the criteria and stakeholders next
 to them, not which is best; a ranking needs weights, and a ranking of
 the offers for a particular stakeholder can be imposed with an anchor
-(chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>).
+(chapter <a href="#x10-2490008">8</a>).
 </p>
 <figure class="figure">
 <!-- l. 814 --><p class="noindent"><img alt="Figure 11.18" class="exfig" src="figures/ch11_chain.png"/> <a id="x13-374014r18"></a>
@@ -1428,8 +1428,8 @@ usual criterion of PROMETHEE. The ranking with the fewest weighted crossings min
 the total cost <!-- l. 828 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
 <!-- nolimits --></mrow><mrow><mi>a</mi><mstyle class="text"><mtext> before </mtext></mstyle><mi>b</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">ab</mi></mrow></msub></mrow></math>
 over all orders: a linear ordering problem, the same problem as the one-sided
-crossing minimisation of chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> and the weighted Kemeny ranking of
-chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a> with the criteria as judges. Its optimum is the ranking that
+crossing minimisation of chapter <a href="#x6-790004">4</a> and the weighted Kemeny ranking of
+chapter <a href="#x12-33000010">10</a> with the criteria as judges. Its optimum is the ranking that
 contradicts the weighted criteria least.
 </p><!-- l. 830 --><p class="indent">   PROMETHEE II does not solve this problem; it applies a heuristic to it. Write
 <!-- l. 830 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ab</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">ab</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">ba</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>π</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>b</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>a</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mi>π</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> for the net
@@ -1448,7 +1448,7 @@ rather than after it. By eq. (<a href="#x13-369004r9">11.9</a>), </p><table cla
 the net cost matrix: an alternative goes early when placing it early is
 cheap on average against all others. This is the row-sum heuristic of
 the linear ordering problem, the analogue of the Borda count among
-rank aggregation methods (chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a>). The identity does not depend
+rank aggregation methods (chapter <a href="#x12-33000010">10</a>). The identity does not depend
 on the preference function: with graded preferences the costs become
 <!-- l. 834 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">ab</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>π</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>b</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>a</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> with the
 graded <!-- l. 834 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>π</mi></math>,
@@ -1457,7 +1457,7 @@ row-sum order is optimal when the net preferences are additive,
 <!-- l. 834 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mi>π</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>b</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>a</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>s</mi></mrow><mrow><mi>a</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>b</mi></mrow></msub></mrow></math> for some
 scores <!-- l. 834 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>,
 and it can miss the optimum otherwise, above all when the weighted majorities
-contain cycles (chapter <a href="e-proofs.html#x22-707000E">E</a>).
+contain cycles (chapter <a href="#x22-707000E">E</a>).
 </p>
 <figure class="figure">
 <!-- l. 837 --><p class="noindent"><img alt="Figure 11.19" src="main_web99x.svg"/>
@@ -1582,7 +1582,7 @@ realise those characteristics and the processes that make the parts end up in
 corresponding positions. The roof enters as a signed one-mode relation with the
 context role. Its positive entries pull characteristics with synergies together, its
 negative entries push conflicting characteristics apart by the mirror rule of
-chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>, and the context coupling (0.5 by default) keeps it from overriding the
+chapter <a href="#x9-2150007">7</a>, and the context coupling (0.5 by default) keeps it from overriding the
 houses.
 </p>
 <figure class="figure">
@@ -1610,8 +1610,8 @@ put the most important needs and characteristics first, the importance
 propagated by <a class="api" href="../api/generated/cocross.mcdm.qfd_propagate.html" title="cocross.mcdm.qfd_propagate in the API reference"><span class="ec-lmtt-10x-x-109">qfd_propagate</span></a> can be used as an anchor of every
 set, <span class="ec-lmtt-10x-x-109">schema.anchor("characteristic", target=-importance[1],
 strength=0.5)</span>, which pulls the order towards decreasing importance while the
-houses keep their blocks as far as the anchor strength allows (chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>).
-Chapter <a href="14-case-studies.html#x16-44200014">14</a> applies both to a traceability chain from requirements to
+houses keep their blocks as far as the anchor strength allows (chapter <a href="#x10-2490008">8</a>).
+Chapter <a href="#x16-44200014">14</a> applies both to a traceability chain from requirements to
 tests.
 </p>
 <h3 class="sectionHead"><span class="titlemark">11.15   </span> <a id="x13-37700011.15"></a>DEMATEL as a signed one-mode table</h3>
@@ -1619,7 +1619,7 @@ tests.
 of DEMATEL is a one-mode table: factors against the same factors. It can be
 read in two ways, and both are crossing problems. Its symmetric part says which
 factors influence each other strongly in either direction; co-ordering the table as a
-one-mode relation (chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a>), after the usual threshold that keeps only the total
+one-mode relation (chapter <a href="#x8-1610006">6</a>), after the usual threshold that keeps only the total
 relations above their mean, places such factors next to each other and reveals
 groups of mutually reinforcing barriers. Its antisymmetric part, the net influence
 <!-- l. 922 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>N</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>T</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><msup><mrow><mstyle mathvariant="bold"><mi>T</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></mrow></math>, is a signed
@@ -1655,7 +1655,7 @@ row-sum heuristic, exactly as for PROMETHEE: the relation of factor
 </mrow></math></td><td class="eq-no">(11.15)</td></tr></table>
 <!-- l. 928 --><p class="indent">   the negative row sum of the net cost matrix, so sorting by decreasing
 <!-- l. 928 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>D</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>R</mi></mrow></math> sorts
-by increasing row sums (chapter <a href="e-proofs.html#x22-707000E">E</a>). For the four barriers the two orders differ
+by increasing row sums (chapter <a href="#x22-707000E">E</a>). For the four barriers the two orders differ
 already. The relation orders them skills, maintenance, scrap, downtime
 (<!-- l. 928 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>D</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>R</mi></mrow></math> of
 <!-- l. 928 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math>0.912 for scrap
@@ -2401,7 +2401,7 @@ the groups’ own winners differ. Even within one group’s weights the
 net-flow ranking and the least contradictory ranking differ in six pairs,
 among them the first place, because the weighted preferences are far from
 additive there. Those pairs, together with the trade-off pairs above, are the
-agenda of the debate. Chapter <a href="14-case-studies.html#x16-44200014">14</a> applies the same tools to a university
+agenda of the debate. Chapter <a href="#x16-44200014">14</a> applies the same tools to a university
 ranking.
 </p>
 <div class="box summarybox">
@@ -2440,7 +2440,7 @@ ranking.
      the least contradictory order.</li></ul>
 </div>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webch11.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='10-orders-as-rankings.html'><small>Previous</small>Orders as rankings</a><a class='next' href='12-a-catalogue-of-views.html'><small>Next</small>A catalogue of views</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x13-36300011.1'>11.1 Decision problems are linked tables</a></li><li><a href='#x13-36400011.2'>11.2 Normalising and weighting a decision matrix</a></li><li><a href='#x13-36500011.3'>11.3 Pairwise comparisons and priorities: AHP</a></li><li><a href='#x13-36600011.4'>11.4 A hierarchy of local priorities</a></li><li><a href='#x13-36700011.5'>11.5 Feedback between clusters: ANP</a></li><li><a href='#x13-36800011.6'>11.6 Cause and effect among factors: DEMATEL</a></li><li><a href='#x13-36900011.7'>11.7 Outranking by pairwise preferences: PROMETHEE</a></li><li><a href='#x13-37000011.8'>11.8 Distance to the ideal: TOPSIS</a></li><li><a href='#x13-37100011.9'>11.9 The house of quality: QFD</a></li><li><a href='#x13-37200011.10'>11.10 Decision models as schemas</a></li><li><a href='#x13-37300011.11'>11.11 Crossings between criteria are trade-offs</a></li><li><a href='#x13-37400011.12'>11.12 Stakeholders, criteria and alternatives as a decision chain</a></li><li><a href='#x13-37500011.13'>11.13 PROMETHEE ranks by a row-sum heuristic of a linear ordering

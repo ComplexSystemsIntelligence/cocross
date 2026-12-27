@@ -131,7 +131,7 @@ columns is a pair on which the two rankings disagree.</span> </span></figcaption
 <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math> points for a
 first place, <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>2</mn></mrow></math>
 for a second and so on, and averages the points over the judges; the consensus
-sorts the items by their mean points. In the notation of chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> the Borda
+sorts the items by their mean points. In the notation of chapter <a href="#x6-790004">4</a> the Borda
 score is the mean position, the barycentre of the item over the judges,
 </p><table class="equation"><tr><td>
 <!-- l. 57 --><p class="indent">
@@ -198,7 +198,7 @@ to <!-- l. 71 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathM
 and beats every other item, so B is the <span class="ec-lmri-10x-x-109">Condorcet winner</span>: it wins every pairwise
 majority vote. Borda’s choice of A is the classical failure of positional methods,
 analysed by Saari, who showed that pairwise and positional rules can disagree for
-every number of items [<a id="x12-334001"></a><a href="bibliography.html#cite.0@saari:1996">74</a>]. Lower down, the graph has a cycle: C beats D
+every number of items [<a id="x12-334001"></a><a href="#cite.0@saari:1996">74</a>]. Lower down, the graph has a cycle: C beats D
 (<!-- l. 71 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math> to
 <!-- l. 71 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math>), D beats
 E (<!-- l. 71 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math> to
@@ -220,7 +220,7 @@ judges who put the row item before the column item; bold entries are majorities.
 majorities dark, narrow ones light, and the cycle among C, D and E in vermilion.</span> </span></figcaption><!-- tex4ht:label?: x12-334002r3  -->
 </figure>
 <!-- l. 78 --><p class="indent"> <span class="ec-lmri-10x-x-109">Copeland’s method </span>counts, for every item, the pairwise
-majorities it wins minus those it loses [<a id="x12-334003"></a><a href="bibliography.html#cite.0@saari:1996">74</a>]. B wins all five
+majorities it wins minus those it loses [<a id="x12-334003"></a><a href="#cite.0@saari:1996">74</a>]. B wins all five
 (<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>5</mn></math>), A wins four and loses
 one (<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math>); C and D each win
 two and lose three (<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>),
@@ -229,7 +229,7 @@ The cycle shows up as ties, which the Borda score breaks, and the result is
 BADCEF. Copeland always puts a Condorcet winner first, but it uses only the
 direction of each majority, not its size.
 </p><!-- l. 80 --><p class="indent"> <span class="ec-lmri-10x-x-109">MC4</span>, one of the Markov chain methods of Dwork, Kumar, Naor and
-Sivakumar [<a id="x12-334004"></a><a href="bibliography.html#cite.0@dwork:2001">75</a>], turns the majority graph into a random walk. From the
+Sivakumar [<a id="x12-334004"></a><a href="#cite.0@dwork:2001">75</a>], turns the majority graph into a random walk. From the
 current item, pick another item uniformly at random and move to it if a
 majority prefers it; otherwise stay. Items that beat many others are hard to
 leave, so the walk spends most of its time on them, and the stationary
@@ -244,7 +244,7 @@ unique stationary distribution; Dwork and co-authors’ original chain has none,
 which is noted in the API. The order is BACDEF.
 </p><!-- l. 82 --><p class="indent"> <span class="ec-lmri-10x-x-109">Kemeny’s rule </span>chooses the ranking that disagrees with the judges as rarely as
 possible, counting one disagreement for every judge and every pair that the judge
-orders the other way [<a id="x12-334005"></a><a href="bibliography.html#cite.0@young:1978">76</a>]. Young and Levenglick characterised it as the only rule
+orders the other way [<a id="x12-334005"></a><a href="#cite.0@young:1978">76</a>]. Young and Levenglick characterised it as the only rule
 that is neutral, consistent and Condorcet: it extends majority rule to rankings. With
 <!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">ab</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>P</mi></mrow><mrow><mi mathvariant="italic">ba</mi></mrow></msub></mrow></math> the number of
 judges who put <!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi></math>
@@ -256,7 +256,7 @@ is </p><table class="equation"><tr><td>
 <mstyle class="label" id="x12-334006r2"></mstyle><!-- endlabel --><mi>K</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>π</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mo> ∑</mo>
 </mrow><mrow><mi>a</mi><mstyle class="text"><mtext> before </mtext></mstyle><mi>b</mi><mstyle class="text"><mtext> in </mtext></mstyle><mi>π</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">ab</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo>
 </mrow></math></td><td class="eq-no">(10.2)</td></tr></table>
-<!-- l. 86 --><p class="indent">   which is a linear ordering problem [<a id="x12-334007"></a><a href="bibliography.html#cite.0@marti:2011">36</a>]. Every pair costs at least its minority,
+<!-- l. 86 --><p class="indent">   which is a linear ordering problem [<a id="x12-334007"></a><a href="#cite.0@marti:2011">36</a>]. Every pair costs at least its minority,
 <!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>P</mi></mrow><mrow><mi mathvariant="italic">ab</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>P</mi></mrow><mrow><mi mathvariant="italic">ba</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>, so no ranking of the
 example costs less than <!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>18</mn></mrow></math>;
 a ranking reaches this bound only when it follows every majority,
@@ -268,9 +268,9 @@ programming over subsets up to twelve items (<span class="ec-lmtt-10x-x-109">ran
 and by adjacent swaps and insertions from the Borda order above that
 (<span class="ec-lmtt-10x-x-109">rank.<a class="api" href="../api/generated/cocross.rank.kemeny_refine.html" title="cocross.rank.kemeny_refine in the API reference">kemeny_refine</a></span>).
 </p><!-- l. 88 --><p class="indent"> <span class="ec-lmri-10x-x-109">SerialRank </span>of Fogel, d’Aspremont and Vojnovic reads the comparisons as a
-similarity [<a id="x12-334008"></a><a href="bibliography.html#cite.0@fogel:2014">77</a>]. Two items are similar when they win and lose against the same other
+similarity [<a id="x12-334008"></a><a href="#cite.0@fogel:2014">77</a>]. Two items are similar when they win and lose against the same other
 items; the similarity of their comparison records is a symmetric, non-negative
-matrix, and its spectral seriation (chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a>) orders the items along a line, which
+matrix, and its spectral seriation (chapter <a href="#x7-1110005">5</a>) orders the items along a line, which
 is then oriented by the share of wins. In the example B and A have the highest
 scores (<!-- l. 88 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.67</mn></mrow></math>
 and <!-- l. 88 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.46</mn></mrow></math>)
@@ -303,7 +303,7 @@ the Kemeny ranking and the distance to every judge; <span class="ec-lmtt-10x-x-1
 rank aggregation to the rest of the book. Draw two rankings as two columns and
 link every item to itself. Two links cross exactly when the two rankings order the
 pair differently, so the number of crossings is the Kendall distance between the
-rankings [<a id="x12-335001"></a><a href="bibliography.html#cite.0@kendall:1938">47</a>]. Figure <a href="#x12-335002r4">10.4</a>(a) draws judges J1 and J3 this way: their links cross
+rankings [<a id="x12-335001"></a><a href="#cite.0@kendall:1938">47</a>]. Figure <a href="#x12-335002r4">10.4</a>(a) draws judges J1 and J3 this way: their links cross
 <!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>7</mn></math> times, and the
 Kendall distance is <!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>7</mn></math>.
 The bump chart of fig. <a href="#x12-332002r2">10.2</a> is a chain of such drawings.
@@ -330,10 +330,10 @@ round from the judge, as panel (b) shows for judge J1 against the Kemeny order:
 crossings, the three pairs on which J1 disagrees with the consensus. The crossings
 of all judge relations together are therefore the Kemeny cost of the item order.
 This is the coloured one-sided crossing problem of Biedl, Brandenburg and Deng,
-in which only crossings of links of the same colour count [<a id="x12-335003"></a><a href="bibliography.html#cite.0@biedl:2006">39</a>]. The barycentre of
+in which only crossings of links of the same colour count [<a id="x12-335003"></a><a href="#cite.0@biedl:2006">39</a>]. The barycentre of
 an item over all relations is its mean place, so the barycentre heuristic of
-chapter <a href="06-co-ordering-many-tables.html#x8-1610006">6</a> is the Borda count, and the median heuristic is the median rank
-(chapter <a href="e-proofs.html#x22-707000E">E</a>).
+chapter <a href="#x8-1610006">6</a> is the Borda count, and the median heuristic is the median rank
+(chapter <a href="#x22-707000E">E</a>).
 </p><!-- l. 128 --><p class="indent">   Figure <a href="#x12-335004r5">10.5</a> shows the same construction as one table: the item
 <!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math>
 place table counts how many judges put each item in each place, and
@@ -418,7 +418,7 @@ the size of every place difference, so a judge who puts B fourth costs B
 more than a narrow pairwise defeat would; pairwise methods count only
 who wins each pair. Saari’s analysis shows that the two families can
 disagree on any profile with three or more items, and that Borda is the
-positional rule that disagrees least with the pairwise majorities [<a id="x12-336003"></a><a href="bibliography.html#cite.0@saari:1996">74</a>]. The
+positional rule that disagrees least with the pairwise majorities [<a id="x12-336003"></a><a href="#cite.0@saari:1996">74</a>]. The
 second is cycles. Where majorities form a cycle, as C, D and E do, every
 pairwise method must break it, and each breaks it differently: Copeland by
 Borda ties, MC4 by the time its walk spends on each item, Kemeny by
@@ -464,7 +464,7 @@ for comparison; (b) Kemeny cost above the best ranking of each profile.</span> <
 <h3 class="sectionHead"><span class="titlemark">10.7   </span> <a id="x12-33700010.7"></a>Rankings from incomplete comparisons</h3>
 <!-- l. 162 --><p class="noindent">Some rankings start from pairwise comparisons rather than from complete orders:
 matches between teams, preferences of a panel, the comparison matrices of the
-analytic hierarchy process of chapter <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011">11</a>. Often not every pair is compared, and
+analytic hierarchy process of chapter <a href="#x13-36200011">11</a>. Often not every pair is compared, and
 some comparisons are wrong. <span class="ec-lmtt-10x-x-109">rank.<a class="api" href="../api/generated/cocross.rank.serialrank.html" title="cocross.rank.serialrank in the API reference">serialrank</a>(pairwise)</span> takes a matrix with
 <!-- l. 162 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math> when the row item
 beat the column item, <!-- l. 162 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
@@ -498,7 +498,7 @@ the diagonal.</span> </span></figcaption><!-- tex4ht:label?: x12-337001r8  -->
 </figure>
 <h3 class="sectionHead"><span class="titlemark">10.8   </span> <a id="x12-33800010.8"></a>Rank intervals</h3>
 <!-- l. 173 --><p class="noindent">A ranking printed as a list of places suggests a precision the data rarely have.
-The rank intervals of chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> show it honestly: perturb the link values,
+The rank intervals of chapter <a href="#x9-2150007">7</a> show it honestly: perturb the link values,
 co-order again, and report for every element the range of places it takes. Two
 elements whose intervals overlap widely should not be called better and worse,
 and a headline about a university that moved up three places means little if its
@@ -541,16 +541,16 @@ fifth to the ninety-fifth percentile of the places, the dot marks the median pla
 <h3 class="sectionHead"><span class="titlemark">10.9   </span> <a id="x12-33900010.9"></a>Leagues</h3>
 <!-- l. 184 --><p class="noindent">Leagues are the coarse version of the same idea. Instead of asking for the place of
 every element, they ask which elements are comparable at all. The cells of
-chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>, cut along a ranking, are groups of consecutive elements with similar
+chapter <a href="#x11-2890009">9</a>, cut along a ranking, are groups of consecutive elements with similar
 profiles; the order of the cells is the ranking of the leagues and the order within a
 cell the ranking within the league. <span class="ec-lmtt-10x-x-109">rank.<a class="api" href="../api/generated/cocross.rank.leagues.html" title="cocross.rank.leagues in the API reference">leagues</a>(cells, model, reference)</span>
 turns a segmentation into such a table, with league, place in the league and
 overall place. Leagues are the order-based counterpart of joint ranking and
-clustering in heterogeneous networks, such as RankClus and NetClus [<a id="x12-339001"></a><a href="bibliography.html#cite.0@sun:2009b">18</a>,
-<a id="x12-339002"></a><a href="bibliography.html#cite.0@sun:2009a">60</a>].
+clustering in heterogeneous networks, such as RankClus and NetClus [<a id="x12-339001"></a><a href="#cite.0@sun:2009b">18</a>,
+<a id="x12-339002"></a><a href="#cite.0@sun:2009a">60</a>].
 </p><!-- l. 186 --><p class="indent">   Figure <a href="#x12-339003r10">10.10</a> ranks the universities by their mean indicator value and cuts this
 ranking with the mean squared residue objective, since the indicator values are real
-numbers without zeros (section <a href="09-from-orders-to-cells.html#x11-2920009.3">9.3</a>), with at least four universities per league. The
+numbers without zeros (section <a href="#x11-2920009.3">9.3</a>), with at least four universities per league. The
 cut gives <!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>8</mn></math>
 leagues of sizes 12, 7, 6, 4, 9, 7, 6, 9. Panel (b) shows the mean profile of every
 league: the leagues fall steadily in their mean value, but their profiles differ in
@@ -576,7 +576,7 @@ league, in hundredths.</span> </span></figcaption><!-- tex4ht:label?: x12-339003
 <!-- l. 195 --><p class="noindent">Two rankings are compared by the number of pairs they order differently, the
 Kendall distance, which is again a crossing count. The sum of ranking differences
 of Héberger compares many rankings with one reference by the sum of the
-absolute differences of places [<a id="x12-340001"></a><a href="bibliography.html#cite.0@heberger:2010">78</a>]. The reference is often the mean or median over
+absolute differences of places [<a id="x12-340001"></a><a href="#cite.0@heberger:2010">78</a>]. The reference is often the mean or median over
 all rankings, a consensus that does not favour any single one. SRD is normalised
 by its largest possible value, so that it runs from zero (identical) to one hundred
 (reversed), and it is validated against the distribution of the same sum for
@@ -625,11 +625,11 @@ line an alternative; only neighbouring axes are compared by the eye, so two
 criteria that rank the alternatives similarly should be neighbours, and
 the trade-offs should appear between neighbours only once. Ipkovich,
 Héberger and Abonyi ordered the axes by SRD so that neighbouring axes
-cross little [<a id="x12-341001"></a><a href="bibliography.html#cite.0@ipkovich:2021">4</a>]. With crossings the problem is a shortest Hamiltonian
+cross little [<a id="x12-341001"></a><a href="#cite.0@ipkovich:2021">4</a>]. With crossings the problem is a shortest Hamiltonian
 path through the conflict matrix of the criteria, whose entries count the
 alternatives’ line crossings between two axes. <span class="ec-lmtt-10x-x-109">mcdm.<a class="api" href="../api/generated/cocross.mcdm.axis_order.html" title="cocross.mcdm.axis_order in the API reference">axis_order</a></span> solves it
 exactly up to twelve criteria by the Held–Karp dynamic programme and by
-2-opt search above that; chapter <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011">11</a> uses the conflict matrix for decision
+2-opt search above that; chapter <a href="#x13-36200011">11</a> uses the conflict matrix for decision
 problems.
 </p><!-- l. 210 --><p class="indent">   Figure <a href="#x12-341002r12">10.12</a> draws the twenty best universities on the
 <!-- l. 210 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>9</mn></math>
@@ -643,7 +643,7 @@ indicators that agree, such as the publication counts, next to each other at one
 end and the industry indicator, which conflicts with most others, at the other
 end, so the eye sees one gradient and one trade-off instead of a tangle in
 every gap. In a co-ordered schema the same question arises one level
-up: when the sets are drawn as parallel lists (chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a>), the order of
+up: when the sets are drawn as parallel lists (chapter <a href="#x14-40200012">12</a>), the order of
 the sets can be chosen to keep the crossings between neighbouring sets
                                                                      
 
@@ -1125,7 +1125,7 @@ to the ninety-fifth percentile of the places, dots at the median place.</span> <
 <h4 class="subsectionHead"><span class="titlemark">10.13.9   </span> <a id="x12-36100010.13.9"></a>What next</h4>
 <!-- l. 248 --><p class="noindent">Report a ranking with its intervals or its leagues, never as bare places, and check
 every single indicator against the consensus with SRD before using it
-alone. Chapter <a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011">11</a> turns the conflicts between indicators into a decision
+alone. Chapter <a href="#x13-36200011">11</a> turns the conflicts between indicators into a decision
 problem.
 </p>
 <div class="box summarybox">
@@ -1159,7 +1159,7 @@ problem.
      and the order of axes is a shortest path through the conflict matrix.</li></ul>
 </div>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webch10.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='09-from-orders-to-cells.html'><small>Previous</small>From orders to cells</a><a class='next' href='11-crossings-as-conflicts-in-decisions.html'><small>Next</small>Crossings as conflicts in decisions</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x12-33100010.1'>10.1 An order is not yet a ranking</a></li><li><a href='#x12-33200010.2'>10.2 Five judges, six items</a></li><li><a href='#x12-33300010.3'>10.3 Positional methods: Borda and the median rank</a></li><li><a href='#x12-33400010.4'>10.4 Pairwise methods: Copeland, MC4, Kemeny and SerialRank</a></li><li><a href='#x12-33500010.5'>10.5 Crossings are disagreements</a></li><li><a href='#x12-33600010.6'>10.6 When and why the methods disagree</a></li><li><a href='#x12-33700010.7'>10.7 Rankings from incomplete comparisons</a></li><li><a href='#x12-33800010.8'>10.8 Rank intervals</a></li><li><a href='#x12-33900010.9'>10.9 Leagues</a></li><li><a href='#x12-34000010.10'>10.10 Comparing rankings with a random reference</a></li><li><a href='#x12-34100010.11'>10.11 The order of layers and axes</a></li><li><a href='#x12-34200010.12'>10.12 Worked example: aggregating rankings: six rules compared</a></li><li><a href='#x12-35200010.13'>10.13 Worked example: rank intervals, leagues and SRD for a university

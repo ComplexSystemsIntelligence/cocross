@@ -26,7 +26,7 @@
 <!-- l. 1 -->
 <h2 class="chapterHead"><span class="titlemark">Chapter 6</span><br/><a id="x8-1610006"></a>Co-ordering many tables</h2>
 <div class="box roadmap">
-<!-- l. 4 --><p class="indent">   Chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a> ordered one table at a time. This chapter orders many tables at
+<!-- l. 4 --><p class="indent">   Chapter <a href="#x7-1110005">5</a> ordered one table at a time. This chapter orders many tables at
 once, so that every set gets one order and every table that contains the set
 shows its blocks in that order. You will trace the star algorithm of Pigler,
 Fogarassy-Vathy and Abonyi by hand on the machines, parts, operators and tools
@@ -45,7 +45,7 @@ element.
 <!-- l. 7 --><p class="indent">   A collection of linked tables is more than a pile of separate tables. In the star
 of the running example the machines are the rows of three tables at
 once: the parts they use, the operators who run them and the tools they
-need. Ordering each table alone with a method of chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a> gives three
+need. Ordering each table alone with a method of chapter <a href="#x7-1110005">5</a> gives three
 orders of the machines, one per table, and the reader cannot compare the
 tables side by side, because the same machine sits in a different row
 of each. Co-ordering asks for one order of every set that makes all its
@@ -56,8 +56,8 @@ it.
 </p>
 <h3 class="sectionHead"><span class="titlemark">6.1   </span> <a id="x8-1620006.1"></a>The star algorithm by hand</h3>
 <!-- l. 11 --><p class="noindent">The first algorithm for this task was written for a star: one central set, for
-instance machines, and several attribute sets linked only to the centre [<a id="x8-162001"></a><a href="bibliography.html#cite.0@pigler:2016">1</a>]. It
-generalised the barycentre heuristic of chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> from two layers to a centre with
+instance machines, and several attribute sets linked only to the centre [<a id="x8-162001"></a><a href="#cite.0@pigler:2016">1</a>]. It
+generalised the barycentre heuristic of chapter <a href="#x6-790004">4</a> from two layers to a centre with
                                                                      
 
                                                                      
@@ -68,14 +68,14 @@ number.
 </p><!-- l. 13 --><p class="noindent">
 </p>
 <h4 class="subsectionHead"><span class="titlemark">6.1.1   </span> <a id="x8-1630006.1.1"></a>A tiny star from the running example</h4>
-<!-- l. 15 --><p class="noindent">The tiny star is the star of the machine shop introduced in section <a href="01-seeing-structure-by-ordering.html#x3-120001.6">1.6</a>: the six
+<!-- l. 15 --><p class="noindent">The tiny star is the star of the machine shop introduced in section <a href="#x3-120001.6">1.6</a>: the six
 machines and seven parts of the running example, four operators and five tools,
 joined by the tables uses, runs and needs (fig. <a href="#x8-163001r1">6.1</a>). Operator O1 runs the three
 machines of the first group, O2 and O4 those of the second group, and O3 only
 machine M3; the machines of the first group need tools among T1 to T3, those of
 the second group T4 and T5, and the bridging machine M4 needs T4 as well.
 Drawn side by side in one band, with the machines as the common rows, the
-three tables of fig. <a href="01-seeing-structure-by-ordering.html#x3-12002r13">1.13</a> show the shape of the problem at a glance: one order of
+three tables of fig. <a href="#x3-12002r13">1.13</a> show the shape of the problem at a glance: one order of
 the rows must serve three tables, while the columns of every table can be ordered
 freely.
 </p>
@@ -98,7 +98,7 @@ never rearranged in memory, which is one reason why it scales to large
 data.
 </p>
 <h4 class="subsectionHead"><span class="titlemark">6.1.2   </span> <a id="x8-1640006.1.2"></a>Positions as coordinates and one vote per table</h4>
-<!-- l. 36 --><p class="noindent">Every element gets a coordinate from its position, as in chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>: the element at the 0-based
+<!-- l. 36 --><p class="noindent">Every element gets a coordinate from its position, as in chapter <a href="#x6-790004">4</a>: the element at the 0-based
 position <!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math> of a set of
 <!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math> elements has the
 scaled position <!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>p</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>n</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
@@ -130,7 +130,7 @@ has at least one link. The machines are then sorted by
 co-authors weighted the attribute tables so that attribute sets with different numbers
 of elements have the same influence on the centre, which with positions counted from
 1 to <!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
-amounts to dividing them by the size of the set [<a id="x8-164003"></a><a href="bibliography.html#cite.0@pigler:2016">1</a>]. Scaled positions serve the
+amounts to dividing them by the size of the set [<a id="x8-164003"></a><a href="#cite.0@pigler:2016">1</a>]. Scaled positions serve the
 same purpose, and the mean in (<a href="#x8-164002r2">6.2<!-- tex4ht:ref: eq:coorder:vote  --></a>) gives every table the same weight;
 the two weightings agree for large sets but are not identical, because
 <!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>n</mi></mrow></math> and the scaled
@@ -240,7 +240,7 @@ algorithm. (a) The recorded order; (b) after the centre update of the first swee
 (c) after the leaf update, which is already the fixed point; (d) the orders of CoCross
 with its default settings. The number under every table is its count of crossings.</span> </span></figcaption><!-- tex4ht:label?: x8-166002r4  -->
 </figure>
-<!-- l. 84 --><p class="indent">   The same orders can be read as a drawing, the view of chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>. Figure <a href="#x8-166003r5">6.5</a>
+<!-- l. 84 --><p class="indent">   The same orders can be read as a drawing, the view of chapter <a href="#x6-790004">4</a>. Figure <a href="#x8-166003r5">6.5</a>
 places the machines in the middle layer, the parts on the left and the tools on
 the right, and marks every crossing with a dot; the operator table, the
 third leaf of the star, cannot be a neighbour of the machines in the same
@@ -272,7 +272,7 @@ iteration costs <!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/19
 a schema with <!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>E</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math>
 links. Pigler and co-authors showed that this makes the algorithm log-linear in
 the size of the data, ran it on schemas with up to a million objects, and found
-that it usually converges in five to ten iterations [<a id="x8-166004"></a><a href="bibliography.html#cite.0@pigler:2016">1</a>]. On a classical machine–part
+that it usually converges in five to ten iterations [<a id="x8-166004"></a><a href="#cite.0@pigler:2016">1</a>]. On a classical machine–part
 benchmark of fourteen machines and twenty-four parts it reduced the crossings of
 the recorded table from 674 to 95, against 256 for a hybrid heuristic of the cell
 formation literature.
@@ -310,7 +310,7 @@ the schedule does exactly what algorithm <a href="#x8-166005r1">6.1</a> does. T
 differs from the hand trace in one detail. Instead of a mean of per-table
 barycentres it pools all links of all tables into one weighted average, in which
 every table is first scaled so that it brings the same total mass of links
-(chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> discusses this and the other relation weightings, including the
+(chapter <a href="#x9-2150007">7</a> discusses this and the other relation weightings, including the
 <!-- l. 131 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mi>N</mi></mrow></math> rule
 of the 2016 paper). On the tiny star all three rules give the same machine order
 after the first centre update (<span class="ec-lmtt-10x-x-109">true</span>); on data with very different numbers of links
@@ -321,7 +321,7 @@ per element they can differ.
 elements, four planted blocks and twelve per cent noise has 1952 links and is too
 large to trace by hand, but it shows how the sweeps behave in practice (fig. <a href="#x8-167001r6">6.6</a>,
 left). The vertical axis is the objective of the package, the sum of the
-crossing ratios of the three tables (chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>), which is about 1 per table
+crossing ratios of the three tables (chapter <a href="#x6-790004">4</a>), which is about 1 per table
 for random orders and lower for better ones. From the shuffled order of
 the generator the 2016 rule starts at 2.98 and settles at 1.828 after 4
 sweeps; random starts behave alike and end at different local optima,
@@ -362,8 +362,8 @@ fixed schedule “centre, then leaves” by one that follows the shape of
 the schema graph turns it into an algorithm for any collection of linked
 tables.
 </p><!-- l. 148 --><p class="indent">   Why the barycentre is the right update for every schema was
-shown in section <a href="04-crossings-and-barycentric-coordinates.html#x6-850004.6">4.6</a>. The links of all relations act as springs with the
-energy (<a href="04-crossings-and-barycentric-coordinates.html#x6-85002r6">4.6<!-- tex4ht:ref: eq:crossings:energy  --></a>), and with every coordinate fixed except those of one set
+shown in section <a href="#x6-850004.6">4.6</a>. The links of all relations act as springs with the
+energy (<a href="#x6-85002r6">4.6<!-- tex4ht:ref: eq:crossings:energy  --></a>), and with every coordinate fixed except those of one set
 <!-- l. 148 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> the
 energy is minimised by the pooled barycentre </p><table class="equation"><tr><td>
 <!-- l. 149 --><p class="indent">
@@ -381,7 +381,7 @@ energy is minimised by the pooled barycentre </p><table class="equation"><tr><td
 
                                                                      
 set, each weighted by <!-- l. 153 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>m</mi></mrow></msub></math>
-(proposition <a href="e-proofs.html#x22-711001r5">E.5</a>). A sweep over the sets is therefore block-coordinate
+(proposition <a href="#x22-711001r5">E.5</a>). A sweep over the sets is therefore block-coordinate
 descent on one energy, whatever the shape of the schema; a one-mode
 relation turns the update of its set into a Jacobi step, because the elements
 of the set pull on each other. What makes the algorithm an ordering
@@ -396,14 +396,14 @@ monotone.
 <p><img alt="Algorithm" class="algobox" src="main_web60x.svg"/><a id="x8-168002r2"></a><a id="x8-168003r11"></a><a id="x8-168004r1"></a><a id="x8-168005r2"></a><a id="x8-168006r3"></a><a id="x8-168007r4"></a><a id="x8-168008r5"></a><a id="x8-168009r6"></a><a id="x8-168010r7"></a><a id="x8-168011r8"></a><a id="x8-168012r9"></a><a id="x8-168013r10"></a>
 </p><!-- l. 172 --><p class="indent">   Algorithm <a href="#x8-168002r2">6.2</a> is what <span class="ec-lmtt-10x-x-109">CoCross(method="barycenter")</span> runs in every
 restart. Replacing the weighted mean by the weighted median gives
-<span class="ec-lmtt-10x-x-109">method="median"</span>, the rule of Eades and Wormald [<a id="x8-168014"></a><a href="bibliography.html#cite.0@eades:1994">40</a>] with weights,
+<span class="ec-lmtt-10x-x-109">method="median"</span>, the rule of Eades and Wormald [<a id="x8-168014"></a><a href="#cite.0@eades:1994">40</a>] with weights,
 which is less sensitive to a few stray links. An element without active
 links keeps its place, negative links pull towards the mirrored position
 <!-- l. 172 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>
                                                                      
 
                                                                      
-(chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>), and soft anchors add a pull towards a target position (chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>). The
+(chapter <a href="#x9-2150007">7</a>), and soft anchors add a pull towards a target position (chapter <a href="#x10-2490008">8</a>). The
 building blocks are public: <span class="ec-lmtt-10x-x-109">order.<a class="api" href="../api/generated/cocross.order.set_pull.html" title="cocross.order.set_pull in the API reference">set_pull</a></span> returns the numerator and denominator
 of (<a href="#x8-168001r3">6.3<!-- tex4ht:ref: eq:coorder:pooled  --></a>) for one set, <span class="ec-lmtt-10x-x-109">order.<a class="api" href="../api/generated/cocross.order.barycenter_update.html" title="cocross.order.barycenter_update in the API reference">barycenter_update</a></span> and <span class="ec-lmtt-10x-x-109">order.<a class="api" href="../api/generated/cocross.order.median_update.html" title="cocross.order.median_update in the API reference">median_update</a></span>
 return the new order of one set, and <span class="ec-lmtt-10x-x-109">order.<a class="api" href="../api/generated/cocross.order.relation_scale.html" title="cocross.order.relation_scale in the API reference">relation_scale</a></span> the factor
@@ -416,7 +416,7 @@ which a relation is balanced.
 package starts at the most connected set, visits the others breadth first, so that
 every set is updated after a neighbour that has just moved, and then returns in
 the opposite direction, a forward and a backward pass as in the layered drawing
-framework of Sugiyama, Tagawa and Toda [<a id="x8-169001"></a><a href="bibliography.html#cite.0@sugiyama:1981">34</a>]. Sets with a fixed anchor are
+framework of Sugiyama, Tagawa and Toda [<a id="x8-169001"></a><a href="#cite.0@sugiyama:1981">34</a>]. Sets with a fixed anchor are
 never updated, and sets reached only through supplementary relations are placed
 once after the sweeps.
 </p>
@@ -433,7 +433,7 @@ is updated; a set visited twice carries two numbers. The sweep starts at the mos
 connected set, spreads breadth first and comes back.</span>
 </span></figcaption><!-- tex4ht:label?: x8-169002r7  -->
 </figure>
-<!-- l. 183 --><p class="indent">   Figure <a href="#x8-169002r7">6.7</a> numbers the visits for the four basic shapes of chapter <a href="02-linked-tables-labelled-graphs-and.html#x4-290002">2</a>. The star
+<!-- l. 183 --><p class="indent">   Figure <a href="#x8-169002r7">6.7</a> numbers the visits for the four basic shapes of chapter <a href="#x4-290002">2</a>. The star
 is visited C, L1, L2, L3, L2, L1, C, which is the 2016 algorithm with a redundant
 second visit of the leaves. The chain starts at an inner set, B, because B and C
 have two neighbours each and B comes first; the schedule B, A, C, D, C, A,
@@ -549,7 +549,7 @@ sections decide which relation carries them.
 <h4 class="subsectionHead"><span class="titlemark">6.2.4   </span> <a id="x8-1720006.2.4"></a>One-mode and parallel relations</h4>
 <!-- l. 250 --><p class="noindent">A one-mode relation links a set to itself, as a design structure matrix links
 components to components or the co-appearances of Les Misérables
-link characters to characters (chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a>). Its rows and columns are the
+link characters to characters (chapter <a href="#x5-600003">3</a>). Its rows and columns are the
 same elements, so they share one order, and the table is drawn with
 the same order on both axes. In the barycentre (<a href="#x8-168001r3">6.3<!-- tex4ht:ref: eq:coorder:pooled  --></a>) the neighbours of
 an element are then elements of its own set, and the element is pulled
@@ -571,12 +571,12 @@ neighbours, two of which are in its own set.</span>
 </span></figcaption><!-- tex4ht:label?: x8-172001r11  -->
 </figure>
 <!-- l. 272 --><p class="indent">   A one-mode relation alone is the classical problem of ordering a symmetric
-matrix, which chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a> treated with seriation methods. Inside a schema it is
+matrix, which chapter <a href="#x7-1110005">5</a> treated with seriation methods. Inside a schema it is
 just one more relation of its set: a DSM of components joined to a table of
 components and functions, as in the multiple-domain matrices of Lindemann,
-Maurer and Braun [<a id="x8-172002"></a><a href="bibliography.html#cite.0@lindemann:2009">21</a>], is co-ordered by the same sweeps, and the component
+Maurer and Braun [<a id="x8-172002"></a><a href="#cite.0@lindemann:2009">21</a>], is co-ordered by the same sweeps, and the component
 order serves the DSM and the component–function table at once. Its crossings
-are those of chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a> for one-mode tables, in which every pair of links of one
+are those of chapter <a href="#x6-790004">4</a> for one-mode tables, in which every pair of links of one
 row and one column is checked, and its crossing ratio enters the objective like
 that of any other relation.
 </p><!-- l. 274 --><p class="indent">   Parallel relations are two or more tables between the same pair of sets, such
@@ -585,7 +585,7 @@ two survey waves between the same respondents and items. They need nothing
 new: every relation adds its own term to the numerator and denominator of
 (<a href="#x8-168001r3">6.3<!-- tex4ht:ref: eq:coorder:pooled  --></a>), scaled by its own weight, so an element is pulled by the sum of the parallel
 tables. Giving the relations different weights, roles or couplings decides which of
-them dominates; chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a> discusses the weighting and section <a href="#x8-1810006.6">6.6</a> the
+them dominates; chapter <a href="#x9-2150007">7</a> discusses the weighting and section <a href="#x8-1810006.6">6.6</a> the
 roles.
 </p>
 <h3 class="sectionHead"><span class="titlemark">6.3   </span> <a id="x8-1730006.3"></a>Starting points and restarts</h3>
@@ -606,11 +606,11 @@ draws a random permutation of every set; and <span class="ec-lmtt-10x-x-109">"sp
 
                                                                      
 computes a joint spectral start for the whole schema. The spectral start is
-the continuous relaxation of the energy (<a href="04-crossings-and-barycentric-coordinates.html#x6-85002r6">4.6<!-- tex4ht:ref: eq:crossings:energy  --></a>). All elements of all sets
+the continuous relaxation of the energy (<a href="#x6-85002r6">4.6<!-- tex4ht:ref: eq:crossings:energy  --></a>). All elements of all sets
 become the vertices of one graph whose edges are the links of every active
 relation, scaled by their relation weights; this is the structured block matrix
-of chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a>. The eigenvector of the second smallest eigenvalue of its
-normalised Laplacian, the Fiedler vector [<a id="x8-174001"></a><a href="bibliography.html#cite.0@fiedler:1973">42</a>], minimises the energy under the
+of chapter <a href="#x5-600003">3</a>. The eigenvector of the second smallest eigenvalue of its
+normalised Laplacian, the Fiedler vector [<a id="x8-174001"></a><a href="#cite.0@fiedler:1973">42</a>], minimises the energy under the
 constraints that the coordinates have a degree-weighted mean of zero and
 a degree-weighted variance of one, and sorting it set by set gives the
 start orders (algorithm <a href="#x8-174002r3">6.3</a>). A disconnected schema gets one Fiedler
@@ -639,7 +639,7 @@ planted block. Left: a random start. Right: the joint spectral start, which plac
 most of every block together and in the same sequence in all sets.</span> </span></figcaption><!-- tex4ht:label?: x8-174010r12  -->
 </figure>
 <h4 class="subsectionHead"><span class="titlemark">6.3.2   </span> <a id="x8-1750006.3.2"></a>Restarts</h4>
-<!-- l. 304 --><p class="noindent">Like the alternation for one table (section <a href="05-ordering-a-single-table.html#x7-1200005.2.1">5.2.1</a>), <a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference"><span class="ec-lmtt-10x-x-109">CoCross</span></a> restarts its
+<!-- l. 304 --><p class="noindent">Like the alternation for one table (section <a href="#x7-1200005.2.1">5.2.1</a>), <a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference"><span class="ec-lmtt-10x-x-109">CoCross</span></a> restarts its
 sweeps and makes <span class="ec-lmtt-10x-x-109">n_init</span> runs: the first starts from <span class="ec-lmtt-10x-x-109">init</span>, the following
 ones from random orders, and the run with the smallest objective is
 returned. Figure <a href="#x8-175001r13">6.13</a> shows on the noisy star of fig. <a href="#x8-167001r6">6.6</a> what restarts buy.
@@ -677,13 +677,13 @@ for large ones.
 <h4 class="subsectionHead"><span class="titlemark">6.3.3   </span> <a id="x8-1760006.3.3"></a>Atkins’ seriation as a start</h4>
 <!-- l. 315 --><p class="noindent">Atkins, Boman and Hendrickson proved that the Fiedler vector of a suitable
 similarity matrix orders a table with the consecutive ones property exactly, when
-its eigenvalue is simple [<a id="x8-176001"></a><a href="bibliography.html#cite.0@atkins:1998">24</a>]. The first edition of this book reported that the
+its eigenvalue is simple [<a id="x8-176001"></a><a href="#cite.0@atkins:1998">24</a>]. The first edition of this book reported that the
 joint spectral start of the package recovered such tables less often than
 Atkins’ method (47 against 60 of 68 instances). That finding does not hold
 for the current code. After a correction of how ties and disconnected
 tables are handled, both the joint start <span class="ec-lmtt-10x-x-109">order.<a class="api" href="../api/generated/cocross.order.spectral_orders.html" title="cocross.order.spectral_orders in the API reference">spectral_orders</a></span> and
 <span class="ec-lmtt-10x-x-109">seriate(method="spectral")</span>, which implements Atkins’ method for one
-table (chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a>), recover the consecutive ones order on all 68 noise-free
+table (chapter <a href="#x7-1110005">5</a>), recover the consecutive ones order on all 68 noise-free
 instances of three generators, and as starts for barycentre sweeps on
 noisy tables the two differ by at most 0.003 in crossing ratio. <a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference"><span class="ec-lmtt-10x-x-109">CoCross</span></a>
 therefore keeps the joint spectral start, which works on any schema, while
@@ -724,10 +724,10 @@ own.
 </p><!-- l. 341 --><p class="noindent">
 </p>
 <h4 class="subsectionHead"><span class="titlemark">6.4.1   </span> <a id="x8-1780006.4.1"></a>Local search after the sweeps</h4>
-<!-- l. 343 --><p class="noindent">The two local searches of chapter <a href="05-ordering-a-single-table.html#x7-1110005">5</a>, adjacent exchange and sifting [<a id="x8-178001"></a><a href="bibliography.html#cite.0@matuszewski:1999">49</a>], work on
+<!-- l. 343 --><p class="noindent">The two local searches of chapter <a href="#x7-1110005">5</a>, adjacent exchange and sifting [<a id="x8-178001"></a><a href="#cite.0@matuszewski:1999">49</a>], work on
 one set with the orders of all other sets fixed. For a two-mode relation the change
 in crossings caused by moving an element is read from the crossing matrix of
-chapter <a href="04-crossings-and-barycentric-coordinates.html#x6-790004">4</a>, and for a set with several relations the crossing matrices of its
+chapter <a href="#x6-790004">4</a>, and for a set with several relations the crossing matrices of its
 relations are added with their weights, so that the search lowers the same
 objective as the sweeps. <span class="ec-lmtt-10x-x-109">refine.<a class="api" href="../api/generated/cocross.refine.refine_orders.html" title="cocross.refine.refine_orders in the API reference">refine_orders</a></span> applies the search to every free
 set of a schema in turn, <span class="ec-lmtt-10x-x-109">CoCross(refine="adjacent")</span> and <span class="ec-lmtt-10x-x-109">refine="sifting"</span>
@@ -858,7 +858,7 @@ of the 2016 algorithm) or <span class="ec-lmtt-10x-x-109">"none"</span>. <span c
 anchors. <span class="ec-lmtt-10x-x-109">refine</span>: <span class="ec-lmtt-10x-x-109">None</span>, <span class="ec-lmtt-10x-x-109">"adjacent"</span>, <span class="ec-lmtt-10x-x-109">"sifting"</span> or <span class="ec-lmtt-10x-x-109">"max"</span> (sifting, then the
 min–max refinement). <span class="ec-lmtt-10x-x-109">multilevel</span>: <span class="ec-lmtt-10x-x-109">True</span> or a size above which sets are
 coarsened. <span class="ec-lmtt-10x-x-109">element_weights</span>: let the element weights of the sets shape the
-fit (chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>). Fitted attributes: <span class="ec-lmtt-10x-x-109">orders_</span>, <span class="ec-lmtt-10x-x-109">positions_</span>, <span class="ec-lmtt-10x-x-109">crossings_</span>,
+fit (chapter <a href="#x9-2150007">7</a>). Fitted attributes: <span class="ec-lmtt-10x-x-109">orders_</span>, <span class="ec-lmtt-10x-x-109">positions_</span>, <span class="ec-lmtt-10x-x-109">crossings_</span>,
 <span class="ec-lmtt-10x-x-109">crossing_ratios_</span>, <span class="ec-lmtt-10x-x-109">objective_</span>, <span class="ec-lmtt-10x-x-109">history_</span>, <span class="ec-lmtt-10x-x-109">n_iter_</span>, <span class="ec-lmtt-10x-x-109">schema_</span>; methods
 <span class="ec-lmtt-10x-x-109">reordered(relation)</span>, <span class="ec-lmtt-10x-x-109">labels(set)</span>, <span class="ec-lmtt-10x-x-109">summary()</span>.
 </p>
@@ -900,14 +900,14 @@ values, the spectral start at 0.609 and four sweeps, of which the first reached
 0.592 and the next three found no improvement, so the run stopped after
 <span class="ec-lmtt-10x-x-109">patience</span><!-- l. 442 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>3</mn></mrow></math>
 sweeps. <span class="ec-lmtt-10x-x-109">reordered</span> returns a table in the found orders, ready for any plotting
-tool; the mosaic view of chapter <a href="12-a-catalogue-of-views.html#x14-40200012">12</a> draws all three tables in these orders, as in
-fig. <a href="01-seeing-structure-by-ordering.html#x3-12005r15">1.15</a>.
+tool; the mosaic view of chapter <a href="#x14-40200012">12</a> draws all three tables in these orders, as in
+fig. <a href="#x3-12005r15">1.15</a>.
 </p><!-- l. 444 --><p class="indent">   Three properties of the orders deserve a reminder before they are interpreted
-(chapter <a href="01-seeing-structure-by-ordering.html#x3-60001">1</a>). Neighbours in an order are similar in the sense of the tables, the
+(chapter <a href="#x3-60001">1</a>). Neighbours in an order are similar in the sense of the tables, the
 ends of an order are the extremes of its main gradient, and the direction of an
 order is arbitrary: reversing every order of a schema leaves every crossing
 unchanged. A machine order M2, M6, M4, M5, M1, M3 and its reverse are
-the same result, and a ranking needs an orientation, which chapter <a href="10-orders-as-rankings.html#x12-33000010">10</a>
+the same result, and a ranking needs an orientation, which chapter <a href="#x12-33000010">10</a>
 provides.
 </p><!-- l. 446 --><p class="noindent">
 </p>
@@ -930,7 +930,7 @@ for every relation. Right: the anchor of a set, asked for every set with a known
 target order. The outcomes are properties of the schema that CoCross reads.</span>
 </span></figcaption><!-- tex4ht:label?: x8-181001r17  -->
 </figure>
-<!-- l. 474 --><p class="indent">   The decisions use the roles and anchors of section <a href="02-linked-tables-labelled-graphs-and.html#x4-380002.6">2.6</a>, and what matters here is
+<!-- l. 474 --><p class="indent">   The decisions use the roles and anchors of section <a href="#x4-380002.6">2.6</a>, and what matters here is
 how <a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference"><span class="ec-lmtt-10x-x-109">CoCross</span></a> treats them. A supplementary table has no pull: the sets it reaches
 only through supplementary tables are placed once after the sweeps, by the
 barycentres of the finished orders, so that the table shows how an additional relation
@@ -941,10 +941,10 @@ pull of strength <!-- l. 474 --><math display="inline" xmlns="http://www.w3.org/
 towards the target to every barycentre of its set, and a fixed anchor keeps the
 target order exactly and removes the set from the schedule. In code these are
 <span class="ec-lmtt-10x-x-109">add_relation(..., role="context", coupling=0.3)</span>, <span class="ec-lmtt-10x-x-109">role="supplementary"</span>
-and <span class="ec-lmtt-10x-x-109">schema.anchor(set, target=..., strength=..., fixed=...)</span>; chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>
+and <span class="ec-lmtt-10x-x-109">schema.anchor(set, target=..., strength=..., fixed=...)</span>; chapter <a href="#x10-2490008">8</a>
 develops each of them as a case study.
 </p><!-- l. 476 --><p class="indent">   Figure <a href="#x8-181002r18">6.18</a> applies one decision at a time to the tiny star. With all tables
-core (a) the result is that of fig. <a href="01-seeing-structure-by-ordering.html#x3-12005r15">1.15</a>, 22 crossings. Making the tool table a
+core (a) the result is that of fig. <a href="#x3-12005r15">1.15</a>, 22 crossings. Making the tool table a
 context table with coupling 0.3 (b) gives the machine order M3, M1, M5, M4,
 M6, M2, the order of (a) reversed, and the same 22 crossings: since the direction
 of an order is arbitrary, the result is unchanged. The tools agree with
@@ -976,7 +976,7 @@ the difference is the cost of the purpose, and a large cost means that the purpo
 and the data disagree, which is itself a finding.
 </p>
 <h3 class="sectionHead"><span class="titlemark">6.7   </span> <a id="x8-1820006.7"></a>Keeping modules whole</h3>
-<!-- l. 487 --><p class="noindent">Co-ordering reveals blocks by ordering, and the cells of chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a> cut the orders
+<!-- l. 487 --><p class="noindent">Co-ordering reveals blocks by ordering, and the cells of chapter <a href="#x11-2890009">9</a> cut the orders
 into groups afterwards. For many tables this two-step route works well, but for
 some it does not, and the last part of the chapter presents two newer algorithms
 that bring the cells into the ordering itself and use co-ordering for a
@@ -988,18 +988,18 @@ element.
 <!-- l. 491 --><p class="noindent">Ordering several linked tables so that their blocks appear is a form of
 co-clustering of multi-relational data, a problem with a rich literature of its own.
 For star-structured data Gao and co-authors partitioned the central set and the
-attribute sets consistently by spectral methods [<a id="x8-183001"></a><a href="bibliography.html#cite.0@gao:2005">58</a>], Ienco and co-authors gave a
-parameter-free co-clustering of star schemas [<a id="x8-183002"></a><a href="bibliography.html#cite.0@ienco:2012">59</a>], and Sun and co-authors
+attribute sets consistently by spectral methods [<a id="x8-183001"></a><a href="#cite.0@gao:2005">58</a>], Ienco and co-authors gave a
+parameter-free co-clustering of star schemas [<a id="x8-183002"></a><a href="#cite.0@ienco:2012">59</a>], and Sun and co-authors
 integrated clustering with ranking in heterogeneous information networks with a
-star schema [<a id="x8-183003"></a><a href="bibliography.html#cite.0@sun:2009b">18</a>, <a id="x8-183004"></a><a href="bibliography.html#cite.0@sun:2009a">60</a>]. For general schemas Long and co-authors proposed spectral
-clustering of multi-type relational data [<a id="x8-183005"></a><a href="bibliography.html#cite.0@long:2006">27</a>], Bekkerman, El-Yaniv and McCallum
-multi-way distributional clustering [<a id="x8-183006"></a><a href="bibliography.html#cite.0@bekkerman:2005">61</a>], Banerjee, Basu and Merugu multi-way
-clustering on relation graphs [<a id="x8-183007"></a><a href="bibliography.html#cite.0@banerjee:2007">62</a>], and the factorisation methods of Singh and
-Gordon [<a id="x8-183008"></a><a href="bibliography.html#cite.0@singh:2008">63</a>] and Žitnik and Zupan [<a id="x8-183009"></a><a href="bibliography.html#cite.0@zitnik:2015">29</a>] fuse many relations into shared latent
+star schema [<a id="x8-183003"></a><a href="#cite.0@sun:2009b">18</a>, <a id="x8-183004"></a><a href="#cite.0@sun:2009a">60</a>]. For general schemas Long and co-authors proposed spectral
+clustering of multi-type relational data [<a id="x8-183005"></a><a href="#cite.0@long:2006">27</a>], Bekkerman, El-Yaniv and McCallum
+multi-way distributional clustering [<a id="x8-183006"></a><a href="#cite.0@bekkerman:2005">61</a>], Banerjee, Basu and Merugu multi-way
+clustering on relation graphs [<a id="x8-183007"></a><a href="#cite.0@banerjee:2007">62</a>], and the factorisation methods of Singh and
+Gordon [<a id="x8-183008"></a><a href="#cite.0@singh:2008">63</a>] and Žitnik and Zupan [<a id="x8-183009"></a><a href="#cite.0@zitnik:2015">29</a>] fuse many relations into shared latent
 factors.
 </p><!-- l. 493 --><p class="indent">   These methods return groups, usually with a fixed number of clusters per set.
 Co-ordering returns orders, from which groups of any number can be cut
-(chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>), and it shows the evidence for the groups, the blocks, the exceptions
+(chapter <a href="#x11-2890009">9</a>), and it shows the evidence for the groups, the blocks, the exceptions
 and the bridges, in a picture the reader can check. The price is that the order
                                                                      
 
@@ -1010,10 +1010,10 @@ part.
 </p>
 <h4 class="subsectionHead"><span class="titlemark">6.7.2   </span> <a id="x8-1840006.7.2"></a>Why crossing minimisation can break modules</h4>
 <!-- l. 497 --><p class="noindent">A design structure matrix (DSM) records which components of a product or
-which tasks of a project interact [<a id="x8-184001"></a><a href="bibliography.html#cite.0@steward:1981">16</a>, <a id="x8-184002"></a><a href="bibliography.html#cite.0@eppinger:2012">25</a>]. Engineers look for modules, groups of
+which tasks of a project interact [<a id="x8-184001"></a><a href="#cite.0@steward:1981">16</a>, <a id="x8-184002"></a><a href="#cite.0@eppinger:2012">25</a>]. Engineers look for modules, groups of
 densely interacting components that can be designed together, and for buses,
 components such as a frame or a power supply that interact with almost all
-modules [<a id="x8-184003"></a><a href="bibliography.html#cite.0@browning:2016">17</a>]. Figure <a href="#x8-184004r19">6.19</a> shows a generated DSM of 40 components in four
+modules [<a id="x8-184003"></a><a href="#cite.0@browning:2016">17</a>]. Figure <a href="#x8-184004r19">6.19</a> shows a generated DSM of 40 components in four
 modules with 2 buses, drawn with one order on both axes; the coloured strips
 mark the planted module of every component, grey for the buses. In the planted
 order (a) the modules are dense squares on the diagonal and the buses are the
@@ -1044,7 +1044,7 @@ them.
 <!-- l. 508 --><p class="noindent"><span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference">cohesive_order</a></span> gives up a few crossings for cells that are runs of the
 order. Starting from the orders of a fitted model, every round alternates three
 steps for every segmented set (fig. <a href="#x8-185001r20">6.20</a> and algorithm <a href="#x8-185002r5">6.5</a>). First, the current
-order is cut into cells by the exact dynamic programme of chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>, applied
+order is cut into cells by the exact dynamic programme of chapter <a href="#x11-2890009">9</a>, applied
 jointly to all relations of the set, and single elements move to the cell where the
 cell objective gains most, so that an element the order left among the wrong
 neighbours joins its own module; with <span class="ec-lmtt-10x-x-109">n_cells="auto"</span> cells are also merged and
@@ -1073,8 +1073,8 @@ and c2–d1 next to the diagonal. Every cell remains a run of the order througho
 </figure>
 <p><img alt="Algorithm" class="algobox" src="main_web72x.svg"/><a id="x8-185002r5"></a><a id="x8-185003r14"></a><a id="x8-185004r1"></a><a id="x8-185005r2"></a><a id="x8-185006r3"></a><a id="x8-185007r4"></a><a id="x8-185008r5"></a><a id="x8-185009r6"></a><a id="x8-185010r7"></a>
 </p><!-- l. 528 --><p class="indent">   The cell objective decides what a good cell is. Grouping efficacy, the share of
-links inside cells penalised by the voids [<a id="x8-185011"></a><a href="bibliography.html#cite.0@kumar:1990">11</a>], rewards small dense cells;
-modularity, the excess of links inside cells over their expectation [<a id="x8-185012"></a><a href="bibliography.html#cite.0@newman:2006">64</a>, <a id="x8-185013"></a><a href="bibliography.html#cite.0@barber:2007">65</a>], rewards
+links inside cells penalised by the voids [<a id="x8-185011"></a><a href="#cite.0@kumar:1990">11</a>], rewards small dense cells;
+modularity, the excess of links inside cells over their expectation [<a id="x8-185012"></a><a href="#cite.0@newman:2006">64</a>, <a id="x8-185013"></a><a href="#cite.0@barber:2007">65</a>], rewards
 cells that are denser than chance. Figure <a href="#x8-185014r21">6.21</a> applies both to the DSM of
 fig. <a href="#x8-184004r19">6.19</a>, with the cells framed. With efficacy (a) the contiguity rises from 0.444
 to 0.8, and the result has 7 cells: efficacy cuts one module into two dense
@@ -1428,9 +1428,9 @@ scattered around them.
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.24. </span></span><span class="content"><span class="ec-lmr-10">The noisy star co-ordered with the default settings.</span> </span></figcaption><!-- tex4ht:label?: x8-194002r24  -->
 </figure>
 <h4 class="subsectionHead"><span class="titlemark">6.8.8   </span> <a id="x8-1950006.8.8"></a>What to do next</h4>
-<!-- l. 232 --><p class="noindent">The groups can be cut from the orders with <span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.segment.html" title="cocross.cells.segment in the API reference">segment</a></span> (chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>); a table
+<!-- l. 232 --><p class="noindent">The groups can be cut from the orders with <span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.segment.html" title="cocross.cells.segment in the API reference">segment</a></span> (chapter <a href="#x11-2890009">9</a>); a table
 that should only follow the others can be made a context or supplementary table
-(chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>); and the relation weighting is discussed in chapter <a href="07-weights-signs-and-uncertainty-in.html#x9-2150007">7</a>. For a star
+(chapter <a href="#x10-2490008">8</a>); and the relation weighting is discussed in chapter <a href="#x9-2150007">7</a>. For a star
 whose blocks must stay whole, follow the fit with <span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference">cohesive_order</a></span>, as the
 third example of this chapter does for a design structure matrix.
 </p><!-- l. 2 --><p class="noindent">
@@ -1652,7 +1652,7 @@ and with damping 0.3 and 0.6, from the same random start.</span> </span></figcap
 <h4 class="subsectionHead"><span class="titlemark">6.9.9   </span> <a id="x8-2050006.9.9"></a>What to do next</h4>
 <!-- l. 233 --><p class="noindent">On a twisted cycle a better optimiser cannot remove the conflict, only move it.
 Deciding which relation may carry the crossings is a targeted choice: give that
-relation the context role or a smaller weight (chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>), and the fit puts the
+relation the context role or a smaller weight (chapter <a href="#x10-2490008">8</a>), and the fit puts the
 crossings there.
 </p><!-- l. 2 --><p class="noindent">
 </p>
@@ -1870,7 +1870,7 @@ linked to every module.
 with modularity, with the cells framed.</span> </span></figcaption><!-- tex4ht:label?: x8-213009r27  -->
 </figure>
 <h4 class="subsectionHead"><span class="titlemark">6.10.8   </span> <a id="x8-2140006.10.8"></a>What to do next</h4>
-<!-- l. 229 --><p class="noindent">The cells of the result are a <a class="api" href="../api/generated/cocross.cells.Cells.html" title="cocross.cells.Cells in the API reference"><span class="ec-lmtt-10x-x-109">Cells</span></a> object (chapter <a href="09-from-orders-to-cells.html#x11-2890009">9</a>): its table lists the
+<!-- l. 229 --><p class="noindent">The cells of the result are a <a class="api" href="../api/generated/cocross.cells.Cells.html" title="cocross.cells.Cells in the API reference"><span class="ec-lmtt-10x-x-109">Cells</span></a> object (chapter <a href="#x11-2890009">9</a>): its table lists the
 members, the exceptional links and the voids of every module. For a
 product with several domains (components, functions, teams), put the DSM
 into a schema with the other tables and segment all sets at once with
@@ -1903,7 +1903,7 @@ into a schema with the other tables and segment all sets at once with
      refinement relieves the most entangled element.</li></ul>
 </div>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webch6.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='05-ordering-a-single-table.html'><small>Previous</small>Ordering a single table</a><a class='next' href='07-weights-signs-and-uncertainty-in.html'><small>Next</small>Weights, signs and uncertainty in multipartite networks</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x8-1620006.1'>6.1 The star algorithm by hand</a></li><li><a href='#x8-1680006.2'>6.2 From a star to any schema</a></li><li><a href='#x8-1730006.3'>6.3 Starting points and restarts</a></li><li><a href='#x8-1770006.4'>6.4 Refinement and scale</a></li><li><a href='#x8-1800006.5'>6.5 Reading the fitted model</a></li><li><a href='#x8-1810006.6'>6.6 Targeted co-ordering</a></li><li><a href='#x8-1820006.7'>6.7 Keeping modules whole</a></li><li><a href='#x8-1870006.8'>6.8 Worked example: co-ordering a star, from the 2016 rule to the

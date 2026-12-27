@@ -37,9 +37,9 @@ imprint page; the package is released under the MIT licence. This appendix
 describes how the package is organised, the three objects that hold it
 together (the schema, the estimator and the fitted orders), how the views
 receive their data, and how the book is rebuilt from the repository. The
-calls and parameters of every public function are listed in chapters <a href="b-every-function-at-a-glance.html#x19-506000B">B</a>
-and <a href="d-parameter-reference.html#x21-514000D">D</a>, and the design decisions behind the interface are discussed in
-chapter <a href="15-evaluation-limits-and-software-design.html#x17-47500015">15</a>.
+calls and parameters of every public function are listed in chapters <a href="#x19-506000B">B</a>
+and <a href="#x21-514000D">D</a>, and the design decisions behind the interface are discussed in
+chapter <a href="#x17-47500015">15</a>.
 </p>
 <h3 class="sectionHead"><span class="titlemark">A.1   </span> <a id="x18-501000A.1"></a>Modules and how they fit together</h3>
 <!-- l. 7 --><p class="noindent">The package is organised around one data object, the <a class="api" href="../api/generated/cocross.schema.Schema.html" title="cocross.schema.Schema in the API reference"><span class="ec-lmtt-10x-x-109">Schema</span></a>, and one estimator,
@@ -95,8 +95,8 @@ drawn.
  block
  matrix,
  multipartite
- graph</span> </p></td><td class="td10" id="TBL-75-2-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a><span class="ec-lmr-10">,</span>
-<a href="03-bipartite-and-multipartite-graphs.html#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </p></td>
+ graph</span> </p></td><td class="td10" id="TBL-75-2-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a><span class="ec-lmr-10">,</span>
+<a href="#x5-600003"><span class="ec-lmr-10">3</span><!-- tex4ht:ref: ch:multipartite  --></a> </p></td>
 </tr><tr id="TBL-75-3-"><td class="td01" id="TBL-75-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">estimator</span> </td><td class="td11" id="TBL-75-3-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a class="api" href="../api/generated/cocross.estimator.CoCross.html" title="cocross.estimator.CoCross in the API reference"><span class="ec-lmtt-10">CoCross</span></a><span class="ec-lmr-10">:
  spectral
  start,
@@ -104,7 +104,7 @@ drawn.
  restarts,
  damping,
  refinement,
- multilevel</span> </p></td><td class="td10" id="TBL-75-3-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </p></td>
+ multilevel</span> </p></td><td class="td10" id="TBL-75-3-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </p></td>
 </tr><tr id="TBL-75-4-"><td class="td01" id="TBL-75-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">order    </span> </td><td class="td11" id="TBL-75-4-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">barycentre
  and
  median
@@ -115,8 +115,8 @@ drawn.
  starts,
  sweep
  schedules,
- coarsening</span> </p></td><td class="td10" id="TBL-75-4-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a><span class="ec-lmr-10">,</span>
-<a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </p></td>
+ coarsening</span> </p></td><td class="td10" id="TBL-75-4-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a><span class="ec-lmr-10">,</span>
+<a href="#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </p></td>
 </tr><tr id="TBL-75-5-"><td class="td01" id="TBL-75-5-1" style="text-align:left; white-space:nowrap;"><a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference"><span class="ec-lmtt-10">seriate  </span></a> </td><td class="td11" id="TBL-75-5-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">single-table
  methods:
  one-sided
@@ -134,14 +134,14 @@ drawn.
  leaf
  ordering,
  annealing,
- comparison</span> </p></td><td class="td10" id="TBL-75-5-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="05-ordering-a-single-table.html#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </p></td>
+ comparison</span> </p></td><td class="td10" id="TBL-75-5-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x7-1110005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:single  --></a> </p></td>
 </tr><tr id="TBL-75-6-"><td class="td01" id="TBL-75-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">refine   </span> </td><td class="td11" id="TBL-75-6-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">adjacent
  exchange,
  sifting,
  min–max
  refinement,
  per-element
- crossings</span> </p></td><td class="td10" id="TBL-75-6-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="06-co-ordering-many-tables.html#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </p></td>
+ crossings</span> </p></td><td class="td10" id="TBL-75-6-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x8-1610006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:coorder  --></a> </p></td>
 </tr><tr id="TBL-75-7-"><td class="td01" id="TBL-75-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">exact    </span> </td><td class="td11" id="TBL-75-7-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">crossing
  matrix,
  linear
@@ -150,7 +150,7 @@ drawn.
  mixed-integer
  programming,
  brute
- force</span> </p></td><td class="td10" id="TBL-75-7-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </p></td>
+ force</span> </p></td><td class="td10" id="TBL-75-7-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a> </p></td>
 </tr><tr id="TBL-75-8-"><td class="td01" id="TBL-75-8-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">metrics  </span> </td><td class="td11" id="TBL-75-8-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">crossings
  and
  their
@@ -169,8 +169,8 @@ drawn.
  MSR,
  Kendall
  distance,
- stability</span> </p></td><td class="td10" id="TBL-75-8-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="04-crossings-and-barycentric-coordinates.html#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a><span class="ec-lmr-10">,</span>
-<a href="09-from-orders-to-cells.html#x11-2890009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:cells  --></a> </p></td>
+ stability</span> </p></td><td class="td10" id="TBL-75-8-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x6-790004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:crossings  --></a><span class="ec-lmr-10">,</span>
+<a href="#x11-2890009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:cells  --></a> </p></td>
 </tr><tr id="TBL-75-9-"><td class="td01" id="TBL-75-9-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">weights  </span> </td><td class="td11" id="TBL-75-9-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">transforms
  of
  link
@@ -183,7 +183,7 @@ drawn.
  of
  uncertain
  weights,</span>
-<!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math><span class="ec-lmr-10">-cuts</span> </p> </td><td class="td10" id="TBL-75-9-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="07-weights-signs-and-uncertainty-in.html#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </p></td>
+<!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math><span class="ec-lmr-10">-cuts</span> </p> </td><td class="td10" id="TBL-75-9-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x9-2150007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:weights  --></a> </p></td>
 </tr><tr id="TBL-75-10-"><td class="td01" id="TBL-75-10-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">context  </span> </td><td class="td11" id="TBL-75-10-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">contextual
  orders,
  tension,
@@ -191,7 +191,7 @@ drawn.
  relation
  weights,
  derived
- relations</span> </p></td><td class="td10" id="TBL-75-10-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </p></td>
+ relations</span> </p></td><td class="td10" id="TBL-75-10-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </p></td>
 </tr><tr id="TBL-75-11-"><td class="td01" id="TBL-75-11-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">dynamic  </span> </td><td class="td11" id="TBL-75-11-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">sequences
  of
  schemas,
@@ -202,7 +202,7 @@ drawn.
  insertion
  of
  new
- elements</span> </p></td><td class="td10" id="TBL-75-11-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="08-context-anchors-and-time.html#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </p></td>
+ elements</span> </p></td><td class="td10" id="TBL-75-11-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x10-2490008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:context  --></a> </p></td>
 </tr><tr id="TBL-75-12-"><td class="td01" id="TBL-75-12-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">cells    </span> </td><td class="td11" id="TBL-75-12-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">optimal
  segmentation,
  joint
@@ -215,7 +215,7 @@ drawn.
  cell
  metrics,
  cell-preserving
- co-ordering</span> </p></td><td class="td10" id="TBL-75-12-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="09-from-orders-to-cells.html#x11-2890009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:cells  --></a> </p></td>
+ co-ordering</span> </p></td><td class="td10" id="TBL-75-12-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x11-2890009"><span class="ec-lmr-10">9</span><!-- tex4ht:ref: ch:cells  --></a> </p></td>
 </tr><tr id="TBL-75-13-"><td class="td01" id="TBL-75-13-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">rank     </span> </td><td class="td11" id="TBL-75-13-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">orientation,
  Kemeny
  solutions,
@@ -225,7 +225,7 @@ drawn.
  intervals,
  leagues,
  SerialRank,
- SRD</span> </p></td><td class="td10" id="TBL-75-13-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="10-orders-as-rankings.html#x12-33000010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:rankings  --></a> </p></td>
+ SRD</span> </p></td><td class="td10" id="TBL-75-13-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x12-33000010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:rankings  --></a> </p></td>
 </tr><tr id="TBL-75-14-"><td class="td01" id="TBL-75-14-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">mcdm     </span> </td><td class="td11" id="TBL-75-14-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">decision
  chains,
  AHP,
@@ -235,7 +235,7 @@ drawn.
  TOPSIS,
  QFD,
  conflict
- matrices</span> </p></td><td class="td10" id="TBL-75-14-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="11-crossings-as-conflicts-in-decisions.html#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a> </p></td>
+ matrices</span> </p></td><td class="td10" id="TBL-75-14-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x13-36200011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:decisions  --></a> </p></td>
 </tr><tr id="TBL-75-15-"><td class="td01" id="TBL-75-15-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">anomaly  </span> </td><td class="td11" id="TBL-75-15-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">crossing
  scores
  of
@@ -245,18 +245,18 @@ drawn.
  permutation
  test
  of
- structure</span> </p></td><td class="td10" id="TBL-75-15-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="13-anomalies-and-statistical-tests.html#x15-42600013"><span class="ec-lmr-10">13</span><!-- tex4ht:ref: ch:anomalies  --></a> </p></td>
+ structure</span> </p></td><td class="td10" id="TBL-75-15-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x15-42600013"><span class="ec-lmr-10">13</span><!-- tex4ht:ref: ch:anomalies  --></a> </p></td>
 </tr><tr id="TBL-75-16-"><td class="td01" id="TBL-75-16-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">viz      </span> </td><td class="td11" id="TBL-75-16-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">the
  static
  views
  of
- chapter </span><a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span></a><span class="ec-lmr-10">,
+ chapter </span><a href="#x14-40200012"><span class="ec-lmr-10">12</span></a><span class="ec-lmr-10">,
  themes,
  captions
  and
  the
  interactive
- page</span> </p></td><td class="td10" id="TBL-75-16-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="12-a-catalogue-of-views.html#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a> </p></td>
+ page</span> </p></td><td class="td10" id="TBL-75-16-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x14-40200012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:views  --></a> </p></td>
 </tr><tr id="TBL-75-17-"><td class="td01" id="TBL-75-17-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">datasets </span> </td><td class="td11" id="TBL-75-17-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">generators
  with
  planted
@@ -266,7 +266,7 @@ drawn.
  flagship
  instances,
  scoring
- helpers</span> </p></td><td class="td10" id="TBL-75-17-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="c-data-and-generators.html#x20-507000C"><span class="ec-lmr-10">A.5</span><!-- tex4ht:ref: app:data  --></a> </p></td>
+ helpers</span> </p></td><td class="td10" id="TBL-75-17-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x20-507000C"><span class="ec-lmr-10">A.5</span><!-- tex4ht:ref: app:data  --></a> </p></td>
 </tr><tr id="TBL-75-18-"><td class="td01" id="TBL-75-18-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">io       </span> </td><td class="td11" id="TBL-75-18-2" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">spreadsheets,
  graphs,
  GraphML,
@@ -277,7 +277,7 @@ drawn.
  and
  Turtle,
  hypergraphs,
- blocks</span> </p></td><td class="td10" id="TBL-75-18-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="02-linked-tables-labelled-graphs-and.html#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </p></td>
+ blocks</span> </p></td><td class="td10" id="TBL-75-18-3" style="text-align:left;"> <!-- l. 87 --><p class="noindent"><a href="#x4-290002"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:schemas  --></a> </p></td>
 </tr></table>
 </figure>
 </div>
@@ -287,7 +287,7 @@ drawn.
 such as volumes or capacities. A <a class="api" href="../api/generated/cocross.schema.Relation.html" title="cocross.schema.Relation in the API reference"><span class="ec-lmtt-10x-x-109">Relation</span></a> connects a source set to a target set
 through a sparse matrix of link values; it is one-mode when source and target are
 the same set. Every relation carries a role (<span class="ec-lmtt-10x-x-109">core</span>, <span class="ec-lmtt-10x-x-109">context</span> or <span class="ec-lmtt-10x-x-109">supplementary</span>, see
-chapter <a href="08-context-anchors-and-time.html#x10-2490008">8</a>), a coupling that scales the pull of a context relation, a weight
+chapter <a href="#x10-2490008">8</a>), a coupling that scales the pull of a context relation, a weight
 that scales its share of the objective, a flag for signed link values and
 an optional mask of unobserved entries, which are treated as unknown
 rather than as zero. An <a class="api" href="../api/generated/cocross.schema.Anchor.html" title="cocross.schema.Anchor in the API reference"><span class="ec-lmtt-10x-x-109">Anchor</span></a> attached to a set pulls its order towards
@@ -299,7 +299,7 @@ graph.
 or by one of the readers of <span class="ec-lmtt-10x-x-109">cocross.io</span>. It answers questions about its own
 shape: <span class="ec-lmtt-10x-x-109">kind</span> names the shape of its graph (pair, star, chain, tree, cycle or
 general), <span class="ec-lmtt-10x-x-109">neighbours</span> and <span class="ec-lmtt-10x-x-109">incident</span> walk the graph, <a class="api" href="../api/generated/cocross.viz.block_matrix.html" title="cocross.viz.block_matrix in the API reference"><span class="ec-lmtt-10x-x-109">block_matrix</span></a> returns the
-structured block matrix of chapter <a href="03-bipartite-and-multipartite-graphs.html#x5-600003">3</a>, and <span class="ec-lmtt-10x-x-109">to_multipartite</span> the labelled
+structured block matrix of chapter <a href="#x5-600003">3</a>, and <span class="ec-lmtt-10x-x-109">to_multipartite</span> the labelled
 multipartite graph. A fitted estimator keeps the schema it was fitted on as
 <span class="ec-lmtt-10x-x-109">schema_</span>, so that every later step knows which tables the orders belong
 to.
@@ -322,7 +322,7 @@ and <span class="ec-lmtt-10x-x-109">pos_to_order</span> convert between the two.
 from <span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.segment.html" title="cocross.cells.segment in the API reference">segment</a></span> to the views, accepts any object with the two attributes
 <span class="ec-lmtt-10x-x-109">orders_</span> and <span class="ec-lmtt-10x-x-109">schema_</span>. The result of <span class="ec-lmtt-10x-x-109">cells.<a class="api" href="../api/generated/cocross.cells.cohesive_order.html" title="cocross.cells.cohesive_order in the API reference">cohesive_order</a></span> is such an object,
 and so is an order computed elsewhere once it is wrapped together with its
-schema; section <a href="15-evaluation-limits-and-software-design.html#x17-48900015.12">15.12</a> shows how this is used to bring one’s own orders into the
+schema; section <a href="#x17-48900015.12">15.12</a> shows how this is used to bring one’s own orders into the
 analysis. Single tables have their own entry point, <span class="ec-lmtt-10x-x-109">seriate.<a class="api" href="../api/generated/cocross.seriate.seriate.html" title="cocross.seriate.seriate in the API reference">seriate</a></span>, which
 returns a <a class="api" href="../api/generated/cocross.seriate.SeriationResult.html" title="cocross.seriate.SeriationResult in the API reference"><span class="ec-lmtt-10x-x-109">SeriationResult</span></a> with a row order, a column order and their
 crossings.
@@ -353,11 +353,11 @@ describes. <span class="ec-lmtt-10x-x-109">python book/build_figures.py</span> r
                                                                      
 chapter (<span class="ec-lmtt-10x-x-109">book/figs/chNN.py</span>), writes the figures to <span class="ec-lmtt-10x-x-109">book/figures</span> and the
 quoted numbers to <span class="ec-lmtt-10x-x-109">book/figures/numbers</span>; <span class="ec-lmtt-10x-x-109">python book/build_numbers.py</span>
-turns the numbers into the macros used in the text and generates chapters <a href="b-every-function-at-a-glance.html#x19-506000B">B</a>
-and <a href="d-parameter-reference.html#x21-514000D">D</a> from the documentation strings; <span class="ec-lmtt-10x-x-109">python book/build_worked.py</span> runs the
+turns the numbers into the macros used in the text and generates chapters <a href="#x19-506000B">B</a>
+and <a href="#x21-514000D">D</a> from the documentation strings; <span class="ec-lmtt-10x-x-109">python book/build_worked.py</span> runs the
 worked examples of <span class="ec-lmtt-10x-x-109">examples/book</span> cell by cell and writes their sections with
 code, output and figures; and <span class="ec-lmtt-10x-x-109">latexmk -xelatex main.tex</span> typesets the
-book. The two benchmark reports of chapter <a href="15-evaluation-limits-and-software-design.html#x17-47500015">15</a> are rebuilt with <span class="ec-lmtt-10x-x-109">python
+book. The two benchmark reports of chapter <a href="#x17-47500015">15</a> are rebuilt with <span class="ec-lmtt-10x-x-109">python
 benchmarks/run.py</span> and <span class="ec-lmtt-10x-x-109">python benchmarks/seriation.py</span>. The same
 worked examples appear, with their outputs, in the example gallery of the
 documentation.
@@ -366,7 +366,7 @@ documentation.
                                                                      
 </p>
 <!-- l. 1 -->
-<!-- l. 1 --><p class="indent"> <a id="tailmain_webap1.html"></a> </p>
+<!-- l. 1 --><p class="indent"> <a id="tail"></a> </p>
 <nav class='pager'><a class='prev' href='15-evaluation-limits-and-software-design.html'><small>Previous</small>Evaluation, limits and software design</a><a class='next' href='b-every-function-at-a-glance.html'><small>Next</small>Every function at a glance</a></nav>
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x18-501000A.1'>A.1 Modules and how they fit together</a></li><li><a href='#x18-502000A.2'>A.2 The schema</a></li><li><a href='#x18-503000A.3'>A.3 The estimator and the orders</a></li><li><a href='#x18-504000A.4'>A.4 Views and exports</a></li><li><a href='#x18-505000A.5'>A.5 Reproducing the book</a></li></ul></nav></aside>
